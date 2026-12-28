@@ -52,6 +52,17 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 Niektóre dodatkowe funkcje wymagają uprawnień lub Shizuku. Tryb zgodności może wstrzymać Nesland w wybranych aplikacjach, ale nie gwarantuje dostępu do nich.
 
+## Migracja z Tasker Island Integration
+
+Korzystasz już z Tasker Island Integration? Wyeksportuj istniejący profil, zadanie lub projekt Taskera jako XML. W Nesland przejdź do **Ustawienia → Kopia zapasowa → Wczytaj konfigurację → Z Tasker Island Integration**, wybierz eksport i sprawdź przekonwertowaną kopię przed wczytaniem jej w Taskerze. Obsługiwane akcje wyspy i profile zostaną dostosowane, a nieobsługiwane bloki pozostaną bez zmian.
+
+<details>
+<summary>Gdzie znaleźć migrację</summary>
+
+<p align="center"><a href="https://github.com/Nes0x/TaskerIslandIntegration/blob/417ad72828843ad9a71d647edc6114a0f609e36d/screenshots/pl-tasker-migration.png"><img src="https://raw.githubusercontent.com/Nes0x/TaskerIslandIntegration/417ad72828843ad9a71d647edc6114a0f609e36d/screenshots/pl-tasker-migration.png" width="420" alt="Menu Wczytaj konfigurację w Nesland z importem Tasker Island Integration"></a></p>
+
+</details>
+
 ## Więcej informacji
 
 - [Dokumentacja (EN)](docs/README.md)
