@@ -1,0 +1,30 @@
+<resources>
+    <string name="island_rule_notification_category">Kategoria powiadomienia</string>
+    <string name="island_rule_notification_channel">Kanał powiadomień</string>
+    <string name="island_rule_category_any">Dowolna kategoria</string>
+    <string name="island_rule_channel_any">Dowolny kanał</string>
+    <string name="island_rule_category_unknown">Inna kategoria</string>
+    <string name="island_rule_channel_unavailable">Kanał: %1$s</string>
+    <string name="island_rule_channel_wait">Poczekaj na powiadomienie z tej aplikacji, aby wykryć dostępne kanały.</string>
+    <string name="island_rule_category_message">Wiadomości</string>
+    <string name="island_rule_category_email">E-mail</string>
+    <string name="island_rule_category_call">Połączenia</string>
+    <string name="island_rule_category_missed_call">Nieodebrane połączenia</string>
+    <string name="island_rule_category_alarm">Budzik</string>
+    <string name="island_rule_category_event">Wydarzenia</string>
+    <string name="island_rule_category_reminder">Przypomnienia</string>
+    <string name="island_rule_category_progress">Postęp</string>
+    <string name="island_rule_category_navigation">Nawigacja</string>
+    <string name="island_rule_category_social">Społeczności</string>
+    <string name="island_rule_category_promo">Promocje</string>
+    <string name="island_rule_category_service">Usługi</string>
+    <string name="island_rule_category_status">Stan</string>
+    <string name="island_rule_category_system">System</string>
+    <string name="island_rule_category_error">Błędy</string>
+    <string name="island_rule_category_transport">Transport</string>
+    <string name="island_rule_category_recommendation">Rekomendacje</string>
+    <string name="island_rule_category_location">Lokalizacja</string>
+    <string name="island_rule_category_workout">Trening</string>
+    <string name="island_rule_category_stopwatch">Stoper</string>
+    <string name="island_rule_channel_refresh">Odśwież kanały</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Yang baru</string>
+    <string name="whats_new_summary_done">Mengerti</string>
+    <string name="launch_import_title">Dari Essentials</string>
+    <string name="launch_import_body">Pilih setelan yang ingin diimpor dari cadangan.</string>
+    <string name="launch_creator_title">Editor</string>
+    <string name="launch_creator_body">Buat elemen sendiri dan uji di pratinjau.</string>
+    <string name="launch_rules_title">Notifikasi</string>
+    <string name="launch_rules_body">Atur tampilan berdasarkan aplikasi atau saluran.</string>
+    <string name="launch_automation_title">Otomatisasi</string>
+    <string name="launch_automation_body">Gunakan Tasker, MacroDroid, atau Automate secara langsung.</string>
+    <string name="launch_pause_title">Jeda</string>
+    <string name="launch_pause_body">Sembunyikan Nesland di aplikasi pilihan.</string>
+    <string name="launch_translate_title">Terjemahan</string>
+    <string name="launch_translate_body">Dalam mode terjemahan, tekan lama kontrol untuk mengedit teksnya.</string>
+</resources>

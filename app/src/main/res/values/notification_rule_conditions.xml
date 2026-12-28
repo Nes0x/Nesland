@@ -1,0 +1,30 @@
+<resources>
+    <string name="island_rule_notification_category">Notification category</string>
+    <string name="island_rule_notification_channel">Notification channel</string>
+    <string name="island_rule_category_any">Any category</string>
+    <string name="island_rule_channel_any">Any channel</string>
+    <string name="island_rule_category_unknown">Other category</string>
+    <string name="island_rule_channel_unavailable">Channel: %1$s</string>
+    <string name="island_rule_channel_wait">Post a notification from this app to discover available channels.</string>
+    <string name="island_rule_category_message">Messages</string>
+    <string name="island_rule_category_email">Email</string>
+    <string name="island_rule_category_call">Calls</string>
+    <string name="island_rule_category_missed_call">Missed calls</string>
+    <string name="island_rule_category_alarm">Alarms</string>
+    <string name="island_rule_category_event">Events</string>
+    <string name="island_rule_category_reminder">Reminders</string>
+    <string name="island_rule_category_progress">Progress</string>
+    <string name="island_rule_category_navigation">Navigation</string>
+    <string name="island_rule_category_social">Social</string>
+    <string name="island_rule_category_promo">Promotions</string>
+    <string name="island_rule_category_service">Services</string>
+    <string name="island_rule_category_status">Status</string>
+    <string name="island_rule_category_system">System</string>
+    <string name="island_rule_category_error">Errors</string>
+    <string name="island_rule_category_transport">Transport</string>
+    <string name="island_rule_category_recommendation">Recommendations</string>
+    <string name="island_rule_category_location">Location</string>
+    <string name="island_rule_category_workout">Workout</string>
+    <string name="island_rule_category_stopwatch">Stopwatch</string>
+    <string name="island_rule_channel_refresh">Refresh channels</string>
+</resources>

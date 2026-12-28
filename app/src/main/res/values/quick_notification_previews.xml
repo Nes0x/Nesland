@@ -1,0 +1,4 @@
+<resources>
+    <string name="panel_quick_group_preview_count">Grouped notification previews</string>
+    <string name="panel_quick_group_preview_count_desc">How many previews to show below a collapsed group; 0 shows only the count.</string>
+</resources>

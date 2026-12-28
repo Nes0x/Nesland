@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Wat is er nieuw?</string>
+    <string name="whats_new_summary_done">Begrepen</string>
+    <string name="launch_import_title">Overstappen van Essentials</string>
+    <string name="launch_import_body">Kies welke instellingen je uit een back-up wilt halen.</string>
+    <string name="launch_creator_title">Editor</string>
+    <string name="launch_creator_body">Maak eigen elementen en test ze in de voorvertoning.</string>
+    <string name="launch_rules_title">Meldingen</string>
+    <string name="launch_rules_body">Pas de weergave aan per app of kanaal.</string>
+    <string name="launch_automation_title">Automatisering</string>
+    <string name="launch_automation_body">Gebruik Tasker, MacroDroid of Automate rechtstreeks.</string>
+    <string name="launch_pause_title">Pauzeren</string>
+    <string name="launch_pause_body">Verberg Nesland in de apps die je kiest.</string>
+    <string name="launch_translate_title">Vertalingen</string>
+    <string name="launch_translate_body">Houd in de vertaalmodus een knop ingedrukt om de tekst te wijzigen.</string>
+</resources>

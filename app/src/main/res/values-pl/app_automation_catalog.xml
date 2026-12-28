@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_automation_catalog_invalid">Nieprawidłowa wartość ustawienia</string>
+    <string name="app_automation_catalog_read_only">To ustawienie jest tylko do odczytu</string>
+    <string name="app_automation_catalog_unavailable">To ustawienie jest niedostępne w bieżącej konfiguracji</string>
+    <string name="app_automation_catalog_inherit">Użyj ustawień domyślnych</string>
+    <string name="app_automation_catalog_pattern">Rodzaj wibracji</string>
+    <string name="app_automation_catalog_intensity">Intensywność</string>
+    <string name="app_automation_catalog_off">Wyłączone</string>
+</resources>

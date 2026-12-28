@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Có gì mới?</string>
+    <string name="whats_new_summary_done">Đã hiểu</string>
+    <string name="launch_import_title">Chuyển từ Essentials</string>
+    <string name="launch_import_body">Chọn các cài đặt cần nhập từ bản sao lưu.</string>
+    <string name="launch_creator_title">Trình tạo</string>
+    <string name="launch_creator_body">Tạo thành phần riêng và thử trong bản xem trước.</string>
+    <string name="launch_rules_title">Thông báo</string>
+    <string name="launch_rules_body">Tùy chỉnh cách hiển thị theo ứng dụng hoặc kênh.</string>
+    <string name="launch_automation_title">Tự động hóa</string>
+    <string name="launch_automation_body">Dùng trực tiếp Tasker, MacroDroid hoặc Automate.</string>
+    <string name="launch_pause_title">Tạm dừng</string>
+    <string name="launch_pause_body">Ẩn Nesland trong các ứng dụng đã chọn.</string>
+    <string name="launch_translate_title">Bản dịch</string>
+    <string name="launch_translate_body">Ở chế độ dịch, nhấn giữ nút để sửa nội dung.</string>
+</resources>

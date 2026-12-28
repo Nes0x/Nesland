@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasker_migration_source">Z Tasker Island Integration</string>
+    <string name="tasker_migration_source_desc">Przenieś profile, zadania lub projekty do Nesland.</string>
+    <string name="tasker_migration_title">Przenieś z Tasker Island Integration</string>
+    <string name="tasker_migration_intro">Zachowaj ustawienia Taskera. Zamień wtyczkę wyspy w kopii pliku.</string>
+    <string name="tasker_migration_export_help">W Taskerze zapisz profil, zadanie lub projekt jako XML. Wybierz ten plik tutaj. Nie wybieraj pełnej kopii Taskera.</string>
+    <string name="tasker_migration_pick">Wybierz plik XML</string>
+    <string name="tasker_migration_review">Co można przenieść</string>
+    <string name="tasker_migration_actions">Akcje i zapytania</string>
+    <string name="tasker_migration_events">Eventy</string>
+    <string name="tasker_migration_states">Stany</string>
+    <string name="tasker_migration_unsupported">Wymagają ręcznych zmian</string>
+    <string name="tasker_migration_unsupported_hint">Nierozpoznane bloki nadal wskazują starą wtyczkę. Jej klucze dostępu nie zostaną przeniesione. Popraw te bloki w Taskerze.</string>
+    <string name="tasker_migration_none">Nie znaleziono pasujących bloków w tym pliku.</string>
+    <string name="tasker_migration_preserves">Nazwy zadań, powiązania, zmienne i pozostałe akcje pozostają bez zmian. Sprawdź kopię w Taskerze przed jej włączeniem.</string>
+    <string name="tasker_migration_key_notice">Prywatna kopia będzie zawierała obecny klucz dostępu Nesland zamiast starego.</string>
+    <string name="tasker_migration_no_key">Brak klucza dostępu Nesland. Zapisz akcję wyspy w Taskerze i wróć tutaj albo zapisz kopię teraz i ponownie zapisz każdy przeniesiony blok w Taskerze.</string>
+    <string name="tasker_migration_keep_private">Zachowaj plik na telefonie. Może zawierać prywatne ustawienia lub klucze dostępu. Nie udostępniaj go.</string>
+    <string name="tasker_migration_save_copy">Zapisz prywatną kopię</string>
+    <string name="tasker_migration_done">Gotowe</string>
+    <string name="tasker_migration_saved">Kopia jest gotowa</string>
+    <string name="tasker_migration_import_next">Wczytaj kopię w odpowiedniej zakładce Taskera: Profile, Zadania lub Projekty. Sprawdź konflikty nazw i przetestuj bloki. Wyłącz stary profil przed włączeniem nowego.</string>
+    <string name="tasker_migration_open_tasker">Otwórz Tasker</string>
+    <string name="tasker_migration_invalid">Wybierz poprawny eksport profilu, zadania lub projektu Taskera (XML, do 8 MB). Pełne kopie nie są obsługiwane.</string>
+    <string name="tasker_migration_failed">Nie udało się zapisać kopii. Spróbuj ponownie.</string>
+    <string name="tasker_migration_private_destination">Wybierz inny plik w pamięci telefonu. Oryginał musi pozostać bez zmian.</string>
+    <string name="tasker_migration_share_target">Przenieś do Nesland</string>
+    <string name="tasker_migration_share_invalid">Nie udało się odczytać udostępnionego XML. Wybierz plik.</string>
+    <string name="tasker_migration_share_help">Możesz też otworzyć lub udostępnić plik XML bezpośrednio do Nesland.</string>
+    <string name="tasker_migration_direct_import">Wczytaj w Taskerze</string>
+    <string name="tasker_migration_direct_notice">Tasker otrzyma prywatną kopię tymczasową. Import może zastąpić profil lub zadanie o tej samej nazwie lub ID. Zachowaj oryginalny eksport.</string>
+    <string name="tasker_migration_direct_opened">Otwarto w Taskerze</string>
+    <string name="tasker_migration_direct_finish">Sprawdź import w Taskerze, konflikty nazw i działanie przed włączeniem. Jeśli plik się nie otworzył, zapisz kopię i wczytaj ją ręcznie.</string>
+    <string name="tasker_migration_direct_unavailable">Bezpośredni import jest niedostępny. Zapisz prywatną kopię i wczytaj ją w Taskerze.</string>
+</resources>

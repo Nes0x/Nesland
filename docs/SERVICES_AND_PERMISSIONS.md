@@ -1,0 +1,23 @@
+# Services & Permissions Matrix
+
+> For Island, accessibility access hosts the overlay; notification listener access feeds notification/clock/navigation data, and calendar access is required for calendar events. Availability is source/device-dependent. See [Island troubleshooting](ISLAND_FORK.md#troubleshooting).
+
+This document outlines background services and system permission requirements across the Nesland app.
+
+---
+
+## Privileged Permission Matrix
+
+- **`WRITE_SECURE_SETTINGS`**: Granted via ADB (`adb shell pm grant pl.nes0x.nesland android.permission.WRITE_SECURE_SETTINGS`; debug builds use `pl.nes0x.nesland.debug`). Allows modifying system secure settings.
+- **`Shizuku` Binder Interface**: Enables executing privileged system API calls without full root access. Nesland grants permissions to its own package name (`context.packageName`), so release and debug builds each grant to themselves.
+- **Shizuku after migration from Essentials**: A permission granted to `com.sameerasw.essentials` does not transfer to Nesland. After installing Nesland, start Shizuku and grant `WRITE_SECURE_SETTINGS` (or `BATTERY_STATS`) again from Nesland, or use `grant_perms.sh` with the Nesland package names. The script `grant_perms.sh` uses `pl.nes0x.nesland`.
+- **`Root` (`su`)**: Used for direct kernel sysfs writes (e.g. charging current control, SurfaceFlinger adjustments).
+
+---
+
+## Developer Guide
+
+Quick Settings tiles were removed from Nesland. Use the in-app Settings screen and the Island elements page instead.
+
+For the external control receivers, content provider and their permission and token model, refer to [EXTERNAL_CONTROL.md](EXTERNAL_CONTROL.md).
+

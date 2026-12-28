@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Uutta</string>
+    <string name="whats_new_summary_done">Selvä</string>
+    <string name="launch_import_title">Siirry Essentialsista</string>
+    <string name="launch_import_body">Valitse varmuuskopiosta tuotavat asetukset.</string>
+    <string name="launch_creator_title">Muokkain</string>
+    <string name="launch_creator_body">Luo omia kohteita ja kokeile niitä esikatselussa.</string>
+    <string name="launch_rules_title">Ilmoitukset</string>
+    <string name="launch_rules_body">Muokkaa näkymää sovelluksen tai kanavan mukaan.</string>
+    <string name="launch_automation_title">Automaatio</string>
+    <string name="launch_automation_body">Käytä suoraan Taskeria, MacroDroidia tai Automatea.</string>
+    <string name="launch_pause_title">Tauko</string>
+    <string name="launch_pause_body">Piilota Nesland valituissa sovelluksissa.</string>
+    <string name="launch_translate_title">Käännökset</string>
+    <string name="launch_translate_body">Muokkaa tekstiä painamalla säädintä pitkään käännöstilassa.</string>
+</resources>

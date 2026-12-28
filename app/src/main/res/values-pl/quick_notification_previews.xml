@@ -1,0 +1,4 @@
+<resources>
+    <string name="panel_quick_group_preview_count">Podglądy grupy powiadomień</string>
+    <string name="panel_quick_group_preview_count_desc">Ile podglądów pokazywać w zwiniętej grupie; 0 pokazuje tylko liczbę powiadomień.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Raporty awarii</string>
+    <string name="crash_reports_privacy">Raporty są zapisywane lokalnie po awarii. Przejrzyj treść przed udostępnieniem. Nic nie jest wysyłane automatycznie.</string>
+    <string name="crash_reports_empty">Nie zapisano jeszcze żadnej awarii.</string>
+    <string name="crash_reports_clear">Usuń raporty awarii</string>
+    <string name="crash_reports_back">Wróć do raportów</string>
+    <string name="crash_reports_reading">Wczytywanie raportu…</string>
+    <string name="crash_reports_preview_limit">Podgląd pokazuje początek raportu. Udostępnij plik, aby uzyskać pełny raport.</string>
+    <string name="crash_reports_copy">Kopiuj</string>
+    <string name="crash_reports_share">Udostępnij raport</string>
+    <string name="crash_reports_error">Nie udało się odczytać, skopiować lub udostępnić raportu. Jeśli jest duży, spróbuj udostępnić plik.</string>
+    <string name="crash_reports_copied">Raport skopiowany</string>
+    <string name="crash_reports_clear_confirm">Usunąć wszystkie zapisane raporty awarii z tego telefonu?</string>
+</resources>

@@ -1,0 +1,239 @@
+"""Offline tests for the CI completion gate; no GitHub writes."""
+import unittest
+from unittest.mock import patch
+import auto_merge_after_ci as gate
+
+REPO = "Nes0x/TaskerIslandIntegration"
+PREFIX = f"repos/{REPO}"
+HEAD = "a" * 40
+MERGED = "b" * 40
+BRANCH = "fix/eligible-change"
+REF = f"refs/heads/{BRANCH}"
+PR = 17
+PATH = f"{PREFIX}/pulls/{PR}"
+
+class AutoMergeAfterCITest(unittest.TestCase):
+    def setUp(self):
+        # Simulated merges must not write production workflow summaries.
+        self.summary = self.enterContext(patch.object(gate, "summary"))
+        android = gate.CONFIG[REPO]
+        self.event = {"workflow_run": {
+            "event": "pull_request", "conclusion": "success", "head_sha": HEAD,
+            "workflow_id": android, "head_repository": {"full_name": REPO},
+        }}
+        self.pr = {
+            "number": PR, "state": "open", "draft": False, "mergeable": True,
+            "user": {"id": 198982749, "type": "Bot"}, "base": {"ref": "main"},
+            "head": {"sha": HEAD, "repo": {"full_name": REPO}, "ref": BRANCH},
+            "labels": [], "changed_files": 1, "body": "## Release notes\nNone",
+        }
+        self.filename = "app/src/main/java/example/Pill.kt"
+        self.timeline = []
+        self.merge_response = {"merged": True, "sha": "b" * 40}
+        self.label_persists = True
+        self.check_rows = []
+        self.writes = []
+        self.remote_ref = f"{HEAD}\t{REF}\n"
+        self.deleted = []
+        self.branch_users = []
+        self.delete_enabled = True
+        self.main_sha = MERGED
+        self.job_names = gate.ANDROID_JOBS | {"PR CI gate", "compatibility / current-essentials"}
+        self.runs = {
+            w: {"id": w, "workflow_id": w, "head_sha": HEAD, "event": "pull_request",
+                "head_repository": {"full_name": REPO}, "pull_requests": [{"number": PR}],
+                "status": "completed", "conclusion": "success"}
+            for w in (android,)
+        }
+
+    def mock_api(self, path, method="GET", payload=None, paginate=False):
+        if path == PREFIX:
+            return {"allow_auto_merge": True, "delete_branch_on_merge": self.delete_enabled, "default_branch": "main"}
+        if path == f"{PREFIX}/git/ref/heads/main":
+            return {"object": {"sha": self.main_sha}}
+        if path == f"{PREFIX}/compare/{HEAD}...{MERGED}":
+            return {"merge_base_commit": {"sha": HEAD}}
+        if path == f"{PREFIX}/commits/{MERGED}/pulls?per_page=100":
+            return [[self.pr]]
+        if path == f"{PREFIX}/pulls?state=open&per_page=100":
+            return [self.branch_users]
+        if path.startswith(f"{PREFIX}/pulls?"):
+            return [[self.pr]]
+        if path == PATH:
+            return self.pr
+        if path.endswith("/timeline?per_page=100"):
+            return [self.timeline]
+        if path == f"{PATH}/files?per_page=100":
+            return [[{"filename": self.filename}]]
+        if path == f"{PREFIX}/actions/runs/600":
+            return {"check_suite_id": 123}
+        if path.startswith(f"{PREFIX}/actions/runs?"):
+            return [{"workflow_runs": list(self.runs.values())}]
+        if path.endswith("/jobs?filter=latest&per_page=100"):
+            return [{"jobs": [{"name": j, "conclusion": "success"} for j in self.job_names]}]
+        if path.endswith("/status"):
+            return {"total_count": 0}
+        if "/check-runs?" in path:
+            return [{"check_runs": self.check_rows}]
+        if path == "graphql":
+            return {"data": {"repository": {"pullRequest": {
+                "headRefOid": HEAD, "mergeStateStatus": "CLEAN", "reviewDecision": None,
+                "reviewThreads": {"nodes": [], "pageInfo": {"hasNextPage": False}},
+            }}}}
+        if path == f"{PREFIX}/compare/main...{HEAD}":
+            return {"status": "ahead"}
+        self.writes.append((path, method, payload))
+        if path.endswith("/labels") and self.label_persists:
+            self.pr["labels"] = [{"name": gate.LABEL}]
+        if path.endswith("/merge"):
+            if self.merge_response.get("merged"):
+                self.pr.update(merged=True, merge_commit_sha=MERGED, state="closed")
+            return self.merge_response
+        if path.endswith("/dispatches"):
+            return None
+
+    def mock_git(self, *args):
+        if args[0] == "ls-remote":
+            return self.remote_ref
+        if args[0] == "push":
+            self.assertIn(f"--force-with-lease={REF}:{HEAD}", args)
+            self.assertTrue(args[-1] == f":{REF}")
+            self.deleted.append(args)
+            self.remote_ref = ""
+        return ""
+
+    def execute(self):
+        with patch.object(gate, "api", side_effect=self.mock_api), patch.object(
+            gate, "git_remote", side_effect=self.mock_git
+        ):
+            gate.main(self.event, REPO)
+
+    def rejected(self):
+        with self.assertRaises(gate.NotReady):
+            self.execute()
+        self.assertEqual(self.writes, [])
+
+    def test_green_current_app_pr_labels_and_merges(self):
+        self.execute()
+        self.assertEqual(self.writes, [
+            (f"{PREFIX}/issues/{PR}/labels", "POST", {"labels": ["auto-merge"]}),
+            (f"{PATH}/merge", "PUT", {"sha": HEAD, "merge_method": "merge"}),
+        ])
+        self.assertEqual(len(self.deleted), 1)
+        self.summary.assert_any_call(f"Merged PR #{PR} at `{MERGED[:12]}`.")
+
+    def test_docs_do_not_require_android_or_dispatch(self):
+        self.filename = "README.pl.md"
+        self.job_names = {"PR CI gate"}
+        self.execute()
+        self.assertEqual(len(self.writes), 2)
+        self.assertEqual(len(self.deleted), 1)
+
+    def test_missing_compatibility_skipped_build_and_pending_external_check_block(self):
+        jobs = self.job_names.copy()
+        for job in ("compatibility / current-essentials", "emulator", "PR CI gate"):
+            self.job_names = jobs - {job}
+            self.rejected()
+        self.job_names = jobs
+        self.check_rows = [{"name": "integration", "id": 5, "status": "in_progress"}]
+        self.rejected()
+
+    def test_older_green_run_does_not_override_current_failure(self):
+        android = gate.CONFIG[REPO]
+        self.runs[9999] = dict(self.runs[android], id=9999999999, conclusion="failure")
+        self.rejected()
+
+    def test_manual_veto_and_workflow_changes_block(self):
+        self.timeline = [{"event": "unlabeled", "label": {"name": gate.LABEL}}]
+        self.rejected()
+        self.timeline = []
+        self.filename = ".github/workflows/release.yml"
+        self.rejected()
+
+    def test_unverified_bot_and_foreign_branch_block(self):
+        self.pr["user"]["id"] = 1
+        self.rejected()
+        self.pr["user"]["id"] = 198982749
+        self.pr["head"]["repo"]["full_name"] = "someone/fork"
+        self.rejected()
+
+    def test_failed_merge_never_dispatches(self):
+        self.merge_response = {"merged": False}
+        with self.assertRaises(gate.NotReady):
+            self.execute()
+        self.assertEqual(len(self.writes), 2)
+
+    def test_missing_label_never_merges(self):
+        self.label_persists = False
+        with self.assertRaises(gate.NotReady):
+            self.execute()
+        self.assertEqual(len(self.writes), 1)
+    def test_consolidated_retry_is_a_valid_completion_signal(self):
+        self.event["workflow_run"]["run_attempt"] = 2
+        self.execute()
+        self.assertEqual(len(self.writes), 2)
+
+    def test_draft_never_merges_even_with_green_workflows(self):
+        self.pr["draft"] = True
+        self.rejected()
+
+    def test_latest_ready_event_requires_fresh_checks(self):
+        ready = "2026-12-19T00:00:00Z"
+        self.timeline = [{"event": "ready_for_review", "created_at": ready}]
+        for run in self.runs.values():
+            run["created_at"] = "2026-12-18T23:59:59Z"
+        self.rejected()
+        for run in self.runs.values():
+            run["created_at"] = ready
+        self.execute()
+        self.assertEqual(len(self.writes), 2)
+
+    def test_invalid_current_release_notes_block_merge(self):
+        self.pr["body"] = "No notes section"
+        self.rejected()
+
+    def test_unrelated_workflow_cannot_trigger_merge(self):
+        self.event["workflow_run"]["workflow_id"] = -1
+        self.rejected()
+
+    def test_not_green_after_ready_does_not_merge(self):
+        self.runs[gate.CONFIG[REPO]]["conclusion"] = "failure"
+        self.rejected()
+
+    def test_workflow_does_not_remove_a_branch_reused_by_another_pr(self):
+        self.branch_users = [{"base": {"ref": BRANCH, "repo": {"full_name": REPO}}}]
+        self.execute()
+        self.assertEqual(self.deleted, [])
+        self.assertTrue(self.writes[-1][0].endswith("/merge"))
+
+    def test_workflow_does_not_remove_an_updated_branch(self):
+        self.remote_ref = f"{'c' * 40}\t{REF}\n"
+        self.execute()
+        self.assertEqual(self.deleted, [])
+        self.assertTrue(self.writes[-1][0].endswith("/merge"))
+
+    def test_native_deletion_absent_ref_and_disabled_setting_are_respected(self):
+        self.remote_ref = ""
+        self.execute()
+        self.assertEqual(self.deleted, [])
+        self.setUp()
+        self.delete_enabled = False
+        self.execute()
+        self.assertEqual(self.deleted, [])
+
+    def test_default_branch_is_never_deleted(self):
+        self.pr["head"]["ref"] = "main"
+        self.execute()
+        self.assertEqual(self.deleted, [])
+
+    def test_branch_deleted_during_cleanup_is_not_reported_as_failure(self):
+        def race(*args):
+            if args[0] == "push":
+                self.remote_ref = ""
+                raise gate.subprocess.CalledProcessError(1, args)
+            return self.mock_git(*args)
+        with patch.object(gate, "api", side_effect=self.mock_api), patch.object(
+            gate, "git_remote", side_effect=race
+        ):
+            gate.main(self.event, REPO)
+        self.assertTrue(self.writes[-1][0].endswith("/merge"))

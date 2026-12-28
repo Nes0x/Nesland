@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugin_event_support">Choose what starts the task. Leave the filters blank for all custom elements.</string>
+    <string name="plugin_event_open_description">Nesland requested to open the element. Its view may still be hidden.</string>
+    <string name="variable_priority_hint" formatted="false">Nesland uses whole numbers from 11 to 100. For example, set %priority to 30.</string>
+    <string name="form_color_host">Nesland background</string>
+    <string name="builder_mode_option_description">A switch that sends an Island event when its state changes.</string>
+    <string name="builder_action_default">Nesland behavior</string>
+    <string name="query_installed">Is Nesland installed?</string>
+    <string name="query_connected">Connection to Nesland</string>
+    <string name="query_version">Nesland version</string>
+    <string name="query_fork">Legacy edition check</string>
+    <string name="event_open">Open request from Nesland</string>
+    <string name="plugin_island_action">Island action</string>
+    <string name="event_tap">Element tapped</string>
+    <string name="plugin_installedstate">Nesland installed</string>
+    <string name="plugin_connectedstate">Connected to Nesland</string>
+    <string name="plugin_forkstate">Legacy edition check</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Do not run an action. On its own, Skip does not use the default Nesland action.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Let Nesland open the expanded view or the overview page.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">Remove this element and refresh Nesland.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Open Nesland if allowed in Settings. Otherwise send an Island event.</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">Enter 1000 to 8000 ms (1 to 8 seconds). Leave blank for 5 seconds or enter 0 to use the Nesland setting.</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">For compatible Nesland versions. The current version uses its theme\'s text color, so this setting may not affect appearance.</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">Hide the pill by the camera. The line and expanded view stay available.</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Pinned pills stay near the camera. Dynamic pills use the available space.</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Nesland uses values from 11 to 100. Lower numbers come first. The default is 30. Your order in Nesland takes priority.</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Enter a priority from 11 to 100 to override your order in Nesland. Lower numbers come first.</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Ask Nesland to show the line briefly after sending. Wait 10 seconds between attempts. If the panel opens after sending, it takes priority.</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Ask Nesland to expand the pill after sending. Enable the expanded view first. Wait 30 seconds between requests.</string>
+    <string name="inline_card_shape_help_sdk">Choose the shape of this element in the overview. Give every element a unique ID. A shape set for the whole add-on in Nesland takes priority.</string>
+    <string name="inline_draw_card_content_help">Show a custom title, description, image or progress on the element, even when its page is off. Requires custom shape support.</string>
+    <string name="inline_card_tap_action_help_sdk">Choose what happens when you tap the element instead of opening its page. Send an Island event or combine multiple actions.</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Change the tint of the element\'s left icon. Text still follows the Nesland theme.</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Right icon tint. Text uses Nesland colors.</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Enter 80 to 640 dp. The page starts at 240 dp with custom content or 96 dp without it. Nesland may resize it.</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Enter the full track title. Nesland ignores case and spaces at the ends. Leave it blank to show this panel when no attachment matches.</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Shifts when the glow pulses. Set a pulse period first. Nesland also needs to know the current position in the track.</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Enter 1 to 86400 seconds, leave blank for the Nesland timer or enter 0 to turn it off. The panel closes when time runs out unless you set another action.</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Pick a color or enter a code such as #101820. Nesland background uses the island colors.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">A long press set for the whole Island takes priority.</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Choose what happens when Nesland requests that the element open. This is separate from the view appearing.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Runs each time Nesland loads the panel, including when it reopens.</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Include Nesland features</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">Long press: the automation app does not receive this event if Nesland handles the gesture.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Asks Nesland to open its app from the Island.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Island accent follows Nesland. When automatic colors are enabled, it can follow the album art.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Warning uses the alert color from Nesland.</string>
+    <string name="command_expand">Asks Nesland to open the pill’s expanded view. Wait 30 seconds before trying again.</string>
+    <string name="compatibility">Other versions of Nesland</string>
+    <string name="portable_explanation">Include timer and swipe actions in the export. They only work in compatible Nesland versions.</string>
+    <string name="after_send_variable_conflict">If Tasker turns both options on, the add-on asks Nesland to expand the view, not show the line.</string>
+    <string name="line_hint_host_controls">For the line to appear, turn on “Line peek” in Nesland.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Collapse the expanded view or element page without removing the element.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Open this element. Use expand:key to open a different element. From a pill, expand:brief opens the daily overview.</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">The line is a short, wider preview next to the camera. Enabling it does not display it automatically.</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Initial view height: 80-640 dp, or 40-240 dp for audio add-ons. A separate element page height takes priority.</string>
+    <string name="inline_on_open_f551468d" formatted="false">On open request</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Sends all saved elements and switches to Nesland again.</string>
+    <string name="template_brief_battery_desc">Shows the phone battery in the overview. Pair it with another square element to display them side by side.</string>
+    <string name="template_light_desc">Use an element page tap in Tasker to toggle a light.</string>
+    <string name="builder_action_callback">Send Island event</string>
+    <string name="event_any">Any Island event</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Choose whether the switch starts on. Changes send an Island event.</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Choose what happens when the page changes. Send Island event returns the page number (starting at 1) in %nesland_value.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Choose what happens when text is submitted. Send Island event returns the submitted text in %nesland_value.</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Join actions with +. You can also enter %actions and set it to callback in Tasker to send an Island event.</string>
+    <string name="plugin_event_any_description">Runs the task for every Island event that matches the filters.</string>
+    <string name="plugin_identifier">Button, field or switch ID</string>
+    <string name="plugin_task_variables">Data returned to the app</string>
+    <string name="plugin_active_entry_description">An element is active while saved and not expired. It does not have to be visible.</string>
+    <string name="builder_haptic_pill_help">Default uses the Island vibration settings. Off disables vibration. Custom lets you choose your own.</string>
+    <string name="builder_haptic_button_help">Set vibration for all buttons on this element, or choose different feedback for individual buttons.</string>
+    <string name="builder_haptic_switch_help">Vibration when the switch changes state.</string>
+    <string name="builder_haptic_type_tick">Short tick</string>
+    <string name="builder_haptics_option">Switch vibration</string>
+    <string name="builder_hint_tasker_value">Your automation app fills in this value when the task runs. The preview uses sample data.</string>
+    <string name="warn_timer">Display time is off. Clear the field to use Island settings, or enter 1 to 86400 seconds.</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">After sending an Island event, the text is available in %nesland_value.</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Choose an image for the expanded view: a file, link or variable containing Base64 image data.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Choose your own image to replace the pill icon.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Choose your own image to replace the element’s left icon.</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Choose your own image for the line. Without one, the line or pill icon is used.</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Choose your own image for the icon on the right of the element.</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Text passed with an Island event. In Tasker, read it from %nesland_data.</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Enter a hint, such as Add a note. If you send an Island event, Tasker receives the entered text in %nesland_value.</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Add buttons to the expanded view. With Send Island event, Tasker receives %nesland_id and %nesland_value.</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">option - %nesland_id = switch ID, %nesland_value = true/false</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">page - %nesland_value = page number</string>
+</resources>

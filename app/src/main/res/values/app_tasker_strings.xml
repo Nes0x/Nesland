@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tasker_label_action">App action</string>
+    <string name="app_tasker_label_state">App state</string>
+    <string name="app_tasker_label_event">App event</string>
+    <string name="app_tasker_access_title">App automation access</string>
+    <string name="app_tasker_access_summary">Let trusted automation apps read settings, change them and respond to updates.</string>
+    <string name="app_tasker_access_revoke_summary">Turning this off revokes access. If you turn it back on, save your app blocks again.</string>
+    <string name="app_tasker_access_consent">Grant access to configure and read supported Nesland settings through trusted automation apps? App automation is separate from Island actions. No permissions or private credentials can be changed this way. You can revoke access in Integrations.</string>
+    <string name="app_tasker_access_denied">Allow app automation and save this block again.</string>
+    <string name="app_tasker_allow">Allow and save</string>
+    <string name="app_tasker_grant_on_save">You will be asked to allow app automation before saving.</string>
+    <string name="app_tasker_action_summary">Read, change or toggle a setting.</string>
+    <string name="app_tasker_state_summary">Check a setting against a value.</string>
+    <string name="app_tasker_event_summary">Run a task when a setting changes in Nesland or through automation.</string>
+    <string name="app_tasker_all_settings">All supported settings</string>
+    <string name="app_tasker_group">Category</string>
+    <string name="app_tasker_setting">Setting</string>
+    <string name="app_tasker_choose_setting">Choose a setting</string>
+    <string name="app_tasker_operation">Action</string>
+    <string name="app_tasker_value">Value</string>
+    <string name="app_tasker_set">Set value</string>
+    <string name="app_tasker_toggle">Toggle</string>
+    <string name="app_tasker_read">Read value</string>
+    <string name="app_tasker_equals">Equals</string>
+    <string name="app_tasker_not_equals">Does not equal</string>
+    <string name="app_tasker_any">Any change</string>
+    <string name="app_tasker_outputs">Result variables</string>
+    <string name="app_tasker_output_help" formatted="false">%nesland_app_setting identifies the setting. %nesland_app_value contains its current value.</string>
+    <string name="app_tasker_event_output_help" formatted="false">%nesland_app_setting identifies the setting. %nesland_app_value is the new value and %nesland_app_previous is the previous value.</string>
+    <string name="app_tasker_var_setting">Setting ID</string>
+    <string name="app_tasker_var_value">Current or new value</string>
+    <string name="app_tasker_var_previous">Previous value</string>
+    <string name="app_tasker_unknown_setting">This setting is unavailable.</string>
+    <string name="app_tasker_invalid_operation">Choose a different action for this setting.</string>
+    <string name="app_tasker_not_writable">You can only read this setting.</string>
+    <string name="app_tasker_invalid_value">Check the value and its range. If you used a variable, make sure it exists.</string>
+    <string name="app_tasker_change_failed">Could not change this setting. Check the value and device support.</string>
+    <string name="app_tasker_variable">Use a variable</string>
+    <string name="app_tasker_variable_hint">Enter a variable name. Nesland checks its value when the action runs.</string>
+    <string name="app_tasker_on">On</string>
+    <string name="app_tasker_off">Off</string>
+    <string name="app_tasker_choose_value">Choose a value</string>
+    <string name="app_tasker_range_hint">Enter a value from %1$s to %2$s.</string>
+    <string name="app_tasker_text_hint">Character limit: %1$d.</string>
+    <string name="app_tasker_search_setting">Search settings</string>
+    <string name="app_tasker_no_settings">No matching settings.</string>
+    <string name="app_tasker_variable_example" formatted="false">%my_value</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_attachments_summary">Pokazuj dodatkowe treści pod rozwiniętą wyspą.</string>
+    <string name="island_prefer_still_summary">Wstrzymuj animacje bezczynnej wyspy, aby oszczędzać baterię.</string>
+    <string name="island_other_pulse_summary">Rozświetl wyspę, gdy aktywność się rozpocznie lub zmieni.</string>
+    <string name="island_progressive_blur_light_summary">Zmiękczaj krawędzie wyspy podczas rozwijania i pulsowania.</string>
+    <string name="island_app_durations_summary">Ustaw osobny czas podglądu dla wybranych aplikacji.</string>
+    <string name="icon_motorola_ims_summary">Pokazuj lub ukrywaj ikonę IMS na obsługiwanych telefonach Motorola.</string>
+    <string name="reduced_visual_cost_summary">Ogranicz płynność efektów dekoracyjnych wyspy do 30 kl./s.</string>
+    <string name="setting_use_usage_access_summary">Rozpoznawaj otwartą aplikację bez usługi ułatwień dostępu.</string>
+    <string name="island_notif_hub_summary">Zachowuj ikony aktywnych powiadomień na wyspie.</string>
+    <string name="island_brief_sections_summary">Wybierz sekcje widoczne w podsumowaniu.</string>
+    <string name="location_reached_instructional_summary">Udostępnij pinezkę z Map Google, aby dodać cel.</string>
+</resources>

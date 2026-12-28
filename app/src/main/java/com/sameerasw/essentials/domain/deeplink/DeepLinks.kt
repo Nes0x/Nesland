@@ -1,0 +1,174 @@
+/*
+ * Copyright (c) 2026 sameerasw.com
+ * License: MIT License
+ *
+ * Feature Module: Domain Layer Deep Links
+ * File: DeepLinks.kt
+ * Description: Builds and parses links that open a feature screen or setting.
+ */
+
+package com.sameerasw.essentials.domain.deeplink
+
+import android.net.Uri
+import com.sameerasw.essentials.domain.DIYTabs
+import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
+import com.sameerasw.essentials.domain.registry.FeatureRegistry
+import pl.nes0x.nesland.ui.shell.NeslandTab
+import pl.nes0x.taskerislandintegration.builder.BuilderLink
+import pl.nes0x.nesland.ui.shell.BUILDER_DIAGNOSTICS_LINK
+
+sealed interface DeepLinkTarget {
+    data class Feature(
+        val featureId: String,
+        val settingKey: String? = null,
+    ) : DeepLinkTarget
+
+    data class Tab(
+        val tab: DIYTabs,
+    ) : DeepLinkTarget
+
+    data class Settings(
+        val key: String? = null,
+    ) : DeepLinkTarget
+
+    data class Shell(val tab: NeslandTab, val settingKey: String? = null) : DeepLinkTarget
+
+}
+
+object DeepLinks {
+    const val SCHEME = "nesland"
+    const val HOST = "open"
+    const val EXTRA_URI = "deep_link_uri"
+    const val TAB_SEGMENT = "tab"
+    const val SHELL_SEGMENT = "shell"
+    const val SETTINGS_SEGMENT = "settings"
+    const val CONFIG_SEGMENT = "config"
+    const val NEW_SEGMENT = "new"
+
+    val reservedSegments = setOf(TAB_SEGMENT, SHELL_SEGMENT, SETTINGS_SEGMENT, CONFIG_SEGMENT)
+
+    // Feature id -> slug, for ids that would otherwise collide
+    val slugOverrides: Map<String, String> = emptyMap()
+
+    // Old slug -> current feature id, so shared links survive a feature rename
+    val legacySlugs: Map<String, String> = mapOf(
+        "power-saving" to "Maps power saving mode",
+    )
+
+    fun slug(featureId: String): String = slugOverrides[featureId] ?: normalize(featureId)
+
+    fun tabSlug(tab: DIYTabs): String = if (tab == DIYTabs.ESSENTIALS) "island" else normalize(tab.name)
+
+    private fun normalize(value: String): String =
+        value
+            .lowercase()
+            .replace(Regex("[^a-z0-9]+"), "-")
+            .trim('-')
+
+    fun build(
+        featureId: String,
+        settingKey: String? = null,
+    ): String =
+        if (featureId == AppSettingsRegistry.FEATURE_KEY) {
+            build(DeepLinkTarget.Settings(settingKey))
+        } else if (DIYTabs.entries.any { "tab_" + it.name.lowercase() == featureId }) {
+            build(DIYTabs.entries.first { "tab_" + it.name.lowercase() == featureId })
+        } else {
+            appUrl(listOfNotNull(slug(featureId), settingKey))
+        }
+
+    fun build(tab: DIYTabs): String = appUrl(listOf(TAB_SEGMENT, tabSlug(tab)))
+
+    fun build(target: DeepLinkTarget): String =
+        when (target) {
+            is DeepLinkTarget.Feature -> build(target.featureId, target.settingKey)
+            is DeepLinkTarget.Tab -> build(target.tab)
+            is DeepLinkTarget.Settings -> appUrl(listOfNotNull(SETTINGS_SEGMENT, target.key))
+            is DeepLinkTarget.Shell -> appUrl(listOfNotNull(SHELL_SEGMENT, target.tab.name.lowercase(), target.settingKey))
+        }
+
+    fun parse(uri: Uri): DeepLinkTarget? {
+        val segments =
+            when (uri.scheme?.lowercase()) {
+                SCHEME -> listOfNotNull(uri.host) + uri.pathSegments
+                else -> return null
+            }
+        return parseSegments(segments)
+    }
+
+    fun parseSegments(segments: List<String>): DeepLinkTarget? {
+        val path =
+            when {
+                segments.firstOrNull() == HOST -> segments.drop(1)
+                else -> return null
+            }.filter { it.isNotBlank() }
+
+        val first = path.firstOrNull() ?: return DeepLinkTarget.Tab(DIYTabs.ESSENTIALS)
+        val second = path.getOrNull(1)
+
+        when (first.lowercase()) {
+            TAB_SEGMENT -> {
+                val tab = DIYTabs.entries.find { tabSlug(it) == normalize(second.orEmpty()) } ?: return null
+                return DeepLinkTarget.Tab(tab)
+            }
+            SHELL_SEGMENT -> {
+                val tab = NeslandTab.entries.firstOrNull { it.name.equals(second, ignoreCase = true) } ?: return null
+                if (path.size > 3) return null
+                val key = path.getOrNull(2)
+                if (tab == NeslandTab.BUILDER && key != null && key != BUILDER_DIAGNOSTICS_LINK && BuilderLink.parse(key) == null) return null
+                return DeepLinkTarget.Shell(tab, key)
+            }
+            SETTINGS_SEGMENT -> return DeepLinkTarget.Settings(second)
+            CONFIG_SEGMENT -> return null
+        }
+
+        val featureId = findFeatureId(first) ?: return null
+        // Preserve links shared before the Island settings were reorganized.
+        val destination = IslandDisplaySettingLinks.ownerFor(featureId, second) ?: when (featureId) {
+            "Island" -> when (second) {
+                "island_media_peek_song_change", "island_media_show_previous", "island_media_show_like" -> "Island media"
+                "island_notif_hub" -> "Island notifications"
+                else -> featureId
+            }
+            "Island brief" -> if (second == "island_shade_theme") "Island notifications" else featureId
+            "Island behavior" -> when (second) {
+                "island_swipe_switch_bubbles" -> "Island interactions"
+                else -> featureId
+            }
+            "Island notifications" -> when (second) {
+                "island_show_notifications" -> "Island"
+                else -> featureId
+            }
+            "Island interactions" -> if (second == "island_brief_app_search") "Island" else featureId
+            else -> featureId
+        }
+        return DeepLinkTarget.Feature(destination, second)
+    }
+
+    fun findFeatureId(segment: String): String? {
+        val features = FeatureRegistry.ALL_FEATURES
+        features.firstOrNull { it.id == segment }?.let { return it.id }
+        val wanted = normalize(segment)
+        legacySlugs[wanted]?.let { return it }
+        return features.firstOrNull { slug(it.id) == wanted }?.id
+    }
+
+    private fun appUrl(segments: List<String>): String =
+        buildString {
+            append(SCHEME).append("://").append(HOST)
+            segments.forEach { append('/').append(encodeSegment(it)) }
+        }
+
+    private fun encodeSegment(value: String): String =
+        buildString {
+            value.toByteArray(Charsets.UTF_8).forEach { byte ->
+                val code = byte.toInt() and 0xFF
+                val char = code.toChar()
+                if (code < 0x80 && (char.isLetterOrDigit() || char in "-._~")) {
+                    append(char)
+                } else {
+                    append('%').append("%02X".format(code))
+                }
+            }
+        }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Nesland guide
+    url: https://github.com/Nes0x/Nesland/blob/main/docs/README.md
+    about: Check Nesland features, updates and tests.

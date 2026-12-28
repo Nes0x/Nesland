@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">ما الجديد؟</string>
+    <string name="whats_new_summary_done">حسنًا</string>
+    <string name="launch_import_title">الانتقال من Essentials</string>
+    <string name="launch_import_body">اختر الإعدادات التي تريد استيرادها من نسخة احتياطية.</string>
+    <string name="launch_creator_title">إنشاء العناصر</string>
+    <string name="launch_creator_body">صمّم عناصرك وجرّبها في المعاينة.</string>
+    <string name="launch_rules_title">الإشعارات</string>
+    <string name="launch_rules_body">خصّص العرض حسب التطبيق أو القناة.</string>
+    <string name="launch_automation_title">الأتمتة</string>
+    <string name="launch_automation_body">استخدم Tasker أو MacroDroid أو Automate مباشرةً.</string>
+    <string name="launch_pause_title">إيقاف مؤقت</string>
+    <string name="launch_pause_body">أخفِ طبقات Nesland في تطبيقات تختارها.</string>
+    <string name="launch_translate_title">الترجمة</string>
+    <string name="launch_translate_body">في وضع الترجمة، اضغط مطولًا على عنصر تحكم لتعديل نصه.</string>
+</resources>

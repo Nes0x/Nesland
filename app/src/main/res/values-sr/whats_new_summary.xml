@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Шта је ново?</string>
+    <string name="whats_new_summary_done">У реду</string>
+    <string name="launch_import_title">Прелазак са апликације Essentials</string>
+    <string name="launch_import_body">Изаберите подешавања за увоз из резервне копије.</string>
+    <string name="launch_creator_title">Уређивач</string>
+    <string name="launch_creator_body">Направите своје елементе и испробајте их у прегледу.</string>
+    <string name="launch_rules_title">Обавештења</string>
+    <string name="launch_rules_body">Прилагодите приказ по апликацији или каналу.</string>
+    <string name="launch_automation_title">Аутоматизација</string>
+    <string name="launch_automation_body">Користите Tasker, MacroDroid или Automate директно.</string>
+    <string name="launch_pause_title">Пауза</string>
+    <string name="launch_pause_body">Сакријте Nesland у изабраним апликацијама.</string>
+    <string name="launch_translate_title">Преводи</string>
+    <string name="launch_translate_body">У режиму превођења задржите дугме да бисте изменили текст.</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">नयाँ के छ?</string>
+    <string name="whats_new_summary_done">ठीक छ</string>
+    <string name="launch_import_title">Essentials बाट आयात</string>
+    <string name="launch_import_body">ब्याकअपबाट चाहिने सेटिङ छान्नुहोस्।</string>
+    <string name="launch_creator_title">सम्पादक</string>
+    <string name="launch_creator_body">आफ्नै तत्त्व बनाएर पूर्वावलोकनमा जाँच्नुहोस्।</string>
+    <string name="launch_rules_title">सूचनाहरू</string>
+    <string name="launch_rules_body">एप वा च्यानलअनुसार दृश्य मिलाउनुहोस्।</string>
+    <string name="launch_automation_title">स्वचालन</string>
+    <string name="launch_automation_body">Tasker, MacroDroid वा Automate सिधै प्रयोग गर्नुहोस्।</string>
+    <string name="launch_pause_title">विराम</string>
+    <string name="launch_pause_body">छानिएका एपमा Nesland लुकाउनुहोस्।</string>
+    <string name="launch_translate_title">अनुवाद</string>
+    <string name="launch_translate_body">अनुवाद मोडमा पाठ बदल्न बटन थिचिराख्नुहोस्।</string>
+</resources>

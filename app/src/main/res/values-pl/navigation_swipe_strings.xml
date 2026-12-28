@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setting_app_navigation_swipe_title">Nawigacja gestami w aplikacji</string>
+    <string name="setting_app_navigation_swipe_desc">Przesuwaj palcem po ekranie w lewo lub w prawo, by zmieniać zakładki i kroki. Kontrolki zachowują własne gesty.</string>
+    <string name="setting_builder_step_swipe_title">Przesuwanie między zakładkami Kreatora</string>
+    <string name="setting_builder_step_swipe_desc">Przesuwaj palcem w lewo i w prawo, by przechodzić między treścią, opcjami i eksportem podczas edycji elementu.</string>
+</resources>

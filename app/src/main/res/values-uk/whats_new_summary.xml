@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Що нового?</string>
+    <string name="whats_new_summary_done">Зрозуміло</string>
+    <string name="launch_import_title">Перехід з Essentials</string>
+    <string name="launch_import_body">Виберіть налаштування для імпорту з резервної копії.</string>
+    <string name="launch_creator_title">Редактор</string>
+    <string name="launch_creator_body">Створюйте власні елементи та перевіряйте їх у попередньому перегляді.</string>
+    <string name="launch_rules_title">Сповіщення</string>
+    <string name="launch_rules_body">Налаштуйте вигляд для кожного застосунку чи каналу.</string>
+    <string name="launch_automation_title">Автоматизація</string>
+    <string name="launch_automation_body">Користуйтеся Tasker, MacroDroid або Automate напряму.</string>
+    <string name="launch_pause_title">Пауза</string>
+    <string name="launch_pause_body">Приховуйте Nesland у вибраних застосунках.</string>
+    <string name="launch_translate_title">Переклади</string>
+    <string name="launch_translate_body">У режимі перекладу утримуйте кнопку, щоб змінити текст.</string>
+</resources>

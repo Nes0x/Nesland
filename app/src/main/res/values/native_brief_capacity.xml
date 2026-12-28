@@ -1,0 +1,3 @@
+<resources>
+    <string name="studio_brief_capacity">You can keep up to %1$d active overview elements. Remove one before adding another.</string>
+</resources>

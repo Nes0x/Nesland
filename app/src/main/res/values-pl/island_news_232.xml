@@ -1,0 +1,25 @@
+<resources>
+    <string name="news_232_defaults_title">Ustawienia wyświetlania w jednym miejscu</string>
+    <string name="news_232_defaults_summary">Czytelne kategorie i wspólne ustawienia dla źródeł</string>
+    <string name="news_232_defaults_body">Na karcie Wyspa ustaw widoczność i czas wyświetlania elementów. Dostosuj źródła, powiadomienia, dymki, dodatki i podsumowanie. Wybrane ustawienia możesz zastosować do kilku źródeł naraz.</string>
+    <string name="news_232_rules_title">Reguły wyświetlania i powiadomień</string>
+    <string name="news_232_rules_summary">Wybierz, co wyświetlać, kiedy i jak</string>
+    <string name="news_232_rules_body">Wskaż aplikację, tytuł lub treść powiadomienia albo ID elementu. Ustaw grupowanie, próg zmiany ikony, pulsowanie i układ listy. Pozostałe ustawienia zachowają wartości domyślne.</string>
+    <string name="news_232_panel_summary">Dopasuj panele i gesty bez przerywania czytania</string>
+    <string name="news_232_panel_body">Wybierz panel dla przeciągnięcia w dół i dla przytrzymania. Dostosuj strefę gestu. Dotknij powiadomienia, aby zobaczyć szczegóły, lub jego ikony, aby otworzyć aplikację. W panelu podręcznym możesz wydzielić ciche powiadomienia.</string>
+    <string name="news_232_notifications_title">Komplet powiadomień</string>
+    <string name="news_232_notifications_summary">Przeglądaj grupy i zachowaj oddzielne wpisy</string>
+    <string name="news_232_notifications_body">Dotknij licznika grupy, aby zobaczyć jej powiadomienia. Aktywne powiadomienia pozostają dostępne po zniknięciu podglądu. Edytowane wiadomości aktualizują historię rozmowy bez tworzenia kopii.</string>
+    <string name="news_232_brief_title">Podsumowanie</string>
+    <string name="news_232_brief_summary">Wybierz dokładnie, co ma się pojawiać</string>
+    <string name="news_232_brief_body">Na karcie Wyspa otwórz Podsumowanie. Wybierz sekcje i aktywności, a następnie przeciągnij je, aby zmienić kolejność. Jeśli Tasker zasłania najbliższy alarm, Nesland może za Twoją zgodą sprawdzić jego godzinę przez Shizuku.</string>
+    <string name="news_232_music_title">Wskaźnik odtwarzania</string>
+    <string name="news_232_music_summary">Okładka, wykonawca i zmiana utworu</string>
+    <string name="news_232_music_body">Wskaźnik pokazuje utwór, wykonawcę i okładkę lub ikonę aplikacji. Dotknij go, aby przejść do następnego utworu, jeśli odtwarzacz na to pozwala. Zezwól na dostęp do powiadomień i wyświetlanie nad aplikacjami. Shizuku nie jest wymagane.</string>
+    <string name="news_232_motion_title">Animacje wyspy</string>
+    <string name="news_232_motion_summary">Zgodne z tempem animacji Androida</string>
+    <string name="news_232_motion_body">Animacje przejść na wyspie uwzględniają teraz skalę animacji ustawioną w Androidzie.</string>
+    <string name="news_232_layout_title">Poprawki wyspy i Duo</string>
+    <string name="news_232_layout_summary">Lepsze krótkie podglądy i położenie w poziomie</string>
+    <string name="news_232_layout_body">Krótki podgląd lepiej mieści się na ekranie. W poziomie wyspa dopasowuje się do wycięcia aparatu. Gdy przylega do krawędzi, dodatkowe dymki pozostają ukryte. Gesty Duo znów działają jak wcześniej.</string>
+</resources>

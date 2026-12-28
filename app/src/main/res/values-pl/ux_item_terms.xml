@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Usuń wszystkie zapisane elementy, dodatki i opcje.</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Wybierz, co chcesz zrobić z elementami wyspy, np. rozwinąć pigułkę lub usunąć element.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">Tytuł elementu</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Tytuł wyświetlany w wierszu elementu.</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Dodatkowy tekst na elemencie. Jego miejsce zależy od kształtu elementu.</string>
+    <string name="inline_card_shape_sdk">Kształt elementu</string>
+    <string name="inline_draw_card_content">Własna treść elementu</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji po lewej stronie elementu, np. 📅.</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Tekst wyświetlany po prawej stronie elementu.</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Zastąpi pusty tytuł elementu.</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">Włącz stronę elementu</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Dodaj stronę z przyciskami, polem tekstowym i dodatkowymi informacjami. Po wyłączeniu strony element pozostanie widoczny.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">Po otwarciu strony elementu</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Użyj tytułu i podtytułu elementu</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Użyj tytułu lub podtytułu elementu, jeśli strona nie ma własnego tytułu lub opisu.</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Pigułka i karta podsumowania</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">tap · po otwarciu strony elementu</string>
+    <string name="warn_page">Strona elementu jest wyłączona. Włącz ją, aby korzystać z jej przycisków, pól i akcji.</string>
+    <string name="template_brief_battery">Kwadratowy element baterii</string>
+    <string name="template_laundry_desc">Pokazuje koniec prania. „Gotowe” usuwa element.</string>
+    <string name="template_batch_desc">Wyślij pigułkę i kartę podsumowania jedną akcją Taskera.</string>
+    <string name="builder_haptics_brief">Wibracje elementu</string>
+    <string name="builder_haptic_card">Dotknięcie elementu</string>
+    <string name="builder_haptic_background_help">Wibracja po dotknięciu tła rozwiniętego widoku.</string>
+    <string name="builder_brief_panel_options">Strona po otwarciu elementu</string>
+    <string name="builder_brief_custom_content">Własna treść elementu</string>
+    <string name="ux_clipboard_item">Element Nesland</string>
+    <string name="inline_card_tap_action_sdk">Zamiast otwierania strony elementu</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Dodatkowe akcje po otwarciu strony elementu</string>
+</resources>

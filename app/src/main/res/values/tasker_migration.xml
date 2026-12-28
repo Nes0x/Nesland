@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasker_migration_source">From Tasker Island Integration</string>
+    <string name="tasker_migration_source_desc">Convert exported profiles, tasks or projects for Nesland.</string>
+    <string name="tasker_migration_title">Move from Tasker Island Integration</string>
+    <string name="tasker_migration_intro">Keep your Tasker setup. Change the Island plugin in a copy of your export.</string>
+    <string name="tasker_migration_export_help">In Tasker, export a profile, task or project as XML. Choose the file here. Do not select a full Tasker backup.</string>
+    <string name="tasker_migration_pick">Choose XML file</string>
+    <string name="tasker_migration_review">What can be moved</string>
+    <string name="tasker_migration_actions">Actions and queries</string>
+    <string name="tasker_migration_events">Events</string>
+    <string name="tasker_migration_states">States</string>
+    <string name="tasker_migration_unsupported">Need manual changes</string>
+    <string name="tasker_migration_unsupported_hint">Unrecognized plugin blocks still refer to the old plugin. Its access keys are removed from the copy. Update these blocks in Tasker before switching.</string>
+    <string name="tasker_migration_none">No compatible blocks found in this file.</string>
+    <string name="tasker_migration_preserves">Task names, links, variables and other actions stay the same. Review the copy in Tasker before enabling it.</string>
+    <string name="tasker_migration_key_notice">The private copy includes the existing Nesland access key instead of the old key.</string>
+    <string name="tasker_migration_no_key">No Nesland access key yet. Save an Island action in Tasker first and come back, or save this copy now and reopen and save each migrated block in Tasker.</string>
+    <string name="tasker_migration_keep_private">Keep this file on your device. It may contain private settings or access keys. Do not share it.</string>
+    <string name="tasker_migration_save_copy">Save private copy</string>
+    <string name="tasker_migration_done">Done</string>
+    <string name="tasker_migration_saved">Your copy is ready</string>
+    <string name="tasker_migration_import_next">Import the copy from the matching Profiles, Tasks or Projects tab in Tasker. Check name conflicts, test the migrated blocks and disable the old profile before enabling the new one.</string>
+    <string name="tasker_migration_open_tasker">Open Tasker</string>
+    <string name="tasker_migration_invalid">Choose a valid exported Tasker profile, task or project (XML, up to 8 MB). Full backups are not supported.</string>
+    <string name="tasker_migration_failed">Could not save the copy. Try again.</string>
+    <string name="tasker_migration_private_destination">Choose a different file in local storage. The original file must stay unchanged.</string>
+    <string name="tasker_migration_share_target">Move to Nesland</string>
+    <string name="tasker_migration_share_invalid">Could not read the shared XML. Choose the file instead.</string>
+    <string name="tasker_migration_share_help">You can also open or share the XML file directly with Nesland.</string>
+    <string name="tasker_migration_direct_import">Import in Tasker</string>
+    <string name="tasker_migration_direct_notice">Tasker will receive a private temporary copy. Importing may replace a profile or task with the same name or ID. Keep the original export.</string>
+    <string name="tasker_migration_direct_opened">Opened in Tasker</string>
+    <string name="tasker_migration_direct_finish">Review the import in Tasker, check name conflicts and test the new setup before enabling it. If the file did not open, save a copy and import it manually.</string>
+    <string name="tasker_migration_direct_unavailable">Direct import is unavailable. Save a private copy and import it in Tasker.</string>
+</resources>

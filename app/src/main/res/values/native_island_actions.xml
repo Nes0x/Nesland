@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_native_action_title">Island action</string>
+    <string name="island_native_action_intro">Create and manage your own elements, or control what built-in elements show on the Island.</string>
+    <string name="island_native_choose_action">Choose action</string>
+    <string name="island_native_custom_builder">Creator and commands</string>
+    <string name="island_native_custom_hint">Create, edit or remove your own elements.</string>
+    <string name="island_native_hide_all">Hide all elements</string>
+    <string name="island_native_restore_all">Restore all elements</string>
+    <string name="island_native_hide">Hide current elements</string>
+    <string name="island_native_restore">Restore hidden elements</string>
+    <string name="island_native_expand">Expand element</string>
+    <string name="island_native_collapse">Collapse element</string>
+    <string name="island_native_peek">Show preview</string>
+    <string name="island_native_target">Applies to</string>
+    <string name="island_native_choose_source">Choose elements</string>
+    <string name="island_native_all_builtin">All built-in elements</string>
+    <string name="island_native_all_elements">Built-in and own elements</string>
+    <string name="island_native_hide_hint">Temporarily hides the current elements from the Island. It does not dismiss Android notifications, stop playback, end timers or delete saved elements. New elements may appear normally.</string>
+    <string name="island_native_restore_hint">Shows elements hidden by this command again, subject to your display settings.</string>
+    <string name="island_native_collapse_hint">Closes the current expanded view or preview if it matches the selection. The element remains available.</string>
+    <string name="island_native_active_hint">Turn on the Island and unlock the screen. The element must be active and offer the selected view.</string>
+    <string name="island_native_all_hint">Includes built-in and custom elements. Views from other apps stay unchanged.</string>
+    <string name="island_native_duration">Preview time in ms (1000 to 10000)</string>
+</resources>

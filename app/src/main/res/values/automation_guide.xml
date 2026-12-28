@@ -1,0 +1,14 @@
+<resources>
+    <string name="guide_title">Getting started</string>
+    <string name="guide_summary">Use your automation app to control the Island and change Nesland settings.</string>
+    <string name="guide_connect">In Tasker, add an action under Plugin → Nesland. In MacroDroid, choose Tasker/Locale Plugin. In Automate, use the Plug-in action block.</string>
+    <string name="guide_show">Choose Island action and set up an element, such as a pill or a switch. Tap Save, then run the action to show the element.</string>
+    <string name="guide_query">Choose Get information to check the Island or a specific element.</string>
+    <string name="guide_event">In Tasker, use Event → Plugin. In MacroDroid, add a Tasker/Locale Plugin trigger. In Automate, use Plug-in event. Choose Nesland → Island event to react to a tap or button press.</string>
+    <string name="guide_activity">Under Island activity, choose when to run the task, such as when the Island expands or a timer starts.</string>
+    <string name="guide_broadcast">Custom elements also send Android broadcasts with these fields: %1$s.</string>
+    <string name="guide_variables" formatted="false">Tasker variables start with %nesland_. For example, %nesland_value holds the value sent by the element.</string>
+    <string name="guide_app">To change Nesland settings, enable app automation in Integrations. Choose App action, select a setting and a value, then save.</string>
+    <string name="guide_access">Use App state to check a setting and App event to react to changes. You can revoke access to settings in Integrations and keep Island access.</string>
+    <string name="guide_key">The plugin saves its access key automatically. Keep configurations that contain the key private.</string>
+</resources>

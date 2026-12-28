@@ -1,0 +1,439 @@
+package com.sameerasw.essentials.island.remote
+
+import android.graphics.Bitmap
+import android.os.Build
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.graphics.drawable.toBitmap
+import com.sameerasw.essentials.island.model.IslandLiveCard
+import com.sameerasw.essentials.island.ui.IslandHaptics
+import com.sameerasw.essentials.island.ui.ScrollTickHaptics
+import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.island.ui.components.isClockTime
+import com.sameerasw.essentials.island.ui.components.islandSectionBackground
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
+import androidx.compose.ui.platform.LocalDensity
+import com.sameerasw.essentials.island.model.IslandExpandedScope
+import androidx.compose.foundation.background
+import com.sameerasw.essentials.island.ui.components.islandAccent
+import com.sameerasw.essentials.island.plugins.brief.briefCardColor
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.sameerasw.essentials.island.ui.IslandTextStyles
+import com.sameerasw.essentials.island.ui.islandTextColor
+import com.sameerasw.island.sdk.BriefCardPayload
+import com.sameerasw.island.sdk.IslandCardShape
+import com.sameerasw.island.sdk.IslandSurfaceKey
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import pl.nes0x.nesland.haptics.IslandHapticOverride
+import pl.nes0x.nesland.haptics.IslandHapticTarget
+
+/** Native card choices can override the source default; external provider semantics stay unchanged. */
+enum class BriefCardShapePolicy {
+    PROVIDER, NATIVE_INHERIT, NATIVE_EXPLICIT;
+
+    fun resolve(declared: String, source: String?): String =
+        if (this == NATIVE_EXPLICIT) declared else source ?: declared
+
+    val preserveSingleSquare: Boolean get() = this != PROVIDER
+
+    companion object {
+        fun native(rawShape: String?): BriefCardShapePolicy =
+            if (rawShape?.trim()?.lowercase() in setOf(IslandCardShape.SQUARE, IslandCardShape.WIDE)) {
+                NATIVE_EXPLICIT
+            } else NATIVE_INHERIT
+    }
+}
+
+class RemoteBriefCard(
+    val packageName: String,
+    val payload: BriefCardPayload,
+    val assets: Map<String, Bitmap>,
+    val handler: RemoteItemHandler,
+    // In-process pages (Nesland cards) render with host Compose instead of a remote surface session.
+    val pageContent: (@Composable (IslandExpandedScope) -> Unit)? = null,
+    // Built-in cards execute every configured token themselves, including explicit collapse.
+    val collapseAfterTap: Boolean = true,
+    // "Send and show" runs the configured tap action and then opens the card page.
+    val openPageAfterTap: Boolean = false,
+    // In-process card content drawn directly inside the card slot instead of a page or surface.
+    val cardContent: (@Composable (IslandExpandedScope) -> Unit)? = null,
+    val haptic: IslandHapticOverride? = null,
+    val shapePolicy: BriefCardShapePolicy = BriefCardShapePolicy.PROVIDER,
+) {
+    val key: String get() = "$packageName:${payload.key}"
+    val surfaceKey: String get() = IslandSurfaceKey.brief(payload.key)
+    val contentKey: String get() = IslandSurfaceKey.card(payload.key, payload.shape)
+    val hasPage: Boolean get() = payload.pageHeightDp != null
+}
+
+object RemoteBriefCards {
+    private val byPackage = MutableStateFlow<Map<String, List<RemoteBriefCard>>>(emptyMap())
+
+    val cards: StateFlow<Map<String, List<RemoteBriefCard>>> = byPackage
+
+    // ProviderConnection and visibility context changes are both on the Island main scope.
+    private val published = mutableMapOf<String, List<RemoteBriefCard>>()
+    private var visible: (RemoteBriefCard) -> Boolean = { true }
+
+    fun set(packageName: String, cards: List<RemoteBriefCard>) {
+        if (cards.isEmpty()) published.remove(packageName) else published[packageName] = cards
+        refresh()
+    }
+
+    internal fun setVisibility(visible: (RemoteBriefCard) -> Boolean) {
+        this.visible = visible
+        refresh()
+    }
+
+    private fun refresh() {
+        byPackage.value = published.mapValues { (_, rows) -> rows.filter(visible) }.filterValues { it.isNotEmpty() }
+    }
+
+    fun all(): List<RemoteBriefCard> = byPackage.value.values.flatten()
+}
+
+@Composable
+internal fun WideTemplate(card: RemoteBriefCard) {
+    val payload = card.payload
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = BriefWideHeight).padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, 36.dp)
+        Spacer(Modifier.width(12.dp))
+        Text(
+            payload.title,
+            style = IslandTextStyles.title.copy(fontSize = 28.sp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.width(12.dp))
+        Text(
+            text = payload.subtitle.orEmpty(),
+            style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        payload.trailingIconId?.let { id ->
+            RemoteIcon(card.assets[id], payload.trailingTone, if (payload.trailingText == null) 20.dp else 16.dp)
+        }
+        payload.trailingText?.let {
+            Spacer(Modifier.width(4.dp))
+            Text(
+                it,
+                style = IslandTextStyles.body.copy(fontSize = 12.sp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+private const val TEMPLATE_FALLBACK_MS = 1500L
+internal val BriefSquareGap = 8.dp
+private val SquarePeek = 48.dp
+private const val COVER_SOLID_AT = 0.2f
+private const val COVER_GONE_AT = 0.6f
+internal val BriefCardCorner = 24.dp
+internal val BriefCardShape = RoundedCornerShape(BriefCardCorner)
+internal val BriefWideHeight = 64.dp
+internal val BriefSquareNaturalSize = 144.dp
+
+internal fun briefSquareSide(availableWidth: androidx.compose.ui.unit.Dp) =
+    ((availableWidth - BriefSquareGap) / 2).coerceAtLeast(0.dp)
+
+fun RemoteBriefCard.withShape(shape: String?): RemoteBriefCard =
+    if (shape == null || shape == payload.shape) this
+    else RemoteBriefCard(
+        packageName, payload.copy(shape = shape), assets, handler, pageContent,
+        collapseAfterTap, openPageAfterTap, cardContent, haptic, shapePolicy,
+    )
+
+fun RemoteBriefCard.withSourceShape(shape: String?): RemoteBriefCard =
+    withShape(shapePolicy.resolve(payload.shape, shape))
+
+fun RemoteBriefCard.activate(scope: IslandExpandedScope, openPage: () -> Unit) {
+    val tap = payload.onTap
+    if (tap == null) {
+        if (hasPage) openPage()
+        return
+    }
+    if (!handler.invoke(tap, payload.key, emptySet())) return
+    if (collapseAfterTap) scope.collapse()
+    else if (openPageAfterTap && hasPage) openPage()
+}
+
+val RemoteBriefCard.isSquare: Boolean get() = payload.shape == IslandCardShape.SQUARE
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RemoteBriefCardGroup(
+    cards: List<RemoteBriefCard>,
+    scope: IslandExpandedScope,
+    onClick: (RemoteBriefCard) -> Unit,
+    modifier: Modifier = Modifier,
+    tiles: List<IslandLiveCard> = emptyList(),
+    tilesAt: Int = cards.size,
+) {
+    val first = cards.firstOrNull()
+    if (first == null && tiles.isEmpty()) return
+    if (first != null && !first.isSquare) {
+        val height = if (first.payload.drawsContent) Modifier.height(BriefWideHeight) else Modifier
+        CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height).clip(BriefCardShape)) { WideTemplate(first) }
+        return
+    }
+    if (cards.size + tiles.size == 1) {
+        if (first == null) {
+            LiveWideCards(tiles, modifier)
+        } else if (first.shapePolicy.preserveSingleSquare) {
+            BoxWithConstraints(modifier.fillMaxWidth()) {
+                CardSlot(first, scope, { onClick(first) }, Modifier.size(briefSquareSide(maxWidth)).clip(BriefCardShape)) {
+                    SquareTemplate(first)
+                }
+            }
+        } else {
+            val wide = first.withShape(IslandCardShape.WIDE)
+            RemoteBriefCardGroup(listOf(wide), scope, { onClick(first) }, modifier)
+        }
+        return
+    }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val at = tilesAt.coerceIn(0, cards.size)
+        val slots: List<Any> = cards.take(at) + tiles + cards.drop(at)
+        val total = slots.size
+        if (total == 2) {
+            val size = briefSquareSide(maxWidth)
+            Row(horizontalArrangement = Arrangement.spacedBy(BriefSquareGap)) {
+                slots.forEach { slot ->
+                    val shape = Modifier.size(size).clip(BriefCardShape)
+                    when (slot) {
+                        is RemoteBriefCard -> CardSlot(slot, scope, { onClick(slot) }, shape) { SquareTemplate(slot) }
+                        is IslandLiveCard -> LiveSquare(slot, shape)
+                    }
+                }
+            }
+        } else {
+            // Two whole squares, with room left for a sliver of the next
+            val size = (maxWidth - BriefSquareGap * 2 - SquarePeek) / 2
+            val state = rememberCarouselState { total }
+            ScrollTickHaptics(state, { state.currentItem }, { state.isScrollInProgress })
+            HorizontalMultiBrowseCarousel(
+                state = state,
+                modifier = Modifier.fillMaxWidth().height(size),
+                preferredItemWidth = size,
+                itemSpacing = BriefSquareGap,
+                minSmallItemWidth = SquarePeek,
+                maxSmallItemWidth = SquarePeek,
+            ) { index ->
+                val slot = slots.getOrNull(index)
+                if (slot is IslandLiveCard) LiveSquare(slot, Modifier.fillMaxSize().maskClip(BriefCardShape))
+                val card = slot as? RemoteBriefCard ?: return@HorizontalMultiBrowseCarousel
+                val info = carouselItemDrawInfo
+                val whole by remember(info) { derivedStateOf { info.size >= info.maxSize - 1f } }
+                val cover = {
+                    val range = info.maxSize - info.minSize
+                    val shown = if (range > 0f) (info.size - info.minSize) / range else 1f
+                    ((COVER_GONE_AT - shown) / (COVER_GONE_AT - COVER_SOLID_AT)).coerceIn(0f, 1f)
+                }
+                CardSlot(
+                    card = card,
+                    scope = scope,
+                    onClick = { onClick(card) },
+                    modifier = Modifier.fillMaxSize().maskClip(BriefCardShape),
+                    whole = whole,
+                    moving = state.isScrollInProgress,
+                    cover = cover,
+                ) { SquareTemplate(card) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveSquare(tile: IslandLiveCard, modifier: Modifier) {
+    Column(
+        modifier
+            .background(briefCardColor(islandAccent()))
+            .clickable { tile.onClick?.invoke() }
+            .padding(14.dp),
+    ) {
+        Box(Modifier.fillMaxWidth().weight(1f)) { tile.icon() }
+        LiveValue(tile.value)
+        Text(
+            text = tile.label,
+            style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+fun LiveWideCards(tiles: List<IslandLiveCard>, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(BriefSquareGap)) {
+        tiles.forEach { tile ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(BriefCardShape)
+                    .background(briefCardColor(islandAccent()))
+                    .clickable { tile.onClick?.invoke() }
+                    .heightIn(min = BriefWideHeight)
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                tile.icon()
+                Spacer(Modifier.width(12.dp))
+                LiveValue(tile.value)
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = tile.label,
+                    style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveValue(value: String) {
+    val style = IslandTextStyles.title.copy(fontSize = 28.sp)
+    if (value.isClockTime) {
+        RollingText(value, style = style)
+    } else {
+        Text(value, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun CardCover(packageName: String) {
+    val context = LocalContext.current
+    val icon = remember(packageName) {
+        runCatching { context.packageManager.getApplicationIcon(packageName).toBitmap(96, 96).asImageBitmap() }.getOrNull()
+    }
+    Box(Modifier.fillMaxSize().background(islandSectionBackground(islandAccent())), contentAlignment = Alignment.Center) {
+        icon?.let { Image(it, contentDescription = null, modifier = Modifier.size(28.dp)) }
+    }
+}
+
+// The app draws the slot when it can, the template covers the time before its first frame
+@Composable
+private fun CardSlot(
+    card: RemoteBriefCard,
+    scope: IslandExpandedScope,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    whole: Boolean = true,
+    moving: Boolean = false,
+    cover: (() -> Float)? = null,
+    template: @Composable () -> Unit,
+) {
+    val context = LocalContext.current
+    Box(
+        modifier
+            .background(briefCardColor(islandAccent()))
+            .clickable {
+                IslandHaptics.tap(context, target = IslandHapticTarget.CARD, override = card.haptic)
+                onClick()
+            },
+    ) {
+        val session = if (card.payload.drawsContent) card.handler.surfaceSession(card.contentKey) else null
+        if (session == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            val content = card.cardContent.takeIf { card.payload.drawsContent }
+            if (content != null) content(scope) else template()
+        } else {
+            val density = LocalDensity.current
+            val accent = scope.accent
+            val live = rememberSurfaceLive(scope) && whole && !moving
+            val snapshot = card.handler.snapshot(card.contentKey)
+            LaunchedEffect(scope.spec, density.density, accent) { card.handler.onLayout(scope.spec, density.density, accent) }
+            // The template looks different from the app's own drawing, so only fall back to it if nothing ever arrives
+            var waited by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                delay(TEMPLATE_FALLBACK_MS)
+                waited = true
+            }
+            if (waited && snapshot == null && !session.hasSurface) template()
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                RemoteSurfaceBox(
+                    session = session,
+                    widthPx = constraints.maxWidth,
+                    heightPx = constraints.maxHeight,
+                    cornerPx = with(density) { BriefCardCorner.toPx() },
+                    showLive = live && session.hasSurface,
+                    snapshot = snapshot,
+                    modifier = Modifier.fillMaxSize(),
+                    holdSnapshot = true,
+                )
+            }
+        }
+        if (cover != null) {
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = cover() }) { CardCover(card.packageName) }
+        }
+    }
+}
+
+@Composable
+internal fun SquareTemplate(card: RemoteBriefCard) {
+    val payload = card.payload
+    Column(Modifier.fillMaxSize().padding(14.dp)) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, minOf(maxWidth, maxHeight))
+            }
+            Row(Modifier.align(Alignment.TopEnd), verticalAlignment = Alignment.CenterVertically) {
+                payload.trailingIconId?.let { id -> RemoteIcon(card.assets[id], payload.trailingTone, 16.dp) }
+                payload.trailingText?.let {
+                    Spacer(Modifier.width(4.dp))
+                    Text(it, style = IslandTextStyles.body.copy(fontSize = 12.sp), maxLines = 1)
+                }
+            }
+        }
+        Text(payload.title, style = IslandTextStyles.title.copy(fontSize = 28.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = payload.subtitle.orEmpty(),
+            style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 14.sp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}

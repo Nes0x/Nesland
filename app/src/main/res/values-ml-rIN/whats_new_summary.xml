@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">പുതുമകൾ</string>
+    <string name="whats_new_summary_done">ശരി</string>
+    <string name="launch_import_title">Essentials-ൽ നിന്ന്</string>
+    <string name="launch_import_body">ബാക്കപ്പിൽ നിന്ന് വേണ്ട ക്രമീകരണങ്ങൾ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="launch_creator_title">എഡിറ്റർ</string>
+    <string name="launch_creator_body">സ്വന്തം ഘടകങ്ങൾ സൃഷ്ടിച്ച് പ്രിവ്യൂവിൽ പരീക്ഷിക്കുക.</string>
+    <string name="launch_rules_title">അറിയിപ്പുകൾ</string>
+    <string name="launch_rules_body">ആപ്പ് അല്ലെങ്കിൽ ചാനൽ അനുസരിച്ച് കാഴ്ച മാറ്റുക.</string>
+    <string name="launch_automation_title">ഓട്ടോമേഷൻ</string>
+    <string name="launch_automation_body">Tasker, MacroDroid, Automate എന്നിവ നേരിട്ട് ഉപയോഗിക്കാം.</string>
+    <string name="launch_pause_title">താൽക്കാലിക വിരാമം</string>
+    <string name="launch_pause_body">തിരഞ്ഞെടുത്ത ആപ്പുകളിൽ Nesland മറയ്ക്കുക.</string>
+    <string name="launch_translate_title">വിവർത്തനം</string>
+    <string name="launch_translate_body">വിവർത്തന മോഡിൽ വാചകം തിരുത്താൻ ബട്ടൺ അമർത്തിപ്പിടിക്കുക.</string>
+</resources>

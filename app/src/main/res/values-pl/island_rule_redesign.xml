@@ -1,0 +1,23 @@
+<resources>
+    <string name="island_rule_step_content_tab">Co?</string>
+    <string name="island_rule_step_when_tab">Kiedy?</string>
+    <string name="island_rule_step_how_tab">Jak?</string>
+    <string name="island_rule_step_content_hint">Wybierz, czego dotyczy reguła.</string>
+    <string name="island_rule_step_when_hint">Wybierz, kiedy reguła ma działać.</string>
+    <string name="island_rule_step_how_hint">Wybierz, co zmieni się na wyspie.</string>
+    <string name="island_rule_step_progress">Krok %1$d z %2$d</string>
+    <string name="island_rule_step_next">Dalej</string>
+    <string name="island_rule_advanced_filters">Dodatkowe filtry</string>
+    <string name="island_rule_owner_section">W aplikacji źródłowej</string>
+    <string name="island_rule_foreground_summary">Podczas korzystania z %1$s</string>
+    <string name="island_rule_list_intro">Reguły to wyjątki od ustawień wyspy.</string>
+    <string name="island_rule_list_count">Reguły: %1$d</string>
+    <string name="island_rule_unnamed">Reguła %1$d</string>
+    <string name="island_rule_check_intro">Sprawdź, jak wyspa zachowa się w wybranej sytuacji. Nic nie zostanie zapisane.</string>
+    <string name="island_rule_more_info">Jak to działa?</string>
+    <string name="rule_effect_pulse">Pulsowanie: %1$s</string>
+    <string name="rule_effect_panel">Panel podręczny: %1$s</string>
+    <string name="rule_effect_list">Lista: %1$s</string>
+    <string name="rule_effect_both_lists">Panel i lista: %1$s</string>
+    <string name="rule_effect_keep_visible">Zachowaj widoczność: %1$s</string>
+</resources>

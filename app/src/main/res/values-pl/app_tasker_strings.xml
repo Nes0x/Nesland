@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tasker_label_action">Akcja aplikacji</string>
+    <string name="app_tasker_label_state">Stan aplikacji</string>
+    <string name="app_tasker_label_event">Event aplikacji</string>
+    <string name="app_tasker_access_title">Dostęp do automatyzacji aplikacji</string>
+    <string name="app_tasker_access_summary">Zezwól zaufanym aplikacjom do automatyzacji na odczyt i zmianę ustawień oraz reagowanie na ich zmiany.</string>
+    <string name="app_tasker_access_revoke_summary">Wyłączenie cofa dostęp. Po ponownym włączeniu zapisz jeszcze raz bloki aplikacji.</string>
+    <string name="app_tasker_access_consent">Zezwolić zaufanym aplikacjom do automatyzacji na zmianę i odczyt obsługiwanych ustawień Nesland? Dostęp jest niezależny od akcji wyspy. Nie obejmuje zmiany uprawnień ani prywatnych danych logowania. Możesz go cofnąć w sekcji Integracje.</string>
+    <string name="app_tasker_access_denied">Zezwól na automatyzację aplikacji i ponownie zapisz ten blok.</string>
+    <string name="app_tasker_allow">Zezwól i zapisz</string>
+    <string name="app_tasker_grant_on_save">Przed zapisem potwierdź dostęp do automatyzacji aplikacji.</string>
+    <string name="app_tasker_action_summary">Odczytaj, zmień lub przełącz ustawienie.</string>
+    <string name="app_tasker_state_summary">Sprawdź, czy ustawienie ma wybraną wartość.</string>
+    <string name="app_tasker_event_summary">Uruchom zadanie po zmianie ustawienia w Nesland lub przez automatyzację.</string>
+    <string name="app_tasker_all_settings">Wszystkie obsługiwane ustawienia</string>
+    <string name="app_tasker_group">Kategoria</string>
+    <string name="app_tasker_setting">Ustawienie</string>
+    <string name="app_tasker_choose_setting">Wybierz ustawienie</string>
+    <string name="app_tasker_operation">Akcja</string>
+    <string name="app_tasker_value">Wartość</string>
+    <string name="app_tasker_set">Ustaw wartość</string>
+    <string name="app_tasker_toggle">Przełącz</string>
+    <string name="app_tasker_read">Odczytaj wartość</string>
+    <string name="app_tasker_equals">Jest równe</string>
+    <string name="app_tasker_not_equals">Nie jest równe</string>
+    <string name="app_tasker_any">Dowolna zmiana</string>
+    <string name="app_tasker_outputs">Zmienne wyniku</string>
+    <string name="app_tasker_output_help" formatted="false">%nesland_app_setting identyfikuje ustawienie, a %nesland_app_value zawiera jego aktualną wartość.</string>
+    <string name="app_tasker_event_output_help" formatted="false">%nesland_app_setting identyfikuje ustawienie, %nesland_app_value to nowa wartość, a %nesland_app_previous to poprzednia wartość.</string>
+    <string name="app_tasker_var_setting">ID ustawienia</string>
+    <string name="app_tasker_var_value">Aktualna lub nowa wartość</string>
+    <string name="app_tasker_var_previous">Poprzednia wartość</string>
+    <string name="app_tasker_unknown_setting">To ustawienie jest niedostępne.</string>
+    <string name="app_tasker_invalid_operation">Wybierz inną akcję dla tego ustawienia.</string>
+    <string name="app_tasker_not_writable">To ustawienie można tylko odczytać.</string>
+    <string name="app_tasker_invalid_value">Sprawdź wartość i jej zakres. Jeśli używasz zmiennej, upewnij się, że istnieje.</string>
+    <string name="app_tasker_change_failed">Nie udało się zmienić ustawienia. Sprawdź wartość i zgodność z urządzeniem.</string>
+    <string name="app_tasker_variable">Użyj zmiennej</string>
+    <string name="app_tasker_variable_hint">Wpisz nazwę zmiennej. Nesland sprawdzi jej wartość przy uruchomieniu akcji.</string>
+    <string name="app_tasker_on">Włączone</string>
+    <string name="app_tasker_off">Wyłączone</string>
+    <string name="app_tasker_choose_value">Wybierz wartość</string>
+    <string name="app_tasker_range_hint">Wpisz wartość od %1$s do %2$s.</string>
+    <string name="app_tasker_text_hint">Limit znaków: %1$d.</string>
+    <string name="app_tasker_search_setting">Szukaj ustawień</string>
+    <string name="app_tasker_no_settings">Nie znaleziono pasujących ustawień.</string>
+    <string name="app_tasker_variable_example" formatted="false">%moja_wartosc</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="whats_new_summary_title">Co nowego?</string>
+    <string name="whats_new_summary_setting_desc">Zobacz najważniejsze zmiany z ostatniej aktualizacji.</string>
+    <string name="whats_new_summary_version">Wersja %1$s</string>
+    <string name="whats_new_summary_done">Rozumiem</string>
+    <string name="launch_import_title">Z Essentials do Nesland</string>
+    <string name="launch_import_body">Zacznij od samouczka lub wybierz ustawienia do przeniesienia z kopii Essentials.</string>
+    <string name="launch_creator_title">Wbudowany kreator</string>
+    <string name="launch_creator_body">Twórz własne elementy wyspy i sprawdzaj ich gesty w interaktywnym podglądzie.</string>
+    <string name="launch_rules_title">Reguły wyświetlania</string>
+    <string name="launch_rules_body">Dostosuj wygląd powiadomień do aplikacji, kategorii lub kanału. Wybierz inny widok na czas korzystania z aplikacji źródłowej.</string>
+    <string name="launch_automation_title">Wbudowana automatyzacja</string>
+    <string name="launch_automation_body">Steruj elementami i wybranymi ustawieniami z Taskera, MacroDroid lub Automate. Wtyczka jest już w Nesland.</string>
+    <string name="launch_pause_title">Pauza w wybranych aplikacjach</string>
+    <string name="launch_pause_body">Tryb zgodności może wyłączyć usługę dostępności Nesland w wybranych aplikacjach. Pauza ręczna działa niezależnie.</string>
+    <string name="launch_translate_title">Własne tłumaczenia</string>
+    <string name="launch_translate_body">W trybie tłumacza przytrzymaj kontrolkę, aby zmienić jej nazwę lub opis. Zmiany pozostają na urządzeniu.</string>
+    <string name="update_apk_failed">Nie udało się pobrać lub zweryfikować aktualizacji. Sprawdź wydanie na GitHubie.</string>
+    <string name="audit_trip_title">Alarmy dojazdu</string>
+    <string name="audit_trip_body">Po zmianie celu postęp podróży jest liczony od nowa. Kompas korzysta z lokalizacji tylko wtedy, gdy jest otwarty.</string>
+    <string name="audit_controls_title">Powiadomienia i tłumaczenia</string>
+    <string name="audit_controls_body">Po utracie dostępu wyspa czyści listę powiadomień. Aby przetłumaczyć nazwę przycisku na dolnym pasku, przytrzymaj go w trybie tłumaczenia.</string>
+</resources>

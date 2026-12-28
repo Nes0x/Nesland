@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_native_action_title">Akcja wyspy</string>
+    <string name="island_native_action_intro">Twórz i zmieniaj własne elementy lub steruj tym, co wbudowane elementy pokazują na wyspie.</string>
+    <string name="island_native_choose_action">Wybierz akcję</string>
+    <string name="island_native_custom_builder">Kreator i polecenia</string>
+    <string name="island_native_custom_hint">Twórz, edytuj i usuwaj własne elementy.</string>
+    <string name="island_native_hide_all">Ukryj wszystkie elementy</string>
+    <string name="island_native_restore_all">Przywróć wszystkie elementy</string>
+    <string name="island_native_hide">Ukryj bieżące elementy</string>
+    <string name="island_native_restore">Przywróć ukryte elementy</string>
+    <string name="island_native_expand">Rozwiń element</string>
+    <string name="island_native_collapse">Zwiń element</string>
+    <string name="island_native_peek">Pokaż podgląd</string>
+    <string name="island_native_target">Dotyczy</string>
+    <string name="island_native_choose_source">Wybierz elementy</string>
+    <string name="island_native_all_builtin">Wszystkie wbudowane elementy</string>
+    <string name="island_native_all_elements">Wbudowane i własne elementy</string>
+    <string name="island_native_hide_hint">Tymczasowo ukrywa bieżące elementy. Nie odrzuca powiadomień Androida, nie zatrzymuje muzyki ani minutników i nie usuwa zapisanych danych. Nowe elementy mogą pojawiać się normalnie.</string>
+    <string name="island_native_restore_hint">Przywraca elementy ukryte tym poleceniem, zgodnie z ustawieniami wyświetlania.</string>
+    <string name="island_native_collapse_hint">Zamyka rozwinięcie lub podgląd wybranego elementu. Sam element pozostaje dostępny.</string>
+    <string name="island_native_active_hint">Włącz wyspę i odblokuj ekran. Element musi być aktywny i udostępniać wybrany widok.</string>
+    <string name="island_native_all_hint">Obejmuje elementy wbudowane i własne. Widoki innych aplikacji pozostają bez zmian.</string>
+    <string name="island_native_duration">Czas podglądu w ms (od 1000 do 10000)</string>
+</resources>

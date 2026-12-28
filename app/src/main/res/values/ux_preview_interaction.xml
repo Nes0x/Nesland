@@ -1,0 +1,24 @@
+<resources>
+    <string name="preview_send_events">Send to automations</string>
+    <string name="preview_send_events_warning">Events sent during a test can run your automations. Variables are sent exactly as shown in the preview.</string>
+    <string name="preview_events_sent">Sent to automations: %1$d/%2$d</string>
+    <string name="preview_events_simulated">Simulated events · %1$d. Nothing was sent.</string>
+    <string name="preview_test_interaction">Test</string>
+    <string name="preview_all_views">Views</string>
+    <string name="preview_test_events">Trigger an event</string>
+    <string name="preview_restart">Start over</string>
+    <string name="preview_trigger_open">Open</string>
+    <string name="preview_trigger_dismiss">Dismiss</string>
+    <string name="preview_trigger_timeout">Time runs out</string>
+    <string name="preview_trigger_shown">Shown</string>
+    <string name="preview_trigger_hidden">Hidden</string>
+    <string name="preview_trigger_expire">Element expires</string>
+    <string name="preview_item_removed">Element removed from the preview.</string>
+    <string name="preview_switch_on">On</string>
+    <string name="preview_switch_off">Off</string>
+    <string name="preview_events_none">No events sent.</string>
+    <string name="preview_gallery_hint">Tap a view to start testing it.</string>
+    <string name="preview_result_title">Last result</string>
+    <string name="preview_simulation_only">Only the preview changes. No events are sent.</string>
+    <string name="preview_test_hint">Tap or hold the element to try its actions.</string>
+</resources>

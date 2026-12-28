@@ -1,0 +1,23 @@
+<resources>
+    <string name="travel_paused">Paused</string>
+    <string name="travel_arrived">Arrived</string>
+    <string name="travel_remaining">%1$s to go</string>
+    <string name="duration_hours_short">%1$d h</string>
+    <string name="duration_days_short">%1$d d</string>
+    <string name="duration_days_hours_short">%1$d d %2$d h</string>
+    <string name="flashlight_dimmer">Dim</string>
+    <string name="flashlight_brighter">Brighten</string>
+    <string name="github_name">GitHub</string>
+    <string name="welcome_version">Nesland v%1$s</string>
+    <string name="studio_copy_failed">Could not copy the element. Try again.</string>
+    <string name="studio_share_failed">Could not open the sharing menu.</string>
+    <string name="duration_less_than_minute">&lt;1 min</string>
+    <plurals name="relative_weeks_ago">
+        <item quantity="one">%1$d week ago</item>
+        <item quantity="other">%1$d weeks ago</item>
+    </plurals>
+    <plurals name="relative_months_ago">
+        <item quantity="one">%1$d month ago</item>
+        <item quantity="other">%1$d months ago</item>
+    </plurals>
+</resources>

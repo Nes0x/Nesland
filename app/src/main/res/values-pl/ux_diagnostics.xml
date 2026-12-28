@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_diagnostics_help">Sprawdź, które elementy pojawiają się na wyspie, czy potrzebne usługi działają i dlaczego element jest ukryty lub zablokowany. Odśwież, aby sprawdzić ponownie. Usunięcie elementu usuwa też jego zapisaną konfigurację.</string>
+</resources>

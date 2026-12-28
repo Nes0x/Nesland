@@ -1,0 +1,14 @@
+<resources>
+    <string name="guide_title">Pierwsze kroki</string>
+    <string name="guide_summary">Steruj wyspą i zmieniaj ustawienia Nesland w aplikacji do automatyzacji.</string>
+    <string name="guide_connect">W Taskerze dodaj akcję w sekcji Plugin → Nesland. W MacroDroid wybierz Tasker/Locale Plugin, a w Automate blok Plug-in action.</string>
+    <string name="guide_show">Wybierz „Akcja wyspy” i skonfiguruj element, np. pigułkę lub przełącznik. Dotknij „Zapisz” i uruchom akcję, aby wyświetlić element.</string>
+    <string name="guide_query">Wybierz „Pobierz informacje”, aby sprawdzić stan wyspy lub elementu.</string>
+    <string name="guide_event">W Taskerze wybierz Event → Plugin. W MacroDroid dodaj wyzwalacz Tasker/Locale Plugin, a w Automate blok Plug-in event. Wybierz Nesland → Event wyspy, aby reagować na dotknięcie elementu lub naciśnięcie przycisku.</string>
+    <string name="guide_activity">W sekcji „Aktywność wyspy” wybierz, kiedy uruchomić zadanie, np. po rozwinięciu wyspy lub pojawieniu się minutnika.</string>
+    <string name="guide_broadcast">Własne elementy wysyłają też komunikaty Androida (broadcast). Dostępne pola: %1$s.</string>
+    <string name="guide_variables" formatted="false">Nazwy zmiennych w Taskerze zaczynają się od %nesland_. Na przykład %nesland_value zawiera wartość wysłaną przez element.</string>
+    <string name="guide_app">Aby zmieniać ustawienia Nesland, włącz automatyzację aplikacji w sekcji Integracje. Wybierz „Akcja aplikacji”, wskaż ustawienie i wartość, a następnie zapisz.</string>
+    <string name="guide_access">Wybierz „Stan aplikacji”, aby sprawdzić wartość ustawienia, lub „Event aplikacji”, aby reagować na zmiany. W sekcji „Integracje” możesz cofnąć dostęp do ustawień i zachować dostęp do wyspy.</string>
+    <string name="guide_key">Wtyczka automatycznie zapisuje klucz dostępu. Nie udostępniaj konfiguracji, które go zawierają.</string>
+</resources>

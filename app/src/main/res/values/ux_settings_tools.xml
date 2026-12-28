@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_settings_interface_title">App interface</string>
+    <string name="ux_tools_display_activities">Display and activities</string>
+    <string name="ux_tools_buttons_apps">Buttons and apps</string>
+    <string name="ux_tools_travel_navigation">Travel and navigation</string>
+</resources>

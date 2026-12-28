@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Novità</string>
+    <string name="whats_new_summary_done">Ho capito</string>
+    <string name="launch_import_title">Da Essentials</string>
+    <string name="launch_import_body">Scegli quali impostazioni importare da un backup.</string>
+    <string name="launch_creator_title">Editor</string>
+    <string name="launch_creator_body">Crea i tuoi elementi e provali nell’anteprima.</string>
+    <string name="launch_rules_title">Notifiche</string>
+    <string name="launch_rules_body">Personalizza la visualizzazione per app o canale.</string>
+    <string name="launch_automation_title">Automazione</string>
+    <string name="launch_automation_body">Usa direttamente Tasker, MacroDroid o Automate.</string>
+    <string name="launch_pause_title">Pausa</string>
+    <string name="launch_pause_body">Nascondi Nesland nelle app che scegli.</string>
+    <string name="launch_translate_title">Traduzioni</string>
+    <string name="launch_translate_body">In modalità traduzione, tieni premuto un controllo per modificarne il testo.</string>
+</resources>

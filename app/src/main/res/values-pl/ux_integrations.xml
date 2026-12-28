@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_integrations_guide_desc">Pokazuj elementy, sprawdzaj ich stan i reaguj na eventy wyspy.</string>
+    <string name="ux_integrations_advanced_desc">Ustaw dostęp do Nesland i sprawdź nazwę komunikatu Androida.</string>
+</resources>

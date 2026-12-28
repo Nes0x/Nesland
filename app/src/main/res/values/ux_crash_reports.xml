@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Crash reports</string>
+    <string name="crash_reports_privacy">Reports are saved locally after a crash. Review their contents before sharing; nothing is sent automatically.</string>
+    <string name="crash_reports_empty">No recorded crashes yet.</string>
+    <string name="crash_reports_clear">Clear crash reports</string>
+    <string name="crash_reports_back">Back to reports</string>
+    <string name="crash_reports_reading">Reading report…</string>
+    <string name="crash_reports_preview_limit">The preview shows the beginning of this report. Share the file to get the full report.</string>
+    <string name="crash_reports_copy">Copy</string>
+    <string name="crash_reports_share">Share report</string>
+    <string name="crash_reports_error">Could not read, copy or share the report. Try sharing the file if it is large.</string>
+    <string name="crash_reports_copied">Report copied</string>
+    <string name="crash_reports_clear_confirm">Delete all saved crash reports from this phone?</string>
+</resources>

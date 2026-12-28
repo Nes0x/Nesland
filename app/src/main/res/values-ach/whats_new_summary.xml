@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Gin manyen</string>
+    <string name="whats_new_summary_done">Kakare</string>
+    <string name="launch_import_title">Ki i Essentials</string>
+    <string name="launch_import_body">Yer tera ma imito kelo ki i kopi.</string>
+    <string name="launch_creator_title">Cwec</string>
+    <string name="launch_creator_body">Yub jami mamegi ki temgi.</string>
+    <string name="launch_rules_title">Aluba</string>
+    <string name="launch_rules_body">Yer kit me nyuto aluba pi purugram acel acel.</string>
+    <string name="launch_automation_title">Tic me kene</string>
+    <string name="launch_automation_body">Tii ki Tasker, MacroDroid onyo Automate.</string>
+    <string name="launch_pause_title">Juk kong</string>
+    <string name="launch_pause_body">Kan Nesland i purugram ma iyero.</string>
+    <string name="launch_translate_title">Gony lok</string>
+    <string name="launch_translate_body">Dii ka imoko wek iyub lok.</string>
+</resources>

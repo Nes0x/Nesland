@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Ano ang bago?</string>
+    <string name="whats_new_summary_done">Sige</string>
+    <string name="launch_import_title">Mula sa Essentials</string>
+    <string name="launch_import_body">Piliin ang mga setting na kukunin sa backup.</string>
+    <string name="launch_creator_title">Editor</string>
+    <string name="launch_creator_body">Gumawa ng mga elemento at subukan sa preview.</string>
+    <string name="launch_rules_title">Mga notification</string>
+    <string name="launch_rules_body">Piliin ang hitsura ayon sa app o channel.</string>
+    <string name="launch_automation_title">Automation</string>
+    <string name="launch_automation_body">Direktang gamitin ang Tasker, MacroDroid o Automate.</string>
+    <string name="launch_pause_title">I-pause</string>
+    <string name="launch_pause_body">Itago ang Nesland sa mga napiling app.</string>
+    <string name="launch_translate_title">Mga salin</string>
+    <string name="launch_translate_body">Sa translation mode, pindutin nang matagal ang kontrol para i-edit ang teksto.</string>
+</resources>

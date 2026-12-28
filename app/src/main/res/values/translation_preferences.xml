@@ -1,0 +1,4 @@
+<resources>
+    <!-- Preserve existing edits when upgrading to the shared editor. -->
+    <string name="island_translation_preferences" translatable="false">nesland_translations</string>
+</resources>

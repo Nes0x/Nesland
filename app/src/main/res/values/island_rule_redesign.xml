@@ -1,0 +1,23 @@
+<resources>
+    <string name="island_rule_step_content_tab">What?</string>
+    <string name="island_rule_step_when_tab">When?</string>
+    <string name="island_rule_step_how_tab">How?</string>
+    <string name="island_rule_step_content_hint">Choose what this rule applies to.</string>
+    <string name="island_rule_step_when_hint">Choose when the rule takes effect.</string>
+    <string name="island_rule_step_how_hint">Choose what changes on the Island.</string>
+    <string name="island_rule_step_progress">Step %1$d of %2$d</string>
+    <string name="island_rule_step_next">Next</string>
+    <string name="island_rule_advanced_filters">Specific filters</string>
+    <string name="island_rule_owner_section">In the source app</string>
+    <string name="island_rule_foreground_summary">While using %1$s</string>
+    <string name="island_rule_list_intro">Rules are exceptions to your Island settings.</string>
+    <string name="island_rule_list_count">Rules: %1$d</string>
+    <string name="island_rule_unnamed">Rule %1$d</string>
+    <string name="island_rule_check_intro">Try a situation to see how the Island will behave. Nothing is saved.</string>
+    <string name="island_rule_more_info">How does it work?</string>
+    <string name="rule_effect_pulse">Pulse: %1$s</string>
+    <string name="rule_effect_panel">Quick panel: %1$s</string>
+    <string name="rule_effect_list">List: %1$s</string>
+    <string name="rule_effect_both_lists">Panel and list: %1$s</string>
+    <string name="rule_effect_keep_visible">Keep visible: %1$s</string>
+</resources>

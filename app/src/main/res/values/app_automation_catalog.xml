@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_automation_catalog_invalid">Invalid setting value</string>
+    <string name="app_automation_catalog_read_only">This setting is read-only</string>
+    <string name="app_automation_catalog_unavailable">This setting is unavailable in the current configuration</string>
+    <string name="app_automation_catalog_inherit">Use default</string>
+    <string name="app_automation_catalog_pattern">Vibration pattern</string>
+    <string name="app_automation_catalog_intensity">Intensity</string>
+    <string name="app_automation_catalog_off">Off</string>
+</resources>

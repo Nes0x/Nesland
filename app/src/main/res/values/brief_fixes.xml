@@ -1,0 +1,28 @@
+<resources>
+    <string name="island_brief_show_below_title">List below the overview</string>
+    <string name="island_brief_show_below_last">Last opened list</string>
+    <string name="island_brief_show_below_hidden">Hidden Island elements</string>
+    <string name="island_brief_carousel_prefers_help">Choose the list below the overview. If it is empty, the other list appears.</string>
+    <string name="island_brief_alarm_help">Shows the next clock alarm, including alarms on later days.</string>
+    <string name="island_brief_alarm_masked">Tasker is masking the next alarm. Shizuku could not verify its time. Check that Shizuku is running and Nesland has access.</string>
+    <string name="island_brief_devices_section_title">Device batteries</string>
+    <string name="island_brief_section_devices_help">Connected devices with battery data. Enable the phone battery option above to include the phone.</string>
+    <string name="island_brief_section_live_help">Shows active timers, navigation and other live activities. Empty sections are hidden.</string>
+    <string name="island_brief_section_provider_help">Shows overview elements from this app.</string>
+    <string name="island_brief_section_calendar_help">Turn on Calendar and allow calendar access.</string>
+    <string name="island_brief_header_section_title">Header</string>
+    <string name="island_brief_header_clock">Clock</string>
+    <string name="island_brief_header_date">Date</string>
+    <string name="island_brief_header_battery">Phone battery</string>
+    <string name="island_brief_header_battery_help">Avoids showing the battery twice when the phone is in the device list.</string>
+    <string name="island_brief_header_signal">Mobile signal and Wi-Fi</string>
+    <string name="island_brief_header_sound">Sound mode</string>
+    <string name="island_brief_sections_personalization_help">Enable only the sections you need. Scroll the overview if they do not fit on screen.</string>
+    <string name="island_brief_section_options_title">Section settings</string>
+    <string name="island_brief_section_media_title">Media player</string>
+    <string name="island_brief_section_media_help">Appears during media playback with the artwork.</string>
+    <string name="island_brief_below_section_title">Below the overview</string>
+    <string name="island_brief_live_sources_title">Live activity types</string>
+    <string name="island_brief_live_sources_help">Choose which activities appear in the overview.</string>
+    <string name="island_brief_empty_content">Nothing to show. Choose content in the daily overview settings.</string>
+</resources>

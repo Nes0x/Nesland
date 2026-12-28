@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Co je nového?</string>
+    <string name="whats_new_summary_done">Rozumím</string>
+    <string name="launch_import_title">Přechod z Essentials</string>
+    <string name="launch_import_body">Vyberte nastavení, která chcete přenést ze zálohy.</string>
+    <string name="launch_creator_title">Editor</string>
+    <string name="launch_creator_body">Vytvářejte vlastní prvky a zkoušejte je v náhledu.</string>
+    <string name="launch_rules_title">Oznámení</string>
+    <string name="launch_rules_body">Nastavte zobrazení podle aplikace nebo kanálu.</string>
+    <string name="launch_automation_title">Automatizace</string>
+    <string name="launch_automation_body">Používejte přímo Tasker, MacroDroid nebo Automate.</string>
+    <string name="launch_pause_title">Pozastavení</string>
+    <string name="launch_pause_body">Skryjte překryvné vrstvy Nesland ve vybraných aplikacích.</string>
+    <string name="launch_translate_title">Překlady</string>
+    <string name="launch_translate_body">V režimu překladu podržte ovládací prvek a upravte jeho text.</string>
+</resources>

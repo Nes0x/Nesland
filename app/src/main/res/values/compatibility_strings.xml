@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compatibility_title">Compatibility mode</string>
+    <string name="compatibility_summary">Turn off only Nesland accessibility in selected apps.</string>
+    <string name="compatibility_intro">Nesland turns off its own accessibility service in selected apps and restores it after a verified exit. Notifications are not reset.</string>
+    <string name="compatibility_manual_pause">Pause manually</string>
+    <string name="compatibility_manual_pause_summary">Keep Nesland paused until you turn this off.</string>
+    <string name="compatibility_apps_title">Protected apps</string>
+    <string name="compatibility_apps_summary">Enable apps where you want Nesland accessibility turned off. This requires authorized Shizuku.</string>
+    <string name="compatibility_choose_apps">Choose apps</string>
+    <string name="compatibility_no_apps">No apps selected.</string>
+    <string name="compatibility_resume_delay">Resume after leaving the app</string>
+    <string name="compatibility_delay_immediate">Immediately</string>
+    <string name="compatibility_delay_seconds">%1$d s</string>
+    <string name="compatibility_accessibility_title">Nesland accessibility service</string>
+    <string name="compatibility_accessibility_summary">Some apps may still restrict access. Compatibility mode does not change their security checks or guarantee access.</string>
+    <string name="compatibility_disable_accessibility">Turn off Nesland accessibility</string>
+    <string name="compatibility_open_accessibility">Open Android accessibility settings</string>
+    <string name="compatibility_disable_confirm">Only the Nesland accessibility service will be turned off. Turn it on manually in Android accessibility settings when ready.</string>
+    <string name="compatibility_disable_confirm_button">Turn off</string>
+    <string name="compatibility_disable_requested">Turn-off request sent. Turn on Nesland manually in Android accessibility settings when ready.</string>
+    <string name="compatibility_disable_failed">Could not request the change. Use Android accessibility settings.</string>
+    <string name="compatibility_open_accessibility_failed">Open accessibility settings from Android Settings.</string>
+    <string name="compatibility_manual_paused_status">Manual pause is on.</string>
+    <string name="compatibility_not_connected">The service is not connected. Check Android accessibility settings to use the island again.</string>
+    <string name="compatibility_suspend_accessibility">Turn off accessibility via Shizuku</string>
+    <string name="compatibility_suspend_accessibility_summary">Turn off only Nesland and restore it after leaving this app.</string>
+    <string name="compatibility_suspend_accessibility_help">Requires Android 12 or later and authorized Shizuku. If other services are enabled, recovery requires the separate opt-in below. If a safe restore is not possible, turn on Nesland manually in Android. The app does not change security checks of other apps.</string>
+    <string name="compatibility_automatic_recovery_status">Nesland accessibility is paused. If it does not resume automatically, open Android accessibility settings.</string>
+    <string name="compatibility_recovery_notification">Nesland accessibility is off. Tap to open Android accessibility settings.</string>
+    <string name="compatibility_cancel_restore">Cancel recovery</string>
+    <string name="compatibility_preserve_other_services">Restore with other services active</string>
+    <string name="compatibility_preserve_other_services_summary">Keep other services and add Nesland back. A simultaneous change may conflict.</string>
+    <string name="compatibility_preserve_other_services_help">Android stores all active accessibility services in one list. Nesland adds only itself to the current list and checks for changes, but simultaneous system changes cannot be fully excluded. If a change is detected, restore Nesland in Android settings. No other services or global flags are intentionally changed.</string>
+    <string name="compatibility_recovery_requested">Android received the restore request. If Nesland is still off, enable it in accessibility settings.</string>
+    <string name="compatibility_recovery_permission_unavailable">Shizuku is unavailable. Check Android accessibility settings and Shizuku.</string>
+    <string name="compatibility_recovery_conflict">The service list changed or could not be verified. Enable Nesland in accessibility settings.</string>
+    <string name="compatibility_recovery_write_failed">Could not complete the restore request. Enable Nesland in accessibility settings.</string>
+    <string name="compatibility_recovery_unconfirmed">The restore request could not be confirmed. Check accessibility settings.</string>
+    <string name="compatibility_recovery_stopped">Automatic recovery stopped before restoration. Enable Nesland in accessibility settings.</string>
+</resources>

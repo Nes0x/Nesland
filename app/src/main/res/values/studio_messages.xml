@@ -1,0 +1,14 @@
+<resources>
+    <string name="studio_no_line">Enable the line for this pill first.</string>
+    <string name="studio_wrong_type">This command only works with pills.</string>
+    <string name="studio_inactive_page">Open the element page and try again.</string>
+    <string name="studio_name_required">Enter a name for the element.</string>
+    <string name="studio_type_mismatch">The element type does not match the saved project.</string>
+    <string name="studio_paste_first">Paste the element JSON first.</string>
+    <string name="studio_entry_invalid">Check the JSON for element %1$d.</string>
+    <string name="studio_empty_list">The list has no elements to import.</string>
+    <string name="studio_command_import">Remove commands before importing elements into the library.</string>
+    <string name="studio_unknown_type">Unsupported element type: %1$s</string>
+    <string name="studio_batch_limit">Send between 1 and %1$d elements at a time.</string>
+    <string name="studio_batch_actions">Send commands, line previews and expansion requests separately.</string>
+</resources>

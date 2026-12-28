@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Nyheter</string>
+    <string name="whats_new_summary_done">Jag förstår</string>
+    <string name="launch_import_title">Byt från Essentials</string>
+    <string name="launch_import_body">Välj vilka inställningar du vill hämta från en säkerhetskopia.</string>
+    <string name="launch_creator_title">Redigerare</string>
+    <string name="launch_creator_body">Skapa egna element och testa dem i förhandsvisningen.</string>
+    <string name="launch_rules_title">Aviseringar</string>
+    <string name="launch_rules_body">Anpassa visningen efter app eller kanal.</string>
+    <string name="launch_automation_title">Automatisering</string>
+    <string name="launch_automation_body">Använd Tasker, MacroDroid eller Automate direkt.</string>
+    <string name="launch_pause_title">Paus</string>
+    <string name="launch_pause_body">Dölj Nesland i valda appar.</string>
+    <string name="launch_translate_title">Översättningar</string>
+    <string name="launch_translate_body">Håll en knapp nedtryckt i översättningsläget för att ändra texten.</string>
+</resources>

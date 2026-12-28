@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">新機能</string>
+    <string name="whats_new_summary_done">OK</string>
+    <string name="launch_import_title">Essentials から移行</string>
+    <string name="launch_import_body">バックアップから取り込む設定を選べます。</string>
+    <string name="launch_creator_title">エディタ</string>
+    <string name="launch_creator_body">独自の要素を作り、プレビューで試せます。</string>
+    <string name="launch_rules_title">通知</string>
+    <string name="launch_rules_body">アプリやチャンネルごとに表示を変更できます。</string>
+    <string name="launch_automation_title">自動化</string>
+    <string name="launch_automation_body">Tasker、MacroDroid、Automate と直接連携できます。</string>
+    <string name="launch_pause_title">一時停止</string>
+    <string name="launch_pause_body">指定したアプリで Nesland の表示を隠せます。</string>
+    <string name="launch_translate_title">翻訳</string>
+    <string name="launch_translate_body">翻訳モードでボタンを長押しすると、文言を編集できます。</string>
+</resources>

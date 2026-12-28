@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_search_title">Szukaj w ustawieniach</string>
+    <string name="ux_search_hint">Znajdź ustawienie lub funkcję</string>
+    <string name="ux_search_intro">Wyszukaj na przykład powiadomienia, gesty lub uprawnienia.</string>
+    <string name="ux_search_clear">Wyczyść wyszukiwanie</string>
+    <string name="ux_search_media_visibility">Widoczność multimediów</string>
+</resources>

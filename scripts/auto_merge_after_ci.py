@@ -1,0 +1,312 @@
+"""Merge an eligible current PR after its consolidated CI workflow completes."""
+import json
+import os
+import re
+import subprocess
+from collections import defaultdict
+from urllib.parse import quote
+
+from release_notes import pr_notes
+
+CONFIG = {
+    "Nes0x/essentials": 448663726,
+    "Nes0x/TaskerIslandIntegration": 451572054,
+}
+AUTHORS = {(66802265, "User"), (198982749, "Bot")}
+LABEL = "auto-merge"
+VETO_LABELS = {"no-auto-merge", "do-not-merge"}
+ANDROID_JOBS = {"plan", "debug", "release", "emulator"}
+SHA = re.compile(r"[0-9a-f]{40}").fullmatch
+
+class NotReady(Exception):
+    pass
+
+def require(condition, reason):
+    if not condition:
+        raise NotReady(reason)
+
+def run_gh(*args, payload=None):
+    return subprocess.run(
+        ["gh", *args], input=None if payload is None else json.dumps(payload),
+        text=True, capture_output=True, check=True, timeout=90,
+    ).stdout
+
+def api(path, method="GET", payload=None, paginate=False):
+    args = ["api", "-X", method, path]
+    if payload is not None:
+        args += ["--input", "-"]
+    if paginate:
+        # gh joins the results of --slurp into one outer array.
+        args += ["--paginate", "--slurp"]
+    out = run_gh(*args, payload=payload)
+    return json.loads(out) if out.strip() else None
+
+def eligible_pr(pr, repo, sha):
+    user = pr.get("user") or {}
+    labels = {row["name"].casefold() for row in pr.get("labels", [])}
+    return (
+        pr.get("state") == "open" and not pr.get("draft") and not pr.get("auto_merge")
+        and (user.get("id"), user.get("type")) in AUTHORS
+        and (pr.get("base") or {}).get("ref") == "main"
+        and ((pr.get("head") or {}).get("repo") or {}).get("full_name") == repo
+        and pr["head"].get("sha") == sha
+        and not labels & VETO_LABELS
+        and not pr.get("requested_reviewers") and not pr.get("requested_teams")
+    )
+
+def pr_ready(pr, repo, sha):
+    return eligible_pr(pr, repo, sha) and pr.get("mergeable") is True
+
+def classify_files(rows, count):
+    require(0 < count == len(rows), "Incomplete PR file list")
+    app_change = False
+    for row in rows:
+        names = [row["filename"]]
+        if row.get("status") == "renamed":
+            names.append(row["previous_filename"])
+        for name in names:
+            if name in {"README.md", "README.pl.md", "CHANGELOG.md"}:
+                continue
+            if name.startswith("docs/") and name.endswith(".md") and not any(
+                word in name.casefold() for word in ("secur", "releas", "codex", "development", "automation")
+            ):
+                continue
+            # Deliberately exclude manifests, permissions, signing, packaging and dependencies.
+            parts = name.split("/")
+            require(
+                len(parts) >= 5 and parts[:2] == ["app", "src"]
+                and parts[2] in {"main", "test", "androidTest"}
+                and parts[3] in {"java", "kotlin", "res"}
+                and not any(word in name.casefold() for word in ("permission", "signing", "keystore", "certificate", "security")),
+                "A changed file requires manual review (repository policy, CI, SDK, dependencies, or another protected path)",
+            )
+            app_change = True
+    return app_change
+
+def latest_runs(runs, needed, repo, sha, ready_since=None):
+    latest = {}
+    for run in runs:
+        workflow = run.get("workflow_id")
+        if (
+            workflow not in needed or run.get("event") != "pull_request"
+            or run.get("head_sha") != sha
+            or (ready_since and (run.get("created_at") or "") < ready_since)
+            or (run.get("head_repository") or {}).get("full_name") != repo
+        ):
+            continue
+        if workflow not in latest or run["id"] > latest[workflow]["id"]:
+            latest[workflow] = run
+    require(set(latest) == needed, "An applicable CI workflow has not run yet")
+    require(all(run.get("status") == "completed" and run.get("conclusion") == "success"
+                for run in latest.values()), "Applicable CI is not fully green")
+    return latest
+
+def check_workflows(prefix, repo, sha, number, app_change, ready_since=None):
+    workflow = CONFIG[repo]
+    results = api(f"{prefix}/actions/runs?head_sha={sha}&event=pull_request&per_page=100", paginate=True)
+    latest = latest_runs([run for page in results for run in page["workflow_runs"]], {workflow}, repo, sha, ready_since)
+    run = latest[workflow]
+    prs = {p["number"] for p in (run.get("pull_requests") or [])}
+    require(not prs or number in prs, "CI belongs to a different PR")
+    pages = api(f'{prefix}/actions/runs/{run["id"]}/jobs?filter=latest&per_page=100', paginate=True)
+    passed = {j["name"] for page in pages for j in page["jobs"] if j.get("conclusion") == "success"}
+    require("PR CI gate" in passed, "The terminal PR CI gate did not pass")
+    if app_change:
+        require(ANDROID_JOBS <= passed, "An Android build, test or emulator job did not pass")
+        if repo.endswith("/TaskerIslandIntegration"):
+            require(any(name.startswith("compatibility / ") for name in passed),
+                    "Tasker compatibility did not run")
+
+
+def check_ci(prefix, repo, sha, number, app_change, ready_since):
+    check_workflows(prefix, repo, sha, number, app_change, ready_since)
+    check_commit_checks(prefix, sha)
+
+def check_commit_checks(prefix, sha):
+    statuses = api(f"{prefix}/commits/{sha}/status")
+    require(not statuses["total_count"] or statuses["state"] == "success", "A commit status is not green")
+    checks = api(f"{prefix}/commits/{sha}/check-runs?filter=latest&per_page=100", paginate=True)
+    groups = defaultdict(list)
+    for check in [row for page in checks for row in page["check_runs"]]:
+        groups[((check.get("app") or {}).get("id"), check["name"])].append(check)
+    for group in groups.values():
+        latest_check = max(group, key=lambda x: x["id"])
+        require(latest_check["status"] == "completed" and latest_check["conclusion"] in {"success", "skipped", "neutral"},
+                "An additional check is not green")
+
+def check_reviews(repo, number, sha):
+    owner, name = repo.split("/")
+    query = """query($owner:String!, $name:String!, $number:Int!) {
+      repository(owner:$owner, name:$name) {
+        pullRequest(number:$number) {
+          headRefOid mergeStateStatus reviewDecision
+          reviewThreads(first:100) {
+            nodes { isResolved }
+            pageInfo { hasNextPage }
+          }
+        }
+      }
+    }"""
+    data = api("graphql", "POST", {"query": query, "variables": {"owner": owner, "name": name, "number": number}})
+    review = data["data"]["repository"]["pullRequest"]
+    threads = review["reviewThreads"]
+    require(review["headRefOid"] == sha and review["mergeStateStatus"] == "CLEAN"
+            and review["reviewDecision"] in {None, "APPROVED"}
+            and not threads["pageInfo"]["hasNextPage"]
+            and all(thread["isResolved"] for thread in threads["nodes"]),
+            "Review or merge requirements are not clear")
+
+def pr_timeline(prefix, number):
+    pages = api(f"{prefix}/issues/{number}/timeline?per_page=100", paginate=True)
+    return [row for page in pages for row in page]
+
+
+def latest_ready(timeline):
+    # A pass from the draft must not authorize the newly reopened review phase.
+    dates = [row.get("created_at") for row in timeline if row.get("event") == "ready_for_review"]
+    require(all(dates), "Could not verify when the PR became ready")
+    return max(dates, default=None)
+
+
+def opt_out(prefix, number, timeline=None):
+    rows = pr_timeline(prefix, number) if timeline is None else timeline
+    changes = [row for row in rows if row.get("event") in {"labeled", "unlabeled"}
+               and (row.get("label") or {}).get("name") == LABEL]
+    return bool(changes and changes[-1].get("event") == "unlabeled")
+
+def summary(message):
+    print(message, flush=True)
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as output:
+            output.write(message + "\n")
+
+
+def git_remote(*args):
+    # Use the workflow token only for GitHub via gh's credential helper; never persist it.
+    return subprocess.run(
+        ["git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", *args],
+        text=True, capture_output=True, check=True, timeout=90,
+    ).stdout
+
+
+def delete_merged_head(prefix, repo, number, branch, sha, commit):
+    settings = api(prefix)
+    if settings.get("delete_branch_on_merge") is not True:
+        summary("Branch cleanup skipped: automatic deletion is disabled in repository settings.")
+        return
+    if not branch or branch.casefold() in {"main", (settings.get("default_branch") or "main").casefold()}:
+        summary("Branch cleanup skipped: default or missing branch.")
+        return
+    pr = api(f"{prefix}/pulls/{number}")
+    head = pr.get("head") or {}
+    require(pr.get("merged") is True and pr.get("merge_commit_sha") == commit
+            and head.get("ref") == branch and head.get("sha") == sha
+            and (head.get("repo") or {}).get("full_name") == repo
+            and (pr.get("base") or {}).get("ref") == "main",
+            "Branch cleanup skipped: GitHub did not confirm the exact merged head")
+    require(SHA(sha) and SHA(commit), "Branch cleanup skipped: invalid commit")
+    comparison = api(f"{prefix}/compare/{sha}...{commit}")
+    require((comparison.get("merge_base_commit") or {}).get("sha") == sha,
+            "Branch cleanup skipped: PR head is not included in the merge commit")
+    pages = api(f"{prefix}/pulls?state=open&per_page=100", paginate=True)
+    for page in pages:
+        for other in page:
+            for side in ("head", "base"):
+                ref = other.get(side) or {}
+                if ref.get("ref") == branch and (ref.get("repo") or {}).get("full_name") == repo:
+                    summary("Branch cleanup skipped: an open PR still uses this branch.")
+                    return
+    full_ref = f"refs/heads/{branch}"
+    git_remote("check-ref-format", full_ref)
+    remote = f"https://github.com/{repo}.git"
+    live = git_remote("ls-remote", "--refs", remote, full_ref).strip()
+    if not live:
+        summary("GitHub already deleted the merged head branch.")
+        return
+    if live != f"{sha}\t{full_ref}":
+        summary("Branch cleanup skipped: the head branch changed after merging.")
+        return
+    # Compare-and-delete on the server. An intervening push must not lose new commits.
+    try:
+        git_remote("push", f"--force-with-lease={full_ref}:{sha}", remote, f":{full_ref}")
+    except subprocess.CalledProcessError:
+        remaining = git_remote("ls-remote", "--refs", remote, full_ref).strip()
+        if not remaining:
+            summary("GitHub already deleted the merged head branch.")
+            return
+        if remaining != live:
+            summary("Branch cleanup skipped: the head branch changed during cleanup.")
+            return
+        raise
+    summary("Deleted the verified merged head branch.")
+
+
+def check_pr_notes(pr):
+    try:
+        pr_notes(pr.get("body"))
+    except ValueError:
+        raise NotReady("Current PR has missing or invalid Release notes") from None
+
+
+def main(event, repo):
+    require(repo in CONFIG, "Repository is not opted in")
+    prefix = f"repos/{repo}"
+    trigger = event["workflow_run"]
+    sha = trigger.get("head_sha") or ""
+    require(trigger.get("event") == "pull_request" and SHA(sha)
+            and trigger.get("conclusion") == "success"
+            and trigger.get("workflow_id") == CONFIG[repo]
+            and (trigger.get("head_repository") or {}).get("full_name") == repo,
+            "Not a successful CI event for an internal PR")
+    require(api(prefix).get("allow_auto_merge") is True, "Repository auto-merge is off")
+    prs = api(f"{prefix}/pulls?state=open&base=main&per_page=100", paginate=True)
+    candidates = [p for page in prs for p in page if p["head"].get("sha") == sha]
+    require(len(candidates) == 1, "No unique open PR for this exact CI head")
+    number = int(candidates[0]["number"])
+    path = f"{prefix}/pulls/{number}"
+    pr = api(path)
+    require(pr_ready(pr, repo, sha), "PR is not eligible")
+    check_pr_notes(pr)
+    timeline = pr_timeline(prefix, number)
+    require(not opt_out(prefix, number, timeline), "Owner removed the opt-in label")
+    ready_since = latest_ready(timeline)
+    pages = api(f"{path}/files?per_page=100", paginate=True)
+    app_change = classify_files([f for page in pages for f in page], pr["changed_files"])
+    check_ci(prefix, repo, sha, number, app_change, ready_since)
+    check_reviews(repo, number, sha)
+    # Do not approve a stale PR tested against a prior main.
+    require(api(f"{prefix}/compare/main...{sha}")["status"] == "ahead", "Update the PR from main first")
+    require(pr_ready(api(path), repo, sha) and not opt_out(prefix, number), "PR changed before labeling")
+    if LABEL not in {label["name"] for label in pr.get("labels", [])}:
+        api(f"{prefix}/issues/{number}/labels", "POST", {"labels": [LABEL]})
+    current = api(path)
+    require(pr_ready(current, repo, sha) and LABEL in {x["name"] for x in current["labels"]},
+            "Label or head could not be verified")
+    check_ci(prefix, repo, sha, number, app_change, ready_since)
+    check_reviews(repo, number, sha)
+    latest_timeline = pr_timeline(prefix, number)
+    current = api(path)
+    check_pr_notes(current)
+    require(pr_ready(current, repo, sha) and not opt_out(prefix, number, latest_timeline)
+            and latest_ready(latest_timeline) == ready_since, "PR changed before merge")
+    result = api(f"{path}/merge", "PUT", {"sha": sha, "merge_method": "merge"})
+    require(result.get("merged") is True and SHA(result.get("sha") or ""), "GitHub did not confirm the PR merge")
+    commit = result["sha"]
+    summary(f"Merged PR #{number} at `{commit[:12]}`.")
+    # Build selection runs separately for new main revisions.
+    try:
+        delete_merged_head(prefix, repo, number, current["head"].get("ref"), sha, commit)
+    except NotReady as exc:
+        summary(str(exc))
+
+
+if __name__ == "__main__":
+    try:
+        with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as source:
+            main(json.load(source), os.environ["GITHUB_REPOSITORY"])
+    except NotReady as exc:
+        summary(f"**Skipped without changes:** {exc}")
+    except subprocess.CalledProcessError:
+        # Do not leak credentials, request headers, or echo untrusted GitHub text.
+        raise SystemExit("GitHub API request failed; check the current merge state before retrying.") from None

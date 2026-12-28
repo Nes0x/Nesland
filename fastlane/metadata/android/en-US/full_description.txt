@@ -1,0 +1,1 @@
+Nesland is a customizable dynamic island for Android. Show notifications, music, timers and your own cards around the front camera. Create and test cards in the built-in builder, personalize the daily overview and connect compatible automation apps.

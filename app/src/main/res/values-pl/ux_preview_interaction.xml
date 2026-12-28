@@ -1,0 +1,24 @@
+<resources>
+    <string name="preview_send_events">Wysyłaj do automatyzacji</string>
+    <string name="preview_send_events_warning">Podczas testu możesz uruchomić swoje automatyzacje. Nesland prześle zmienne dokładnie tak, jak widać je w podglądzie.</string>
+    <string name="preview_events_sent">Wysłano do automatyzacji: %1$d/%2$d</string>
+    <string name="preview_events_simulated">Symulowane eventy · %1$d. Nic nie wysłano.</string>
+    <string name="preview_test_interaction">Testuj</string>
+    <string name="preview_all_views">Widoki</string>
+    <string name="preview_test_events">Wywołaj event</string>
+    <string name="preview_restart">Zacznij od nowa</string>
+    <string name="preview_trigger_open">Otwarcie</string>
+    <string name="preview_trigger_dismiss">Odrzucenie</string>
+    <string name="preview_trigger_timeout">Koniec czasu wyświetlania</string>
+    <string name="preview_trigger_shown">Pokazanie</string>
+    <string name="preview_trigger_hidden">Ukrycie</string>
+    <string name="preview_trigger_expire">Wygaśnięcie elementu</string>
+    <string name="preview_item_removed">Element usunięty z podglądu.</string>
+    <string name="preview_switch_on">Włączony</string>
+    <string name="preview_switch_off">Wyłączony</string>
+    <string name="preview_events_none">Nie wysłano eventów.</string>
+    <string name="preview_gallery_hint">Dotknij widoku, aby zacząć test.</string>
+    <string name="preview_result_title">Ostatni wynik</string>
+    <string name="preview_simulation_only">Zmiany widać tylko w podglądzie. Nesland niczego nie wysyła.</string>
+    <string name="preview_test_hint">Dotknij lub przytrzymaj element, aby sprawdzić jego działanie.</string>
+</resources>

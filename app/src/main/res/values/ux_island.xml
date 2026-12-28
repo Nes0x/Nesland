@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_island_look_title">Appearance and position</string>
+    <string name="ux_island_rules_section">Exceptions</string>
+    <string name="ux_island_bulk_hint">Set common display options for multiple elements at once.</string>
+    <string name="ux_island_source_settings">Elements</string>
+    <string name="ux_island_source_settings_hint">Customize this element and its behavior.</string>
+    <string name="ux_island_source_visibility">Display</string>
+    <string name="ux_island_source_visibility_hint">Choose when and where this element appears.</string>
+    <string name="island_battery_percentage_shared_help">Applies to the phone and connected devices.</string>
+    <string name="island_sources_title">Sources</string>
+    <string name="island_expanded_shape">Corners and spacing</string>
+</resources>

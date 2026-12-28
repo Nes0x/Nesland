@@ -1,0 +1,3 @@
+<resources>
+    <string name="app_automation_access_change_failed">Nie udało się zmienić dostępu do automatyzacji aplikacji.</string>
+</resources>

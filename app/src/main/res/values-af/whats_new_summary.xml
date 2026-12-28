@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Wat is nuut?</string>
+    <string name="whats_new_summary_done">Goed</string>
+    <string name="launch_import_title">Van Essentials af</string>
+    <string name="launch_import_body">Kies instellings uit ’n rugsteunkopie.</string>
+    <string name="launch_creator_title">Skepper</string>
+    <string name="launch_creator_body">Skep en toets jou eie elemente in die voorskou.</string>
+    <string name="launch_rules_title">Kennisgewings</string>
+    <string name="launch_rules_body">Pas die aansig per toepassing of kanaal aan.</string>
+    <string name="launch_automation_title">Outomatisering</string>
+    <string name="launch_automation_body">Gebruik Tasker, MacroDroid of Automate direk.</string>
+    <string name="launch_pause_title">Onderbreek</string>
+    <string name="launch_pause_body">Versteek Nesland in gekose toepassings.</string>
+    <string name="launch_translate_title">Vertalings</string>
+    <string name="launch_translate_body">Hou ’n kontrole in vertaalmodus in om die teks te wysig.</string>
+</resources>

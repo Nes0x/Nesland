@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builder_test_vibration">Test vibration</string>
+    <string name="builder_vibration_global_off">Island vibration is turned off in settings.</string>
+    <string name="builder_vibration_value_unavailable">The vibration value is not available until the automation runs.</string>
+</resources>

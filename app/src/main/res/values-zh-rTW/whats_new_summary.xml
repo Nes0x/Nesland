@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">新功能</string>
+    <string name="whats_new_summary_done">知道了</string>
+    <string name="launch_import_title">從 Essentials 移轉</string>
+    <string name="launch_import_body">選擇要從備份匯入的設定。</string>
+    <string name="launch_creator_title">編輯器</string>
+    <string name="launch_creator_body">建立自訂元素並在預覽中測試。</string>
+    <string name="launch_rules_title">通知</string>
+    <string name="launch_rules_body">依應用程式或頻道設定顯示方式。</string>
+    <string name="launch_automation_title">自動化</string>
+    <string name="launch_automation_body">直接使用 Tasker、MacroDroid 或 Automate。</string>
+    <string name="launch_pause_title">暫停</string>
+    <string name="launch_pause_body">在所選的應用程式中隱藏 Nesland 浮層。</string>
+    <string name="launch_translate_title">翻譯</string>
+    <string name="launch_translate_body">在翻譯模式下長按控制項即可編輯文字。</string>
+</resources>

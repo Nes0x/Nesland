@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="builder_test_vibration">Testuj wibracje</string>
+    <string name="builder_vibration_global_off">Wibracje wyspy są wyłączone w ustawieniach.</string>
+    <string name="builder_vibration_value_unavailable">Wartość wibracji będzie dostępna dopiero po uruchomieniu automatyzacji.</string>
+</resources>

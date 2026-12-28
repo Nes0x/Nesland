@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">අලුත් මොනවාද?</string>
+    <string name="whats_new_summary_done">හරි</string>
+    <string name="launch_import_title">Essentials වෙතින්</string>
+    <string name="launch_import_body">උපස්ථයකින් තෝරාගත් සැකසුම් ගන්න.</string>
+    <string name="launch_creator_title">නිර්මාණය</string>
+    <string name="launch_creator_body">ඔබේ අංග සාදා පෙරදසුනෙන් පරීක්ෂා කරන්න.</string>
+    <string name="launch_rules_title">දැනුම්දීම්</string>
+    <string name="launch_rules_body">යෙදුම හෝ නාලිකාව අනුව පෙනුම වෙනස් කරන්න.</string>
+    <string name="launch_automation_title">ස්වයංක්‍රීයකරණය</string>
+    <string name="launch_automation_body">Tasker, MacroDroid හෝ Automate සමඟ සෘජුව භාවිත කරන්න.</string>
+    <string name="launch_pause_title">විරාමය</string>
+    <string name="launch_pause_body">තෝරාගත් යෙදුම් තුළ Nesland සඟවන්න.</string>
+    <string name="launch_translate_title">පරිවර්තන</string>
+    <string name="launch_translate_body">පරිවර්තන ප්‍රකාරයේදී සංස්කරණයට ඔබාගෙන සිටින්න.</string>
+</resources>

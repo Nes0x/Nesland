@@ -1,0 +1,14 @@
+{
+  "app_name": "Nesland",
+  "package_name": "pl.nes0x.nesland",
+  "short_description": "Customizable dynamic island and tools for Android",
+  "repo_url": "https://github.com/Nes0x/Nesland",
+  "screenshots": [],
+  "developer": {
+    "name": "Nes0x",
+    "account_url": "https://github.com/Nes0x",
+    "socials": {
+      "github": "Nes0x"
+    }
+  }
+}

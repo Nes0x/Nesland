@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nesland</string>
+    <string name="plugin_event_support">Wybierz, co uruchomi zadanie. Puste filtry obejmują wszystkie własne elementy.</string>
+    <string name="plugin_event_open_description">Nesland próbuje otworzyć element. Jego widok może być jeszcze ukryty.</string>
+    <string name="variable_priority_hint" formatted="false">Nesland używa liczb całkowitych od 11 do 100. Ustaw np. %priorytet na 30.</string>
+    <string name="form_color_host">Tło Nesland</string>
+    <string name="builder_mode_option_description">Przełącznik, który wysyła event wyspy po zmianie stanu.</string>
+    <string name="builder_action_default">Domyślna reakcja Nesland</string>
+    <string name="query_installed">Czy zainstalowano Nesland?</string>
+    <string name="query_connected">Połączenie z Nesland</string>
+    <string name="query_version">Wersja Nesland</string>
+    <string name="query_fork">Starsze sprawdzenie wydania</string>
+    <string name="event_open">Próba otwarcia z Nesland</string>
+    <string name="plugin_island_action">Akcja wyspy</string>
+    <string name="event_tap">Dotknięcie elementu</string>
+    <string name="plugin_installedstate">Aplikacja Nesland jest zainstalowana</string>
+    <string name="plugin_connectedstate">Połączenie z Nesland</string>
+    <string name="plugin_forkstate">Starsze sprawdzenie wydania</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Nie wykonuj akcji. Samo „Pomiń” nie uruchamia domyślnej akcji Nesland.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Pozwól Nesland otworzyć widok rozwinięty lub stronę podsumowania.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Otwórz Nesland, jeśli na to zezwolono. W przeciwnym razie wyślij event wyspy.</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">Wpisz od 1000 do 8000 ms (od 1 do 8 sekund). Puste pole oznacza 5 sekund. Wpisz 0, żeby użyć czasu z ustawień Nesland.</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Ustawienie dla zgodnych wersji Nesland. Obecna wersja wyświetla tekst w kolorze swojego motywu, więc ta opcja może nie zmienić wyglądu.</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Przypięte pigułki są bliżej aparatu. Położenie pozostałych zależy od wolnego miejsca.</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Nesland stosuje wartości od 11 do 100. Niższa liczba oznacza wyższy priorytet. Domyślna wartość to 30. Kolejność ustawiona w Nesland ma pierwszeństwo.</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Wpisz priorytet od 11 do 100, aby zastąpić kolejność ustawioną w Nesland. Niższa liczba oznacza wyższy priorytet.</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Po wysłaniu poproś Nesland o pokazanie linii. Odczekaj 10 sekund przed kolejną próbą. Rozwinięcie po wysłaniu ma pierwszeństwo.</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Po wysłaniu poproś Nesland o rozwinięcie pigułki. Najpierw włącz widok rozwinięty. Odczekaj 30 sekund między próbami.</string>
+    <string name="inline_card_shape_help_sdk">Wybierz kształt elementu w podsumowaniu. Każdy element powinien mieć inne ID. Kształt ustawiony dla całego dodatku w Nesland ma pierwszeństwo.</string>
+    <string name="inline_draw_card_content_help">Pokaż własny tytuł, opis, obraz lub postęp na elemencie, nawet jeśli wyłączono jego stronę. Wymaga obsługi własnych kształtów.</string>
+    <string name="inline_card_tap_action_help_sdk">Wybierz, co ma się stać po dotknięciu elementu zamiast otwierania jego strony. Możesz wysłać event wyspy lub połączyć kilka akcji.</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Zmień kolor lewej ikony elementu. Tekst nadal korzysta z motywu Nesland.</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Odcień ikony po prawej. Tekst używa kolorów Nesland.</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">Wpisz od 80 do 640 dp. Strona z własną treścią ma początkowo 240 dp, a bez niej 96 dp. Nesland może zmienić wysokość.</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Wpisz pełny tytuł utworu. Nesland pomija wielkość liter oraz spacje na początku i końcu. Zostaw pole puste, aby pokazać ten panel, gdy żaden dodatek nie pasuje.</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Przesuwa moment pulsowania. Najpierw ustaw tempo pulsowania. Nesland musi też znać pozycję w utworze.</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Wpisz od 1 do 86400 sekund. Puste pole oznacza czas ustawiony w Nesland, a 0 wyłącza minutnik. Po upływie czasu panel się zamknie, chyba że wybierzesz inną akcję.</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Wybierz kolor z palety albo wpisz kod, np. #101820. „Tło Nesland” użyje kolorów wyspy.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Akcja przytrzymania ustawiona dla całej wyspy ma pierwszeństwo.</string>
+    <string name="inline_on_open_f551468d" formatted="false">Przy próbie otwarcia elementu</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Ta akcja działa, gdy Nesland próbuje otworzyć element. Sam widok nie musi się pojawić.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Akcja uruchamia się przy każdym wczytaniu panelu, także po jego ponownym otwarciu.</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Uwzględnij funkcje Nesland</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">Jeśli Nesland obsługuje przytrzymanie, aplikacja do automatyzacji nie otrzyma tego eventu.</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Ponownie wysyła wszystkie zapisane elementy i przełączniki do Nesland.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Prosi Nesland o otwarcie aplikacji z wyspy.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Akcent wyspy pochodzi z Nesland. Przy automatycznych kolorach może zmieniać się razem z okładką albumu.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Ostrzeżenie używa koloru alarmu z Nesland.</string>
+    <string name="command_expand">Prosi Nesland o otwarcie widoku pigułki. Odczekaj 30 sekund przed kolejną próbą.</string>
+    <string name="compatibility">Inne wersje Nesland</string>
+    <string name="portable_explanation">Dodaj do eksportu ustawienia czasu i akcje po przesunięciu. Działają tylko w zgodnych wersjach Nesland.</string>
+    <string name="after_send_variable_conflict">Jeśli Tasker włączy obie opcje, dodatek poprosi Nesland o rozwinięcie widoku, a nie o pokazanie linii.</string>
+    <string name="line_hint_host_controls">Żeby linia mogła się pojawić, włącz w Nesland „Podgląd w jednym wierszu”.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1">Usuń ten element i odśwież wyspę.</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902">Ukryj pigułkę przy aparacie. Linia i widok rozwinięty pozostaną dostępne.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Zwiń rozwinięty widok lub stronę elementu, nie usuwając elementu.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Otwórz widok elementu. Aby otworzyć inny, wpisz expand:ID. Polecenie expand:brief otwiera podsumowanie z pigułki.</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Linia to krótki, szerszy podgląd obok aparatu. Samo jej włączenie nie powoduje wyświetlenia.</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Początkowa wysokość widoku: 80-640 dp, a dla dodatku do odtwarzacza 40-240 dp. Osobne ustawienie wysokości strony elementu ma pierwszeństwo.</string>
+    <string name="template_brief_battery_desc">Pokazuje baterię telefonu w podsumowaniu. Dodaj drugi kwadratowy element, aby wyświetlić je obok siebie.</string>
+    <string name="template_light_desc">Przypisz dotknięcie strony elementu do sterowania światłem w Taskerze.</string>
+    <string name="builder_action_callback">Wyślij event wyspy</string>
+    <string name="event_any">Dowolny event wyspy</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Wybierz stan początkowy przełącznika. Zmiana stanu wysyła event wyspy.</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Wybierz działanie przy zmianie strony. „Wyślij event wyspy” przekazuje numer strony (od 1) w %nesland_value.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Wybierz działanie po zatwierdzeniu tekstu. „Wyślij event wyspy” przekazuje wpisany tekst w %nesland_value.</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">Połącz akcje znakiem +. Możesz też wpisać %actions i ustawić tę zmienną na callback w Taskerze, aby wysłać event wyspy.</string>
+    <string name="plugin_event_any_description">Uruchamia zadanie po każdym evencie wyspy, który spełnia warunki filtrów.</string>
+    <string name="plugin_identifier">ID przycisku, pola lub przełącznika</string>
+    <string name="plugin_task_variables">Dane zwracane do aplikacji</string>
+    <string name="plugin_active_entry_description">Element jest aktywny, jeśli nadal jest zapisany i nie upłynął jego czas. Nie musi być widoczny.</string>
+    <string name="builder_haptic_pill_help">Domyślne korzysta z wibracji wyspy. Wyłączone nie wibruje. Niestandardowe pozwala wybrać własne wibracje.</string>
+    <string name="builder_haptic_button_help">Ustaw wspólne wibracje przycisków tego elementu. Dla każdego przycisku możesz wybrać inne.</string>
+    <string name="builder_haptic_switch_help">Wibracja przy zmianie położenia przełącznika.</string>
+    <string name="builder_haptic_type_tick">Krótkie drganie</string>
+    <string name="builder_haptics_option">Wibracje przełącznika</string>
+    <string name="builder_hint_tasker_value">Aplikacja do automatyzacji uzupełni tę wartość przy uruchomieniu zadania. Podgląd używa danych przykładowych.</string>
+    <string name="warn_timer">Czas wyświetlania jest wyłączony. Wyczyść pole, aby użyć ustawień wyspy, lub wpisz liczbę sekund od 1 do 86400.</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">Po wysłaniu eventu wyspy tekst znajdziesz w %nesland_value.</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Wybierz obraz do widoku rozwiniętego: plik, link lub zmienną zawierającą obraz w Base64.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Wybierz własny obraz, aby zastąpić ikonę pigułki.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Wybierz własny obraz, aby zastąpić ikonę po lewej stronie elementu.</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Wybierz własny obraz dla linii. Bez niego używana jest ikona linii lub pigułki.</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Wybierz własny obraz dla ikony po prawej stronie elementu.</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Tekst przekazywany razem z eventem wyspy. W Taskerze odczytasz go ze zmiennej %nesland_data.</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Wpisz podpowiedź, np. Dodaj notatkę. Przy wysłaniu eventu wyspy Tasker otrzyma wpisany tekst w %nesland_value.</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Dodaj przyciski do rozwiniętego widoku. Akcja Wyślij event wyspy przekazuje do Taskera %nesland_id i %nesland_value.</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">option - %nesland_id = ID przełącznika, %nesland_value = true/false</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">page - %nesland_value = numer strony</string>
+</resources>

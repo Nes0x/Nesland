@@ -1,0 +1,25 @@
+<resources>
+    <string name="news_232_defaults_title">Display settings in one place</string>
+    <string name="news_232_defaults_summary">Clear categories and bulk settings for every source</string>
+    <string name="news_232_defaults_body">On the Island tab, choose when elements appear and adjust sources, notifications, bubbles, add-ons and the daily overview. You can apply selected settings to several sources at once.</string>
+    <string name="news_232_rules_title">Display and notification rules</string>
+    <string name="news_232_rules_summary">Choose what appears, when, and how</string>
+    <string name="news_232_rules_body">Match an app, notification title, message or element ID. Choose how to group notifications, when to change the icon and how to display the list. Other settings keep their defaults.</string>
+    <string name="news_232_panel_summary">Configure gestures and panels without losing your view</string>
+    <string name="news_232_panel_body">Choose which panel opens when you swipe down or touch and hold. Adjust the gesture area. Tap a notification for details or its icon to open the app. You can group silent notifications separately in the quick panel.</string>
+    <string name="news_232_notifications_title">Complete notification lists</string>
+    <string name="news_232_notifications_summary">Browse groups and keep independent alerts distinct</string>
+    <string name="news_232_notifications_body">Tap a group count to see its notifications. Active notifications stay available after the preview ends. Edited messages update the conversation history without adding duplicates.</string>
+    <string name="news_232_brief_title">Daily overview</string>
+    <string name="news_232_brief_summary">Choose exactly what appears</string>
+    <string name="news_232_brief_body">Open Daily overview on the Island tab. Choose which sections and activities to show, then drag to reorder them. If Tasker hides the next alarm, Nesland can check its time through Shizuku with your permission.</string>
+    <string name="news_232_music_title">Playback indicator</string>
+    <string name="news_232_music_summary">Track artwork, artist and the Next action</string>
+    <string name="news_232_music_body">The indicator shows the track, artist and cover or app icon. Tap to skip if your player supports it. Allow notification access and display over other apps. Shizuku is optional.</string>
+    <string name="news_232_motion_title">Island animations</string>
+    <string name="news_232_motion_summary">Respect the Android animation speed</string>
+    <string name="news_232_motion_body">Island transitions now follow the Android system animation scale.</string>
+    <string name="news_232_layout_title">Island and Duo refinements</string>
+    <string name="news_232_layout_summary">Improved compact previews and landscape placement</string>
+    <string name="news_232_layout_body">The compact preview now fits better. In landscape, the island aligns with the camera. Extra bubbles stay hidden when the island touches the edge. Duo gestures work as before.</string>
+</resources>

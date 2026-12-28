@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Τι νέο υπάρχει;</string>
+    <string name="whats_new_summary_done">Εντάξει</string>
+    <string name="launch_import_title">Από το Essentials</string>
+    <string name="launch_import_body">Επίλεξε ρυθμίσεις για εισαγωγή από αντίγραφο ασφαλείας.</string>
+    <string name="launch_creator_title">Δημιουργία</string>
+    <string name="launch_creator_body">Φτιάξε στοιχεία και δοκίμασέ τα στην προεπισκόπηση.</string>
+    <string name="launch_rules_title">Ειδοποιήσεις</string>
+    <string name="launch_rules_body">Ρύθμισε την εμφάνιση ανά εφαρμογή ή κανάλι.</string>
+    <string name="launch_automation_title">Αυτοματισμοί</string>
+    <string name="launch_automation_body">Χρησιμοποίησε απευθείας Tasker, MacroDroid ή Automate.</string>
+    <string name="launch_pause_title">Παύση</string>
+    <string name="launch_pause_body">Απόκρυψε το Nesland σε επιλεγμένες εφαρμογές.</string>
+    <string name="launch_translate_title">Μεταφράσεις</string>
+    <string name="launch_translate_body">Στη λειτουργία μετάφρασης πάτησε παρατεταμένα ένα κουμπί για να αλλάξεις το κείμενο.</string>
+</resources>

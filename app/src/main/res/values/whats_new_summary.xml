@@ -1,0 +1,23 @@
+<resources>
+    <string name="whats_new_summary_title">What’s new?</string>
+    <string name="whats_new_summary_setting_desc">See the highlights from the latest update.</string>
+    <string name="whats_new_summary_version">Version %1$s</string>
+    <string name="whats_new_summary_done">Got it</string>
+    <string name="launch_import_title">From Essentials to Nesland</string>
+    <string name="launch_import_body">Start fresh with a guided tour or choose which settings to import from an Essentials backup.</string>
+    <string name="launch_creator_title">Built-in Creator</string>
+    <string name="launch_creator_body">Build your own Island elements and try their gestures in a live preview.</string>
+    <string name="launch_rules_title">Display rules</string>
+    <string name="launch_rules_body">Choose how a notification appears by app, category or channel. Set a different view while the source app is open.</string>
+    <string name="launch_automation_title">Built-in automation</string>
+    <string name="launch_automation_body">Control elements and selected app settings from Tasker, MacroDroid or Automate without a separate plugin app.</string>
+    <string name="launch_pause_title">Pause for selected apps</string>
+    <string name="launch_pause_body">Compatibility mode can suspend Nesland’s accessibility service in selected apps. Manual pause works separately.</string>
+    <string name="launch_translate_title">Your translations</string>
+    <string name="launch_translate_body">In translation mode, hold a control to edit its label or description. Your changes stay on this device.</string>
+    <string name="update_apk_failed">Could not download or verify the update. Check the release on GitHub.</string>
+    <string name="audit_trip_title">Arrival alarms</string>
+    <string name="audit_trip_body">Switch destinations without carrying over the previous trip’s progress. The compass uses location only while open.</string>
+    <string name="audit_controls_title">Notifications and translations</string>
+    <string name="audit_controls_body">The Island clears its notification list when access ends. Hold a dock action in translation mode to edit its label.</string>
+</resources>

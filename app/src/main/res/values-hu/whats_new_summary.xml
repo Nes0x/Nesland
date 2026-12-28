@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Újdonságok</string>
+    <string name="whats_new_summary_done">Értem</string>
+    <string name="launch_import_title">Váltás az Essentials alkalmazásról</string>
+    <string name="launch_import_body">Válaszd ki az áthozni kívánt beállításokat a mentésből.</string>
+    <string name="launch_creator_title">Szerkesztő</string>
+    <string name="launch_creator_body">Készíts saját elemeket, és próbáld ki őket az előnézetben.</string>
+    <string name="launch_rules_title">Értesítések</string>
+    <string name="launch_rules_body">Állítsd be a megjelenést alkalmazásonként vagy csatornánként.</string>
+    <string name="launch_automation_title">Automatizálás</string>
+    <string name="launch_automation_body">Használd közvetlenül a Tasker, a MacroDroid vagy az Automate alkalmazást.</string>
+    <string name="launch_pause_title">Szünet</string>
+    <string name="launch_pause_body">Rejtsd el a Nesland felületét a kiválasztott alkalmazásokban.</string>
+    <string name="launch_translate_title">Fordítások</string>
+    <string name="launch_translate_body">Fordítási módban tartsd nyomva a vezérlőt a szöveg módosításához.</string>
+</resources>

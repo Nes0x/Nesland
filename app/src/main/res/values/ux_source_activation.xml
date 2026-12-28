@@ -1,0 +1,4 @@
+<resources>
+    <string name="island_source_permission_required">Grant the required permissions to use this element.</string>
+    <string name="island_source_no_bluetooth">This device does not report Bluetooth support.</string>
+</resources>

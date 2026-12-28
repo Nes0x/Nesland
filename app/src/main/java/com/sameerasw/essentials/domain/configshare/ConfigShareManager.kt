@@ -1,0 +1,245 @@
+package com.sameerasw.essentials.domain.configshare
+
+import com.sameerasw.essentials.data.repository.ForkNotificationSettings
+import com.sameerasw.essentials.island.model.DisplayRule
+import android.content.Context
+import android.os.Build
+import com.google.gson.Gson
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
+import pl.nes0x.nesland.config.PreferenceDocuments
+import pl.nes0x.nesland.config.typeName
+import pl.nes0x.nesland.BuildConfig
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import java.io.InputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+object ConfigShareManager {
+    const val FORMAT = "nesland-config"
+    const val SCHEMA = 1
+    const val MAX_BYTES = 256 * 1024
+    private const val MAX_KEYS = 600
+
+    private val gson = Gson()
+
+    fun fileName(descriptor: ConfigShareDescriptor): String {
+        val stamp = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date())
+        val slug = descriptor.featureId.lowercase(Locale.US).replace(Regex("[^a-z0-9]+"), "_").trim('_')
+        return "${slug}_$stamp.nesland.json"
+    }
+
+    fun versionRelation(config: ParsedConfig): ConfigVersionRelation =
+        when {
+            config.appVersionCode < BuildConfig.VERSION_CODE -> ConfigVersionRelation.OLDER
+            config.appVersionCode > BuildConfig.VERSION_CODE -> ConfigVersionRelation.NEWER
+            else -> ConfigVersionRelation.SAME
+        }
+
+    fun export(
+        context: Context,
+        descriptor: ConfigShareDescriptor,
+        selectedSections: Set<String>,
+        includeDevice: Boolean = false,
+    ): String {
+        val prefs = context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
+        val data = linkedMapOf<String, Map<String, Any>>()
+        val included = linkedSetOf<String>()
+        prefs.all.toSortedMap().forEach { (key, value) ->
+            if (includeDevice && key in privateIslandKeys) return@forEach
+            val section = descriptor.sectionOf(key) ?: return@forEach
+            if (section !in selectedSections || value == null) return@forEach
+            val clean = sanitize(key, gson.toJsonTree(value), value) ?: return@forEach
+            data[key] = mapOf("type" to (typeName(clean) ?: return@forEach), "value" to clean)
+            included += section
+        }
+        val root =
+            linkedMapOf<String, Any>(
+                "format" to FORMAT,
+                "schema" to SCHEMA,
+                "feature" to descriptor.featureId,
+                "appVersionName" to BuildConfig.VERSION_NAME,
+                "appVersionCode" to BuildConfig.VERSION_CODE,
+                "createdAt" to isoNow(),
+                "sections" to descriptor.sections.map { it.id }.filter { it in included },
+                "data" to data,
+            )
+        if (includeDevice) root["device"] = deviceDetails(context)
+        return gson.newBuilder().setPrettyPrinting().create().toJson(root)
+    }
+
+    fun availableSections(
+        context: Context,
+        descriptor: ConfigShareDescriptor,
+    ): Set<String> =
+        context
+            .getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
+            .all.keys
+            .mapNotNull { descriptor.sectionOf(it) }
+            .toSet()
+
+    fun readLimited(stream: InputStream): String? = PreferenceDocuments.read(stream, MAX_BYTES)
+
+    fun parse(
+        context: Context,
+        text: String,
+    ): ConfigParseResult {
+        if (text.toByteArray(Charsets.UTF_8).size > MAX_BYTES) return ConfigParseResult.Failure(ConfigParseError.TOO_LARGE)
+        val root = PreferenceDocuments.parse(text) ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        val featureId = root.optString("feature") ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        val descriptor =
+            ConfigShareRegistry.descriptorFor(featureId)
+                ?: return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)
+        return parseRoot(descriptor, root) {
+            context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).all
+        }
+    }
+
+    fun parse(
+        context: Context,
+        descriptor: ConfigShareDescriptor,
+        text: String?,
+    ): ConfigParseResult = parseWithLocal(descriptor, text) {
+        context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).all
+    }
+
+    /** Reuses the same validation for staged migration without reading or mutating preferences. */
+    internal fun parseWithLocal(
+        descriptor: ConfigShareDescriptor,
+        text: String?,
+        localValues: () -> Map<String, *>,
+    ): ConfigParseResult {
+        if (text == null || text.toByteArray(Charsets.UTF_8).size > MAX_BYTES) return ConfigParseResult.Failure(ConfigParseError.TOO_LARGE)
+        val root = PreferenceDocuments.parse(text) ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        return parseRoot(descriptor, root, localValues)
+    }
+
+    private fun parseRoot(
+        descriptor: ConfigShareDescriptor,
+        root: JsonObject,
+        localValues: () -> Map<String, *>,
+    ): ConfigParseResult {
+
+        if (root.optString("format") !in setOf(FORMAT, "essentials-config")) return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        val schema = root.optInt("schema") ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        if (schema > SCHEMA) return ConfigParseResult.Failure(ConfigParseError.NEWER_SCHEMA)
+        if (schema != SCHEMA) return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        if (root.optString("feature") != descriptor.featureId) return ConfigParseResult.Failure(ConfigParseError.WRONG_FEATURE)
+        val data = root.get("data") as? JsonObject ?: return ConfigParseResult.Failure(ConfigParseError.INVALID)
+        if (data.size() > MAX_KEYS) return ConfigParseResult.Failure(ConfigParseError.TOO_LARGE)
+
+        val local = localValues()
+        val bySection = linkedMapOf<String, MutableMap<String, Any>>()
+        data.entrySet().forEach { (key, element) ->
+            if (descriptor.prefixes.none { key.startsWith(it) }) return@forEach
+            val section = descriptor.sectionOf(key) ?: return@forEach
+            val obj = element as? JsonObject ?: return@forEach
+            val value = obj.get("value") ?: return@forEach
+            val clean = sanitize(key, value, local[key]) ?: return@forEach
+            if (obj.has("type") && obj.optString("type") != typeName(clean)) return@forEach
+            bySection.getOrPut(section) { linkedMapOf() }[key] = clean
+        }
+        if (bySection.isEmpty()) return ConfigParseResult.Failure(ConfigParseError.EMPTY)
+
+        val ordered = linkedMapOf<String, Map<String, Any>>()
+        descriptor.sections.forEach { s -> bySection[s.id]?.let { ordered[s.id] = it } }
+        return ConfigParseResult.Success(
+            ParsedConfig(
+                featureId = descriptor.featureId,
+                appVersionName = root.optString("appVersionName")?.take(32) ?: "?",
+                appVersionCode = root.optInt("appVersionCode") ?: 0,
+                createdAt = root.optString("createdAt")?.take(40) ?: "",
+                deviceName =
+                    (root.get("device") as? JsonObject)
+                        ?.let { listOfNotNull(it.optString("brand"), it.optString("model")) }
+                        ?.joinToString(" ")
+                        ?.take(80)
+                        ?.ifBlank { null },
+                entriesBySection = ordered,
+            ),
+        )
+    }
+
+    fun apply(
+        context: Context,
+        config: ParsedConfig,
+        selectedSections: Set<String>,
+    ): Int {
+        val editor = context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).edit()
+        var count = 0
+        config.entriesBySection.forEach { (section, entries) ->
+            if (section !in selectedSections) return@forEach
+            entries.forEach { (key, value) ->
+                @Suppress("UNCHECKED_CAST")
+                when (value) {
+                    is Boolean -> editor.putBoolean(key, value)
+                    is Int -> editor.putInt(key, value)
+                    is Long -> editor.putLong(key, value)
+                    is Float -> editor.putFloat(key, value)
+                    is String -> editor.putString(key, value)
+                    is Set<*> -> editor.putStringSet(key, value as Set<String>)
+                    else -> return@forEach
+                }
+                count++
+            }
+        }
+        editor.apply()
+        return count
+    }
+
+    private fun deviceDetails(context: Context): Map<String, String> =
+        mapOf(
+            "brand" to Build.MANUFACTURER.replaceFirstChar { it.titlecase(Locale.US) },
+            "model" to Build.MODEL,
+            "android" to Build.VERSION.RELEASE,
+            "screen" to SettingsRepository(context).getDisplayProfileId(),
+        )
+
+    private val privateIslandKeys = setOf(ForkNotificationSettings.DISPLAY_RULES, ForkNotificationSettings.DURATIONS)
+
+    internal fun cleanIslandFileSetting(key: String, value: JsonElement): String? {
+        if (!value.isJsonPrimitive || !value.asJsonPrimitive.isString) return null
+        val raw = value.asString
+        return when (key) {
+            ForkNotificationSettings.DISPLAY_RULES -> {
+                val rules = DisplayRule.read(raw)
+                if (rules.isEmpty() && raw.isNotBlank()) return null
+                rules.joinToString("\n") { it.encode() }
+            }
+            ForkNotificationSettings.DURATIONS -> runCatching {
+                val entries = PreferenceDocuments.parse(raw)?.entrySet() ?: return null
+                val times = entries.associate { (pkg, duration) ->
+                    require(duration.isJsonPrimitive && duration.asJsonPrimitive.isNumber)
+                    pkg to duration.asString.toLong()
+                }
+                val valid = ForkNotificationSettings.validDurations(times)
+                if (times.isNotEmpty() && valid.isEmpty()) return null
+                gson.toJson(valid)
+            }.getOrNull()
+            else -> null
+        }
+    }
+
+    private fun sanitize(
+        key: String,
+        value: JsonElement,
+        localValue: Any?,
+    ): Any? {
+        val clean = SharedSettingSchema.clean(key, value) ?: cleanIslandFileSetting(key, value) ?: return null
+        // Another feature can own the same key with a different type, so never change a stored type
+        return clean.takeIf { localValue == null || typeName(localValue) == typeName(clean) }
+    }
+
+    private fun JsonObject.optInt(name: String): Int? =
+        get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asString?.toIntOrNull()
+
+    private fun JsonObject.optString(name: String): String? =
+        get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
+
+    private fun isoNow(): String =
+        SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+            .apply { timeZone = TimeZone.getTimeZone("UTC") }
+            .format(Date())
+}

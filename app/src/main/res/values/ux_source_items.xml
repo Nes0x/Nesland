@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_source_custom_items">Custom elements</string>
+    <string name="island_source_custom_items_desc">Elements created in Builder or sent from automation apps</string>
+    <string name="island_source_notifications_bubble_hint">Display rules can override this choice.</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="island_notif_group_badge_style">Licznik powiadomień w grupie</string>
+    <string name="island_notif_group_badge_position">Położenie licznika</string>
+    <string name="island_notif_group_badge_off">Wyłączony</string>
+    <string name="island_notif_group_badge_contrast">Wysoki kontrast</string>
+    <string name="island_notif_group_badge_accent">Kolor akcentowy</string>
+    <string name="island_notif_group_badge_top">Prawy górny róg</string>
+    <string name="island_notif_group_badge_bottom">Prawy dolny róg</string>
+    <string name="island_notif_group_badge_preview">Przykład grupy z 3 powiadomieniami.</string>
+    <plurals name="island_notif_group_badge_count">
+        <item quantity="one">%d powiadomienie</item>
+        <item quantity="few">%d powiadomienia</item>
+        <item quantity="many">%d powiadomień</item>
+        <item quantity="other">%d powiadomienia</item>
+    </plurals>
+</resources>

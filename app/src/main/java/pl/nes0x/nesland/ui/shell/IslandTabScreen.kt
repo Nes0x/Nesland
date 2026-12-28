@@ -1,0 +1,204 @@
+package pl.nes0x.nesland.ui.shell
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import com.sameerasw.essentials.translation.translatedStringResource as stringResource
+import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.domain.registry.FeatureRegistry
+import com.sameerasw.essentials.ui.core.cards.FeatureCard
+import com.sameerasw.essentials.ui.core.cards.IconToggleItem
+import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
+import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
+import com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
+import com.sameerasw.essentials.ui.navigation.Destinations
+import com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.IslandSettingsSection
+import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.linkTarget
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
+import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
+import com.sameerasw.essentials.utils.PermissionUIHelper
+import com.sameerasw.essentials.viewmodels.MainViewModel
+import pl.nes0x.nesland.ui.design.NeslandRootContent
+import pl.nes0x.nesland.haptics.rememberIslandHapticCapabilities
+import pl.nes0x.nesland.haptics.islandHapticUnavailableReason
+import pl.nes0x.nesland.haptics.islandHapticRecoveryAction
+import pl.nes0x.nesland.R
+import pl.nes0x.nesland.ui.design.NeslandTokens
+
+@Composable
+fun IslandTabScreen(
+    viewModel: MainViewModel,
+    contentPadding: PaddingValues,
+    onOpenFeature: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    val hasNotificationAccess = viewModel.isNotificationListenerEnabled.value
+    val missingIslandPermissions =
+        listOfNotNull(
+            "ACCESSIBILITY".takeUnless { viewModel.isAccessibilityEnabled.value },
+            "NOTIFICATION_LISTENER".takeUnless { hasNotificationAccess },
+        )
+    var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
+
+    if (requestingPermissionsFor != null) {
+        val (titleRes, permKeys) = requestingPermissionsFor!!
+        val permissionItems = PermissionUIHelper.getPermissionItems(permKeys, context, viewModel)
+        PermissionsBottomSheet(
+            onDismissRequest = {
+                requestingPermissionsFor = null
+                viewModel.check(context)
+            },
+            featureTitle = stringResource(titleRes),
+            permissions = permissionItems,
+        )
+    }
+
+    NeslandRootContent(contentPadding) {
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = NeslandTokens.CardCorner) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_pill_24,
+                pastelIcon = true,
+                title = stringResource(R.string.island_enable_title),
+                titleRes = R.string.island_enable_title,
+                modifier = Modifier.highlight("island_enabled"),
+                isChecked = viewModel.isIslandEnabled.value,
+                onCheckedChange = { checked ->
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    if (checked) {
+                        if (!viewModel.isAccessibilityEnabled.value) {
+                            requestingPermissionsFor =
+                                Pair(R.string.island_title, listOf("ACCESSIBILITY", "NOTIFICATION_LISTENER"))
+                        } else {
+                            viewModel.setIslandEnabled(true)
+                        }
+                    } else {
+                        viewModel.setIslandEnabled(false)
+                    }
+                },
+            )
+            if (viewModel.isIslandEnabled.value && missingIslandPermissions.isNotEmpty()) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_open_in_new_24,
+                    title = stringResource(R.string.island_status_permissions_title),
+                    titleRes = R.string.island_status_permissions_title,
+                    infoText =
+                        stringResource(
+                            if (!viewModel.isAccessibilityEnabled.value) {
+                                R.string.island_status_accessibility_missing
+                            } else {
+                                R.string.island_status_notification_access_missing
+                            },
+                        ),
+                    infoWarning = true,
+                    showToggle = false,
+                    onClick = { requestingPermissionsFor = R.string.island_title to missingIslandPermissions },
+                )
+            }
+        }
+
+        // Personalization: look, size and placement of the island.
+        NeslandPageGroup(
+            titleRes = R.string.ux_island_look_title,
+            ids = arrayOf(ISLAND_PLACEMENT_FEATURE_ID, ISLAND_VISUALS_FEATURE_ID),
+            onOpenFeature = onOpenFeature,
+        )
+
+        // Content and auxiliary surfaces.
+        IslandSettingsSection(R.string.island_tab_section_elements) {
+            NeslandFeatureRow(ISLAND_ELEMENTS_FEATURE_ID, onOpenFeature)
+            NeslandFeatureRow(ISLAND_BRIEF_FEATURE_ID, onOpenFeature)
+            IslandDirectSettingsRow(
+                title = R.string.island_defaults_bubbles_title,
+                description = R.string.island_defaults_bubbles_desc,
+                icon = R.drawable.rounded_bubble_24,
+                target = DeepLinkTarget.Feature(ISLAND_BEHAVIOR_FEATURE_ID, "island_defaults_bubbles"),
+            )
+        }
+
+        // Default behavior is separate from individual exception rules.
+        IslandSettingsSection(R.string.island_tab_section_behavior) {
+            IslandDirectSettingsRow(
+                title = R.string.island_defaults_visibility_title,
+                description = R.string.island_defaults_visibility_desc,
+                icon = R.drawable.rounded_visibility_24,
+                target = DeepLinkTarget.Feature(ISLAND_BEHAVIOR_FEATURE_ID, "island_defaults_visibility"),
+            )
+            NeslandFeatureRow(ISLAND_DURATION_FEATURE_ID, onOpenFeature)
+            NeslandFeatureRow(ISLAND_INTERACTIONS_FEATURE_ID, onOpenFeature)
+            NeslandFeatureRow(ISLAND_HAPTICS_FEATURE_ID, onOpenFeature)
+        }
+
+        IslandSettingsSection(R.string.ux_island_rules_section) {
+            NeslandFeatureRow(ISLAND_BEHAVIOR_FEATURE_ID, onOpenFeature)
+        }
+    }
+}
+
+@Composable
+private fun NeslandPageGroup(
+    titleRes: Int,
+    ids: Array<String>,
+    onOpenFeature: (String) -> Unit,
+) {
+    IslandSettingsSection(titleRes) {
+        ids.forEach { id -> NeslandFeatureRow(id, onOpenFeature) }
+    }
+}
+
+@Composable
+private fun NeslandFeatureRow(id: String, onOpenFeature: (String) -> Unit) {
+    val context = LocalContext.current
+    val page = remember(id) { FeatureRegistry.ALL_FEATURES.first { it.id == id } }
+    val capabilities = if (id == ISLAND_HAPTICS_FEATURE_ID) rememberIslandHapticCapabilities() else null
+    val unavailableReason = if (capabilities != null) {
+        islandHapticUnavailableReason(capabilities)?.let { stringResource(it) }
+    } else Destinations.unavailableFeatureReason(context, id)
+    FeatureCard(
+        title = page.title,
+        unavailableReason = unavailableReason,
+        onUnavailableOpenSettings = capabilities?.let { islandHapticRecoveryAction(context, it) },
+        whatsNewId = page.id,
+        modifier = Modifier.linkTarget(DeepLinkTarget.Feature(page.id)),
+        description = page.description,
+        iconRes = page.iconRes,
+        hasIconBackground = true,
+        isEnabled = true,
+        showToggle = false,
+        onToggle = {},
+        onClick = { onOpenFeature(id) },
+    )
+}
+
+@Composable
+private fun IslandDirectSettingsRow(title: Int, description: Int, icon: Int, target: DeepLinkTarget.Feature) {
+    val context = LocalContext.current
+    FeatureCard(
+        title = title,
+        description = description,
+        iconRes = icon,
+        hasIconBackground = true,
+        modifier = Modifier.linkTarget(target).then(
+            target.settingKey?.let { Modifier.whatsNewSetting(it, target.featureId) } ?: Modifier,
+        ),
+        isEnabled = true,
+        showToggle = false,
+        onToggle = {},
+        onClick = { Destinations.openFeature(context, target.featureId, target.settingKey) },
+    )
+}

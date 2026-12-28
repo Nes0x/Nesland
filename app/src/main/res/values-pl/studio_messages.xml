@@ -1,0 +1,14 @@
+<resources>
+    <string name="studio_no_line">Najpierw włącz linię tej pigułki.</string>
+    <string name="studio_wrong_type">To polecenie działa tylko z pigułkami.</string>
+    <string name="studio_inactive_page">Otwórz stronę elementu i spróbuj ponownie.</string>
+    <string name="studio_name_required">Wpisz nazwę elementu.</string>
+    <string name="studio_type_mismatch">Typ elementu nie pasuje do zapisanego projektu.</string>
+    <string name="studio_paste_first">Najpierw wklej dane elementu w formacie JSON.</string>
+    <string name="studio_entry_invalid">Sprawdź JSON elementu nr %1$d.</string>
+    <string name="studio_empty_list">Lista nie zawiera elementów do zaimportowania.</string>
+    <string name="studio_command_import">Przed importem elementów do biblioteki usuń polecenia.</string>
+    <string name="studio_unknown_type">Nieobsługiwany typ elementu: %1$s</string>
+    <string name="studio_batch_limit">Wyślij od 1 do %1$d elementów naraz.</string>
+    <string name="studio_batch_actions">Polecenia, podgląd linii i rozwinięcie elementu wyślij osobno.</string>
+</resources>

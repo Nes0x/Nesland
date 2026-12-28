@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Не жаңалық?</string>
+    <string name="whats_new_summary_done">Түсінікті</string>
+    <string name="launch_import_title">Essentials қолданбасынан көшу</string>
+    <string name="launch_import_body">Сақтық көшірмеден қажет параметрлерді таңдаңыз.</string>
+    <string name="launch_creator_title">Редактор</string>
+    <string name="launch_creator_body">Өз элементтеріңізді жасап, алдын ала көріністе сынаңыз.</string>
+    <string name="launch_rules_title">Хабарландырулар</string>
+    <string name="launch_rules_body">Көріністі қолданба немесе арна бойынша реттеңіз.</string>
+    <string name="launch_automation_title">Автоматтандыру</string>
+    <string name="launch_automation_body">Tasker, MacroDroid немесе Automate қолданбасын тікелей пайдаланыңыз.</string>
+    <string name="launch_pause_title">Кідірту</string>
+    <string name="launch_pause_body">Таңдалған қолданбаларда Nesland көрінісін жасырыңыз.</string>
+    <string name="launch_translate_title">Аударма</string>
+    <string name="launch_translate_body">Аударма режимінде мәтінді өзгерту үшін түймені басып тұрыңыз.</string>
+</resources>

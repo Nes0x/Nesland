@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Remove all saved elements, attachments and options.</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Choose what to do with Island elements, such as expanding a pill or removing an element.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">Element title</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Title shown in the element row.</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Extra text on the element. Its position depends on the element shape.</string>
+    <string name="inline_card_shape_sdk">Element shape</string>
+    <string name="inline_draw_card_content">Custom element content</string>
+    <string name="inline_card_tap_action_sdk">Instead of opening the element page</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Emoji on the left of the element, such as 📅.</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Text shown on the right of the element.</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Used when the element title is blank.</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Add a page with space for buttons, input and more details. Turning the page off keeps the element visible.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">When the element page opens</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Use element header</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Use the element title or subtitle when a page has no title or description.</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Pill and overview card</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">More actions after opening the element page</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">tap · when the element page opens</string>
+    <string name="template_brief_battery">Square battery element</string>
+    <string name="template_batch_desc">Send a pill and an overview card in one Tasker action.</string>
+    <string name="builder_haptics_brief">Element vibration</string>
+    <string name="builder_haptic_card">Element tap</string>
+    <string name="builder_brief_panel_options">Page shown when opening the element</string>
+    <string name="builder_brief_custom_content">Custom element content</string>
+    <string name="ux_clipboard_item">Nesland element</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">Enable element page</string>
+    <string name="warn_page">The element page is disabled. Enable it to use its buttons, fields and actions.</string>
+    <string name="template_laundry_desc">Shows when the laundry is done. Done removes the element.</string>
+    <string name="builder_haptic_background_help">Vibration when the expanded view background is tapped.</string>
+</resources>

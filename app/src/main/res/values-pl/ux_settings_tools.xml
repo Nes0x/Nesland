@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_settings_interface_title">Interfejs aplikacji</string>
+    <string name="ux_tools_display_activities">Ekran i aktywności</string>
+    <string name="ux_tools_buttons_apps">Przyciski i aplikacje</string>
+    <string name="ux_tools_travel_navigation">Podróż i nawigacja</string>
+</resources>

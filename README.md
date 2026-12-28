@@ -1,0 +1,62 @@
+# Nesland
+
+**English** · [Polski](README.pl.md)
+
+A customizable Island for Android. See notifications, music, device status and your own elements around the front camera, without leaving the app you're using.
+
+[Download](https://github.com/Nes0x/Nesland/releases) · [Changelog](CHANGELOG.md)
+
+## Screenshots
+
+<p align="center">
+<a href="screenshots/island-compact.png"><img src="screenshots/island-compact.png" width="420" alt="Compact Island showing time and battery"></a>
+</p>
+
+<p align="center">
+<a href="screenshots/en-island-overview.png"><img src="screenshots/en-island-overview.png" width="340" alt="Expanded daily overview"></a>
+<a href="screenshots/en-island-popup.png"><img src="screenshots/en-island-popup.png" width="340" alt="Custom live stream popup"></a>
+</p>
+
+<p align="center">
+<a href="screenshots/en-island.png"><img src="screenshots/en-island.png" width="220" alt="Island settings"></a>
+<a href="screenshots/en-integrations.png"><img src="screenshots/en-integrations.png" width="220" alt="Integrations"></a>
+<a href="screenshots/en-settings.png"><img src="screenshots/en-settings.png" width="220" alt="App settings"></a>
+</p>
+
+<details>
+<summary>Builder screens</summary>
+
+<p align="center">
+<a href="screenshots/en-builder-content.png"><img src="screenshots/en-builder-content.png" width="220" alt="Builder - Content"></a>
+<a href="screenshots/en-builder-options.png"><img src="screenshots/en-builder-options.png" width="220" alt="Builder - Options"></a>
+<a href="screenshots/en-builder-export.png"><img src="screenshots/en-builder-export.png" width="220" alt="Builder - Export"></a>
+</p>
+
+</details>
+
+## What can you do?
+
+- Read, reply to and group notifications straight from the Island.
+- Customize what appears, when it appears and how it looks.
+- See a daily overview, media controls, timers and device information.
+- Create your own Island elements without writing code, then preview and test them.
+- Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
+- Hold a control in translation mode to edit its label locally. Import compatible settings from Essentials.
+- Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.
+
+## Get started
+
+1. Install Nesland on Android 8 or later.
+2. Follow the optional tutorial or import your Essentials settings.
+3. Enable the Island, grant the permissions you need and make it your own.
+
+Some advanced features need additional permissions or Shizuku. Compatibility mode can pause Nesland in selected apps, but cannot guarantee access to them.
+
+## More information
+
+- [Documentation](docs/README.md)
+- [Privacy and permissions](docs/PRIVACY.md)
+- [Build from source](docs/RELEASING.md) and [licenses](THIRD_PARTY_NOTICES.md)
+- [Report an issue](https://github.com/Nes0x/Nesland/issues)
+
+Nesland is based on [Essentials by Sameera Sandakelum](https://github.com/sameerasw/essentials) and uses the shared [Island Kit](https://github.com/Nes0x/nesland-island-kit). If you use original Essentials instead, install [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration) for its automation support.

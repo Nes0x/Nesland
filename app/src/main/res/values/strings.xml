@@ -1,0 +1,2319 @@
+<resources>
+    <string name="app_name">Nesland</string>
+
+
+    <string name="action_dismiss">Dismiss</string>
+    <string name="message_information_title">Information</string>
+    <string name="message_warning_title">Warning</string>
+    <string name="message_error_title">Error</string>
+    <string name="message_show_information">Show information</string>
+    <string name="message_show_warning">Show warning</string>
+    <string name="message_show_error">Show error</string>
+    <string name="label_app_info">App Info</string>
+
+    <string name="label_beta">BETA</string>
+    <string name="label_unsupported">Unsupported</string>
+    <string name="label_legacy">Legacy</string>
+    <string name="accessibility_service_description"><b>Nesland Accessibility Service</b>\n\nThis service is required for the following advanced features:\n\n<b>• Physical Button Remapping:</b>\nDetects volume button presses even when the screen is off to trigger actions like the Flashlight.\n\n<b>• Per-App Settings:</b>\nMonitors the currently active app to apply specific profiles for Dynamic Night Light, Notification Lighting Colors, and App Lock.\n\n<b>• Screen Control:</b>\nAllows the app to lock the screen (e.g. via Double Tap or Widgets) and detect screen state changes.\n\n<b>• Security:</b>\nPrevents unauthorized changes by detecting window content when the device is locked.\n\n<small>No input text or sensitive user data is collected or transmitted.</small></string>
+    <string name="label_default_tab">Default tab</string>
+    <string name="label_toolbar">Customize toolbar</string>
+    <string name="toolbar_section_hidden">Hidden from toolbar</string>
+    <string name="toolbar_hidden_hint">Drag items here to remove them from the toolbar. They will show up in the Nesland tab.</string>
+    <string name="toolbar_show_tab_names">Show tab names</string>
+    <string name="toolbar_show_tab_names_unavailable">Tab names can only be shown when the toolbar has up to %1$d items. Hide some tabs to make room for their names.</string>
+    <string name="action_customize">Customize</string>
+    <string name="header_greeting_name">Hello %1$s!</string>
+    <string name="label_your_name">Your name</string>
+    <string name="about_desc_tab_your_android">See your device\'s specs at a glance and track updates for apps you follow on GitHub.</string>
+    <string name="toolbar_tab_your_android_desc">Specs and track app updates</string>
+    <string name="label_open_with">Open</string>
+    <string name="preview_web_title">Preview Web</string>
+    <string name="preview_web_desc">Open link in private floating web preview</string>
+
+
+    <!-- App Lock -->
+    <string name="setting_hidden_debugging_title">Hidden debugging support</string>
+    <string name="setting_hidden_debugging_help_1">In Android 17 QPR1 Google introduced a change where developer options and USB debugging options status is hidden for 3rd party apps and always reports 0.</string>
+    <string name="setting_hidden_debugging_help_2">This helps to counter the garbage banking and other apps with BS security measures which we also counter with the "Shut Up" feature.</string>
+    <string name="setting_hidden_debugging_help_3">But this also breaks the detection for Nesland. In this case, enable this option to use Shizuku shell to detect the status which is still possible. Keep in mind that wireless debugging is not concealed.</string>
+    <string name="setting_hidden_debugging_auto_title">Auto detect</string>
+    <string name="setting_hidden_debugging_auto_help">Turn on Developer options and USB debugging.</string>
+    <string name="setting_hidden_debugging_shizuku_required">Shizuku required</string>
+    <string name="setting_hidden_debugging_detected">Hidden status detected. Support enabled.</string>
+    <string name="setting_hidden_debugging_not_hidden">Status is not hidden on this device.</string>
+    <string name="setting_hidden_debugging_inconclusive">Could not tell. Turn on developer options or USB debugging and try again.</string>
+    <string name="setting_hidden_debugging_needs_shizuku">Start Shizuku and grant permission first.</string>
+    <string name="action_got_it">Got it</string>
+    <string name="setting_use_usage_access_title">Use usage access</string>
+    <string name="setting_use_usage_access_desc">Detect the current app using usage access instead of accessibility, for example when delaying app launches.</string>
+
+    <!-- Conscious Gate -->
+    <string name="conscious_gate_enable_title">Enable app-opening delay</string>
+    <string name="conscious_gate_select_apps_title">Select gated apps</string>
+    <string name="conscious_gate_select_apps_desc">Choose which apps require a short pause before opening.</string>
+    <string name="conscious_gate_delay_title">Pause delay</string>
+    <string name="conscious_gate_delay_desc">How long Continue stays disabled</string>
+    <string name="conscious_gate_delay_seconds_value">%1$d s</string>
+    <string name="conscious_gate_reappear_title">Reappear after usage</string>
+    <string name="conscious_gate_reappear_desc">Show the pause screen again after a set time of continuous use.</string>
+    <string name="conscious_gate_reappear_off">Off</string>
+    <string name="conscious_gate_reappear_5min">5 minutes</string>
+    <string name="conscious_gate_reappear_10min">10 minutes</string>
+    <string name="conscious_gate_reappear_15min">15 minutes</string>
+    <string name="conscious_gate_delay_custom_label">Custom seconds</string>
+    <string name="conscious_gate_reappear_custom_label">Custom minutes (0 = off)</string>
+    <string name="conscious_gate_reappear_minutes_value">%1$d min</string>
+    <string name="conscious_gate_selected_apps_more_suffix">+%1$d more</string>
+    <string name="conscious_gate_feel_every_second_title">Feel every wasted second</string>
+    <string name="conscious_gate_preview_button">Preview pause screen</string>
+    <string name="conscious_gate_preview_placeholder_app">a gated app</string>
+    <string name="conscious_gate_custom_option_label">Custom</string>
+    <string name="conscious_gate_appearance_title">Pause screen appearance</string>
+    <string name="conscious_gate_title_label">Title</string>
+    <string name="conscious_gate_message_label">Message</string>
+    <string name="conscious_gate_default_title">Take a mindful pause</string>
+    <string name="conscious_gate_default_message">Are you sure you want to open this app right now?</string>
+    <string name="conscious_gate_please_wait">Please wait…</string>
+    <string name="conscious_gate_hold_to_continue">Hold to continue anyways</string>
+    <string name="conscious_gate_close_button">Close</string>
+    <string name="conscious_gate_description">Adds a brief mindful pause before opening apps you\'ve chosen to be more intentional about, such as social media.</string>
+
+    <!-- Button Remap -->
+    <string name="button_remap_enable_title">Customize hardware buttons</string>
+    <string name="button_remap_pause_on_volume_dialog_title">Pause while the volume panel is open</string>
+    <string name="button_remap_use_shizuku_title">Use Shizuku or Root</string>
+    <string name="button_remap_use_shizuku_desc">Works with screen off (Recommended)</string>
+    <string name="shizuku_not_running_toast">Shizuku is not running</string>
+    <string name="shizuku_detected_prefix">Detected %1$s</string>
+    <string name="shizuku_status_prefix">Status: %1$s</string>
+    <string name="shizuku_open_button">Open Shizuku</string>
+    <string name="flashlight_options_title">Flashlight options</string>
+    <string name="setting_pitch_black_theme_title">Pitch black theme</string>
+    <string name="setting_app_color_title">App color</string>
+    <string name="setting_use_system_font_title">Use system font</string>
+    <string name="app_color_variant_soft">Soft</string>
+    <string name="app_color_variant_bright">Bright</string>
+    <string name="app_color_variant_neutral">Neutral</string>
+    <string name="setting_pitch_black_theme_desc">Use pure black background in dark mode</string>
+    <string name="settings_section_haptic">Haptic Feedback</string>
+    <string name="button_remap_section_long_press">Remap Long Press</string>
+    <string name="screen_off">Screen Off</string>
+    <string name="screen_on">Screen On</string>
+    <string name="volume_up">Volume Up</string>
+    <string name="volume_down">Volume Down</string>
+    <string name="feat_essentials_on_display_title">Nesland On Display</string>
+    <string name="label_size">Size</string>
+    <string name="button_remap_screen_off_hint">With the screen off, hold the selected button to run its action. Pixel phones require Always-on display.</string>
+    <string name="button_remap_screen_on_hint">With the screen on, hold the selected button to run its action.</string>
+    <string name="button_remap_add_action">Add action</string>
+    <string name="button_remap_no_actions">No actions. The button works normally.</string>
+    <string name="button_remap_sequence_hint">Actions run in order from top to bottom. Drag to reorder.</string>
+    <string name="button_remap_section_button">Button</string>
+    <string name="button_remap_power">Power</string>
+    <string name="button_remap_double_press">Double press</string>
+    <string name="button_remap_press_and_hold">Press and hold</string>
+    <string name="button_remap_default_suffix">%1$s (default)</string>
+    <string name="button_remap_power_assistant">Digital assistant</string>
+    <string name="button_remap_power_menu">Power menu</string>
+    <string name="button_remap_power_actions">Custom actions</string>
+    <string name="button_remap_power_no_actions">No actions. This gesture does nothing.</string>
+    <string name="button_remap_power_hint">Double press always uses Android\'s camera gesture. Digital assistant uses Android\'s own gesture while both screen states keep it.</string>
+    <string name="button_remap_power_hold_handled_hint">Nesland runs this gesture, so turn on \"%1$s\". Holding no longer opens the power menu unless you pick it.</string>
+    <string name="button_remap_power_camera_flip_title">Flip camera with double press</string>
+    <string name="button_remap_power_camera_flip_desc">Double press opens the camera. While a camera app is open, double press switches between the front and back cameras. Needs \"%1$s\". May not work in every camera app.</string>
+    <string name="activity_icon_source_activity">Activity</string>
+    <string name="activity_icon_source_app">App</string>
+    <string name="activity_icon_source_custom">Image</string>
+    <string name="diy_category_pixel_shortcuts">Pixel shortcuts</string>
+    <string name="diy_action_toggle_dnd">Toggle Do Not Disturb</string>
+    <string name="diy_action_open_camera">Open Camera</string>
+    <string name="diy_action_open_video_camera">Open Video Camera</string>
+    <string name="diy_action_open_qr_scanner">Open QR Code Scanner</string>
+    <string name="flashlight_fade_title">Fade in and out</string>
+    <string name="flashlight_fade_desc">Smoothly toggle flashlight</string>
+    <string name="flashlight_always_off_title">Always turn off flashlight</string>
+    <string name="flashlight_always_off_desc">Even while display is on</string>
+    <string name="content_desc_settings">Settings</string>
+    <string name="feat_text_snippets_title">Text Snippets</string>
+
+    <!-- Caffeinate / Permissions -->
+    <string name="permission_show_notification_title">Show Notification</string>
+    <string name="permission_post_notifications_title">Post Notifications</string>
+    <string name="permission_post_notifications_desc">Allows live updates, keep-screen-on notifications and location alarms.</string>
+    <string name="permission_grant_action">Grant Permission</string>
+    <string name="caffeinate_notification_title">Screen stays on</string>
+    <string name="caffeinate_notification_desc">Screen is being kept awake</string>
+    <string name="caffeinate_battery_optimization_title">Ignore battery optimization</string>
+    <string name="caffeinate_abort_screen_off_title">Abort with screen off</string>
+    <string name="caffeinate_skip_countdown_title">Skip countdown</string>
+    <string name="caffeinate_skip_countdown_desc">Keep the screen on immediately, without a countdown.</string>
+    <string name="caffeinate_timeout_presets_title">Timeout Presets</string>
+    <string name="caffeinate_timeout_presets_desc">Select available durations for QS tile</string>
+    <string name="caffeinate_timeout_5m">5m</string>
+    <string name="caffeinate_timeout_10m">10m</string>
+    <string name="caffeinate_timeout_30m">30m</string>
+    <string name="perm_notif_policy_title">Do Not Disturb access</string>
+    <string name="perm_notif_policy_desc">Required to switch between sound, vibrate and silent modes from the island.</string>
+    <string name="caffeinate_timeout_1h">1h</string>
+    <string name="caffeinate_timeout_infinity">∞</string>
+    <string name="caffeinate_starting_in">Starting in %1$ds…</string>
+    <string name="caffeinate_remaining">%1$s remaining</string>
+    <string name="caffeinate_live_channel_desc">Persistent notification while the screen is kept on</string>
+
+    <!-- Dynamic Night Light -->
+    <string name="action_select_apps">Select apps</string>
+
+    <!-- App Freezing -->
+    <string name="action_remove">Remove</string>
+
+    <string name="freeze_tag_icon_picker_label">Pick an icon</string>
+    <string name="perm_usage_stats_title">Usage access</string>
+    <string name="perm_usage_stats_desc">Detects the app currently on screen for the app-opening delay and hotspot indicator.</string>
+    <string name="perm_usage_stats_desc_app_lock">Required to detect foreground apps for App Lock features when accessibility is not used.</string>
+
+    <!-- Notification Lighting -->
+    <string name="flashlight_pulse_title">Flashlight pulse</string>
+    <string name="island_dynamic_hide_status_bar_title">Hide status bar icons when expanded</string>
+    <string name="island_hide_icons_title">Hide status bar icons while the Island is visible</string>
+    <string name="island_hide_icon_system">System icons</string>
+    <string name="island_hide_icon_notifications">Notification icons</string>
+    <string name="island_hide_icon_clock">Clock</string>
+
+    <!-- Tiles -->
+    <string name="action_add">Add</string>
+    <string name="tile_developer_options">Developer Options</string>
+    <string name="tile_usb_debugging">Debugging</string>
+    <string name="usb_debugging_title">USB Debugging</string>
+    <string name="usb_debugging_desc">Enable Android Debug Bridge (ADB) over USB</string>
+    <string name="wireless_debugging_title">Wireless Debugging</string>
+    <string name="wireless_debugging_desc">Enable Android Debug Bridge (ADB) over Wi-Fi</string>
+    <string name="debugging_default_tap_action_title">Default tap action</string>
+    <string name="debugging_tap_action_both">Both</string>
+    <string name="debugging_tap_action_usb">USB</string>
+    <string name="debugging_tap_action_wireless">Wireless</string>
+    <string name="auto_backup_title">Auto backup configs</string>
+    <string name="auto_backup_folder">Backup folder</string>
+    <string name="auto_backup_never">Never</string>
+    <string name="auto_backup_updating">Updating</string>
+    <string name="auto_backup_daily">Daily</string>
+    <string name="auto_backup_weekly">Weekly</string>
+    <string name="import_backup_picker_title">Auto backups</string>
+    <string name="import_backup_none">No auto backups detected</string>
+    <string name="import_backup_pick_custom">Pick older or custom</string>
+    <string name="island_alarm_hide_time_title">Hide time</string>
+    <string name="island_alarm_show_remaining_title">Show time remaining</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="dns_preset_adguard">AdGuard DNS</string>
+    <string name="dns_preset_google">Google Public DNS</string>
+    <string name="dns_preset_cloudflare">Cloudflare DNS</string>
+    <string name="dns_preset_quad9">Quad9 DNS</string>
+    <string name="dns_preset_cleanbrowsing">CleanBrowsing</string>
+    <string name="adaptive_charging">Adaptive</string>
+    <string name="label_charging_mode_title">Charging mode</string>
+    <string name="label_charging_mode_off">Off</string>
+    <string name="label_charging_mode_limited">Limited</string>
+
+
+    <!-- Screen Locked Security -->
+    <!-- Sound Mode -->
+    <string name="content_desc_drag_reorder">Drag to reorder</string>
+    <string name="sound_mode_sound">Sound</string>
+    <string name="sound_mode_vibrate">Vibrate</string>
+    <string name="sound_mode_silent">Silent</string>
+    <string name="sound_mode_use_shizuku_title">Use Shizuku</string>
+
+    <!-- Status Bar Categories -->
+    <string name="status_bar_category_connectivity">Connectivity</string>
+    <string name="status_bar_category_phone_network">Phone &amp; Network</string>
+    <string name="status_bar_category_audio_media">Audio &amp; Media</string>
+    <string name="status_bar_category_system_status">System Status</string>
+    <string name="status_bar_category_oem_specific">OEM Specific</string>
+
+    <!-- Status Bar Icons -->
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="icon_bluetooth">Bluetooth</string>
+    <string name="icon_nfc">NFC / Felica</string>
+    <string name="icon_vpn">VPN</string>
+    <string name="icon_airplane_mode">Airplane Mode</string>
+    <string name="icon_hotspot">Hotspot</string>
+    <string name="icon_cast">Cast</string>
+    <string name="icon_mobile_data">Mobile Data</string>
+    <string name="icon_phone_signal">Phone Signal</string>
+    <string name="icon_volte">VoLTE / VoNR</string>
+    <string name="icon_motorola_ims">Motorola IMS icon</string>
+    <string name="icon_motorola_ims_desc">Show the IMS status icon when supported. Turning this off hides the icon without disabling VoLTE or IMS services.</string>
+    <string name="icon_wifi_calling">Wi-Fi Calling / VoWiFi</string>
+    <string name="icon_call_status">Call Status / Sync</string>
+    <string name="icon_tty">TTY</string>
+    <string name="icon_volume">Volume</string>
+    <string name="icon_headset">Headset</string>
+    <string name="icon_speakerphone">Speakerphone</string>
+    <string name="icon_dmb">DMB</string>
+    <string name="icon_clock">Clock</string>
+    <string name="icon_ime">Input Method (IME)</string>
+    <string name="icon_alarm">Alarm</string>
+    <string name="icon_battery">Battery</string>
+    <string name="icon_power_saving">Power Saving</string>
+    <string name="icon_data_saver">Data Saver</string>
+    <string name="icon_rotation_lock">Rotation Lock</string>
+    <string name="icon_location">Location / GPS</string>
+    <string name="icon_sync">Sync</string>
+    <string name="icon_managed_profile">Managed Profile</string>
+    <string name="icon_dnd">Do Not Disturb</string>
+    <string name="icon_privacy">Privacy &amp; Secure Folder</string>
+    <string name="icon_security_status">Security Status (SU)</string>
+    <string name="icon_otg">OTG Mouse / Keyboard</string>
+    <string name="icon_samsung_smart">Samsung Smart Features</string>
+    <string name="icon_samsung_services">Samsung Services</string>
+    <string name="icon_ethernet">Ethernet</string>
+    <string name="icon_network_speed">Network Speed</string>
+    <string name="icon_glove_mode">Glove Mode</string>
+    <string name="icon_frame_rate">Refresh Rate / Frame Rate</string>
+    <string name="icon_no_sim">No SIM</string>
+
+    <!-- Status Bar Settings -->
+    <string name="stb_clock_seconds">Show Seconds in Clock</string>
+    <string name="stb_clock_position">Clock Position</string>
+    <string name="stb_clock_position_left">Left</string>
+    <string name="stb_clock_position_center">Center</string>
+    <string name="stb_clock_position_right">Right</string>
+    <string name="stb_battery_percentage">Battery Percentage</string>
+    <string name="stb_battery_percentage_always">Always</string>
+    <string name="stb_battery_percentage_charging">Charging</string>
+    <string name="stb_battery_percentage_never">Never</string>
+    <string name="stb_privacy_chip">Camera and microphone indicators</string>
+    <string name="stb_privacy_chip_summary">Managed by Android</string>
+    <string name="stb_privacy_chip_info">Android 12 and newer show a camera or microphone indicator when an app accesses these sensors. Nesland cannot reliably control this system indicator. It does not belong to the Island.</string>
+    <string name="smart_data_title">Smart Data</string>
+    <string name="permission_read_phone_state_title">Read Phone State</string>
+    <string name="permission_read_phone_state_desc">Required to show call status and SIM details on the island.</string>
+    <string name="settings_section_smart_visibility">Smart Visibility</string>
+    <string name="smart_wifi_title">Smart Wi-Fi</string>
+    <string name="smart_wifi_desc">Hide mobile data when Wi-Fi is connected</string>
+    <string name="smart_data_desc">Hide mobile data in certain modes</string>
+    <string name="action_reset_all_icons">Reset All Icons</string>
+    <string name="status_bar_section_advanced">More Settings</string>
+    <string name="stb_advanced_flags_title">Advanced (Requires Shizuku/Root)</string>
+    <string name="stb_info_broken_android_17_qpr1">May not work after Android 17 QPR1</string>
+    <string name="stb_info_broken_android_16_qpr1">May not work after Android 16 QPR1</string>
+    <string name="stb_info_not_effective">Known to be not effective</string>
+    <string name="hide_all_system_icons_title">Hide all system icons</string>
+    <string name="hide_all_system_icons_desc">Clear all non-notification icons from the status bar</string>
+    <string name="hide_system_icons_locked_only_title">Only hide system icons when locked</string>
+    <string name="hide_system_icons_locked_only_desc">Hides the status bar system icons when the device is locked and restores them upon unlock</string>
+    <string name="hide_clock_title">Hide clock</string>
+    <string name="hide_clock_desc">Completely remove the clock from the status bar</string>
+    <string name="hide_notification_icons_title">Hide notifications</string>
+    <string name="hide_notification_icons_desc">Hide all incoming notification icons</string>
+    <string name="status_bar_icons_disclaimer">Please note that the implementation of these options may depend on the OEM and some may not be functional at all.</string>
+
+    <!-- Network Type Picker -->
+    <string name="network_type_other">Other</string>
+
+    <!-- Search -->
+    <string name="search_clock_seconds_title">Clock Seconds</string>
+    <string name="search_clock_seconds_desc">Show seconds in status bar clock</string>
+    <string name="search_battery_percentage_title">Battery Percentage</string>
+    <string name="search_battery_percentage_desc">Configure battery percentage visibility</string>
+    <string name="search_privacy_chip_title">Privacy Chips</string>
+    <string name="search_privacy_chip_desc">System indicator for camera and microphone access</string>
+    <string name="search_desc_toggle_visibility">Toggle visibility for %1$s</string>
+    <string name="action_pin">Pin to Favorites</string>
+    <string name="action_unpin">Unpin from Favorites</string>
+    <string name="action_reorder">Re-order</string>
+
+    <!-- Extraction Batch 1 -->
+    <!-- Categories -->
+    <string name="cat_tools">Tools</string>
+    <string name="cat_system">System</string>
+
+    <!-- UI Elements -->
+    <string name="search_placeholder">Search Nesland</string>
+    <string name="search_no_results">No results for \"%1$s\"</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="feature_device_unsupported_title">Unsupported on this device</string>
+    <string name="feature_device_unsupported_desc">This phone or Android version does not support this feature.</string>
+
+    <!-- Features -->
+    <string name="feat_screen_off_widget_title">Screen off widget</string>
+    <string name="status_bar_settings_title">Status bar</string>
+    <string name="feat_statusbar_icons_title">Status bar icons</string>
+    <string name="feat_statusbar_icons_desc">Status bar icons, clock and island behavior</string>
+    <string name="status_bar_section_island">Island status bar</string>
+    <string name="feat_caffeinate_title">Keep screen on</string>
+    <string name="feat_caffeinate_desc">Keep the screen awake</string>
+    <string name="feat_maps_power_saving_title">Maps power saving mode</string>
+    <string name="feat_maps_power_saving_desc">For any Android device</string>
+    <string name="feat_notification_lighting_title">Notification lighting</string>
+    <string name="feat_call_vibrations_title">Call vibrations</string>
+    <string name="island_battery_charge_limited">Charge limit</string>
+
+    <!-- DIY Automation -->
+    <string name="feat_flashlight_title">Flashlight</string>
+    <string name="feat_snooze_notifications_title">Snooze system notifications</string>
+    <string name="feat_button_remap_title">Hardware button actions</string>
+    <string name="feat_button_remap_desc">Remap hardware button actions</string>
+    <string name="feat_dynamic_night_light_title">Dynamic night light</string>
+    <string name="feat_screen_locked_security_title">Screen locked security</string>
+    <string name="feat_app_lock_title">App lock</string>
+    <string name="feat_conscious_gate_title">App-opening delay</string>
+    <string name="feat_conscious_gate_desc">Pause before opening chosen apps</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Search Settings -->
+    <string name="search_smart_wifi_title">Smart Wi-Fi</string>
+    <string name="search_smart_wifi_desc">Hide mobile data when Wi-Fi is connected</string>
+    <string name="search_smart_data_title">Smart Data</string>
+    <string name="search_smart_data_desc">Hide mobile data in certain modes</string>
+    <string name="search_reset_icons_title">Reset All Icons</string>
+    <string name="search_reset_icons_desc">Reset status bar icon visibility to default</string>
+    <string name="search_caffeinate_abort_screen_off_title">Stop when the screen turns off</string>
+    <string name="search_caffeinate_abort_screen_off_desc">Stop keeping the screen on when you manually lock the phone.</string>
+    <string name="search_remap_enable_title">Customize hardware buttons</string>
+    <string name="search_remap_enable_desc">Master toggle for volume button remapping</string>
+    <string name="search_remap_haptic_title">Remap Haptic Feedback</string>
+    <string name="search_remap_haptic_desc">Vibration feedback when remapped button is pressed</string>
+    <string name="search_remap_flashlight_title">Flashlight toggle</string>
+    <string name="search_remap_flashlight_desc">Toggle flashlight with volume buttons</string>
+    <string name="search_remap_power_camera_flip_title">Flip camera with double press</string>
+    <string name="search_remap_power_camera_flip_desc">Double press the power button to switch between front and back cameras</string>
+    <string name="search_remap_power_hold_title">Power button press and hold</string>
+    <string name="search_remap_power_hold_desc">Digital assistant, power menu or custom actions</string>
+    <string name="search_flashlight_pocket_title">Flashlight pocket detection</string>
+    <string name="search_flashlight_pocket_desc">Auto-turn off flashlight when placed in pocket</string>
+    <string name="search_conscious_gate_enable_title">Enable app-opening delay</string>
+    <string name="search_conscious_gate_enable_desc">Turn the pause screen on or off for selected apps.</string>
+    <string name="search_conscious_gate_pick_title">Select gated apps</string>
+    <string name="search_conscious_gate_pick_desc">Choose which apps show the pause screen.</string>
+    <string name="search_conscious_gate_delay_title">Pause delay</string>
+    <string name="search_conscious_gate_delay_desc">How long Continue stays disabled</string>
+
+    <!-- Permissions metadata -->
+    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_desc">Enables advanced features, such as Maps power saving and hardware button customization.</string>
+    <string name="perm_shizuku_install_action">Install Shizuku</string>
+    <string name="perm_porter_install_action">Install Porter</string>
+    <string name="perm_shizuku_grant_title">Grant Permission</string>
+    <string name="perm_shizuku_grant_desc">Allow Shizuku access to use power saving during Google Maps navigation.</string>
+    <string name="req_shizuku">Requires Shizuku or Root</string>
+    <string name="perm_root_title">Root access</string>
+    <string name="perm_root_desc">Required for advanced features when using root access.</string>
+    <string name="perm_notif_listener_title">Notification access</string>
+    <string name="perm_notif_listener_desc">Allows the Island, live updates and playback indicator to read notifications.</string>
+    <string name="perm_notif_listener_desc_lighting">Requires notification listener access to detect new notifications and trigger edge lighting.</string>
+    <string name="perm_notif_listener_desc_snooze">Requires notification listener access to monitor and snooze unwanted system notifications.</string>
+    <string name="perm_accessibility_title">Accessibility Service</string>
+    <string name="perm_accessibility_desc_common">Enables Island gestures and hardware button customization.</string>
+    <string name="perm_accessibility_desc_lighting">Required to trigger notification lighting on new notifications</string>
+    <string name="perm_install_packages_title">Install unknown apps</string>
+    <string name="perm_install_packages_desc">Required to install downloaded Nesland updates.</string>
+    <string name="action_install_update">Install Update</string>
+    <string name="downloading_update_progress">Downloading update (%1$d%%)</string>
+    <string name="perm_accessibility_desc_remap">Detects hardware button presses.</string>
+    <string name="perm_accessibility_desc_essentials_on_display">Required to intercept volume key events while the screen is off to trigger the Nesland On Display overlay.</string>
+    <string name="perm_accessibility_desc_night_light">Needed to monitor foreground applications.</string>
+    <string name="perm_write_secure_title">Modify protected system settings</string>
+    <string name="perm_write_secure_desc_common">Enables status bar icon changes and some Island and hardware button features.</string>
+    <string name="perm_write_secure_desc_night_light">Needed to toggle Night Light. Grant via ADB or root.</string>
+    <string name="perm_write_settings_title">Modify System Settings</string>
+    <string name="perm_write_settings_desc">Allows changes to system settings for status bar icons.</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Allows the playback indicator to appear over other apps.</string>
+    <string name="perm_xiaomi_background_popup_title">Pop-up windows in background</string>
+    <string name="perm_xiaomi_background_popup_desc">On Xiaomi devices, allow Nesland to show pop-up windows in the background so the app-opening delay can work.</string>
+    <string name="perm_action_grant">Grant access</string>
+    <string name="perm_action_copy_adb">Copy ADB command</string>
+    <string name="perm_action_check">Check</string>
+    <string name="perm_action_enable">Enable in settings</string>
+    <string name="perm_action_how_to">How to grant access</string>
+    <string name="perm_action_granted">Granted</string>
+    <string name="perm_action_grant_shizuku">Grant using Shizuku</string>
+    <string name="perm_action_grant_root">Grant using Root</string>
+    <string name="perm_write_secure_instructions">This permission can be granted either via a PC using ADB. Copy the ADB command and run on the shell.\n\nOr you can easily grant it using Shizuku from the below button.\n\nThis permission only needs to be granted once.</string>
+    <string name="perm_battery_optimization_title">Battery optimization</string>
+    <string name="perm_battery_optimization_desc">Turn off battery optimization for Nesland to keep the Island running in the background.</string>
+
+    <!-- Tabs -->
+    <string name="action_select_app">Select app</string>
+    <string name="label_auto">Auto</string>
+
+    <!-- Keyboard Setup -->
+
+    <string name="label_enabled">Enabled</string>
+    <string name="label_disabled">Disabled</string>
+
+
+
+    <string name="action_search">Search</string>
+    <string name="action_stop">Stop</string>
+    <string name="label_search">Search</string>
+
+    <!-- UI Components General -->
+    <string name="action_back">Back</string>
+    <string name="content_desc_back">Back</string>
+    <string name="label_settings">Settings</string>
+    <string name="action_report_bug">Report a Bug</string>
+
+    <!-- Sentry Crash Reporting -->
+    <string name="btn_export_config">Export Config</string>
+    <string name="btn_import_config">Import Config</string>
+    <string name="toast_onboarding_reset">Onboarding reset</string>
+    <string name="label_developer_options">Developer Options</string>
+    <string name="whats_new_clear_title">Clear new feature highlights</string>
+    <string name="whats_new_clear_summary">Remove all current new and changed feature highlights.</string>
+    <string name="whats_new_clear_empty">All changes acknowledged.</string>
+    <string name="whats_new_marked">New or changed features</string>
+    <string name="welcome_title">Welcome to Nesland</string>
+    <string name="welcome_subtitle">A Toolbox for Android Nerds</string>
+    <string name="welcome_developer_attribution">by Nes0x</string>
+    <string name="action_lets_begin">Let\'s Begin</string>
+    <string name="acknowledgement_title">Acknowledgement</string>
+    <string name="acknowledgement_desc">This app is a collection of utilities that can interact deeply with your device system. Using some features might modify system settings or behavior in unexpected ways. \n\nYou only need to grant necessary permissions which are required for selected features you are using giving you full control over the app\'s behavior. \n\nFurther more, the app does not track or store any of your personal data, I don\'t need them... Keep to yourself safe. You can refer to the source code for more information. \n\nThis app is fully open source and is and always will be free to use. Do not pay or install from unknown sources.</string>
+    <string name="acknowledgement_warning">WARNING: Proceed with caution. The developer takes no responsibility for any system instability, data loss, or other issues caused by the use of this app. By proceeding, you acknowledge these risks.</string>
+    <string name="acknowledgement_footer">I know you didn\'t even read this carefully but, in case you need any help, feel free to reach out the developer or the community.</string>
+    <string name="action_i_understand">I Understand</string>
+    <string name="feature_intro_desc">Anytime you are clueless on a feature or a Quick Settings Tile on what it does and what permissions may necessary for it, just long press it and pick \'What is this?\' to learn more.</string>
+    <string name="feature_intro_footer">You can report bugs or find helpful guides anytime in the app settings.</string>
+    <string name="action_let_me_in">Let Me in Already</string>
+    <string name="preferences_title">Preferences</string>
+    <string name="preferences_desc">Configure some basic settings to get started.</string>
+    <string name="label_app_settings">App Settings</string>
+    <string name="label_app_language">Language</string>
+    <string name="label_updates">Updates</string>
+    <string name="label_auto_check_updates">Auto check for updates</string>
+    <string name="desc_auto_check_updates">Check for updates at app launch</string>
+    <string name="action_all_set">All Set</string>
+    <string name="action_check_whats_new">Check What\'s New?</string>
+    <string name="welcome_back_title">Welcome back to Nesland</string>
+    <string name="action_see_whats_new">See what\'s new</string>
+    <string name="action_restart_systemui">Restart SystemUI</string>
+    <string name="action_view_on_web">View on web</string>
+
+    <string name="action_done">Done</string>
+    <string name="action_preview">Preview</string>
+    <string name="action_help_guide">Help Guide</string>
+    <string name="action_what_is_this">What is this?</string>
+    <string name="update_available_title">Update Available</string>
+    <string name="about_desc_statusbar_icons">Take full control over your status bar.\n\nHide individual icons like Wi-Fi, Bluetooth, or cellular data, hide all system or notification icons at once, or only hide system icons while the device is locked. Smart visibility can hide mobile data automatically when Wi-Fi is connected or in certain modes.\n\nYou can also show seconds in the clock, change its position or hide it, show the battery percentage, or hide the entire status bar. Android manages the camera and microphone indicators independently. Some advanced flags need Shizuku or Root.\n\nThese are AOSP controls, so your device OS might not respect all of them.</string>
+    <string name="about_desc_caffeinate">Prevents the screen from turning off automatically for a set time or indefinitely. Useful when reading or following a recipe.</string>
+    <string name="about_desc_maps_power_saving">Use Google Maps Power Saving mode with a minimal pitch-black background to display over your lock screen on supported Android devices. Start a navigation session, turn the screen off and back on.</string>
+    <string name="about_desc_button_remap">Remap your hardware buttons to perform different actions and shortcuts.\n\nCustomize what happens when you long press volume buttons with certain conditions. \n\nSome behavior such as screen off trigger or flashlight controls might be OEM dependent on their implementation and may not work on all devices as expected. Some scenarios could be worked around using Shizuku permissions but may not give the same experience due to the implementations.</string>
+    <string name="about_desc_conscious_gate">Pause before opening selected apps, such as social media. The Continue button becomes available after a few seconds. You can also show the pause again after longer app use.</string>
+    <string name="about_desc_location_reached">Get notified when you get closer to your destination to ensure you never miss the stop.\n\nGo to Google Maps, long press a pin nearby to your destination and make sure it says \"Dropped pin\" (Otherwise the distance calculation might not be accurate), And then share the location to the Nesland app and start tracking.</string>
+    <string name="location_reached_add_title">Add destination</string>
+    <string name="location_reached_edit_title">Edit destination</string>
+    <string name="location_reached_name_placeholder">Home, Office, etc.</string>
+    <string name="location_reached_name_label">Name</string>
+    <string name="location_reached_save_btn">Save</string>
+    <string name="location_reached_cancel_btn">Cancel</string>
+    <string name="location_reached_resolving">Resolving location…</string>
+    <string name="location_reached_last_trip">Last Trip</string>
+    <string name="location_reached_saved_destinations">Saved destinations</string>
+    <string name="location_reached_no_saved_dest">No saved destinations.</string>
+    <string name="location_reached_tracking_now">Tracking Now</string>
+    <string name="location_reached_restart_btn">Re-Start</string>
+    <string name="location_reached_instructional_desc">Share coordinates (Dropped pin) from Google Maps to Nesland to save as a destination.\n\nThe distance shown is the direct distance to the destination, not the distance along the roads.\n\nTake all calculations of time and distance with a grain of salt as they are not always accurate.</string>
+    <string name="location_reached_pause">Pause</string>
+    <string name="location_reached_resume">Resume</string>
+    <string name="location_reached_radius_label">Radius: %1$d m</string>
+    <string name="location_reached_last_travelled">Last: %1$s</string>
+    <string name="location_reached_never">Never</string>
+    <string name="location_reached_to_go">To go</string>
+    <string name="location_reached_eta_min">%1$d min</string>
+    <string name="location_reached_eta_hr_min">%1$d hr %2$d min</string>
+    <string name="location_reached_service_remaining_with_eta">%1$s left (%2$d%%) · %3$s to go</string>
+    <string name="action_download">Download</string>
+
+    <!-- DIY Section -->
+    <string name="diy_category_calendar">Calendar</string>
+
+
+    <string name="diy_category_connectivity">Connectivity &amp; Network</string>
+    <string name="diy_category_display">Display &amp; Screen</string>
+    <string name="diy_category_apps">Apps</string>
+    <string name="diy_category_system">System</string>
+    <string name="diy_category_sound_media">Sound &amp; Media</string>
+    <string name="location_reached_new_destination">New destination</string>
+
+    <string name="diy_state_charging">Charging</string>
+
+    <string name="diy_action_haptic">Vibrate</string>
+    <string name="diy_action_flashlight_on">Turn On Flashlight</string>
+    <string name="diy_action_flashlight_off">Turn Off Flashlight</string>
+    <string name="diy_action_flashlight_toggle">Toggle Flashlight</string>
+    <string name="diy_action_low_power_on">Turn On Low Power Mode</string>
+    <string name="diy_action_caffeinate_on">Keep screen on</string>
+    <string name="diy_action_caffeinate_off">Restore screen timeout</string>
+    <string name="diy_action_low_power_off">Turn Off Low Power Mode</string>
+    <string name="diy_action_wifi_on">Turn On Wi-Fi</string>
+    <string name="diy_action_wifi_off">Turn Off Wi-Fi</string>
+    <string name="diy_action_wifi_toggle">Toggle Wi-Fi</string>
+    <string name="diy_action_cellular_on">Turn On Cellular Data</string>
+    <string name="diy_action_cellular_off">Turn Off Cellular Data</string>
+    <string name="diy_action_location_on">Turn On Location</string>
+    <string name="diy_action_location_off">Turn Off Location</string>
+    <string name="diy_action_location_toggle">Toggle Location</string>
+    <string name="diy_action_cellular_toggle">Toggle Cellular Data</string>
+    <string name="diy_action_state_unknown">%1$s: couldn\'t read the current state</string>
+    <string name="diy_action_auto_brightness_on">Turn On Auto Brightness</string>
+    <string name="diy_action_auto_brightness_off">Turn Off Auto Brightness</string>
+    <string name="diy_action_auto_brightness_toggle">Toggle Auto Brightness</string>
+    <string name="diy_action_screen_off">Screen Off</string>
+    <string name="diy_action_media_play_pause">Media Play/Pause</string>
+    <string name="diy_action_media_next">Media Next</string>
+    <string name="diy_action_media_previous">Media Previous</string>
+    <string name="diy_action_toggle_media_volume">Toggle Media Volume</string>
+    <string name="diy_action_cycle_sound_modes">Cycle Sound Modes</string>
+    <string name="diy_action_toggle_mute">Toggle Mute</string>
+    <string name="diy_action_toggle_vibrate">Toggle Vibrate</string>
+    <string name="diy_action_like_current_song">Like Current Song</string>
+    <string name="diy_action_open_now_playing_app">Open now playing app</string>
+    <string name="diy_action_circle_to_search">Circle to Search</string>
+    <string name="diy_action_pin_app">Pin Foreground App</string>
+    <string name="diy_action_split_screen">Toggle Split Screen</string>
+    <string name="diy_action_open_app">Open App</string>
+    <string name="diy_action_island_turnon">Turn On Island</string>
+    <string name="diy_action_island_turnoff">Turn Off Island</string>
+    <string name="diy_action_island_toggle">Toggle Island</string>
+    <string name="diy_action_hotspot_on">Turn On Hotspot</string>
+    <string name="diy_action_hotspot_off">Turn Off Hotspot</string>
+    <string name="diy_action_hotspot_toggle">Toggle Hotspot</string>
+    <string name="hotspot_tethering_failed">Hotspot could not be changed (tethering error %1$d)</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="app_detection_service_channel_name">App Detection Service</string>
+    <string name="app_detection_service_running_title">App Detection Active</string>
+    <string name="app_detection_service_running_desc">Monitoring app activity</string>
+
+
+
+    <!-- About Section -->
+
+    <!-- Edge Lighting -->
+
+    <!-- Biometric & Security -->
+    <string name="error_auth_failed">Authentication failed</string>
+
+    <!-- Notifications -->
+    <string name="update_channel_name">App updates</string>
+    <string name="update_channel_desc">Notifications for new app updates</string>
+    <string name="notification_update_available">Update Available!</string>
+    <string name="notification_update_subtext">Check out what\'s new in Nesland v%1$s</string>
+    <string name="action_update_to_version">Update to Nesland v%1$s</string>
+    <string name="action_check_for_updates">Check for updates</string>
+
+    <string name="label_unknown">Unknown</string>
+    <string name="network_type_5g">5G</string>
+    <string name="network_type_4g">4G</string>
+    <string name="network_type_3g">3G</string>
+
+    <string name="label_search_content_description">Search</string>
+    <string name="label_recent_searches">Recent Searches</string>
+    <string name="label_no_recent_searches">No recent searches</string>
+    <string name="label_clear_all">Clear all</string>
+    <string name="biometric_subtitle_access_settings">Authenticate to access settings</string>
+    <string name="biometric_title_settings_format">%1$s Settings</string>
+
+    <string name="keyword_feature">feature</string>
+    <string name="keyword_settings">settings</string>
+    <string name="keyword_hide">hide</string>
+    <string name="keyword_show">show</string>
+    <string name="keyword_visibility">visibility</string>
+
+    <string name="error_loading_apps">Could not load the app list. Try again.</string>
+
+    <string-array name="keywords_haptic">
+        <item>vibration</item>
+        <item>touch</item>
+        <item>feel</item>
+    </string-array>
+    <string-array name="keywords_network_visibility">
+        <item>network</item>
+        <item>visibility</item>
+        <item>auto</item>
+        <item>hide</item>
+    </string-array>
+    <string-array name="keywords_restore_default">
+        <item>restore</item>
+        <item>default</item>
+        <item>icon</item>
+    </string-array>
+    <string-array name="keywords_keyboard">
+        <item>keyboard</item>
+        <item>height</item>
+        <item>padding</item>
+        <item>haptic</item>
+        <item>input</item>
+    </string-array>
+    <string-array name="keywords_flashlight">
+        <item>light</item>
+        <item>torch</item>
+    </string-array>
+    <string-array name="keywords_flashlight_pulse">
+        <item>light</item>
+        <item>torch</item>
+        <item>pulse</item>
+        <item>notification</item>
+    </string-array>
+    <string-array name="keywords_power_camera_flip">
+        <item>power</item>
+        <item>camera</item>
+        <item>flip</item>
+        <item>selfie</item>
+        <item>double</item>
+    </string-array>
+    <string-array name="keywords_power_hold">
+        <item>power</item>
+        <item>hold</item>
+        <item>long press</item>
+        <item>assistant</item>
+        <item>power menu</item>
+    </string-array>
+    <string-array name="keywords_pocket_detection">
+        <item>pocket</item>
+        <item>proximity</item>
+        <item>sensor</item>
+        <item>torch</item>
+        <item>auto</item>
+    </string-array>
+    <string-array name="keywords_qs_stay_awake">
+        <item>awake</item>
+        <item>developer</item>
+        <item>power</item>
+        <item>charge</item>
+    </string-array>
+    <string-array name="keywords_notification_lighting">
+        <item>glow</item>
+        <item>notification</item>
+        <item>led</item>
+    </string-array>
+    <string-array name="keywords_round_shape">
+        <item>round</item>
+        <item>shape</item>
+        <item>edge</item>
+    </string-array>
+    <string-array name="keywords_privacy">
+        <item>secure</item>
+        <item>privacy</item>
+        <item>biometric</item>
+        <item>face</item>
+        <item>fingerprint</item>
+    </string-array>
+    <string-array name="keywords_sound_accessibility">
+        <item>sound</item>
+        <item>accessibility</item>
+        <item>hear</item>
+    </string-array>
+    <string-array name="keywords_timeout">
+        <item>stay</item>
+        <item>on</item>
+        <item>timeout</item>
+    </string-array>
+    <string-array name="keywords_wake_display">
+        <item>touch</item>
+        <item>wake</item>
+        <item>display</item>
+    </string-array>
+    <string-array name="keywords_timer">
+        <item>timer</item>
+        <item>wait</item>
+        <item>timeout</item>
+    </string-array>
+
+
+    <string-array name="keywords_selection">
+        <item>list</item>
+        <item>picker</item>
+        <item>selection</item>
+    </string-array>
+    <string-array name="keywords_visual_style">
+        <item>animation</item>
+        <item>visual</item>
+        <item>look</item>
+    </string-array>
+    <string-array name="keywords_quiet_filter">
+        <item>quiet</item>
+        <item>ignore</item>
+        <item>filter</item>
+    </string-array>
+    <string-array name="keywords_automation_lock">
+        <item>automation</item>
+        <item>auto</item>
+        <item>lock</item>
+    </string-array>
+    <string-array name="keywords_adb_debug">
+        <item>adb</item>
+        <item>usb</item>
+        <item>debug</item>
+    </string-array>
+    <string-array name="keywords_float_window">
+        <item>float</item>
+        <item>window</item>
+        <item>overlay</item>
+    </string-array>
+    <string-array name="keywords_always_display">
+        <item>always</item>
+        <item>display</item>
+        <item>clock</item>
+    </string-array>
+    <string-array name="keywords_audio_mute">
+        <item>audio</item>
+        <item>mute</item>
+        <item>volume</item>
+    </string-array>
+    <string-array name="keywords_blue_filter">
+        <item>blue</item>
+        <item>filter</item>
+        <item>auto</item>
+    </string-array>
+    <string-array name="keywords_app_freezing">
+        <item>freeze</item>
+        <item>shizuku</item>
+    </string-array>
+    <string-array name="keywords_manual_now">
+        <item>manual</item>
+        <item>now</item>
+        <item>shizuku</item>
+    </string-array>
+    <string-array name="keywords_proximity_sensor">
+        <item>proximity</item>
+        <item>sensor</item>
+        <item>face</item>
+        <item>down</item>
+    </string-array>
+    <string-array name="keywords_switch_master">
+        <item>switch</item>
+        <item>master</item>
+    </string-array>
+    <string-array name="keywords_vibration">
+        <item>vibration</item>
+        <item>feel</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>battery</item>
+        <item>charge</item>
+        <item>optimization</item>
+        <item>pixel</item>
+    </string-array>
+
+    <!-- App Selection Extra -->
+    <string name="action_invert_selection">Invert selection</string>
+    <string name="toggle_show_system_apps">Show system apps</string>
+
+    <!-- Updates -->
+    <string name="status_up_to_date">You are up to date</string>
+    <string name="release_notes_format">Release Notes %1$s</string>
+    <string name="action_view_on_github">View on GitHub</string>
+
+    <!-- Haptic Types -->
+    <string name="haptic_none">None</string>
+    <string name="haptic_subtle">Subtle</string>
+    <string name="haptic_double">Double</string>
+    <string name="haptic_click">Click</string>
+    <string name="haptic_tick">Tick</string>
+
+    <!-- Flashlight Intensity Overlay -->
+
+    <!-- QS / Activities -->
+
+    <!-- About Section -->
+    <string name="license_emojis_title">emojis.json</string>
+    <string name="license_watch_esim_title">Watch eSIM Helper</string>
+    <string name="license_kaomoji_title">generate-kaomoji</string>
+    <string name="license_mit">MIT License</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_unknown">License not specified</string>
+    <string name="action_website">Website</string>
+    <string name="app_overcast">Overcast</string>
+    <string name="island_providers_title">Island apps</string>
+    <string name="island_provider_pair_title">Allow %1$s on the island?</string>
+    <string name="island_provider_pair_subtitle">%1$s wants to show its content on your island.</string>
+    <string name="island_provider_cap_show">Show %1$s on the island</string>
+    <string name="island_provider_cap_views">Display its own views there</string>
+    <string name="island_provider_cap_open">Open %1$s from the island</string>
+    <string name="island_provider_detail_key">Signing key</string>
+    <string name="island_provider_allow">Allow</string>
+    <string name="island_provider_deny">Deny</string>
+    <string name="island_provider_pair_failed">Couldn\'t connect to the app</string>
+    <string name="island_provider_pair_refused">This app doesn\'t trust this version of Nesland</string>
+    <string name="app_airsync">AirSync</string>
+    <string name="app_minus">Minus</string>
+    <string name="app_synced">Synced</string>
+    <string name="label_feature_credits">Contributed by</string>
+
+    <!-- Help & Guides -->
+    <string name="action_collapse">Collapse</string>
+    <string name="action_expand">Expand</string>
+
+    <!-- Instructions Content -->
+
+
+
+
+
+
+
+
+
+    <!-- Smart Pixels -->
+    <string name="feat_smart_pixels_title">Smart pixels</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Bug Reporting -->
+
+    <!-- Location Reached -->
+    <string name="feat_location_reached_title">Destination alert</string>
+    <string name="feat_location_reached_desc">Destination nearby alerts</string>
+    <string name="perm_location_title">Location</string>
+    <string name="perm_location_desc">Lets Nesland alert you near your destination.</string>
+    <string name="perm_bg_location_title">Background Location</string>
+    <string name="perm_bg_location_desc">Required to monitor your arrival while the app is closed or the screen is off.</string>
+    <string name="location_reached_notification_title">Destination reached</string>
+    <string name="location_reached_notification_desc">You have reached your destination.</string>
+    <string name="location_reached_calculating">Calculating…</string>
+    <string name="location_reached_stop_tracking">Stop</string>
+    <string name="location_reached_fsi_title">Full-Screen Alarm Permission</string>
+    <string name="location_reached_fsi_desc">Required to wake your device upon arrival. Tap to grant.</string>
+    <string name="location_reached_dist_m">%1$d m</string>
+    <string name="location_reached_dist_km">%1$.1f km</string>
+    <string name="location_reached_service_title">Travelling to %1$s</string>
+    <string name="location_reached_service_remaining">%1$s left (%2$d%%)</string>
+    <string name="location_reached_channel_name">Travel Progress</string>
+    <string name="location_reached_channel_desc">Shows how far you are from your destination.</string>
+    <string name="location_reached_alarm_title">Destination nearby</string>
+    <string name="location_reached_alarm_subtitle">Prepare to get off</string>
+    <string name="location_reached_dismiss">Dismiss</string>
+    <string name="setting_location_reached_full_screen_alarm_title">Full-screen alarm</string>
+    <string name="setting_location_reached_full_screen_alarm_desc">Play alarm ringtone and show full-screen alert upon arrival</string>
+    <string name="setting_privileged_mode_title">Privileged access</string>
+    <string name="privileged_mode_auto">Auto</string>
+    <string name="privileged_mode_shizuku">Shizuku</string>
+    <string name="privileged_mode_dhizuku">Dhizuku</string>
+    <string name="privileged_mode_porter">Porter</string>
+    <string name="privileged_mode_root">Root</string>
+    <string name="root_not_available_toast">Root access not available. Please check your root manager.</string>
+    <!-- System Keyboard -->
+
+
+    <string name="perm_nearby_devices_title">Nearby Devices</string>
+    <string name="perm_nearby_devices_desc">Allows connected Bluetooth devices to appear on the Island and in live updates.</string>
+
+    <!-- GitHub Auth -->
+    <string name="auth_copy_code">Copy code</string>
+    <string name="auth_open_login_page">Open login page</string>
+    <string name="auth_sign_in_rationale">Sign in to extend API call limits</string>
+    <string name="auth_waiting_for_authorization">Waiting for authorization...</string>
+    <string name="action_sign_in_github">Sign in with GitHub</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_profile">Profile</string>
+
+    <!-- App Updates / Repos -->
+
+    <!-- Relative Time -->
+    <string name="time_just_now">just now</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="time_min_ago">%1$dm ago</string>
+    <string name="time_hour_ago">%1$dh ago</string>
+    <string name="time_days_ago">%1$d days ago</string>
+    <plurals name="relative_years_ago">
+        <item quantity="one">%1$d year ago</item>
+        <item quantity="other">%1$d years ago</item>
+    </plurals>
+
+    <string name="action_retry">Retry</string>
+    <string name="action_start_sign_in">Start Sign In</string>
+    <string name="auth_requesting_code">Requesting device code...</string>
+    <string name="auth_copy_code_instruction">1. Copy your code:</string>
+    <string name="auth_paste_code_instruction">2. Paste the code on GitHub:</string>
+
+
+    <!-- Added Missing Group Strings -->
+
+
+
+
+    <string name="feat_notifications_alerts_title">Notifications and Alerts</string>
+    <string name="feat_notifications_alerts_desc">Never miss your priorities</string>
+
+    <string name="feat_input_actions_title">Input and Actions</string>
+    <string name="feat_input_actions_desc">Control your device with ease</string>
+
+
+    <string name="feat_display_visuals_title">Display</string>
+    <string name="feat_display_visuals_desc">Visuals to enhance your experience</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <string name="cat_interaction">Interaction</string>
+    <string name="cat_interface">Interface</string>
+    <string name="cat_protection">Protection</string>
+    <string name="feat_screen_refresh_rate_title">Screen Refresh Rate</string>
+    <string name="settings_section_animations">Animations</string>
+    <string name="refresh_rate_system_default">System</string>
+    <string name="label_help_guide">Help and Guides</string>
+    <string name="tab_your_android">Your Android</string>
+    <string name="label_device_storage">Storage</string>
+    <string name="label_device_ram">Memory</string>
+    <string name="label_battery_health">Health</string>
+    <string name="label_battery_temperature">Temperature</string>
+    <string name="label_battery_voltage">Voltage</string>
+    <string name="label_battery_technology">Technology</string>
+    <string name="label_battery_capacity_health">Capacity Health</string>
+    <string name="label_battery_charge_counter">Current Charge</string>
+    <string name="label_battery_max_current">Max Charging Current</string>
+    <string name="label_battery_max_voltage">Max Charging Voltage</string>
+    <string name="label_battery_charging_policy">Charging Policy</string>
+    <string name="label_battery_current_now">Live Current</string>
+    <string name="label_battery_section_health">Health</string>
+    <string name="label_battery_section_charging">Charging</string>
+    <string name="label_battery_section_specs">Specs</string>
+    <string name="label_battery_tab_info">Info</string>
+    <string name="label_battery_tab_apps">Apps</string>
+    <string name="action_show_all">Show all</string>
+    <string name="action_show_top_apps">Show only top apps</string>
+    <string name="label_battery_cycle_count">Cycle Count</string>
+    <string name="label_battery_charging_status">Charging Status</string>
+    <string name="label_battery_charge_time_remaining">Time Until Full</string>
+    <string name="label_battery_current_avg">Average Current</string>
+    <string name="label_battery_remaining_energy">Remaining Energy</string>
+    <string name="label_battery_state_of_health">State of Health</string>
+    <string name="label_battery_manufacturing_date">Manufacturing Date</string>
+    <string name="label_battery_first_usage_date">First Usage Date</string>
+    <string name="label_battery_serial_number">Serial Number</string>
+    <string name="label_battery_part_status">Part Status</string>
+    <string name="label_battery_grant_stats_title">Unlock Advanced Battery Info</string>
+    <string name="label_battery_grant_stats_desc">Grant BATTERY_STATS permission via Shizuku/ADB to see battery health %, manufacturing date &amp; first usage date.</string>
+    <string name="action_grant_shizuku">Grant via Shizuku</string>
+    <string name="label_battery_capacity">Capacity</string>
+    <string name="label_battery_mode">Mode</string>
+    <string name="label_battery_avg_remaining">Average Remaining</string>
+
+    <!-- Thermal Strings -->
+    <string name="label_thermal_system_thermals">System Thermals</string>
+    <string name="label_thermal_cpu">CPU Temp</string>
+    <string name="label_thermal_gpu">GPU Temp</string>
+    <string name="label_thermal_skin">Skin Temp</string>
+    <string name="label_thermal_throttling_status">Throttling Status</string>
+    <string name="label_thermal_status_none">Normal</string>
+    <string name="label_thermal_status_light">Light Throttling</string>
+    <string name="label_thermal_status_moderate">Moderate Throttling</string>
+    <string name="label_thermal_status_severe">Severe Throttling</string>
+    <string name="label_thermal_status_critical">Critical Throttling</string>
+    <string name="label_thermal_status_emergency">Emergency Throttling</string>
+    <string name="label_thermal_status_shutdown">Shutdown Imminent</string>
+    <string name="action_reset_battery_stats">Reset stats</string>
+    <string name="label_reset_battery_stats_title">Reset Battery Statistics</string>
+    <string name="label_reset_battery_stats_desc">Resets system battery statistics (dumpsys batterystats --reset). This clears historical battery usage and app drain data so it starts tracking fresh from the current charge.</string>
+    <string name="label_auto_reset_battery_stats_title">Auto reset</string>
+    <string name="label_auto_reset_battery_stats_desc">Reset battery statistics when unplugged above 90 percent charge.</string>
+    <string name="label_usage_data">Usage Data</string>
+    <string name="label_no_data">No data</string>
+    <string name="label_marquee_speed">Text scroll speed</string>
+    <string name="setting_swipe_tabs_title">Swipe between tabs</string>
+
+    <!-- Empty State Actions -->
+    <!-- Bug Report Enhancement -->
+
+    <!-- Pixel Diagnostics -->
+    <string name="label_diagnostics">Diagnostics</string>
+    <string name="label_device_check">Device Check</string>
+    <string name="msg_flashbang">Get ready to be flashbanged!</string>
+    <string name="action_abort">Abort</string>
+    <string name="action_continue">Continue</string>
+    <string name="prank_trial_expired_title">Your Nesland trial has expired</string>
+    <string name="prank_trial_expired_desc">Your free trial period of Nesland has ended. Access to advanced features like Button Remap, App Freezing, and DIY Automations with Premium.</string>
+    <string name="prank_button_premium">What\'s in Premium?</string>
+    <string name="prank_reveal_title">April Fools!</string>
+    <string name="prank_reveal_desc">Just kidding, Nesland is and will always be free and open source. Enjoy! (っ◕‿◕)っ</string>
+
+
+    <!-- Live Wallpaper -->
+    <string name="label_none">None</string>
+
+    <!-- Shut-Up! Feature -->
+    <string name="feat_shut_up_title">Shut-Up!</string>
+    <string-array name="keywords_back_gesture">
+        <item>back</item>
+        <item>swipe</item>
+        <item>edge</item>
+        <item>gesture</item>
+        <item>sensitivity</item>
+    </string-array>
+    <!-- Lock Screen Clock -->
+    <string name="lock_screen_clock_weather">Weather</string>
+
+    <!-- What's New -->
+    <!-- External Control Permission -->
+    <string name="external_control_token_saved">Access key saved</string>
+    <string name="perm_external_control_label">control Nesland features</string>
+    <string name="perm_external_control_desc">read, update and control Nesland features and settings</string>
+    <string name="action_restart_shizuku">Restart Shizuku</string>
+    <string name="toast_enter_shizuku_token">Please enter Shizuku auth token in settings first</string>
+
+    <!-- Pocket Mode -->
+
+    <!-- Developer Settings & Wallpaper Check -->
+    <string name="import_config_sheet_title">Restore Configuration</string>
+    <string name="import_config_sheet_desc">Choose how you want to restore the configuration.</string>
+    <string name="import_config_merge_warning">Merging might cause data corruption. Please proceed with caution!</string>
+    <string name="action_override">Override</string>
+    <string name="action_merge">Merge</string>
+
+    <!-- In-App Translation Mode -->
+    <string name="msg_missing_accessibility_permission">Missing Accessibility permission!</string>
+    <string name="msg_device_admin_required_lockdown">Please enable Device Admin to lockdown this device.</string>
+    <string name="msg_shizuku_root_required_lock">Missing Shizuku or Root permission for Input method!</string>
+    <string name="msg_feature_not_supported">Feature not supported on your device!</string>
+    <string name="action_clear">Clear</string>
+    <string name="app_medrop">MeDrop</string>
+    <string name="licenses_credits_title">Licenses and credits</string>
+    <string name="licenses_credits_subtitle">Open source projects used in Nesland</string>
+    <string name="action_license">License</string>
+    <string name="action_source_code">Source code</string>
+
+    <!-- AOD Wallpaper -->
+
+    <!-- Pixel Search Results -->
+    <string name="perm_contacts_title">Contacts access</string>
+    <string name="perm_contacts_desc">Required to show caller names on the island.</string>
+    <string name="bubble_web_link_copied">Link copied to clipboard</string>
+    <string name="action_show_more">Show more</string>
+    <string name="action_show_less">Show less</string>
+    <string name="action_view_all">View all</string>
+    <string name="settings_section_permissions">Permissions</string>
+    <string name="perm_calendar_title">Calendar</string>
+    <string name="perm_calendar_desc">Allows calendar events to appear on the Island and in live updates.</string>
+    <string name="action_show_granted">Show granted</string>
+    <string name="action_hide_granted">Hide granted</string>
+    <string name="perm_sensitive_notifications_title">Read sensitive notifications</string>
+    <string name="perm_sensitive_notifications_desc">Android hides one-time codes from notification listeners. Nesland needs this access to show codes on the island.</string>
+    <string name="perm_sensitive_notifications_instructions">Grant it with Shizuku or root, or run the command over ADB.</string>
+
+    <!-- Duo -->
+    <string name="island_auto_align_camera">Auto align with camera</string>
+    <string name="island_auto_align_toast">Might not always be accurate</string>
+    <string name="foldable_camera_profile_hint">This screen has its own camera placement. Fold or unfold the device to configure the other camera.</string>
+    <string name="foldable_orientation_profiles_title">Separate portrait and landscape placement</string>
+    <string name="foldable_hide_current_orientation_title">Hide on this screen in this orientation</string>
+    <string name="duo_section_what_to_show">What to show</string>
+    <string name="duo_battery_options_title">Battery options</string>
+    <string name="duo_battery_charging_color_auto">Auto charging speed</string>
+    <string name="duo_battery_low_level_title">Low battery level</string>
+    <string name="duo_media_skip_apps_title">Select apps to skip</string>
+    <string name="duo_show_media_title">Media playback</string>
+    <string name="duo_section_behavior">Behavior</string>
+    <string name="duo_section_actions">Actions</string>
+    <string name="duo_action_long_press_title">Long press</string>
+    <string name="duo_action_horizontal_slide_title">Horizontal slide</string>
+    <string name="duo_action_horizontal_slide_none">None</string>
+    <string name="duo_action_horizontal_slide_volume">Volume</string>
+    <string name="duo_action_horizontal_slide_brightness">Brightness</string>
+    <string name="duo_action_horizontal_slide_track">Change track</string>
+    <string name="duo_action_horizontal_slide_track_desc">Only active while media is playing</string>
+    <string name="duo_action_horizontal_slide_sound_mode">Sound mode</string>
+    <string name="duo_action_pick_title">Pick action</string>
+    <string name="duo_action_none">None</string>
+    <string name="duo_slide_mirror_direction_title">Mirror directions</string>
+
+    <!-- Status Glance -->
+    <string name="status_glance_show_calendar_title">Calendar events</string>
+    <string name="status_glance_section_appearance">Appearance</string>
+    <string name="status_glance_battery_mode_both">Both</string>
+    <string name="status_glance_calendar_options_title">Calendar events options</string>
+    <string name="status_glance_calendar_timeframe_title">Show upcoming events in</string>
+    <string name="status_glance_calendar_timeframe_15_mins">15 mins</string>
+    <string name="status_glance_calendar_timeframe_30_mins">30 mins</string>
+    <string name="status_glance_calendar_timeframe_1_hour">1 hour</string>
+    <string name="status_glance_calendar_timeframe_2_hours">2 hours</string>
+    <string name="status_glance_calendar_timeframe_6_hours">6 hours</string>
+    <string name="status_glance_calendar_timeframe_24_hours">24 hrs</string>
+    <string name="status_glance_calendar_timeframe_today">today</string>
+    <string name="status_glance_calendar_timeframe_next">Next</string>
+    <string name="status_glance_calendar_show_all_day_title">Show all day events</string>
+    <string name="status_glance_calendar_select_calendars_title">Calendars to show</string>
+    <string name="status_glance_calendar_no_calendars">No calendars found on device</string>
+    <string name="status_glance_calendar_event_in_time">in %1$s</string>
+    <string name="status_glance_calendar_event_now">Now</string>
+    <string name="action_backup_app_list">Backup app list</string>
+    <string name="msg_backup_app_list_success">App list backed up successfully</string>
+    <string name="msg_backup_app_list_failed">Failed to back up app list</string>
+
+    <!-- Island -->
+    <string name="island_title">Island</string>
+    <string name="island_desc">Dynamic island</string>
+    <string name="about_desc_island">The Island around your front camera shows notifications, music, timers, navigation, battery and other live information. Create your own elements in the builder or display content from compatible apps.\n\nTap the Island to expand it. Use gestures to control volume, brightness or run your own actions.\n\nCustomize its appearance, position, display duration and visibility. Hide sensitive content on the lock screen, or combine the Island with Duo.</string>
+    <string name="island_enable_title">Enable Island</string>
+    <string name="island_section_position">Position and dimensions</string>
+    <string name="island_section_placement">Position and size</string>
+    <string name="disable_interactions_in_full_screen_title">Disable interactions in full screen</string>
+    <string name="island_keep_on_landscape_title">Keep on landscape</string>
+    <string name="island_landscape_top_spacing_title">Landscape top spacing</string>
+    <string name="island_bond_edge_title">Bond with notch when inactive</string>
+    <string name="island_bond_scale_title">Scale when attached</string>
+    <string name="island_always_bond_title">Portrait notch</string>
+    <string name="island_bond_keep_gap_title">Keep camera gap</string>
+    <string name="island_section_statusbar">Status bar</string>
+    <string name="island_hide_in_fullscreen_title">Hide in full screen</string>
+    <string name="island_secondary_bubble_title">Secondary bubble</string>
+    <string name="island_balance_compact_title">Visually balance compact island</string>
+    <string name="island_balance_split_unavailable">Unavailable while secondary bubbles are split</string>
+    <string name="island_neural_expressive_title">Neural Expressive expanded animations</string>
+    <string name="island_neural_expressive_always_title">Always show on expansion</string>
+    <string name="island_statusbar_aware_width_title">Status bar aware width</string>
+    <string name="island_max_items_title">Maximum visible elements</string>
+    <string name="island_always_gestures_title">Always available gestures</string>
+    <string name="island_always_gestures_desc">Keep the gesture area available even while island is hidden</string>
+    <string name="island_section_visuals">Visuals</string>
+    <string name="island_section_duration">Timing</string>
+    <string name="island_section_notifications">Notifications</string>
+    <string name="island_camera_offset_x_title">Horizontal position</string>
+    <string name="island_camera_offset_y_title">Vertical position</string>
+    <string name="island_camera_size_title">Camera size</string>
+    <string name="island_max_width_title">Maximum width</string>
+    <string name="island_peek_width_title">Peek width</string>
+    <string name="island_max_width_desc">Limit expanded width across the screen</string>
+    <string name="island_section_interactions">Touch and gestures</string>
+    <string name="island_section_gestures">Gestures</string>
+    <string name="island_section_expanded">Expanded view</string>
+    <string name="island_section_landscape">Landscape and camera cutout</string>
+    <string name="island_section_attachments">Attachments</string>
+    <string name="island_attachments_title">Allow app attachments</string>
+    <string name="island_attachments_info">Lets connected apps show extra content in a shape attached below the expanded island, such as synced lyrics under the media player. Turn this off to hide attachments from every app. You can also turn them off for a single app in its Island options.</string>
+    <string name="island_section_experimental">Experimental</string>
+    <string name="island_suppress_system_heads_up_title">Hide system notification banner</string>
+    <string name="island_suppress_system_heads_up_desc">Prevent default Android heads-up banners</string>
+    <string name="island_timeout_title">Preview duration</string>
+    <string name="island_show_time_title">Time</string>
+    <string name="island_section_icon_color">Icon color</string>
+    <string name="island_themed_text_title">Themed text color</string>
+    <string name="island_icon_color_dynamic">Dynamic</string>
+    <string name="island_icon_color_custom">Custom</string>
+    <string name="island_icon_material_you_title">Use Material You colors</string>
+    <string name="island_time_format_title">Time format</string>
+    <string name="island_time_format_system">System</string>
+    <string name="island_time_format_12h">12 hr</string>
+    <string name="island_time_format_24h">24 hr</string>
+    <string name="island_time_period_title">AM / PM</string>
+    <string name="island_time_period_am_pm">AM / PM</string>
+    <string name="island_time_period_none">None</string>
+    <string name="island_time_leading_zero_title">Show leading 0</string>
+    <string name="island_time_show_seconds_title">Show seconds</string>
+    <string name="island_show_battery_title">Battery</string>
+    <string name="island_battery_style_title">Battery style</string>
+    <string name="island_battery_style_ring">Ring</string>
+    <string name="island_battery_style_icon">Icon</string>
+    <string name="slider_value_label">Value</string>
+    <string name="island_font_scale_title">Font size</string>
+    <string name="island_animation_speed_title">Animation speed</string>
+    <string name="island_hide_in_owner_app_title">Hide elements in their source app</string>
+    <string name="island_hide_media_in_owner_app_title">Hide media in its source app</string>
+    <string name="island_hide_on_shade_title">Hide when status bar is expanded</string>
+    <string name="island_hide_status_bar_title">Hide status bar</string>
+    <string name="island_hide_status_bar_info">Hide the entire status bar by using exceeded paddings. This will remove it from the lock screen as well and will hide everything including live updates and the screen recorder.</string>
+    <string name="island_hide_status_bar_info_static">This is not a dynamic setting, so the status bar will not become visible automatically. Applying it needs to be forced.</string>
+    <string name="stb_hide_entire_status_bar_title">Hide the entire status bar</string>
+    <string name="island_hide_live_updates_title">Remove live updates while island is visible</string>
+    <string name="island_tap_to_open_expanded_title">Tap to open when expanded</string>
+    <string name="island_dismiss_on_outside_title">Dismiss on outside activity</string>
+    <string name="island_gesture_hints_title">Show gesture hints</string>
+    <string name="island_like_while_playing_title">Like music while playing</string>
+    <string name="island_gesture_visuals_hint">Turn on Time &amp; battery to see volume, brightness and sound mode changes on the island.</string>
+    <string name="island_battery_percentage_title">Show battery percentage</string>
+    <string name="island_battery_percentage_conditional_title">Only when the battery changes color</string>
+    <string name="island_battery_status_icon_title">Show status icon</string>
+    <string name="island_battery_icon_conditional_title">Hide the idle battery icon when shown alone</string>
+
+    <string name="island_show_glow_title">Expanded accent glow</string>
+    <string name="island_glow_intensity_title">Glow intensity</string>
+    <string name="island_glow_size_title">Glow size</string>
+    <string name="island_glow_rim_title">Rim light</string>
+    <string name="island_expanded_dark_theme_warning">Expanded dark theme is on. If the island text or colors look wrong, filter Nesland out of it in Display settings.</string>
+    <string name="island_expanded_dark_theme_action">Open display settings</string>
+    <string name="island_prefer_still_title">Prefer still island</string>
+    <string name="island_prefer_still_info">Stops the island\'s animations after a few seconds without interaction, so the display can drop to a low refresh rate and save battery. Media visualizers, second by second counters and other looping animations pause until you interact with the island again.</string>
+    <string name="island_border_outline_dynamic_title">Dynamic colors</string>
+    <string name="island_border_outline_title">Border outline</string>
+    <string name="island_border_outline_thickness_title">Outline thickness</string>
+    <string name="island_border_outline_hide_expanded_title">Hide when expanded</string>
+    <string name="island_border_outline_hide_expanded_desc">Only outline the compact and peek island</string>
+    <string name="island_pulse_shadow_blur_title">Blur</string>
+    <string name="island_pulse_shadow_offset_y_title">Vertical offset</string>
+    <string name="island_pulse_shadow_spread_title">Spread</string>
+    <string name="island_pulse_shadow_opacity_title">Opacity</string>
+    <string name="island_pulse_shadow_duration_title">Pulse duration</string>
+    <string name="island_notif_themed_bubble_title">Use app colors for bubbles</string>
+    <string name="island_notif_themed_bubble_needs_themed_icons">Turn on Use themed app icons in Visuals</string>
+    <string name="island_expanded_width_title">Expanded width</string>
+    <string name="island_cutout_gap_title">Camera gap</string>
+    <string name="island_padding_around_title">Padding around</string>
+    <string name="island_expanded_roundness_title">Corner radius</string>
+    <string name="island_expanded_timeout_title">Expanded view duration</string>
+    <string name="island_expanded_timeout_desc">Automatically collapse the expanded view after this time. Zero disables the timer.</string>
+    <string name="island_timeout_infinity">Infinity</string>
+    <string name="island_reply_sent">Reply sent</string>
+    <string name="island_reply_hint">Type a message…</string>
+    <string name="island_expanded_padding_title">Inner spacing</string>
+    <string name="island_expanded_top_padding_title">Top spacing</string>
+    <string name="island_expanded_offset_y_title">Expanded vertical offset</string>
+    <string name="island_expanded_bottom_padding_title">Bottom spacing</string>
+    <string name="island_catch_up_title">Keep icons after the preview</string>
+    <string name="island_catch_up_desc">Keep notification icons available after the preview closes.</string>
+    <string name="island_catch_up_timeout_title">Icon display time</string>
+    <string name="island_expanded_scale_title">Expanded scale</string>
+    <string name="island_expanded_scale_desc">Grow the expanded island evenly on every side</string>
+    <string name="island_carousel_scale_title">Carousel scale</string>
+    <string name="island_carousel_scale_desc">Changes the size of the strip below the expanded Island.</string>
+    <string name="island_camera_position_title">Camera position</string>
+    <string name="island_calendar_priority_title">Priority when close</string>
+    <string name="island_calendar_priority_disabled">Disabled</string>
+    <string name="island_calendar_priority_minutes">%1$d min</string>
+    <string name="island_calendar_priority_hours">%1$d h</string>
+    <string name="island_show_when_title">Show the Island when</string>
+    <string name="island_show_when_unlocked">Unlocked</string>
+    <string name="island_show_when_screen_on">Screen on</string>
+    <string name="island_show_when_always">Always</string>
+    <string name="island_notif_conceal_locked_title">Conceal notification content</string>
+    <string name="island_notif_conceal_chat_pictures_title">Hide chat pictures</string>
+    <string name="island_call_options_title">Calls</string>
+    <string name="island_call_show_mode_title">How to show</string>
+    <string name="island_call_show_expanded">Expanded</string>
+    <string name="island_call_show_peek">Peek</string>
+    <string name="island_call_show_compact">Compact</string>
+    <string name="island_call_sticky_title">Do not auto collapse</string>
+    <string name="island_call_ring_shake_title">Shake while ringing</string>
+    <string name="island_sound_mode_vibrate_shake_title">Shake when switching to vibrate</string>
+    <string name="island_battery_charging_anim_title">Animate outline when charging</string>
+    <string name="island_battery_critical_anim_title">Pulse outline at critical battery</string>
+    <string name="island_brief_two_line_header_title">2 line header</string>
+    <string name="island_brief_event_count_title">Calendar events</string>
+    <string name="island_preview_ring_title">Show alignment hint</string>
+    <string name="island_preview_stage_title">Preview stage</string>
+    <string name="island_preview_stage_auto">Auto</string>
+    <string name="island_preview_stage_peek">Peek</string>
+    <string name="island_preview_stage_expanded">Expanded</string>
+    <string name="island_preview_sample_title">Sample notification</string>
+    <string name="island_preview_sample_text">Aligning the island</string>
+    <string name="island_camera_position_left">Left</string>
+    <string name="island_camera_position_center">Center</string>
+    <string name="island_camera_position_right">Right</string>
+    <string name="island_show_calls_title">Calls</string>
+    <string name="island_status_permissions_title">Check permissions</string>
+    <string name="island_status_accessibility_missing">Island cannot appear without the Nesland accessibility service.</string>
+    <string name="island_status_notification_access_missing">Allow Nesland to read notifications for this feature to work.</string>
+    <string name="island_status_shown">Shown on Island</string>
+    <string name="island_status_detected_hidden">Detected, but currently hidden on Island. Check visibility and priority.</string>
+    <string name="island_progress_notifications_title">Progress notifications</string>
+    <string name="island_progress_notifications_desc">Shows the progress shared by other apps, such as downloads. Works on Android 15.</string>
+    <string name="live_updates_android_version_desc">System Live Updates need Android 16 or later. Island can still show standard progress notifications.</string>
+    <string name="live_updates_permissions_missing">Allow Nesland to read and send notifications to create Live Updates.</string>
+    <string name="island_flashlight_device_blocked">Nesland cannot safely monitor the flashlight on this device because it could interfere with the camera.</string>
+    <string name="island_flashlight_no_flash">Android did not report a camera flash on this device.</string>
+    <string name="island_flashlight_observation_failed">Nesland could not read the flashlight state from Android.</string>
+    <string name="island_flashlight_unavailable">Android reports that the flashlight is unavailable. Try closing apps that use the camera.</string>
+    <string name="island_flashlight_waiting">The flashlight is off. Its icon appears when you turn it on.</string>
+    <string name="island_flashlight_source_desc">Shows a control when the flashlight is on.</string>
+    <string name="island_timers_source_desc">Show elapsed or remaining time from clock and screen recording notifications.</string>
+    <string name="island_timers_waiting">Waiting for a timer, stopwatch or screen recording. Some notification formats are unsupported.</string>
+    <string name="island_timers_filtered">Check the app list and the screen recording switch. Your filters hide all active counters.</string>
+    <string name="island_navigation_source_desc">Shows the next turn and distance from a supported navigation notification.</string>
+    <string name="island_navigation_waiting">Waiting for directions. Start a route in Maps or another app that sends navigation notifications.</string>
+    <string name="island_navigation_android_auto_hidden">Hidden because Android Auto is connected. You can change this in the navigation options.</string>
+    <string name="island_calendar_permission_missing">Allow Nesland to read your calendar to show upcoming events.</string>
+    <string name="island_calendar_no_matching_events">No events on Island. Check the selected calendars, time range and hidden events.</string>
+    <string name="island_show_timers_title">Timers and stopwatches</string>
+    <string name="island_timer_diagnostic_title">Copy clock diagnostics</string>
+    <string name="island_timer_diagnostic_desc">Start a timer or stopwatch before copying. The report includes notification metadata and skips the notification text.</string>
+    <string name="island_timer_diagnostic_copied">Clock diagnostics copied</string>
+    <string name="island_timer_options_title">Timers, stopwatches and recording</string>
+    <string name="island_caffeinate_options_title">Keep screen on options</string>
+    <string name="island_caffeinate_show_time_title">Show time</string>
+    <string name="island_timers_show_screen_recorder_title">Show screen recording</string>
+    <string name="island_timers_filter_apps_title">Only show selected apps</string>
+    <string name="island_reorder_title">Re-order</string>
+    <string name="island_reorder_hide_line">Drag below to hide</string>
+    <string name="island_show_network_title">Network</string>
+    <string name="island_show_signal_title">Show mobile signal</string>
+    <string name="island_signal_options_title">Network options</string>
+    <string name="island_signal_types_title">Show signal on</string>
+    <string name="island_network_activity_title">Show network activity</string>
+    <string name="island_signal_low_only_title">Show when low signal</string>
+    <string name="island_signal_wifi_title">Show Wi-Fi signal</string>
+    <string name="island_signal_show_mode_title">Show network mode</string>
+    <string name="island_brief_title">Daily overview</string>
+    <string name="island_brief_desc">Touch and hold the Island to see your day, connected devices and active tasks.</string>
+    <string name="island_brief_no_events">Nothing scheduled</string>
+    <string name="island_brief_all_day">All day</string>
+    <string name="island_brief_in_minutes">in %1$dm</string>
+    <string name="island_brief_in_hours">in %1$dh</string>
+    <string name="island_brief_in_hours_minutes">in %1$dh %2$dm</string>
+    <string name="island_brief_today">Today %1$s</string>
+    <string name="island_brief_tomorrow">Tomorrow %1$s</string>
+    <string name="island_brief_now_until">Now · until %1$s</string>
+    <string name="island_show_devices_title">Devices</string>
+    <string name="island_show_navigation_title">Navigation</string>
+    <string name="island_navigation_desc">Next turn and distance from Maps and other navigation apps</string>
+    <string name="island_navigation_options_title">Navigation</string>
+    <string name="island_navigation_exit">Exit</string>
+    <string name="island_navigation_on_new_title">New instruction</string>
+    <string name="island_navigation_on_new_desc">What the island does when the next direction appears</string>
+    <string name="island_navigation_on_new_expand">Expand</string>
+    <string name="island_navigation_on_new_peek">Line peek</string>
+    <string name="island_navigation_expand_title">Expand before a turn</string>
+    <string name="island_navigation_expand_off">Off</string>
+    <string name="island_navigation_expand_meters">%d m</string>
+    <string name="island_navigation_peek_after_expand_title">Keep showing in peek</string>
+    <string name="island_navigation_hide_while_driving_title">Hide while driving</string>
+    <string name="island_show_hotspot_title">Hotspot</string>
+    <string name="island_show_device_state_title">Device state</string>
+    <string name="island_device_state_locked">Locked</string>
+    <string name="island_device_state_keep_until_dismiss_title">Keep visible until screen dismiss</string>
+    <string name="island_lock_mode_title">Show when</string>
+    <string name="island_lock_mode_always">Always</string>
+    <string name="island_lock_mode_after_lock_screen">@string/island_device_state_unlocked</string>
+    <string name="island_lock_mode_on_lock_screen">@string/island_device_state_locked</string>
+    <string name="island_lock_mode_unlocked_keyguard">Unlocked on lock screen</string>
+    <string name="island_device_state_unlocked">Unlocked</string>
+    <string name="island_device_state_desc">Show the lock state of your device</string>
+    <string name="island_hotspot_desc">Shows while your hotspot is on, with connected devices and data shared</string>
+    <string name="island_show_starlink_title">Starlink</string>
+    <string name="island_starlink_desc">Shows dish status while connected to a Starlink network</string>
+    <string name="island_starlink_compact_title">Show in compact island</string>
+    <string name="island_starlink_speeds_title">Show speeds in compact mode</string>
+    <string name="island_starlink_speed_mode_title">Speed to show</string>
+    <string name="island_starlink_speed_up">Up</string>
+    <string name="island_starlink_speed_combined">Combined</string>
+    <string name="island_starlink_unit_title">Unit</string>
+    <string name="island_starlink_hide_unit_title">Hide unit</string>
+    <string name="island_starlink_hide_arrow_title">Hide arrow</string>
+    <string name="island_starlink_searching">Searching</string>
+    <string name="island_starlink_booting">Booting</string>
+    <string name="island_starlink_obstructed">Obstructed</string>
+    <string name="island_starlink_alert_motors">Motors stuck</string>
+    <string name="island_starlink_alert_thermal_shutdown">Thermal shutdown</string>
+    <string name="island_starlink_alert_thermal_throttle">Thermal throttle</string>
+    <string name="island_starlink_alert_location">Unexpected location</string>
+    <string name="island_starlink_alert_mast">Mast not vertical</string>
+    <string name="island_starlink_alert_ethernet">Slow ethernet</string>
+    <plurals name="island_hotspot_clients">
+        <item quantity="one">%d device</item>
+        <item quantity="other">%d devices</item>
+    </plurals>
+    <string name="island_devices_connected">Connected</string>
+    <string name="island_devices_disconnected">Disconnected</string>
+    <string name="island_devices_unknown">Bluetooth device</string>
+    <string name="island_devices_battery_title">Device battery</string>
+    <string name="island_battery_only_low_title">Only show when low</string>
+    <string name="island_devices_manage_in_batteries">Manage devices</string>
+    <string name="island_battery_peek_alerts_title">Show peek alerts</string>
+    <string name="island_battery_state_low">Low battery</string>
+    <string name="island_battery_state_critical">Critical battery</string>
+    <string name="island_battery_state_saver">Battery saver</string>
+    <string name="island_battery_charging">Charging</string>
+    <string name="island_live_updates_title">Live updates</string>
+    <string name="island_secondary_bubbles_count_title">Bubble and icon limit</string>
+    <string name="island_secondary_bubble_side_title">Bubble position</string>
+    <string name="island_show_in_bubble_title">Show in a bubble</string>
+    <string name="island_brief_only_title">Show only in the overview</string>
+    <string name="island_swipe_switch_bubbles_title">Swipe to switch bubbles</string>
+    <string name="island_progress_open">Open</string>
+    <string name="island_travel_pause">Pause</string>
+    <string name="island_travel_resume">Resume</string>
+    <string name="island_show_sound_mode_title">Sound mode</string>
+    <string name="island_sound_mode_options_title">Sound mode options</string>
+    <string name="island_sound_mode_keep_icon_title">Keep showing the icon</string>
+    <string name="island_show_alarm_title">Alarm</string>
+    <string name="island_alarm_options_title">Alarm options</string>
+    <string name="island_brief_show_alarm_title">Show next alarm</string>
+    <string name="island_brief_options_title">Overview settings</string>
+    <string name="island_launcher_mode_title">Launcher</string>
+    <string name="island_mode_default">Default</string>
+    <string name="island_launcher_mode_hide">Hide in launcher</string>
+    <string name="island_launcher_mode_only">Only in launcher</string>
+    <string name="island_rotation_mode_title">Rotation</string>
+    <string name="island_rotation_mode_portrait">Only when portrait</string>
+    <string name="island_rotation_mode_landscape">Only when landscape</string>
+    <string name="island_show_on_update_title">Periodically show on updates</string>
+    <string name="island_provider_chip_title">Show in a capsule</string>
+    <string name="island_provider_attachments_title">Allow attachments</string>
+    <string name="island_alarm_window_title">Show alarms within</string>
+    <string name="island_alarm_window_hours">%1$d h</string>
+    <string name="island_sound_mode_sound">Sound</string>
+    <string name="island_sound_mode_vibrate">Vibrate</string>
+    <string name="island_sound_mode_silent">Silent</string>
+    <string name="island_sound_mode_mode_fallback">Mode</string>
+    <string name="island_network_wifi">Wi-Fi</string>
+    <string name="island_network_connected_to">Connected to</string>
+    <string name="island_network_disconnected_from">Disconnected from</string>
+    <string name="island_timer_default">Timer</string>
+    <string name="island_stopwatch_default">Stopwatch</string>
+    <string name="island_recording_default">Recording</string>
+    <string name="island_call_incoming">Incoming call</string>
+    <string name="island_call_incoming_app">%1$s call</string>
+    <string name="island_call_answer">Answer</string>
+    <string name="island_call_decline">Decline</string>
+    <string name="island_call_end">End</string>
+    <string name="island_calendar_view_event">View event</string>
+    <string name="island_calendar_all_day">All day</string>
+    <string name="island_action_hide">Hide</string>
+    <string name="island_action_show">Show</string>
+    <string name="island_notif_conversations_title">Group conversation messages</string>
+    <string name="island_notif_conversations_desc">Show current messages from one conversation together.</string>
+    <string name="island_touch_pause">Pause countdown while touching</string>
+    <string name="island_touch_pause_desc">Hold a notification to keep it visible, even in full screen. Long press will no longer open the app.</string>
+    <string name="island_app_durations">Display time by app</string>
+    <string name="island_app_durations_desc">Choose an app to set its popup duration. Other apps use the default. One-time codes keep their separate duration.</string>
+    <string name="island_reset_duration">Restore the default duration for %1$s</string>
+    <string name="island_notif_skip_shown_title">Do not repeat previews</string>
+    <string name="island_notif_skip_shown_desc">Avoid showing the same notification preview again. New messages can still appear.</string>
+    <string name="island_notif_queue_title">Notification queue</string>
+    <string name="island_notification_options_title">Notification options</string>
+    <string name="screenshot_action_undo">Undo</string>
+    <plurals name="screenshot_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="screenshot_auto_clean_notification_title">
+        <item quantity="one">Screenshot will be trashed in %d day</item>
+        <item quantity="other">Screenshot will be trashed in %d days</item>
+    </plurals>
+    <string name="island_notif_skip_silent_title">Skip silent notifications</string>
+    <string name="island_notif_filter_apps_title">Filter apps</string>
+    <string name="island_notif_expand_apps_title">Always expand for</string>
+    <string name="island_notif_condensed_info_title">Peek style</string>
+    <string name="island_notif_peek_style_compact">Compact</string>
+    <string name="island_notif_peek_style_full">Wide</string>
+    <string name="island_notif_peek_style_expanded">Expanded</string>
+    <string name="island_notif_peek_style_search_desc">Choose a wide, compact or expanded notification preview.</string>
+    <string name="island_notif_hub_desc">Keeps active notification icons on the Island until Android removes them. Requires Show notifications.</string>
+    <string name="island_notif_hub_chat_pictures">Prefer conversation photos</string>
+    <string name="island_notif_hub_overflow_title">More notifications</string>
+    <string name="island_notif_hub_overflow_number">Number</string>
+    <string name="island_notif_hub_overflow_dot">Dot</string>
+    <string name="island_notif_hub_overflow_none">None</string>
+    <string name="island_notif_hub_title">Notification hub</string>
+    <string name="island_notif_dismiss_elasticity">Swipe resistance</string>
+    <string name="island_notif_preview_lines_title">Lines in the preview</string>
+    <string name="island_notif_shade_section">Shade (Essentials)</string>
+    <string name="island_notif_dismissal_undo">Allow undo until the shade closes</string>
+    <string name="island_notif_tap_to_expand">Tap to expand a notification</string>
+    <string name="island_notif_summaries">Summarize groups with AI</string>
+    <string name="island_summary_urgent">Urgent: %d</string>
+    <string name="island_summary_pulls">Pull requests: %d</string>
+    <string name="island_summary_issues">Issues: %d</string>
+    <string name="island_summary_reviews">Reviews: %d</string>
+    <string name="island_summary_mentions">Mentions: %d</string>
+    <string name="island_notif_hub_icons_auto">Auto</string>
+    <string name="island_notif_hub_order_title">Icon order</string>
+    <string name="island_notif_hub_include_silent">Keep icons for silent notifications</string>
+    <string name="island_notif_hub_panel">Notification panels and gestures</string>
+    <string name="island_notif_hub_panel_desc">Choose a panel and configure gestures on bubbles and at the top of the screen.</string>
+    <string name="island_notif_clear_group">Dismiss group</string>
+    <string name="island_notif_hub_panel_clear">Clear notification “%1$s”</string>
+    <string name="island_notif_hub_group_apps">Group by app</string>
+    <string name="island_notif_force_dismiss_on_open">Clear when opening the source app</string>
+    <string name="island_notif_hub_order_dynamic">Dynamic</string>
+    <string name="island_notif_hub_order_priority">Priority</string>
+    <string name="island_notif_hub_order_recent">Newest first</string>
+    <string name="island_notif_section_sources">Which notifications</string>
+    <string name="island_notif_section_heads_up">Notification previews on Island</string>
+    <string name="island_notif_section_in_island">In the island</string>
+    <string name="island_notif_section_lock_screen">Lock screen</string>
+    <string name="island_otp_section">OTP codes</string>
+    <string name="island_otp_enabled_title">Detect OTP codes</string>
+    <string name="island_otp_enabled_desc">Show one-time codes from notifications with a copy button</string>
+    <string name="island_otp_tap_to_copy_title">Tap to copy</string>
+    <string name="island_otp_tap_to_copy_desc">Tapping the peek copies the code</string>
+    <string name="island_otp_dismiss_after_copy_title">Dismiss notification after copy</string>
+    <string name="island_otp_bypass_filter_title">Show codes from any app</string>
+    <string name="island_otp_bypass_filter_desc">Codes appear even from apps outside the notification filter</string>
+    <string name="island_otp_timeout_title">Show codes for</string>
+    <string name="island_otp_label">OTP code</string>
+    <string name="island_otp_copy">Copy code</string>
+    <string name="island_otp_dismiss">Dismiss</string>
+    <string name="island_otp_copied">Code copied</string>
+    <string name="island_otp_show_message">Show message</string>
+    <string name="island_otp_clip_label">One-time code</string>
+    <string name="island_notif_filter_apps_desc">Only show notifications from the apps you pick</string>
+    <string name="island_notif_skip_silent_desc">Ignore notifications that arrive without sound</string>
+    <string name="island_notif_follow_dnd_title">Follow Do Not Disturb</string>
+    <string name="island_notif_follow_dnd_desc">Hide notifications that Do Not Disturb silences</string>
+    <string name="island_notif_queue_desc">Show previews one at a time.</string>
+    <string name="island_media_peek_song_change_title">Peek song change</string>
+    <string name="island_media_keep_when_paused_title">Keep the icon on the Island when paused</string>
+    <string name="island_media_show_previous_title">Show previous track button</string>
+
+    <string name="shizuku_not_running_title">Shizuku is not running</string>
+    <string name="shizuku_not_running_desc">Please start Shizuku to enable features.</string>
+    <string name="shizuku_not_running_feature_desc">Please start Shizuku to use %1$s.</string>
+    <string name="shizuku_permission_missing_title">Shizuku permission missing</string>
+    <string name="shizuku_permission_missing_desc">Allow Nesland access in Shizuku.</string>
+    <string name="shizuku_permission_missing_feature_desc">To use %1$s, allow Nesland access in Shizuku.</string>
+    <string name="shizuku_status_alerts_channel_name">Shizuku Status Alerts</string>
+    <string name="conscious_gate_island_wasting_time">Wasting time</string>
+    <string name="action_expand_notifications">Expand notifications</string>
+    <string name="action_expand_settings">Expand settings</string>
+    <string name="action_collapse_status_bar">Collapse status bar</string>
+
+    <!-- Watchface Promotion -->
+
+
+    <!-- Overcast Separation What's New -->
+    <string name="island_media_show_like_title">Show like track button</string>
+    <string name="island_media_show_other_actions_title">Other</string>
+    <string name="island_media_buttons_title">Buttons</string>
+    <string name="island_media_button_shuffle_title">Shuffle</string>
+    <string name="island_media_button_repeat_title">Repeat</string>
+    <string name="island_media_button_dislike_title">Dislike</string>
+    <string name="island_media_button_playlist_title">Add to playlist</string>
+    <string name="island_media_button_radio_title">Start radio</string>
+    <string name="island_media_use_art_color_title">Advertise album art color</string>
+    <string name="island_media_player_style_title">Player style</string>
+    <!-- Widget stack -->
+    <string name="widget_stack_empty">Tap to add widgets to this stack</string>
+    <string name="widget_stack_previous">Previous widget</string>
+    <string name="widget_stack_next">Next widget</string>
+    <string name="widget_stack_show_controls_handle">Show arrows and dots</string>
+    <string name="feature_reset_hold">Hold to reset</string>
+    <string name="settings_reset_all_hold">Hold to reset all data</string>
+    <string name="settings_reset_all_info_title">Reset Nesland data</string>
+    <string name="settings_reset_all_info_desc">Resets all Nesland settings and data to a fresh start. System settings, permissions and anything Nesland changed on your device, such as secure settings, are not reverted.</string>
+    <string name="feature_reset_done">Settings reset</string>
+    <string name="feature_reset_info_title">Reset this feature</string>
+    <string name="feature_reset_info_desc">Resets every Nesland setting for this feature to its default. System settings and permissions are not changed.</string>
+    <string name="island_time_chip_title">Show in chip</string>
+    <string name="island_calendar_compact_time_title">Compact time</string>
+    <string name="island_calendar_hide_now_title">Hide \"Now\"</string>
+    <string name="island_calendar_show_ongoing_title">Show ongoing events</string>
+    <string name="icon_category_general">General</string>
+    <string name="icon_category_celebrations">Celebrations</string>
+    <string name="icon_category_people">People</string>
+    <string name="icon_category_work">Work</string>
+    <string name="icon_category_education">Education &amp; tech</string>
+    <string name="icon_category_health">Health &amp; care</string>
+    <string name="icon_category_sports">Sports</string>
+    <string name="icon_category_motorsport">Motorsport</string>
+    <string name="icon_category_food">Food &amp; drink</string>
+    <string name="icon_category_shopping">Shopping &amp; money</string>
+    <string name="icon_category_home">Home &amp; places</string>
+    <string name="icon_category_civic">Faith &amp; civic</string>
+    <string name="icon_category_entertainment">Entertainment</string>
+    <string name="icon_category_travel">Travel</string>
+    <string name="icon_category_nature">Nature &amp; weather</string>
+    <string name="island_themed_app_icons_title">Use themed app icons</string>
+    <string name="island_time_day_suffix_title">Show date suffix</string>
+    <string name="island_time_tap_opens_clock_title">Tap to open clock</string>
+    <string name="diy_cts_method_title">Trigger method</string>
+    <string name="diy_cts_method_accessibility">Accessibility</string>
+    <string name="diy_cts_method_shizuku">Shizuku / Root</string>
+    <string name="island_statusbar_ignore_notifications_title">Ignore notifications</string>
+    <string name="island_statusbar_aware_width_info">This may not work on all devices. It works best on Pixels and devices with a status bar close to AOSP.</string>
+    <string name="island_statusbar_aware_width_info_tip">Even on those devices, try reducing the number of visible status bar icons to give the island more space.</string>
+    <string name="island_dismiss_direction_title">Dismiss swipe</string>
+    <string name="island_dismiss_direction_horizontal">Horizontal</string>
+    <string name="island_dismiss_direction_down">Down</string>
+    <string name="island_media_bubble_title">Show in a bubble</string>
+    <string name="island_media_bubble_fill_art_title">Fill the bubble with cover art</string>
+    <string name="island_media_keep_expanded_title">Keep expanded</string>
+    <string name="island_transparency_title">Island transparency</string>
+    <string name="island_transparency_intensity_title">Transparency intensity</string>
+    <string name="island_backdrop_blur_title">Backdrop blur</string>
+    <string name="island_backdrop_blur_incompatible_chip">Device is reporting incompatible</string>
+    <string name="island_backdrop_blur_unavailable_os">Backdrop blur needs Android 12 or newer. This device runs an older version, so the system can\'t blur what is behind the island.</string>
+    <string name="island_backdrop_blur_unavailable_disabled">Android has turned off window blur. Check Battery Saver and Developer options. The setting returns when blur is available.</string>
+    <string name="island_backdrop_blur_unavailable_api">This device does not support background blur on the Island.</string>
+    <string name="island_backdrop_blur_available_title">Blur is reported as supported on this device</string>
+    <string name="island_backdrop_blur_available_note">It may still not work on some devices. Battery Saver, system settings such as \"Disable window blurs\" in Developer options, and manufacturer limits can turn window blur off at any time.</string>
+    <string name="island_backdrop_blur_radius_title">Blur amount</string>
+    <string name="island_blur_check_os">Android 12 or newer</string>
+    <string name="island_blur_check_api">System blur feature available</string>
+    <string name="island_blur_check_window">System window blur on</string>
+    <string name="island_blur_check_power">Battery Saver off</string>
+    <string name="island_blur_check_layer">Island blur layer drawing</string>
+    <string name="island_progressive_blur_title">Progressive blur animation</string>
+    <string name="label_feature_designed_by">Designed by</string>
+    <string name="label_how_to_use">How to use</string>
+    <string name="content_desc_developer_avatar">Developer avatar</string>
+    <string name="license_emojis_desc">Comprehensive emoji dataset and categorization used in the built-in keyboard.</string>
+    <string name="license_watch_esim_desc">Pixel Watch eSIM handoff and activation code parsing used for the watch eSIM installer.</string>
+    <string name="license_kaomoji_desc">Kaomoji dataset and unicode character combinations for keyboard kaomojis.</string>
+    <string name="maps_power_saving_detection_channels">Detection Channels</string>
+    <string name="maps_power_saving_no_channels">No Maps channels discovered yet. They will appear here once detected while navigating.</string>
+    <string name="action_start">Start</string>
+    <string name="location_reached_coordinates">Coordinates</string>
+    <string name="content_desc_decrease">Decrease</string>
+    <string name="content_desc_increase">Increase</string>
+    <string name="settings_config_imported">Config imported successfully</string>
+    <string name="settings_config_import_failed">Failed to import config</string>
+    <string name="settings_config_exported">Config exported successfully</string>
+    <string name="settings_config_export_failed">Failed to export config</string>
+    <string name="label_notify_new_updates">Notify for new updates</string>
+    <string name="device_android_version">Android %1$s (%2$s)</string>
+    <string name="device_api_patch">API %1$s • Patch: %2$s</string>
+    <string name="device_build">Build: %1$s</string>
+    <string name="travel_compass_map_settings">Map Settings</string>
+    <string name="auth_required_title">Authentication Required</string>
+    <string name="auth_confirm_identity_proceed">Confirm your identity to proceed</string>
+    <string name="input_listener_channel_name">Background Service</string>
+    <string name="input_listener_running_title">Volume Listener Running</string>
+    <string name="input_listener_running_text">Listening for volume button long presses</string>
+    <string name="flashlight_channel_name">Flashlight Controls</string>
+    <string name="flashlight_channel_desc">Controls for active flashlight</string>
+    <string name="flashlight_active_title">Flashlight active</string>
+    <string name="flashlight_brightness">Brightness: %1$d%%</string>
+    <string name="location_reached_destination">Destination</string>
+    <string name="calendar_unnamed">Unnamed Calendar</string>
+    <string name="calendar_local">Local</string>
+    <string name="github_auth_device_code_failed">Failed to request device code</string>
+    <string name="github_auth_code_expired">Code expired. Please try again.</string>
+    <string name="github_auth_failed">Authentication failed: %1$s</string>
+    <string name="content_desc_hide_token">Hide access key</string>
+    <string name="content_desc_show_token">Show access key</string>
+    <string name="developer_options_enabled_toast">Developer options enabled</string>
+    <string name="developer_options_disabled_toast">Developer options disabled</string>
+    <string name="prank_reset_toast">Prank reset for testing</string>
+    <string name="accessibility_auto_granted">Accessibility auto-granted</string>
+    <string name="button_remap_root_granted">Root access granted</string>
+    <string name="button_remap_root_found">Root Access: Found</string>
+    <string name="button_remap_root_not_found">Root Access: Not Found</string>
+    <string name="battery_status_discharging">Discharging</string>
+    <string name="battery_status_full">Full</string>
+    <string name="battery_status_not_charging">Not Charging</string>
+    <string name="battery_health_good">Good</string>
+    <string name="battery_health_overheat">Overheat</string>
+    <string name="battery_health_dead">Dead</string>
+    <string name="battery_health_over_voltage">Over Voltage</string>
+    <string name="battery_health_failure">Unspecified Failure</string>
+    <string name="battery_health_cold">Cold</string>
+    <string name="battery_plugged_ac">AC Charger</string>
+    <string name="battery_plugged_usb">USB Port</string>
+    <string name="battery_plugged_wireless">Wireless</string>
+    <string name="battery_plugged_dock">Dock</string>
+    <string name="battery_unplugged">Unplugged</string>
+    <string name="battery_plugged">Plugged</string>
+    <string name="battery_policy_not_optimized">Not optimized</string>
+    <string name="battery_policy_limited">Limited capacity</string>
+    <string name="battery_policy_adaptive">Adaptive charging</string>
+    <string name="battery_part_original">Original</string>
+    <string name="battery_part_replaced">Replaced</string>
+    <string name="battery_level_critical">Critical</string>
+    <string name="battery_level_low">Low</string>
+    <string name="battery_level_normal">Normal</string>
+    <string name="battery_level_high">High</string>
+    <string name="battery_time_hm">%1$dh %2$dm</string>
+    <string name="battery_time_m">%1$dm</string>
+    <string name="like_song_already_liked">Already Liked ♥</string>
+    <string name="like_song_liked">Liked song ♥</string>
+    <string name="diy_no_foreground_task">No active foreground task found</string>
+    <string name="diy_pin_app_failed">Could not pin the app.</string>
+    <string name="label_feature_settings">Feature Settings</string>
+    <string name="island_action_open_label">Open Island</string>
+    <string name="island_persistent_order_title">Persistent ordering</string>
+    <string name="island_persistent_order_info">Keeps elements in the chosen order, even if the gaps between them are uneven.</string>
+    <string name="island_timeout_after_marquee_title">Wait until the text finishes scrolling</string>
+    <string name="island_calendar_icon_only_title">Icon only</string>
+    <string name="config_share_row_title">Share my config</string>
+    <string name="config_share_action_share">Share</string>
+    <string name="config_share_action_import">Import</string>
+    <string name="config_share_save_file">Save to file</string>
+    <string name="config_share_saved">Config saved</string>
+    <string name="config_share_failed">Couldn\'t share config</string>
+    <string name="config_share_sheet_title">Share config</string>
+    <string name="config_share_sheet_desc">Pick what to include. App lists, pairings and private data are never shared.</string>
+    <string name="config_share_section_placement">Placement</string>
+    <string name="config_share_section_visuals">Visuals</string>
+    <string name="config_share_section_plugins">Plugins</string>
+    <string name="config_share_section_interactions">Interactions</string>
+    <string name="config_share_section_timing">Timing</string>
+    <string name="config_share_section_device">Device specific overrides</string>
+    <string name="config_import_sheet_title">Import config</string>
+    <string name="config_import_from_version">From version %1$s</string>
+    <string name="config_import_older_warning">This config was made on an older version (%1$s, you have %2$s). Some settings may behave differently.</string>
+    <string name="config_import_newer_warning">This config was made on a newer version (%1$s, you have %2$s). Some settings may be ignored or behave differently.</string>
+    <string name="config_import_replace_note">Selected settings will replace your current ones. Settings not in this file stay unchanged.</string>
+    <string name="config_import_apply">Apply</string>
+    <string name="config_import_proceed">Proceed anyway</string>
+    <string name="config_import_confirm_title">Replace current settings?</string>
+    <string name="config_import_confirm_desc">The selected sections will be overwritten with the imported values. This can\'t be undone.</string>
+    <string name="config_import_done">Config imported</string>
+    <string name="config_import_error_invalid">This isn\'t a valid config file</string>
+    <string name="config_import_error_too_large">This file is too large</string>
+    <string name="config_import_error_wrong_feature">This config is for a different feature</string>
+    <string name="config_import_error_newer_schema">This config needs a newer version of the app</string>
+    <string name="config_import_error_empty">Nothing in this file can be imported</string>
+    <string name="config_share_section_icons">Icons</string>
+    <string name="config_share_section_smart">Smart switching</string>
+    <string name="config_share_section_clock_battery">Clock and battery</string>
+    <string name="config_share_section_hiding">Hiding</string>
+    <string name="diy_share_copy">Copy</string>
+    <string name="diy_share_copied">Copied to clipboard</string>
+    <string name="diy_import_paste">Paste from clipboard</string>
+    <string name="diy_paste_action_empty">No copied action to paste</string>
+    <string name="island_timers_stack_title">Stack individual timers</string>
+    <string name="island_brief_live_activities_title">Live activities</string>
+    <string name="island_brief_square_hint">Tiles will be squared when there are at least 2 available</string>
+    <string name="island_notif_peek_on_landscape_title">Use one line in landscape</string>
+    <string name="island_timers_stack_info">Some clock apps send all running timers as a single notification.\n\nOff: each timer is its own live activity.\n\nOn: the timers share one live activity. The compact view shows the countdown with the lowest time left, and the expanded view lists them all.\n\nButtons come from the clock app. With several timers running, Google Clock only offers one that resets all of them, so it affects every timer wherever you tap it.</string>
+    <string name="diy_paste_action_unsupported">This action can\'t be used here</string>
+    <string name="diy_action_dark_theme_on">Turn On Dark Theme</string>
+    <string name="diy_action_dark_theme_off">Turn Off Dark Theme</string>
+    <string name="diy_action_dark_theme_toggle">Toggle Dark Theme</string>
+    <string name="diy_action_show_taps_on">Turn On Show Taps</string>
+    <string name="diy_action_show_taps_off">Turn Off Show Taps</string>
+    <string name="diy_action_show_taps_toggle">Toggle Show Taps</string>
+    <string name="island_camera_gap_toggle_title">Camera gap</string>
+    <string name="island_starlink_status_color_title">Status colors</string>
+    <string name="island_starlink_offline">Offline</string>
+    <string name="tour_toolbar">Long press the toolbar to customize it</string>
+    <string name="tour_feature_item">Long press any feature or category to favorite it or learn more</string>
+    <string name="tour_search_fab">Search anything in Nesland</string>
+    <string name="tour_bug_report_fab">Something not right? Report a bug from here</string>
+    <string name="tour_help_fab">Use this anytime for help</string>
+    <string name="tour_design_switch">Prefer the Material Expressive design? Switch in settings</string>
+    <string name="label_sort">Sort</string>
+    <string name="app_sort_name">Name</string>
+    <string name="app_sort_install_time">Install time</string>
+    <string name="feat_live_updates_desc">Your info in the status bar chip</string>
+    <string name="live_updates_enable_title">Enable Live updates</string>
+    <string name="live_updates_promotion_blocked_title">Allow Live updates in system settings</string>
+    <string name="live_updates_battery_always_title">Always show</string>
+    <string name="live_updates_battery_until_full">%1$s until full</string>
+    <string name="live_updates_media_chip_title">Chip text</string>
+    <string name="live_updates_media_chip_song">Song</string>
+    <string name="live_updates_media_chip_artist">Artist</string>
+    <string name="live_updates_media_like_title">Replace previous with like</string>
+    <string name="live_updates_temporary_duration_title">Show changes for</string>
+    <string name="live_updates_seconds">%1$ds</string>
+    <string name="live_updates_calendar_lead_title">Show before start</string>
+    <string name="live_updates_any_time">Any time</string>
+    <string name="live_updates_sound_mode_keep_title">Keep showing while active</string>
+    <string name="live_updates_starlink_speed_chip_title">Show speed in chip</string>
+    <string name="live_updates_media_chip_liked">Liked</string>
+    <string name="live_updates_starlink_only_offline_title">Only show when offline</string>
+    <string name="live_updates_marquee_title">Scroll long chip text</string>
+    <string name="hide_clock_on_launcher_title">Hide time on launcher</string>
+    <string name="island_dismissible_title">Dismissible island</string>
+    <string name="deep_link_unsupported">This link isn\'t supported by this version of Nesland</string>
+    <string name="action_copy_link">Copy link</string>
+    <string name="action_set_value">Set value</string>
+    <string name="duo_outline_color_auto">Auto</string>
+    <string name="duo_outline_color_dark">Dark</string>
+    <string name="duo_outline_color_light">Light</string>
+    <string name="media_output_this_phone">This phone</string>
+    <string name="media_output_wired">Wired</string>
+    <string name="button_remap_idle_actions_title">Other actions when nothing is playing</string>
+    <string name="island_still_hide_media_icon_title">Hide media playback icon</string>
+    <string name="island_navigation_hide_in_app_title">Hide directions in the navigation app</string>
+    <string name="bubble_mode_title">Android conversation bubbles</string>
+    <string name="bubble_mode_desc">Choose how the Island handles Android conversation bubbles.</string>
+    <string name="bubble_show">Show all</string>
+    <string name="bubble_open">Skip open conversations</string>
+    <string name="bubble_all">No automatic previews</string>
+
+    <string name="island_settings_categories">Visibility and controls</string>
+    <string name="island_settings_placement_summary">Camera cutout, size and spacing</string>
+    <string name="island_settings_visuals_summary">Colors, effects, text and animations</string>
+    <string name="island_settings_duration_summary">Preview, expanded view and icon duration</string>
+    <string name="island_settings_behavior_summary">Exceptions for apps, sources and situations</string>
+    <string name="island_haptics_title">Vibration</string>
+    <string name="island_haptics_summary">Vibration style and intensity for each element</string>
+    <string name="island_haptics_section_global">General settings</string>
+    <string name="island_haptics_enabled_title">Island vibration</string>
+    <string name="island_haptics_enabled_desc">Turn all Island vibrations on or off.</string>
+    <string name="island_haptics_unavailable_title">Vibration unavailable</string>
+    <string name="island_haptics_no_vibrator">This device has no vibration motor, so Island haptics stay off.</string>
+    <string name="island_haptics_system_disabled_desc">Enable touch feedback in Android sound and vibration settings.</string>
+    <string name="island_haptics_section_default">Default settings</string>
+    <string name="island_haptics_default_desc">Elements set to Default use these settings.</string>
+    <string name="island_haptics_intensity">Intensity</string>
+    <string name="island_haptics_test">Test</string>
+    <string name="island_haptics_section_elements">Elements</string>
+    <string name="island_haptics_section_gestures">Gestures and island</string>
+    <string name="island_haptics_mode_default">Default</string>
+    <string name="island_haptics_mode_off">Off</string>
+    <string name="island_haptics_mode_custom">Custom</string>
+    <string name="island_haptics_inherits">Uses default settings</string>
+    <string name="island_haptics_disabled_hint">Vibration is off for this element</string>
+    <string name="island_haptics_type_default">Default</string>
+    <string name="island_haptics_type_subtle">Subtle</string>
+    <string name="island_haptics_type_tick">Short tick</string>
+    <string name="island_haptics_type_click">Click</string>
+    <string name="island_haptics_type_double">Double</string>
+    <string name="island_haptics_type_strong">Strong</string>
+    <string name="island_haptics_type_rumble">Rumble</string>
+    <string name="island_haptics_target_pill_title">Pills</string>
+    <string name="island_haptics_target_pill_desc">Vibration when tapping pills and other compact elements.</string>
+    <string name="island_haptics_target_line_title">Line</string>
+    <string name="island_haptics_target_line_desc">Tapping the line and switching queued previews.</string>
+    <string name="island_haptics_target_card_title">Elements</string>
+    <string name="island_haptics_target_card_desc">Taps on elements, expanded views and their backgrounds.</string>
+    <string name="island_haptics_target_button_title">Buttons</string>
+    <string name="island_haptics_target_button_desc">Buttons on elements, notifications and expanded views.</string>
+    <string name="island_haptics_target_switch_title">Switches</string>
+    <string name="island_haptics_target_switch_desc">Changing switches and options.</string>
+    <string name="island_haptics_target_notification_title">Notifications</string>
+    <string name="island_haptics_target_notification_desc">Notifications, icons, actions and shade gestures</string>
+    <string name="island_haptics_target_gesture_title">Gestures</string>
+    <string name="island_haptics_target_gesture_desc">Vibration when swiping, dragging and scrolling.</string>
+    <string name="island_haptics_target_hold_title">Touch and hold</string>
+    <string name="island_haptics_target_hold_desc">Long presses and feedback while holding.</string>
+    <string name="island_haptics_target_threshold_title">Gesture activation</string>
+    <string name="island_haptics_target_threshold_desc">Feedback when a gesture reaches its activation point or moves back past it.</string>
+    <string name="island_haptics_target_island_title">Expand and collapse</string>
+    <string name="island_haptics_target_island_desc">Opening, closing and resizing the Island.</string>
+    <string name="island_settings_interactions_summary">Tap, hold and swipe on the Island</string>
+    <string name="island_settings_notifications_summary">Hub, panels, previews and OTP codes</string>
+    <string name="island_settings_daily_summary">@string/island_brief_title</string>
+    <string name="island_settings_group_communication">Communication and alerts</string>
+    <string name="island_settings_group_daily">Time and daily activities</string>
+    <string name="island_settings_group_media">Media</string>
+    <string name="island_settings_group_device">Phone and system</string>
+    <string name="island_settings_group_connection">Connections and accessories</string>
+    <string name="island_settings_group_external">External apps</string>
+    <string name="island_settings_priority_title">Display priority</string>
+    <string name="island_settings_priority_hint">Edit the order to change which sources appear first or restore hidden ones.</string>
+    <string name="island_settings_priority_edit_hint">Drag to reorder. Saving hides elements below the line. Switches take effect immediately.</string>
+    <string name="island_settings_cancel_order">Cancel order changes</string>
+    <string name="island_settings_preview_stage">Short preview</string>
+    <string name="island_settings_card_stage">@string/island_section_expanded</string>
+    <string name="island_settings_icon_stage">Icons after the preview</string>
+    <string name="island_settings_app_timing">App-specific timing</string>
+    <string name="island_settings_preview_duration_desc">Default time for a brief update. App-specific notification durations can override it.</string>
+    <string name="island_settings_hub_keeps_icons">The notification hub shows active notifications until Android removes them.</string>
+    <string name="island_settings_dynamic_pin_duration">Newest icon priority duration</string>
+    <string name="island_settings_dynamic_pin_desc">In dynamic sorting, the latest preview stays first for this time. The icon does not disappear afterward.</string>
+    <string name="island_settings_icon_duration_desc">How long the icon remains after the brief preview closes, when the hub is off.</string>
+    <string name="island_settings_landscape_desc">Allow the Island in landscape. Individual display rules may override this default.</string>
+    <string name="island_settings_owner_inherited">The general rule above already hides this.</string>
+    <string name="island_settings_media_owner_desc">Hide only media controls while their source app is open.</string>
+    <string name="island_settings_navigation_owner_desc">Keep directions on the Island when you switch to another app.</string>
+    <string name="island_settings_preview_behavior">Preview style</string>
+    <string name="island_notif_keep_reading_title">Keep notifications open while reading</string>
+    <string name="island_notif_keep_reading_desc">A notification you expand yourself stays open until you close it or Android removes it. Automatic previews and one-time codes keep their normal timers.</string>
+    <string name="island_settings_queue_hub">The notification hub always keeps a notification queue.</string>
+    <string name="bubble_show_desc">Show previews even when a bubble is open.</string>
+    <string name="bubble_open_desc">Hide notifications that Android suppresses while the conversation bubble is open.</string>
+    <string name="bubble_all_desc">While the phone is unlocked, closed bubbles can still appear in the notification hub without a preview. Open suppressed bubbles stay hidden.</string>
+    <string name="island_progressive_blur_light_desc">Softens the surface edges when opening a layered element and during pulses. Uses a lightweight effect unless precise blur is enabled.</string>
+    <string name="island_progressive_blur_exact_title">Precise progressive blur</string>
+    <string name="island_progressive_blur_exact_desc">Blurs the surface and glow during pulses. May reduce performance.</string>
+    <string name="label_reduced_visual_cost">Lightweight animations</string>
+    <string name="desc_reduced_visual_cost">Reduces decorative Island glow and particles to up to 30 FPS. Navigation animations are unchanged.</string>
+    <string name="label_visual_diagnostics">Frame timing diagnostic</string>
+    <string name="desc_visual_diagnostics">Record 10 seconds of app window frames. Scroll or navigate, then return here. Does not measure the Island overlay or system compositor.</string>
+    <string name="visual_diagnostics_start">Start measurement</string>
+    <string name="visual_diagnostics_stop">Finish measurement</string>
+    <string name="visual_diagnostics_running">Recording app frames…</string>
+    <string name="visual_diagnostics_empty">No valid frames recorded.</string>
+    <string name="visual_diagnostics_error">Frame timing unavailable in this window.</string>
+    <string name="visual_diagnostics_report">%1$d frames · median %2$.1f ms · 95th percentile %3$.1f ms</string>
+    <string name="visual_diagnostics_deadlines">Missed frame deadlines: %1$d / %2$d</string>
+    <string name="visual_diagnostics_no_deadlines">Frame deadlines not available.</string>
+    <string name="visual_diagnostics_omitted">Missing samples: %1$d</string>
+    <string name="island_progressive_blur_strength_title">Soft edge strength</string>
+    <string name="island_progressive_blur_reach_title">Soft edge reach</string>
+    <string name="island_progressive_blur_preview">Light effect preview</string>
+    <string name="island_progressive_blur_preview_desc">Adjust the sliders to see the effect at its peak on a sample background.</string>
+    <string name="island_progressive_blur_replay">Play pulse</string>
+    <string name="island_brief_app_search_title">Swipe down on the shortcut to search apps</string>
+    <string name="island_brief_app_search_hint">Search apps</string>
+    <string name="island_available_when_title">Available when</string>
+    <string name="wear_update_title">Watch app update</string>
+    <string name="island_live_updates_count_title">Live updates count</string>
+    <string name="island_media_bubble_wide_title">Wide player bubble</string>
+    <string name="island_section_compact_layout">Compact layout</string>
+    <string name="island_line_peek_title">Show short previews</string>
+    <string name="island_line_peek_desc">Show an update briefly before returning to the compact view.</string>
+    <string name="island_secondary_bubble_split_title">Use both sides of the camera</string>
+    <string name="island_expanded_bubbles_title">Wide bubbles</string>
+    <string name="island_expanded_bubbles_info">Shows media, live updates and other activities in more detail in a wider bubble.</string>
+    <string name="island_chips_title">Island capsules</string>
+    <string name="diy_action_clear_recents">Clear recents</string>
+
+
+
+
+
+    <string name="island_notif_show_time_title">Show time</string>
+
+    <string name="island_time_ago_now">now</string>
+
+    <string name="island_time_ago_min">%d min</string>
+
+    <string name="island_time_ago_hr">%d hr</string>
+
+    <string name="island_time_ago_day">%d d</string>
+
+    <string name="feat_media_chip_title">Playback indicator</string>
+
+    <string name="feat_media_chip_desc">See the track and artist below the Island. Tap to skip if supported.</string>
+
+    <string name="about_desc_media_chip">The indicator shows the cover, title and artist. Allow notification access and display over other apps. Tap to skip if your player supports it, or swipe up to hide the indicator. You can also add a pause button.</string>
+
+    <string name="media_chip_next">Next track</string>
+    <string name="media_chip_pause">Pause</string>
+    <string name="media_chip_new_track">When the track changes</string>
+
+    <string name="media_chip_resume">When playback resumes</string>
+
+    <string name="media_chip_duration">Display time</string>
+
+    <string name="media_chip_undo">Show pause button</string>
+
+    <string name="island_brief_app_search_bubbles_title">Bubble apps</string>
+
+    <string name="setting_force_mobile_layout_title">Force mobile layout</string>
+
+    <string name="island_notif_skip_chat_pictures_title">Skip chat pictures for</string>
+
+    <string name="island_always_gestures_portrait_only_title">Hidden Island gestures in portrait only</string>
+
+
+
+
+    <string name="app_sort_recent">Recent</string>
+
+
+
+    <string name="island_live_order_title">Ordering</string>
+
+    <string name="island_live_order_recent">Recent</string>
+
+    <string name="island_live_order_priority">Priority</string>
+
+    <string name="diy_action_bluetooth_on">Turn On Bluetooth</string>
+
+    <string name="diy_action_bluetooth_off">Turn Off Bluetooth</string>
+
+    <string name="diy_action_bluetooth_toggle">Toggle Bluetooth</string>
+
+    <string name="island_shadow_title">Island shadow</string>
+
+    <string name="island_shadow_blur_title">Blur</string>
+
+    <string name="island_shadow_spread_title">Spread</string>
+
+    <string name="island_shadow_offset_y_title">Vertical offset</string>
+
+    <string name="island_shadow_opacity_title">Opacity</string>
+
+    <string name="island_shadow_dynamic_title">Use accent color</string>
+
+    <string name="island_shadow_when_title">Show shadow</string>
+
+    <string name="island_shadow_when_always">Always</string>
+
+    <string name="island_shadow_when_compact">Compact</string>
+
+    <string name="island_shadow_when_expanded">Expanded</string>
+
+    <string name="island_shadow_invert_dark_title">Invert in dark theme</string>
+
+    <string name="island_brief_sections_title">Sections</string>
+
+
+    <string name="island_brief_phone_battery_title">Show phone battery in device list</string>
+
+    <string name="island_brief_wifi_name_title">Show Wi-Fi network name</string>
+
+
+
+    <string name="island_brief_wide_font_title">Wide clock font</string>
+
+    <string name="island_brief_translucent_cards_title">Translucent elements</string>
+
+
+
+    <string name="island_shade_theme_title">Panel theme</string>
+
+
+    <string name="island_devices_alerts_title">Show connection alerts for</string>
+
+    <string name="island_devices_alerts_new">New devices</string>
+
+    <string name="island_providers_new">New</string>
+
+    <string name="island_timers_peek_on_start_title">Show a preview when a counter starts</string>
+
+    <string name="duo_shadow_title">Shadow</string>
+
+    <string name="island_brief_app_search_help">Find and open apps without leaving the overview.</string>
+    <string name="island_brief_keep_expanded_help">Keep the overview open until you close it manually.</string>
+    <string name="island_bubbles_layout_section">Bubbles around the camera</string>
+    <string name="island_other_pulse_description">Briefly light up the Island when a timer or navigation activity starts or changes. To pulse notification icons instead, use Display rules.</string>
+    <string name="island_inline_peek_title">Show previews inside Island</string>
+    <string name="island_inline_peek_info">Some alerts fit inside Island so the side bubbles stay visible.</string>
+    <string name="panel_opening_section">Opening the panels</string>
+    <string name="panel_shared_settings">Both panels</string>
+    <string name="panel_quick_silent_heading">Silent notifications</string>
+    <string name="panel_quick_show_silent">Show silent notifications</string>
+    <string name="panel_quick_show_silent_desc">Only changes the quick panel. It does not change which icons appear on the Island.</string>
+    <string name="panel_style">Preferred panel</string>
+    <string name="panel_hold">Touch and hold</string>
+    <string name="panel_default">Standard action</string>
+    <string name="panel_selected">Preferred panel</string>
+    <string name="panel_quick">Quick panel</string>
+    <string name="panel_essentials">Shade (Essentials)</string>
+    <string name="panel_android">Android panel</string>
+    <string name="panel_off">No action</string>
+    <string name="panel_edge_hint">In landscape, drag farther while the status bar is hidden. Once it appears, a normal swipe opens the panel. Outside the selected area, Android handles the gesture.</string>
+    <string name="panel_reset">Reset panel and gestures</string>
+    <string name="panel_open_notification">Open notification</string>
+    <string name="panel_empty">No notifications</string>
+    <string name="panel_left_half">Left half</string>
+    <string name="panel_right_half">Right half</string>
+    <string name="panel_full">Full width</string>
+    <string name="panel_show_edge">Show gesture area</string>
+    <string name="panel_edge_start">Start of the swipe</string>
+    <string name="panel_edge_start_auto">Automatic</string>
+    <string name="panel_edge_start_top">At the top edge</string>
+    <string name="panel_edge_start_below">Below the status bar</string>
+    <string name="island_screen_recording">Screen recording</string>
+    <string name="island_settings_layout">Layout and appearance</string>
+    <string name="island_settings_visibility">Screen and lock state</string>
+    <string name="island_notification_source_title">Notifications</string>
+    <string name="island_owner_all_desc">Also hides media and directions. Set exceptions under Display rules.</string>
+    <string name="island_duration_seconds">%1$d s</string>
+    <string name="island_duration_minutes">%1$d min</string>
+    <string name="panel_edge_title">Swipe down from the top</string>
+    <string name="panel_edge_width">Gesture area width</string>
+    <string name="panel_android_hint">Choose the quick panel or Shade (Essentials) to set up a pull-down area.</string>
+    <string name="content_desc_feature_settings">Settings for %1$s</string>
+    <string name="island_android_system">Android system</string>
+    <string name="island_notification_fallback">Notification</string>
+    <string name="island_recording_stop_hint">Tap to stop recording</string>
+    <string name="island_panel_summary">Preferred panel · %1$s\nTouch and hold · %2$s</string>
+    <string name="island_brief_hold_desc">Turn off the daily overview to assign a different action to this gesture.</string>
+    <string name="island_discard_title">Discard changes?</string>
+    <string name="island_discard_desc">Your unsaved changes will be lost.</string>
+    <string name="island_discard_action">Discard</string>
+    <string name="island_discard_stay">Keep editing</string>
+    <string name="card_studio_leave_title">Leave the builder?</string>
+    <string name="card_studio_leave_desc">You have unsaved changes.</string>
+    <string name="card_studio_leave_exit">Leave</string>
+    <string name="card_studio_leave_stay">Stay</string>
+    <string name="card_studio_host_description">Preview on the Nesland Island</string>
+    <string name="card_studio_save_library">Save to library</string>
+    <string name="card_studio_library_title">Element library</string>
+    <string name="card_studio_library_empty">No saved elements yet. Create one or import an existing element from JSON.</string>
+    <string name="card_studio_close">Close</string>
+    <string name="card_studio_delete">Delete</string>
+    <string name="card_studio_import_title">Import JSON</string>
+    <string name="card_studio_import_hint">Paste the JSON for one or more elements.</string>
+    <string name="card_studio_import_action">Import</string>
+    <string name="card_studio_import_library">Add to library</string>
+    <string name="card_studio_imported">Element loaded.</string>
+    <string name="card_studio_import_failed">Could not load the element. Check the JSON.</string>
+    <string name="card_studio_library_added">Elements saved to the library: %1$d</string>
+    <string name="card_studio_saved">Element saved to the library.</string>
+    <string name="card_studio_save_failed">Could not save the element.</string>
+    <string name="card_studio_save_title">Save element</string>
+    <string name="card_studio_save_hint">Element name</string>
+    <string name="card_studio_save_action">Save</string>
+    <string name="card_studio_copy_extra">Copy for automation</string>
+    <string name="card_studio_share">Share JSON</string>
+    <string name="card_studio_copied">Copied to clipboard.</string>
+    <string name="card_studio_export_actions">Save and share</string>
+    <string name="card_studio_preview_event">Last action: %1$s</string>
+    <string name="card_studio_test_sent">Sent to the Island.</string>
+    <string name="card_studio_test_staged">Saved. The element can appear when the Island is ready.</string>
+    <string name="card_studio_test_blocked">Allow Nesland to open from the Island in Integrations.</string>
+    <string name="card_studio_test_missing">This element is missing from the Island.</string>
+    <string name="card_studio_test_no_view">This element has no expanded view.</string>
+    <string name="card_studio_test_rejected">Could not show the element. Check the builder feedback.</string>
+    <string name="card_studio_test_attach">Panel saved. To see it, play a matching track and expand the player.</string>
+    <string name="card_studio_test_failed">Could not test the element. Check its settings and try again.</string>
+    <string name="card_studio_unsupported">Skipped fields: %1$s</string>
+    <string name="card_diag_title">Diagnostics</string>
+    <string name="card_diag_refresh">Refresh</string>
+    <string name="card_diag_summary_title">Island status</string>
+    <string name="card_diag_services">Feature status</string>
+    <string name="card_diag_service_island">Island</string>
+    <string name="card_diag_service_accessibility">Accessibility service</string>
+    <string name="card_diag_service_cards">Element display</string>
+    <string name="card_diag_service_brief">Daily overview</string>
+    <string name="card_diag_status_active">Active</string>
+    <string name="card_diag_status_off">Off</string>
+    <string name="card_diag_status_waiting">Waiting</string>
+    <string name="card_diag_environment">Warnings</string>
+    <string name="card_diag_cards">Saved elements</string>
+    <string name="card_diag_empty">No saved elements</string>
+    <string name="card_diag_empty_desc">Create an element in the builder or send one from an automation app. It will appear here.</string>
+    <string name="card_diag_delete_title">Delete element?</string>
+    <string name="card_diag_delete_desc">Removes the element from the Island and its saved configuration.</string>
+    <string name="card_diag_deleted">Removed %1$s.</string>
+    <string name="card_diag_delete_failed">Could not remove the element.</string>
+    <string name="card_diag_card_meta">%1$s · %2$s</string>
+    <string name="card_diag_state_live">Live</string>
+    <string name="card_diag_state_staged">Saved</string>
+    <string name="card_diag_state_hidden">Hidden</string>
+    <string name="card_diag_state_blocked">Blocked</string>
+    <string name="card_diag_state_expired">Expired</string>
+    <string name="card_diag_island_off">Island is turned off.</string>
+    <string name="card_diag_accessibility_off">Enable the Nesland accessibility service in Android settings.</string>
+    <string name="card_diag_service_off">The Island is not ready. Saved elements are waiting for it to start.</string>
+    <string name="card_diag_brief_off">Daily overview is off, so its elements are hidden.</string>
+    <string name="card_diag_expired">The element expired and was removed.</string>
+    <string name="card_diag_no_content">Add content and enable the pill, line or expanded view.</string>
+    <string name="card_diag_compact_only">The element will not appear by the camera. You can open its view from an automation app.</string>
+    <string name="card_diag_open_blocked">Allow Nesland to open in Integrations for this action to work.</string>
+    <string name="card_diag_attach">The panel is saved. Enable attachments and expand the player while a matching track is playing.</string>
+    <string name="card_diag_duplicate">Several element types use ID %1$s. Select a type in automation filters to target just one.</string>
+    <string name="card_diag_essentials">Another Island app is installed. Use only one Island at a time.</string>
+    <string name="card_diag_essentials_accessibility">Another Island is active. Turn it off before enabling Nesland.</string>
+    <string name="card_diag_tasker_integration">Tasker Island Integration is also installed. Its elements are stored separately.</string>
+    <string name="automation_plugin_allow_open">Allow Nesland to open</string>
+    <string name="automation_plugin_templates">How to connect</string>
+    <string name="automation_plugin_allow_open_desc">Allow automation apps to open Nesland or its Island elements.</string>
+    <string name="automation_plugin_hosts_title">Supported apps</string>
+    <string name="automation_plugin_status_installed">Installed</string>
+    <string name="automation_plugin_status_missing">Not installed</string>
+    <string name="automation_host_tasker_support">Use Island event or App event in an Event → Plugin profile.</string>
+    <string name="automation_host_macrodroid_support">Add Tasker/Locale Plugin as a trigger or action and choose Nesland.</string>
+    <string name="automation_host_automate_support">Choose Nesland in Plug-in action, Plug-in decision or Plug-in event.</string>
+    <string name="automation_plugin_copy_template">Copy guide</string>
+    <string name="automation_plugin_copy_event_name">Copy broadcast action</string>
+    <string name="island_tasker_size_reduce">The configuration is too large for the automation app. Remove embedded images.</string>
+    <string name="island_tasker_label_action">@string/plugin_island_action</string>
+    <string name="island_tasker_label_json">Custom JSON</string>
+    <string name="island_tasker_label_query">@string/plugin_island_query</string>
+    <string name="island_tasker_label_event">@string/plugin_anyevent</string>
+    <string name="island_tasker_label_installed">@string/plugin_installedstate</string>
+    <string name="island_tasker_label_connected">@string/plugin_connectedstate</string>
+    <string name="island_tasker_label_fork">Nesland edition</string>
+    <string name="island_tasker_label_active">Island element active</string>
+    <string name="island_tasker_var_delivery">Command status code</string>
+    <string name="island_tasker_var_feedback">Command result</string>
+    <string name="island_tasker_var_installed">Whether Nesland is installed</string>
+    <string name="island_tasker_var_connected">Whether the Island is ready</string>
+    <string name="island_tasker_var_version">Nesland version</string>
+    <string name="island_tasker_var_fork">Whether this is Nesland</string>
+    <string name="island_tasker_var_active">Whether the element with the selected ID is active</string>
+    <string name="island_tasker_var_items">IDs of active Island elements</string>
+    <string name="island_tasker_var_kind">Island element type</string>
+    <string name="island_tasker_var_key">Element ID</string>
+    <string name="island_tasker_var_gesture">Action or gesture that triggered the event</string>
+    <string name="island_tasker_var_id">Button, field or switch ID</string>
+    <string name="island_tasker_var_value">Button value, submitted text, page number or switch state</string>
+    <string name="island_tasker_var_data">Data returned by the Island element</string>
+    <string name="island_tasker_err_configuration">Could not read the action settings. Open the action and save it again.</string>
+    <string name="island_tasker_err_token">Nesland access is missing. Open the action in your automation app and save it again.</string>
+    <string name="island_tasker_err_action">Nesland does not support this action.</string>
+    <string name="island_tasker_err_query">Choose a query type.</string>
+    <string name="island_tasker_err_unknown_var">Unknown plugin variable: %1$s</string>
+    <string name="nesland_tab_island">Island</string>
+    <string name="nesland_tab_builder">Builder</string>
+    <string name="nesland_tab_integrations">Integrations</string>
+    <string name="nesland_tab_tools">Tools</string>
+    <string name="nesland_tab_settings">Settings</string>
+    <string name="island_tab_section_elements">Island elements</string>
+    <string name="island_tab_elements_hint">Choose elements, set their order and decide when they appear.</string>
+    <string name="island_notifications_required">Turn on Show notifications first</string>
+    <string name="island_tab_section_behavior">Behavior</string>
+    <string name="island_media_playback_indicator_title">Playback indicator</string>
+    <string name="island_media_chip_permissions_hint">Allow notification access and display over other apps.</string>
+    <string name="setting_show_tools_title">Show tools</string>
+    <string name="setting_show_tools_desc">Show the Tools tab on the Dock before Settings</string>
+    <string name="integrations_external_title">External control</string>
+    <string name="integrations_external_desc">Apps that control Nesland without the plugin need this access key. Keep it private.</string>
+    <string name="ns_settings_help">Help &amp; guides</string>
+    <string name="ns_settings_bug_report">Report a bug</string>
+    <string name="ns_settings_updates">Updates</string>
+    <string name="ns_settings_updates_version">Version %1$s</string>
+    <string name="ns_settings_advanced">Advanced &amp; API</string>
+    <string name="ns_settings_shizuku_token">Shizuku auth token</string>
+    <string name="ns_settings_shizuku_token_desc">Used to restart Shizuku when needed.</string>
+    <string name="ns_settings_shizuku_token_label">Shizuku auth token</string>
+    <string name="ns_settings_external_token">Access key</string>
+    <string name="ns_settings_backup">Backup</string>
+    <string name="ns_settings_reset_info">What gets reset</string>
+    <string name="permission_what_for">What is it for?</string>
+    <string name="ns_settings_about">About</string>
+    <string name="ns_settings_privileged_mode">@string/setting_privileged_mode_title</string>
+    <string name="ns_action_generate">Generate</string>
+    <string name="ns_updates_check_failed">Could not check for updates</string>
+    <string name="ns_shizuku_help_title">Shizuku auth token</string>
+    <string name="ns_shizuku_help_desc">In Shizuku open "Control Shizuku with automation apps", tap "View intents" and copy the auth token from Extras. Nesland uses it to restart Shizuku when needed.</string>
+    <string name="ns_about_description">Dynamic island, elements and integrations for Android.</string>
+    <string name="ns_about_built_on">Nesland is based on Essentials by Sameera Sandakelum and contributors (MIT License).</string>
+    <string name="ns_about_licenses">Licenses</string>
+    <string name="ns_help_title">Help &amp; guides</string>
+    <string name="ns_help_subtitle">Practical tips for getting more out of Nesland.</string>
+    <string name="ns_help_island_title">Island</string>
+    <string name="ns_help_island_step_1">Open Permissions in Settings and enable the accessibility service. Grant notification access if you want to see notifications on the Island.</string>
+    <string name="ns_help_island_step_2">Turn on the Island, then align it with the front camera.</string>
+    <string name="ns_help_island_step_3">In Sources, choose what appears on the Island and when. Use Display rules for exceptions, such as hiding an element in one app.</string>
+    <string name="ns_help_builder_title">Builder</string>
+    <string name="ns_help_builder_step_1">Start with a template or create an element from scratch. Try showing the room temperature or battery level.</string>
+    <string name="ns_help_builder_step_2">Check the element preview. Expand it to see the other views and actions.</string>
+    <string name="ns_help_builder_step_3">Save your element for later. You can also run it from Tasker, MacroDroid or Automate.</string>
+    <string name="ns_help_api_title">Automation</string>
+    <string name="ns_help_api_step_1">Open Integrations to see supported apps: Tasker, MacroDroid and Automate.</string>
+    <string name="ns_help_api_step_2">Add a Nesland action in your automation app, choose an element type and save.</string>
+    <string name="ns_help_api_step_3">Choose Island event to run an automation when you tap an element.</string>
+    <string name="ns_help_perms_title">Permissions</string>
+    <string name="ns_help_perms_step_1">The accessibility service lets Nesland display the Island and handle gestures and hardware buttons.</string>
+    <string name="ns_help_perms_step_2">Notification access lets Nesland display notifications and update their content.</string>
+    <string name="ns_help_perms_step_3">Display over other apps is needed for some additional elements, such as the playback indicator.</string>
+    <string name="whats_new_release_notes">Full release notes</string>
+    <string name="ns_updates_notes_unavailable">Release notes unavailable</string>
+    <string name="card_studio_preview_pill">Pill</string>
+    <string name="card_studio_preview_line">Line</string>
+    <string name="card_studio_preview_card">Element</string>
+    <string name="card_studio_preview_expanded">Expanded view</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">Overview element</string>
+    <string name="builder_brief_options">Overview element</string>
+    <string name="builder_brief_page">Element page</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Element appearance</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">Opening the element</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Choose the maximum number of buttons in a row. The default is two on an element page and four on other panels.</string>
+    <string name="builder_haptic_card_help">Vibration when this element is tapped.</string>
+    <string name="event_card_tap">Overview card tapped</string>
+    <string name="template_group_brief">Overview elements</string>
+    <string name="builder_mode_brief_description">An overview element that can open a page with buttons.</string>
+    <string name="ns_help_island_step_4">If notifications are missing, check notification access, the app filter and whether silent notifications are skipped.</string>
+    <string name="ns_help_island_step_5">Choose what tapping, holding or swiping the Island does in gesture settings. Explore the daily overview and notification center.</string>
+    <string name="ns_help_island_step_6">Touch and hold a setting or a navigation bar icon to copy a direct link.</string>
+    <string name="ns_help_builder_step_4">Give each element a unique ID. Use the same ID to update it.</string>
+    <string name="ns_help_builder_step_5">The preview may show variable names. Run the action in your automation app to see their values.</string>
+    <string name="ns_help_api_step_4">Update an element as its data changes and remove it when you no longer need it.</string>
+    <string name="ns_help_api_step_5">If you use the external API, keep your access key private. Find setup details in Integrations.</string>
+    <string name="ns_help_perms_step_4">Expand “What is it for?” to see which features need a permission. Grant only the ones you need.</string>
+    <string name="ns_help_perms_step_5">If a feature stops working, check its permissions. Before an update, you can back up your settings.</string>
+</resources>

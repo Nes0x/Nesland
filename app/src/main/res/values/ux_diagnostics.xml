@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_diagnostics_help">Check which elements appear on the Island, whether required services are running, and why an element is hidden or blocked. Refresh to check again. Removing an element also deletes its saved configuration.</string>
+</resources>

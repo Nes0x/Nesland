@@ -1,0 +1,27 @@
+package com.sameerasw.essentials.island.model
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class IslandHardwareSupportTest {
+    @Test fun restrictedFlashlightCannotBeEnabledEvenWithFlash() {
+        val support = IslandHardwareSupport(true, true, true)
+        assertEquals(IslandHardwareBlock.FlashlightSafetyRestriction, support.block("flashlight"))
+        assertFalse(support.effectiveEnabled("flashlight", true))
+    }
+    @Test fun missingSupportedHardwareIsBlocked() {
+        val support = IslandHardwareSupport(false, false, false)
+        assertEquals(IslandHardwareBlock.NoFlash, support.block("flashlight"))
+        assertEquals(IslandHardwareBlock.NoBluetooth, support.block("devices"))
+        assertFalse(support.effectiveEnabled("devices", true))
+    }
+    @Test fun unknownOrSupportedHardwareDoesNotBlockActivation() {
+        for (supported in listOf(true, null)) {
+            val support = IslandHardwareSupport(false, supported, supported)
+            assertTrue(support.effectiveEnabled("flashlight", true))
+            assertTrue(support.effectiveEnabled("devices", true))
+            assertFalse(support.effectiveEnabled("devices", false))
+            assertTrue(support.effectiveEnabled("timer", true))
+        }
+    }
+}

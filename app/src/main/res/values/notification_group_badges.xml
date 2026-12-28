@@ -1,0 +1,14 @@
+<resources>
+    <string name="island_notif_group_badge_style">Group count badge</string>
+    <string name="island_notif_group_badge_position">Badge position</string>
+    <string name="island_notif_group_badge_off">Off</string>
+    <string name="island_notif_group_badge_contrast">High contrast</string>
+    <string name="island_notif_group_badge_accent">Accent color</string>
+    <string name="island_notif_group_badge_top">Top right</string>
+    <string name="island_notif_group_badge_bottom">Bottom right</string>
+    <string name="island_notif_group_badge_preview">Example of a group with 3 notifications.</string>
+    <plurals name="island_notif_group_badge_count">
+        <item quantity="one">%d notification</item>
+        <item quantity="other">%d notifications</item>
+    </plurals>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_sources_active">Active sources</string>
+    <string name="island_sources_inactive">Inactive sources</string>
+</resources>

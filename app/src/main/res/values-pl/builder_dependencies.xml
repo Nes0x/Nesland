@@ -1,0 +1,6 @@
+<resources>
+    <string name="builder_dependency_open_settings">Otwórz ustawienia</string>
+    <string name="builder_dependency_line_disabled">Wyświetlanie linii jest wyłączone w ustawieniach wyspy.</string>
+    <string name="builder_dependency_hold_brief">Przytrzymanie pigułki otwiera podsumowanie. Wyłącz je, aby użyć tej akcji.</string>
+    <string name="builder_dependency_hold_action">Przytrzymanie pigułki wykonuje gest ustawiony dla całej wyspy. Usuń ten gest, aby użyć tej akcji.</string>
+</resources>

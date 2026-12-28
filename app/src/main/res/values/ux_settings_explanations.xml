@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_attachments_summary">Show extra content below the expanded Island.</string>
+    <string name="island_prefer_still_summary">Pause Island animations when idle to save battery.</string>
+    <string name="island_other_pulse_summary">Light up the Island when an activity starts or changes.</string>
+    <string name="island_progressive_blur_light_summary">Soften Island edges during expansion and pulsing.</string>
+    <string name="island_app_durations_summary">Set preview duration for individual apps.</string>
+    <string name="icon_motorola_ims_summary">Show or hide the IMS icon on supported Motorola phones.</string>
+    <string name="reduced_visual_cost_summary">Limit decorative Island effects to 30 FPS.</string>
+    <string name="setting_use_usage_access_summary">Detect the open app without using accessibility.</string>
+    <string name="island_notif_hub_summary">Keep active notification icons on the Island.</string>
+    <string name="island_brief_sections_summary">Choose which sections appear in the overview.</string>
+    <string name="location_reached_instructional_summary">Share a pin from Google Maps to add a destination.</string>
+</resources>

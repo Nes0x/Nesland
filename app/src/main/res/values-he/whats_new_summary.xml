@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">מה חדש?</string>
+    <string name="whats_new_summary_done">הבנתי</string>
+    <string name="launch_import_title">מעבר מ־Essentials</string>
+    <string name="launch_import_body">אפשר לבחור אילו הגדרות לייבא מגיבוי.</string>
+    <string name="launch_creator_title">יצירת רכיבים</string>
+    <string name="launch_creator_body">אפשר ליצור רכיבים ולבדוק אותם בתצוגה מקדימה.</string>
+    <string name="launch_rules_title">התראות</string>
+    <string name="launch_rules_body">התאמת התצוגה לפי יישום או ערוץ.</string>
+    <string name="launch_automation_title">אוטומציה</string>
+    <string name="launch_automation_body">שימוש ישיר ב־Tasker, ב־MacroDroid או ב־Automate.</string>
+    <string name="launch_pause_title">השהיה</string>
+    <string name="launch_pause_body">אפשר להסתיר את Nesland ביישומים שנבחרו.</string>
+    <string name="launch_translate_title">תרגומים</string>
+    <string name="launch_translate_body">במצב תרגום, לחיצה ארוכה על פקד מאפשרת לערוך את הטקסט.</string>
+</resources>

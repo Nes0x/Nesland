@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_help_permissions_required">Uprawnienia</string>
+    <string name="ux_help_permissions_optional">Opcjonalne, zależnie od używanych funkcji</string>
+</resources>

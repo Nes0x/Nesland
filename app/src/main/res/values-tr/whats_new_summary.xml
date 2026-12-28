@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Yenilikler</string>
+    <string name="whats_new_summary_done">Anladım</string>
+    <string name="launch_import_title">Essentials’dan geçiş</string>
+    <string name="launch_import_body">Yedekten aktarmak istediğiniz ayarları seçin.</string>
+    <string name="launch_creator_title">Düzenleyici</string>
+    <string name="launch_creator_body">Kendi öğelerinizi oluşturup önizlemede deneyin.</string>
+    <string name="launch_rules_title">Bildirimler</string>
+    <string name="launch_rules_body">Görünümü uygulamaya veya kanala göre ayarlayın.</string>
+    <string name="launch_automation_title">Otomasyon</string>
+    <string name="launch_automation_body">Tasker, MacroDroid veya Automate ile doğrudan kullanın.</string>
+    <string name="launch_pause_title">Duraklatma</string>
+    <string name="launch_pause_body">Seçtiğiniz uygulamalarda Nesland’i gizleyin.</string>
+    <string name="launch_translate_title">Çeviriler</string>
+    <string name="launch_translate_body">Çeviri modunda metni değiştirmek için düğmeyi basılı tutun.</string>
+</resources>

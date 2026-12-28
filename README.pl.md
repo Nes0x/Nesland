@@ -1,0 +1,62 @@
+# Nesland
+
+[English](README.md) · **Polski**
+
+Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę, stan telefonu i własne elementy przy przednim aparacie, bez opuszczania używanej aplikacji.
+
+[Pobierz](https://github.com/Nes0x/Nesland/releases) · [Historia zmian](CHANGELOG.md)
+
+## Zrzuty ekranu
+
+<p align="center">
+<a href="screenshots/island-compact.png"><img src="screenshots/island-compact.png" width="420" alt="Zwinięta wyspa z zegarem i baterią"></a>
+</p>
+
+<p align="center">
+<a href="screenshots/pl-island-overview.png"><img src="screenshots/pl-island-overview.png" width="340" alt="Rozwinięte podsumowanie dnia"></a>
+<a href="screenshots/pl-island-popup.png"><img src="screenshots/pl-island-popup.png" width="340" alt="Własny popup transmisji"></a>
+</p>
+
+<p align="center">
+<a href="screenshots/pl-island.png"><img src="screenshots/pl-island.png" width="220" alt="Ustawienia wyspy"></a>
+<a href="screenshots/pl-integrations.png"><img src="screenshots/pl-integrations.png" width="220" alt="Integracje"></a>
+<a href="screenshots/pl-settings.png"><img src="screenshots/pl-settings.png" width="220" alt="Ustawienia aplikacji"></a>
+</p>
+
+<details>
+<summary>Ekrany Kreatora</summary>
+
+<p align="center">
+<a href="screenshots/pl-builder-content.png"><img src="screenshots/pl-builder-content.png" width="220" alt="Kreator - Treść"></a>
+<a href="screenshots/pl-builder-options.png"><img src="screenshots/pl-builder-options.png" width="220" alt="Kreator - Opcje"></a>
+<a href="screenshots/pl-builder-export.png"><img src="screenshots/pl-builder-export.png" width="220" alt="Kreator - Eksport"></a>
+</p>
+
+</details>
+
+## Co możesz zrobić?
+
+- Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
+- Dostosuj, co się wyświetla, kiedy i jak wygląda.
+- Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
+- Twórz własne elementy bez pisania kodu, a potem testuj je w podglądzie.
+- Steruj wyspą i ustawieniami przez Taskera, MacroDroid, Automate lub [zewnętrzne API](docs/EXTERNAL_CONTROL.md).
+- Przytrzymaj element w trybie tłumaczenia, aby zmienić jego nazwę na swoim telefonie. Przenieś zgodne ustawienia z Essentials.
+- Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
+
+## Jak zacząć?
+
+1. Zainstaluj Nesland na Androidzie 8 lub nowszym.
+2. Przejdź samouczek lub wczytaj ustawienia z Essentials.
+3. Włącz wyspę, nadaj potrzebne uprawnienia i dostosuj ją do siebie.
+
+Niektóre dodatkowe funkcje wymagają uprawnień lub Shizuku. Tryb zgodności może wstrzymać Nesland w wybranych aplikacjach, ale nie gwarantuje dostępu do nich.
+
+## Więcej informacji
+
+- [Dokumentacja (EN)](docs/README.md)
+- [Prywatność i uprawnienia (EN)](docs/PRIVACY.md)
+- [Kompilacja ze źródeł (EN)](docs/RELEASING.md) i [licencje](THIRD_PARTY_NOTICES.md)
+- [Zgłoś błąd](https://github.com/Nes0x/Nesland/issues)
+
+Nesland powstał na podstawie [Essentials autorstwa Sameery Sandakeluma](https://github.com/sameerasw/essentials) i korzysta ze wspólnej biblioteki [Island Kit](https://github.com/Nes0x/nesland-island-kit). Jeśli używasz oryginalnego Essentials, do automatyzacji służy osobna aplikacja [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration).

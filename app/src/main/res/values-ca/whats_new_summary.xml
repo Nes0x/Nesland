@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Novetats</string>
+    <string name="whats_new_summary_done">Entesos</string>
+    <string name="launch_import_title">Des de l’Essentials</string>
+    <string name="launch_import_body">Tria quins ajustos vols importar d’una còpia de seguretat.</string>
+    <string name="launch_creator_title">Creador</string>
+    <string name="launch_creator_body">Crea elements i prova’ls a la previsualització.</string>
+    <string name="launch_rules_title">Notificacions</string>
+    <string name="launch_rules_body">Tria com es mostren segons l’aplicació o el canal.</string>
+    <string name="launch_automation_title">Automatització</string>
+    <string name="launch_automation_body">Fes servir Tasker, MacroDroid o Automate directament.</string>
+    <string name="launch_pause_title">Pausa</string>
+    <string name="launch_pause_body">Amaga les capes de Nesland a les aplicacions triades.</string>
+    <string name="launch_translate_title">Traduccions</string>
+    <string name="launch_translate_body">En mode de traducció, mantén premut un control per editar-ne el text.</string>
+</resources>

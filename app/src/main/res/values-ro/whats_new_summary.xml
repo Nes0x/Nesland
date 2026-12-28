@@ -1,0 +1,16 @@
+<resources>
+    <string name="whats_new_summary_title">Noutăți</string>
+    <string name="whats_new_summary_done">Am înțeles</string>
+    <string name="launch_import_title">Trecerea de la Essentials</string>
+    <string name="launch_import_body">Alege ce setări imporți din copia de siguranță.</string>
+    <string name="launch_creator_title">Editor</string>
+    <string name="launch_creator_body">Creează elemente și testează-le în previzualizare.</string>
+    <string name="launch_rules_title">Notificări</string>
+    <string name="launch_rules_body">Alege afișarea în funcție de aplicație sau canal.</string>
+    <string name="launch_automation_title">Automatizare</string>
+    <string name="launch_automation_body">Folosește direct Tasker, MacroDroid sau Automate.</string>
+    <string name="launch_pause_title">Pauză</string>
+    <string name="launch_pause_body">Ascunde Nesland în aplicațiile alese.</string>
+    <string name="launch_translate_title">Traduceri</string>
+    <string name="launch_translate_body">În modul de traducere, ține apăsat un buton pentru a-i edita textul.</string>
+</resources>
