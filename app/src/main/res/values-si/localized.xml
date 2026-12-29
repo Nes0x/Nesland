@@ -2048,7 +2048,7 @@
     <string name="island_backdrop_blur_unavailable_disabled">Android ජනේලයේ අඳුරු බව අක් රිය කර ඇත. බැටරි ඉතිරිකරන සහ සංවර්ධක විකල්ප පරීක්ෂා කරන්න. සැකසුම නැවතත් අඳුරු වන විට.</string>
     <string name="island_backdrop_blur_unavailable_api">මේ උපකරණය දූපතේ පිටුපස අඳුරු බවක් දක්වන්නේ නැහැ.</string>
     <string name="island_backdrop_blur_available_title">මෙම උපකරණය මත ආධාරක ලෙස Blur වාර්තා වේ</string>
-    <string name="island_backdrop_blur_available_note">සමහර උපකරණ වල ඒක තාම වැඩ කරන්නේ නෑ. බැටරි ඉතිරි කිරීම, ]]&gt; Developer විකල්ප වල ]]&gt; Disable window blur වැනි පද්ධති සැකසුම්, සහ නිෂ්පාදක සීමාවන් ඕනෑම වේලාවක ජනේල blur අක් රිය කළ හැකිය.</string>
+    <string name="island_backdrop_blur_available_note">සමහර උපාංගවල කවුළු බොඳ කිරීම ක්‍රියා නොකරනු ඇත. බැටරි ඉතිරිකිරීමේ මාදිලිය, සංවර්ධක විකල්පවල “කවුළු බොඳ කිරීම අක්‍රිය කරන්න” සැකසුම හෝ නිෂ්පාදකයාගේ සීමා නිසා මෙම බලපෑම ඕනෑම විටක අක්‍රිය විය හැකිය.</string>
     <string name="island_backdrop_blur_radius_title">අඳුරු ප් රමාණය</string>
     <string name="island_blur_check_os">Android 12 හෝ ඊට වඩා වැඩි</string>
     <string name="island_blur_check_api">පද්ධති අඳුරු කිරීමේ විශේෂාංගය</string>

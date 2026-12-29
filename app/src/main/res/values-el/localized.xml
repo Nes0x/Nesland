@@ -1020,7 +1020,7 @@
     <string name="stb_privacy_chip_info">Android 12 και νεότερα εμφανίζουν μια ένδειξη κάμερας ή μικροφώνου όταν μια εφαρμογή έχει πρόσβαση σε αυτούς τους αισθητήρες. Nesland δεν μπορεί να ελέγξει αξιόπιστα τον εν λόγω δείκτη συστήματος. Δεν ανήκει στο Νησί.</string>
     <string name="permission_read_phone_state_desc">Απαιτείται να επιδείξει κατάσταση κλήσεων και λεπτομέρειες SIM στο νησί.</string>
     <string name="smart_wifi_title">Έξυπνο Wi-Fi</string>
-    <string name="smart_wifi_desc">Κρύψτε τα δεδομένα κινητής τηλεφωνίας όταν [σχετίζονται Wi-Fi</string>
+    <string name="smart_wifi_desc">Απόκρυψη δεδομένων κινητής τηλεφωνίας όταν υπάρχει σύνδεση Wi-Fi</string>
     <string name="stb_advanced_flags_title">Προχωρημένο (Απαιτείται Shizuku/Root)</string>
     <string name="stb_info_broken_android_17_qpr1">Μακάρι να μην εργάζεται μετά Android 17 QPR1</string>
     <string name="stb_info_broken_android_16_qpr1">Δεν μπορεί να εργαστεί μετά Android 16 QPR1</string>
@@ -1049,7 +1049,7 @@
     <string name="feat_conscious_gate_title">Καθυστέρηση ανοίγματος εφαρμογών</string>
     <string name="feat_conscious_gate_desc">Παύση πριν ανοίξετε τις επιλεγμένες εφαρμογές</string>
     <string name="search_smart_wifi_title">Έξυπνο Wi-Fi</string>
-    <string name="search_smart_wifi_desc">Κρύψτε τα δεδομένα κινητής τηλεφωνίας όταν [σχετίζονται Wi-Fi</string>
+    <string name="search_smart_wifi_desc">Απόκρυψη δεδομένων κινητής τηλεφωνίας όταν υπάρχει σύνδεση Wi-Fi</string>
     <string name="search_caffeinate_abort_screen_off_title">Σταματήστε όταν η οθόνη απενεργοποιείται</string>
     <string name="search_caffeinate_abort_screen_off_desc">Σταματήστε να κρατάτε την οθόνη ενεργοποιημένη όταν κλειδώνετε χειροκίνητα το τηλέφωνο.</string>
     <string name="search_remap_enable_title">Προσαρμόστε τα κουμπιά υλικού</string>
