@@ -19,5 +19,7 @@ This document outlines background services and system permission requirements ac
 
 Quick Settings tiles were removed from Nesland. Use the in-app Settings screen and the Island elements page instead.
 
+The normal `com.android.alarm.permission.SET_ALARM` permission is used to open the alarm list in clock apps that require it for `ACTION_SHOW_ALARMS`. Nesland does not set or alter alarms through this permission. Package visibility is scoped to the Show alarms intent for the clock picker.
+
 For the external control receivers, content provider and their permission and token model, refer to [EXTERNAL_CONTROL.md](EXTERNAL_CONTROL.md).
 

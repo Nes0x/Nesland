@@ -23,6 +23,8 @@ The block uses its own variable prefix. `%nesland_app_setting` identifies the se
 
 ## Settings and architecture
 
+The clock app setting (`island_time_clock_app`) accepts `system` or the package name of an installed app that handles Android’s Show alarms intent, such as `com.google.android.deskclock`. Writing only changes the preferred destination; it does not create, dismiss or modify alarms. If a restored preference targets an unavailable app, the Island uses Android’s resolver.
+
 Open the categorized setting browser in the editor and select a category card with a meaningful icon, then choose a setting. Cards form a two-column grid when space and font size allow; narrow or enlarged-text layouts use one column. Search covers every category, and results and option-only pages remain full-width lists. Back returns to the previous level before closing the browser. App Action, App State and App Event use the same presentation, and existing saved values and variables remain intact. The catalog describes setting types, valid input and supported values once and uses the existing settings repository or feature owner for reading and writing. A configuration cannot write arbitrary Android preferences, grant system permissions, access credentials or activate unsupported privileged operations. When an automation value is unresolved or invalid, the action must fail rather than silently replace a setting with a default. Device permissions and hardware availability still apply.
 
 ### Supported settings

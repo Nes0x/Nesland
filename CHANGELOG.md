@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Choose an installed clock app or the Android default for the Island time, overview and clock Live Update. Stop preferring Samsung unconditionally. Actual alarm items still open their originating app.
+
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings. Battery and device temperatures use the same setting.
 
 - Share the playback glow between the player and its attachment, isolate previews, and skip animation frames for disconnected bubbles.

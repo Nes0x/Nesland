@@ -168,6 +168,7 @@ object SharedSettingSchema {
                 "show_when" to choice("unlocked", "screen_on", "always"),
                 "dismiss_direction" to choice("horizontal", "down"),
                 "time_format" to choice("system", "12h", "24h"),
+                "time_clock_app" to SharedSettingSpec.ClockApp,
                 "time_period" to choice("none", "am_pm"),
                 "battery_style" to choice("ring", "icon"),
                 "devices_battery_style" to choice("ring", "icon"),

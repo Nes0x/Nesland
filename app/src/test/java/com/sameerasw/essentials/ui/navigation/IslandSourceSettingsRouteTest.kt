@@ -31,6 +31,7 @@ class IslandSourceSettingsRouteTest {
     @Test fun exactElementLinksOpenOneOptionsSheetAndCapsulesStayInDisplay() {
         for ((key, id) in mapOf(
             "island_time_options_island_time_tap_opens_clock_title" to "time",
+            com.sameerasw.essentials.utils.ClockAppPreference.HIGHLIGHT to "time",
             "island_alarm_options_island_alarm_show_remaining_title" to "alarm",
             "island_visibility_devices_alerts_new" to "devices",
             "battery_color_options_legacy" to "battery",

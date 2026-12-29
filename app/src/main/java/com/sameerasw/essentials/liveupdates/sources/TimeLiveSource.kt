@@ -4,7 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.provider.AlarmClock
+import com.sameerasw.essentials.utils.ClockLauncher
+import com.sameerasw.essentials.utils.ClockAppPreference
 import android.text.format.DateFormat
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.liveupdates.LiveUpdate
@@ -15,6 +16,7 @@ import java.util.Date
 import java.util.Locale
 
 class TimeLiveSource : LiveUpdateSource(LiveUpdatesPlugins.TIME) {
+    override val settingKeys = setOf(ClockAppPreference.KEY)
     private var registered = false
 
     private val receiver = object : BroadcastReceiver() {
@@ -54,7 +56,7 @@ class TimeLiveSource : LiveUpdateSource(LiveUpdatesPlugins.TIME) {
                 iconRes = R.drawable.rounded_schedule_24,
                 title = date,
                 chipText = clock,
-                contentIntent = LiveUpdatesNotifier.activityIntent(context, REQUEST_CODE, Intent(AlarmClock.ACTION_SHOW_ALARMS)),
+                contentIntent = LiveUpdatesNotifier.activityIntent(context, REQUEST_CODE, ClockLauncher.intent(context)),
             ),
         )
     }

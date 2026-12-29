@@ -1590,6 +1590,12 @@ island_catch_up_desc|app/src/main/res/values/strings.xml
 island_catch_up_timeout_title|app/src/main/res/values/strings.xml
 island_catch_up_title|app/src/main/res/values/strings.xml
 island_chips_title|app/src/main/res/values/strings.xml
+island_clock_app_missing|app/src/main/res/values/clock_app.xml
+island_clock_app_note|app/src/main/res/values/clock_app.xml
+island_clock_app_summary|app/src/main/res/values/clock_app.xml
+island_clock_app_system|app/src/main/res/values/clock_app.xml
+island_clock_app_title|app/src/main/res/values/clock_app.xml
+island_clock_app_unavailable|app/src/main/res/values/clock_app.xml
 island_cutout_gap_title|app/src/main/res/values/strings.xml
 island_defaults_brief_desc|app/src/main/res/values/island_rules.xml
 island_defaults_bubbles_desc|app/src/main/res/values/island_rules.xml

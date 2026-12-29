@@ -81,6 +81,9 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 
+    <!-- Some clock apps protect even SHOW_ALARMS with this normal permission. Nesland only opens their UI. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
     <queries>
         <package android:name="com.sameerasw.essentials" />
         <package android:name="pl.nes0x.taskerislandintergration" />
@@ -94,6 +97,9 @@
         <package android:name="eu.darken.porter" />
         <intent>
             <action android:name="com.sameerasw.island.PROVIDER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
         </intent>
         <intent>
             <action android:name="com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG" />

@@ -93,7 +93,7 @@ private val elementGroups = mapOf(
         R.string.feat_location_reached_title, R.string.island_show_navigation_title,
     ),
     R.string.tasker_picker_time_calendar to setOf(
-        R.string.island_show_time_title, R.string.status_glance_show_calendar_title,
+        R.string.island_show_time_title, R.string.island_clock_app_title, R.string.status_glance_show_calendar_title,
         R.string.island_show_alarm_title,
     ),
     R.string.tasker_picker_device_connections to setOf(

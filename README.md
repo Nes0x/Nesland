@@ -45,6 +45,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - Create Island elements without writing code. Test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings.
+- Choose the clock app opened by the Island time and daily overview in the clock source options.
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.
 - Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.

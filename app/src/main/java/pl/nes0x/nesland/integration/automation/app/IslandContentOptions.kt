@@ -2,9 +2,19 @@ package pl.nes0x.nesland.integration.automation.app
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.ClockAppPreference
+import com.sameerasw.essentials.utils.ClockLauncher
 import pl.nes0x.nesland.R
 
 internal fun islandContentOptions(): List<AppAutomationSetting> = buildList {
+    add(AppAutomationSetting(
+        ClockAppPreference.KEY, R.string.island_clock_app_title, R.string.island_tab_section_elements,
+        setOf(ClockAppPreference.KEY),
+        AppAutomationValue.Text(ClockAppPreference.MAX_LENGTH, ClockAppPreference::isValid),
+        { SettingsRepository(it).getIslandClockApp() },
+        { context, raw -> SettingsRepository(context).setIslandClockApp(raw) },
+        available = ClockLauncher::isAvailable,
+    ))
     with(AutomationGroup(R.string.island_tab_section_elements)) {
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_CALLS, R.string.island_show_calls_title, SettingsRepository::isIslandShowCallsEnabled, SettingsRepository::setIslandShowCallsEnabled, canEnable = PermissionUtils::hasCallPermissions))
         add(toggle(SettingsRepository.KEY_ISLAND_NOTIF_KEEP_PROGRESS, R.string.island_progress_notifications_title, SettingsRepository::isIslandNotifKeepProgressEnabled, SettingsRepository::setIslandNotifKeepProgressEnabled, canEnable = PermissionUtils::hasNotificationListenerPermission))

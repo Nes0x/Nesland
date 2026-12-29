@@ -202,6 +202,13 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_device_thermostat_24, R.string.temperature_unit_title, R.string.temperature_unit_note),
             ),
         ),
+        WhatsNewBatch(
+            revision = 64,
+            items = listOf(WhatsNewItem(ISLAND, com.sameerasw.essentials.utils.ClockAppPreference.HIGHLIGHT)),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_alarm_24, R.string.island_clock_app_title, R.string.island_clock_app_note),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

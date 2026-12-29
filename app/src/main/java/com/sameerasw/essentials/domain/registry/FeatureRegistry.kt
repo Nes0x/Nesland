@@ -251,6 +251,11 @@ object FeatureRegistry {
                             "island_time_options_island_time_tap_opens_clock_title",
                         ),
                         SearchSetting(
+                            R.string.island_clock_app_title,
+                            R.string.island_show_time_title,
+                            com.sameerasw.essentials.utils.ClockAppPreference.HIGHLIGHT,
+                        ),
+                        SearchSetting(
                             R.string.island_show_battery_title,
                             R.string.island_battery_style_title,
                             "island_show_battery",

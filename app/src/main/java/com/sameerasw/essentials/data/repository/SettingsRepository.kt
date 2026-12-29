@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.data.repository
 
 import com.sameerasw.essentials.utils.TemperatureUnit
+import com.sameerasw.essentials.utils.ClockAppPreference
 import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
@@ -717,6 +718,7 @@ class SettingsRepository(
         const val KEY_ISLAND_TIME_LEADING_ZERO = "island_time_leading_zero"
         const val KEY_ISLAND_TIME_DAY_SUFFIX = "island_time_day_suffix"
         const val KEY_ISLAND_TIME_TAP_OPENS_CLOCK = "island_time_tap_opens_clock"
+        const val KEY_ISLAND_TIME_CLOCK_APP = ClockAppPreference.KEY
         const val ISLAND_TIME_FORMAT_SYSTEM = "system"
         const val ISLAND_TIME_FORMAT_12H = "12h"
         const val ISLAND_TIME_FORMAT_24H = "24h"
@@ -4300,6 +4302,14 @@ class SettingsRepository(
 
     fun isShowToolsEnabled(): Boolean = getBoolean(KEY_SHOW_TOOLS, false)
     fun setShowToolsEnabled(enabled: Boolean) = putBoolean(KEY_SHOW_TOOLS, enabled)
+
+    internal fun getIslandClockApp(): String =
+        ClockAppPreference.normalize(getString(KEY_ISLAND_TIME_CLOCK_APP))
+
+    internal fun setIslandClockApp(value: String) {
+        require(ClockAppPreference.isValid(value))
+        putString(KEY_ISLAND_TIME_CLOCK_APP, value)
+    }
 
     internal fun getTemperatureUnit(): TemperatureUnit =
         TemperatureUnit.fromWire(getString(TemperatureUnit.KEY))
