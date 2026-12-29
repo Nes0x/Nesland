@@ -19,31 +19,44 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import androidx.compose.ui.unit.dp
-import com.sameerasw.essentials.domain.registry.WhatsNewNote
+import com.sameerasw.essentials.domain.registry.WhatsNewSummary
+import com.sameerasw.essentials.domain.registry.WhatsNewSummaryKind
 import pl.nes0x.nesland.BuildConfig
 import pl.nes0x.nesland.R
 import pl.nes0x.taskerislandintegration.design.HostActionTarget
 
 /** The update summary and Settings shortcut intentionally share one native bottom sheet. */
 @Composable
-internal fun NeslandWhatsNewSheet(notes: List<WhatsNewNote>, onDismiss: () -> Unit) {
+internal fun NeslandWhatsNewSheet(summary: WhatsNewSummary, onDismiss: () -> Unit) {
+    val welcome = summary.kind == WhatsNewSummaryKind.WELCOME
+    val titleRes = if (welcome) R.string.welcome_summary_title else R.string.whats_new_summary_title
+    val confirmRes = if (welcome) R.string.welcome_summary_done else R.string.whats_new_summary_done
     NeslandSelectionSheetFrame(
-        title = stringResource(R.string.whats_new_summary_title),
-        titleRes = R.string.whats_new_summary_title,
+        title = stringResource(titleRes),
+        titleRes = titleRes,
         onDismissRequest = onDismiss,
-        fullHeight = notes.size > 5,
+        fullHeight = summary.notes.size > 5,
         footer = {
             NeslandSelectionConfirmFooter(
-                confirmLabel = stringResource(R.string.whats_new_summary_done),
-                confirmLabelRes = R.string.whats_new_summary_done,
+                confirmLabel = stringResource(confirmRes),
+                confirmLabelRes = confirmRes,
                 onConfirm = onDismiss,
             )
         },
     ) {
-        item(key = "summary_version") {
-            TranslatableText(stringResId = R.string.whats_new_summary_version, formatArgs = listOf(BuildConfig.VERSION_NAME), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 16.dp))
+        item(key = "summary_intro") {
+            if (welcome) {
+                TranslatableText(
+                    stringResId = R.string.welcome_summary_intro,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+            } else {
+                TranslatableText(stringResId = R.string.whats_new_summary_version, formatArgs = listOf(BuildConfig.VERSION_NAME), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 16.dp))
+            }
         }
-        items(notes, key = { it.title }) { note ->
+        items(summary.notes, key = { it.title }) { note ->
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                 shape = MaterialTheme.shapes.large,

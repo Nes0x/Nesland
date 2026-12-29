@@ -16,7 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.setValue
 import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
-import com.sameerasw.essentials.domain.registry.WhatsNewNote
+import com.sameerasw.essentials.domain.registry.WhatsNewSummary
+import com.sameerasw.essentials.domain.registry.WhatsNewSummaryKind
 
 /** Dismissal is local UI metadata, not imported configuration or a day-based timeout. */
 object WhatsNewState {
@@ -57,16 +58,25 @@ object WhatsNewState {
         acknowledgedThrough = revision
     }
 
-    fun pendingSummary(context: Context): List<WhatsNewNote> {
+    fun pendingSummary(context: Context): WhatsNewSummary {
         val stored = prefs(context)
         val readThrough = stored.getInt(SUMMARY_READ_REVISION, 0)
-        if (readThrough == 0) return WhatsNewRegistry.launchSummary
-        return WhatsNewRegistry.releaseSummaryForUpdate(readThrough)
+        return if (readThrough == 0) {
+            WhatsNewSummary(WhatsNewSummaryKind.WELCOME, WhatsNewRegistry.launchSummary)
+        } else {
+            WhatsNewSummary(WhatsNewSummaryKind.UPDATE, WhatsNewRegistry.releaseSummaryForUpdate(readThrough))
+        }
     }
 
     /** The Settings replay also retains older unread notes when skipping a release. */
-    fun replaySummary(context: Context): List<WhatsNewNote> =
-        (pendingSummary(context) + WhatsNewRegistry.latestSummary).distinctBy { it.title }
+    fun replaySummary(context: Context): WhatsNewSummary {
+        val pending = pendingSummary(context)
+        val unreadUpdates = pending.notes.takeIf { pending.kind == WhatsNewSummaryKind.UPDATE }.orEmpty()
+        return WhatsNewSummary(
+            WhatsNewSummaryKind.UPDATE,
+            (unreadUpdates + WhatsNewRegistry.latestSummary).distinctBy { it.title },
+        )
+    }
 
     /** Reading release notes does not acknowledge the independent feature highlights. */
     fun markSummaryRead(context: Context) {

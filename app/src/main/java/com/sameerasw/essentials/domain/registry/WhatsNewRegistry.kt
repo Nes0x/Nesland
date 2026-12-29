@@ -28,6 +28,13 @@ data class WhatsNewNote(
     @StringRes val description: Int,
 )
 
+enum class WhatsNewSummaryKind { WELCOME, UPDATE }
+
+data class WhatsNewSummary(
+    val kind: WhatsNewSummaryKind,
+    val notes: List<WhatsNewNote>,
+)
+
 data class WhatsNewBatch(
     val revision: Int,
     val items: List<WhatsNewItem>,
@@ -220,12 +227,30 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_animation_styles_title, R.string.island_animation_styles_note),
             ),
         ),
+        WhatsNewBatch(
+            revision = 66,
+            items = listOf(WhatsNewItem(SETTINGS, AppSettingsRegistry.WHATS_NEW_SUMMARY)),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.welcome_update_title, R.string.welcome_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
 
-    // New installations always show the independent app's Essentials comparison.
-    val launchSummary: List<WhatsNewNote> get() = batches.first().notes
+    // An evergreen introduction to Nesland, independent of historical release notes.
+    val launchSummary: List<WhatsNewNote> = listOf(
+        WhatsNewNote(R.drawable.rounded_palette_24, R.string.welcome_customization_title, R.string.welcome_customization_body),
+        WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.welcome_motion_title, R.string.welcome_motion_body),
+        WhatsNewNote(R.drawable.rounded_notifications_24, R.string.welcome_notifications_title, R.string.welcome_notifications_body),
+        WhatsNewNote(R.drawable.rounded_edit_note_24, R.string.launch_creator_title, R.string.welcome_creator_body),
+        WhatsNewNote(R.drawable.rounded_filter_alt_24, R.string.launch_rules_title, R.string.welcome_rules_body),
+        WhatsNewNote(R.drawable.rounded_hub_24, R.string.launch_automation_title, R.string.launch_automation_body),
+        WhatsNewNote(R.drawable.rounded_calendar_clock_24, R.string.welcome_overview_title, R.string.welcome_overview_body),
+        WhatsNewNote(R.drawable.rounded_settings_accessibility_24, R.string.welcome_compatibility_title, R.string.welcome_compatibility_body),
+        WhatsNewNote(KitR.drawable.rounded_translate_24, R.string.welcome_languages_title, R.string.welcome_languages_body),
+        WhatsNewNote(R.drawable.rounded_download_24, R.string.welcome_feature_migration_title, R.string.welcome_feature_migration_body),
+    )
 
     // A public release can contain several append-only development batches.
     // Move this boundary when starting the next public release cycle, never on a test rebuild.
@@ -233,7 +258,7 @@ object WhatsNewRegistry {
 
     // Reopening the current update shows all its changes, not just the most recent batch.
     val latestSummary: List<WhatsNewNote> get() =
-        summaryForUpdate(PREVIOUS_PUBLIC_REVISION).ifEmpty { launchSummary }
+        summaryForUpdate(PREVIOUS_PUBLIC_REVISION).ifEmpty { batches.first().notes }
 
     internal fun releaseSummaryForUpdate(readThrough: Int): List<WhatsNewNote> =
         if (readThrough >= latestRevision) emptyList()

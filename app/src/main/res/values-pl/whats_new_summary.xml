@@ -24,4 +24,25 @@
     <string name="locale_update_body">Więcej ustawień, menu i wskazówek jest teraz dostępnych w Twoim języku.</string>
     <string name="motion_update_title">Płynniejsze gesty</string>
     <string name="motion_update_body">Wyspa i panel podręczny przesuwają się razem z palcem.</string>
+    <string name="welcome_summary_title">Witamy w Nesland</string>
+    <string name="welcome_summary_intro">Dostosuj wyspę do siebie. Poznaj możliwości Nesland.</string>
+    <string name="welcome_summary_done">Zaczynamy</string>
+    <string name="welcome_customization_title">Wyspa po Twojemu</string>
+    <string name="welcome_customization_body">Wybierz elementy, układ, kolory, gesty i wibracje. Konfiguruj źródła nawet wtedy, gdy są wyłączone.</string>
+    <string name="welcome_motion_title">Animacje według Twoich upodobań</string>
+    <string name="welcome_motion_body">Wybierz osobny styl rozwijania, zwijania, pojawiania się i chowania wyspy.</string>
+    <string name="welcome_notifications_title">Powiadomienia pod ręką</string>
+    <string name="welcome_notifications_body">Czytaj, grupuj, odpisuj i usuwaj obsługiwane powiadomienia bezpośrednio z wyspy.</string>
+    <string name="welcome_creator_body">Twórz i testuj własne elementy bez pisania kodu, a potem zapisuj je lub wykorzystuj w automatyzacjach.</string>
+    <string name="welcome_rules_body">Ustaw wyjątki dla wybranych aplikacji, kategorii i kanałów powiadomień bez zmiany ustawień domyślnych.</string>
+    <string name="welcome_overview_title">Wszystko w jednym miejscu</string>
+    <string name="welcome_overview_body">Sprawdzaj multimedia, minutniki, stan urządzenia i podsumowanie dnia bez zmiany aplikacji.</string>
+    <string name="welcome_compatibility_title">Tryb zgodności</string>
+    <string name="welcome_compatibility_body">W razie potrzeby wstrzymaj Nesland w wybranych aplikacjach. Niektóre aplikacje nadal mogą ograniczać dostęp.</string>
+    <string name="welcome_languages_title">41 języków i własne tłumaczenia</string>
+    <string name="welcome_languages_body">Zmieniaj nazwy i opisy w aplikacji, a jeśli chcesz, udostępnij tłumaczenia społeczności.</string>
+    <string name="welcome_feature_migration_title">Łatwiejsze przejście do Nesland</string>
+    <string name="welcome_feature_migration_body">Wczytaj zgodne ustawienia Essentials lub przenieś wyeksportowane profile, zadania i projekty Tasker Island Integration.</string>
+    <string name="welcome_update_title">Powitanie nowych użytkowników</string>
+    <string name="welcome_update_body">Przy pierwszym uruchomieniu poznasz możliwości Nesland zamiast listy zmian. Po aktualizacji nadal zobaczysz, co nowego.</string>
 </resources>

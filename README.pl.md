@@ -55,7 +55,7 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 
 1. Zainstaluj Nesland na Androidzie 8 lub nowszym.
 2. Przejdź samouczek lub wczytaj ustawienia z Essentials.
-3. Włącz wyspę, nadaj potrzebne uprawnienia i dostosuj ją do siebie.
+3. Poznaj możliwości na ekranie „Witamy w Nesland”, a następnie włącz wyspę, nadaj potrzebne uprawnienia i dostosuj ją do siebie.
 
 Niektóre dodatkowe funkcje wymagają uprawnień lub Shizuku. Tryb zgodności może wstrzymać Nesland w wybranych aplikacjach, ale nie gwarantuje dostępu do nich.
 

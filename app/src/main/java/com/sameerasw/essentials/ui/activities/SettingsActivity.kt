@@ -233,7 +233,7 @@ fun SettingsContent(
     }
     if (showWhatsNewSheet) {
         NeslandWhatsNewSheet(
-            notes = remember(showWhatsNewSheet) { WhatsNewState.replaySummary(context) },
+            summary = remember(showWhatsNewSheet) { WhatsNewState.replaySummary(context) },
             onDismiss = {
                 viewModel.completeWhatsNew(context)
                 showWhatsNewSheet = false

@@ -4,7 +4,7 @@ The first-run screen offers two paths: import from Essentials or start fresh. Th
 
 ## Release summary
 
-On completion, the first-run flow opens the same sheet as Settings. Reading it and clearing feature highlights have independent counters in private storage. Replaying a tutorial must never mark notes read. Public revision 52 contains six notes and no setting markers. Revisions 1 through 51 and legacy fork versions are absent. An APK code change alone never repeats a summary.
+On completion, the first-run flow opens the Welcome to Nesland guide using the same bottom-sheet component as the update summary. Its evergreen feature catalog is independent of historical release notes. The guide remains pending until dismissed; existing users receive the unread update summary instead. Settings > Updates replays release notes, not the welcome guide. Reading the guide or notes and clearing feature highlights have independent counters in private storage. Replaying a tutorial must never mark notes read. Public revision 52 contains six historical notes and no setting markers. Revisions 1 through 51 and legacy fork versions are absent. An APK code change alone never repeats a summary.
 
 Append a higher revision for every future batch. Reference actual leaf controls and parent routes. Provide localized title and body IDs. Keep the summary short. The settings shortcut reads the latest notes and the automatic sheet deduplicates unread titles in reverse revision order. Test a new installation, an acknowledged upgrade and a repeated launch.
 

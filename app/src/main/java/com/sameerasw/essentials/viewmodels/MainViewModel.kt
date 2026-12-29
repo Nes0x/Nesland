@@ -2101,7 +2101,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_ONBOARDING_COMPLETED, false)
 
         isWhatsNewVisible.value = isOnboardingCompleted.value &&
-            WhatsNewState.pendingSummary(context).isNotEmpty()
+            WhatsNewState.pendingSummary(context).notes.isNotEmpty()
 
         isAodEnabled.value = settingsRepository.isAodEnabled()
 
@@ -8312,7 +8312,7 @@ class MainViewModel : ViewModel() {
     ) {
         isOnboardingCompleted.value = completed
         settingsRepository.putBoolean(SettingsRepository.KEY_ONBOARDING_COMPLETED, completed)
-        isWhatsNewVisible.value = completed && WhatsNewState.pendingSummary(context).isNotEmpty()
+        isWhatsNewVisible.value = completed && WhatsNewState.pendingSummary(context).notes.isNotEmpty()
     }
 
     /**

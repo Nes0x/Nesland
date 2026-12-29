@@ -54,7 +54,7 @@ A customizable Island for Android. See notifications, music, device status and y
 
 1. Install Nesland on Android 8 or later.
 2. Follow the optional tutorial or import your Essentials settings.
-3. Enable the Island, grant the permissions you need and make it your own.
+3. Explore the Welcome to Nesland guide, then enable the Island, grant the permissions you need and make it your own.
 
 Some advanced features need additional permissions or Shizuku. Compatibility mode can pause Nesland in selected apps, but cannot guarantee access to them.
 

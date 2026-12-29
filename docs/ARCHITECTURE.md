@@ -29,7 +29,7 @@ Search pulses and novelty marks share rendered-surface alpha masking; highlight 
 
 Rule editor presentation is organized into What, When and How steps with one retained draft and the same rule model/store. The list shares its summary formatter with the editor; checker rendering separates effective results from the selected test context. Advanced values stay editable without changing their serialized representation.
 
-The update summary is authored alongside the feature-highlight registry in append-only revision batches. A separate local read revision and versionCode determine first-run-after-update visibility; first installation acknowledges the current summary when onboarding finishes. Settings reopens the latest notes through the same shared bottom sheet. Reading notes and clearing feature highlights are independent and neither changes saved feature configuration.
+The update summary is authored alongside the feature-highlight registry in append-only revision batches. A separate local read revision determines first-run-after-update visibility. A fresh installation shows the evergreen Welcome to Nesland catalog after onboarding; dismissal records the current read revision. Settings reopens the current release notes through the same shared bottom sheet, without mixing in the welcome guide. Reading notes and clearing feature highlights are independent and neither changes saved feature configuration.
 
 ## Notification lifetime
 
@@ -65,6 +65,6 @@ See [Structure](STRUCTURE.md), [Island](ISLAND.md) and [maintenance and regressi
 
 The shared Kit owns the three automation package names and the explicit query dispatcher. The native app keeps separate Island and App credentials and authorization. The standalone companion keeps its published wrappers and Essentials adapter. A lookup nonce alone is insufficient to fetch an event in secure mode.
 
-App surfaces use a cached gradient and menu dimming. Media text masks, backdrop effects and progressive Island edges have their own runtime policies. Retired UI preferences are filtered from incoming and outgoing backups. The public launch summary is independent of feature highlights and version codes.
+App surfaces use a cached gradient and menu dimming. Media text masks, backdrop effects and progressive Island edges have their own runtime policies. Retired UI preferences are filtered from incoming and outgoing backups. The welcome guide and release summary are independent of feature highlights and version codes.
 
 Read [the release audit](RELEASE_AUDIT.md) before changing signing, release discovery or provider handoff.
