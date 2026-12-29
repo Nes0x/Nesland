@@ -104,7 +104,7 @@ try {
     $report.Add('')
     $report.Add("Pinned upstream: $UpstreamCommit (original Essentials; MIT license).")
     $report.Add('')
-    $report.Add('English and Polish are the maintained base languages. The other 39 locales combine community and machine-assisted translations. Android falls back to English for new or missing text. This table counts app resources, including plurals, search keywords and formatted descriptions. The app supplies additional editor translations in `island-kit-translations/src/main/res`.')
+    $report.Add('English and Polish are the maintained base languages. The other 39 locales combine community and machine-assisted translations. Android falls back to English for new or missing text. This table counts app resources, including plurals, search keywords and formatted descriptions. Shared editor translations live in Island Kit and are counted separately.')
     $report.Add('')
     $report.Add('The import keeps unchanged plain strings with compatible formatting, escaping and branding. App translations take priority. Counts measure coverage only. Native speakers can help refine wording using [the translation editor](TRANSLATIONS.md).')
     $report.Add('')
