@@ -41,7 +41,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - See a daily overview, media controls, timers and device information.
 - Create your own Island elements without writing code, then preview and test them.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
-- Choose from 41 languages. In translation mode, hold a control to edit its label on your device.
+- Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.
 - Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.
 
