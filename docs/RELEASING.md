@@ -1,12 +1,12 @@
-# First public release
+# Public releases
 
 ## Versions and order
 
 | Project | Version | Artifact | Signing |
 | --- | --- | --- | --- |
 | nesland-island-kit | 1.0.0 | Five Android libraries and matching source | Composite source checkout |
-| Nesland | 1.0.0 (3) | Nesland-1.0.0.apk | Dedicated new Nesland key |
-| TaskerIslandIntegration | 1.7.0 (12) | TaskerIslandIntegration-1.7.0.apk | Existing companion key |
+| Nesland | 1.0.1 (4) | Nesland-1.0.1.apk | Existing Nesland production key |
+| TaskerIslandIntegration | 1.7.1 (13) | TaskerIslandIntegration-1.7.1.apk | Existing companion key |
 
 The numbers advance the local development builds. Compare the companion code and certificate against the last distributed APK before signing. An overridden VERSION_CODE must remain higher than every previous distribution. Keep the existing pl.nes0x.taskerislandintergration spelling. Debug and Performance share each respective application ID and use the debug key. Keep them private and back up data before any change of signing identity.
 
@@ -34,16 +34,16 @@ For Nesland also compile the instrumented tests with `bash gradlew :app:assemble
 
 ## Owner-controlled release
 
-Keep the keystore and recovery copy outside all repositories. Store passwords in a protected secret store. Use a new Nesland signing identity and keep it for updates. Preserve the existing Tasker key. See [Android app signing](https://developer.android.com/studio/publish/app-signing) and the companion release guide. The following example is for the approved offline Nesland signing step only. Let apksigner prompt for passwords.
+Keep the keystore and recovery copy outside all repositories. Store passwords in a protected secret store. Use the exact existing Nesland production signing identity for updates. Preserve the existing Tasker key. See [Android app signing](https://developer.android.com/studio/publish/app-signing) and the companion release guide. The following example is for the approved offline Nesland signing step only. Let apksigner prompt for passwords.
 
 ```sh
 zipalign -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$PRIVATE_DIR/aligned.apk"
-apksigner sign --ks "$NESLAND_KEYSTORE" --ks-key-alias "$NESLAND_ALIAS" --out "$PRIVATE_DIR/Nesland-1.0.0.apk" "$PRIVATE_DIR/aligned.apk"
-apksigner verify --verbose --print-certs "$PRIVATE_DIR/Nesland-1.0.0.apk"
-aapt2 dump badging "$PRIVATE_DIR/Nesland-1.0.0.apk"
-sha256sum "$PRIVATE_DIR/Nesland-1.0.0.apk"
+apksigner sign --ks "$NESLAND_KEYSTORE" --ks-key-alias "$NESLAND_ALIAS" --out "$PRIVATE_DIR/Nesland-1.0.1.apk" "$PRIVATE_DIR/aligned.apk"
+apksigner verify --verbose --print-certs "$PRIVATE_DIR/Nesland-1.0.1.apk"
+aapt2 dump badging "$PRIVATE_DIR/Nesland-1.0.1.apk"
+sha256sum "$PRIVATE_DIR/Nesland-1.0.1.apk"
 ```
 
-Check package pl.nes0x.nesland, name 1.0.0, code 3, absence of the debuggable flag and the expected certificate fingerprint. Test the exact signed file and a signed upgrade on a separate device before approval. Retain the R8 mapping privately for crash analysis. Keep published APKs immutable.
+Check package pl.nes0x.nesland, name 1.0.1, code 4, absence of the debuggable flag and the expected certificate fingerprint. Test the exact signed file and a signed upgrade on a separate device before approval. Retain the R8 mapping privately for crash analysis. Keep published APKs immutable.
 
-Use GitHub Releases only after explicit approval. Use stable tags v1.0.0 and v1.7.0 in their respective projects, exact filenames above, checksums, [English release notes](../RELEASE_NOTES.md) and the complete corresponding sources. Validate a fresh install and the stable update check against the actual release. If a candidate fails, hold publication and issue a new version with a higher code after correction.
+Use GitHub Releases only after explicit approval. Use stable tags v1.0.1 and v1.7.1 in their respective projects, exact filenames above, checksums, [English release notes](../RELEASE_NOTES.md) and the complete corresponding sources. Validate a fresh install and the stable update check against the actual release. If a candidate fails, hold publication and issue a new version with a higher code after correction.
