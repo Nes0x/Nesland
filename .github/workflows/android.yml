@@ -76,13 +76,28 @@ jobs:
           yes | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
           set -o pipefail
           "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
+      - name: Restore Robolectric Android runtime cache
+        id: robolectric-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/robolectric-maven/org/robolectric
+          key: robolectric-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('project/gradle/libs.versions.toml', 'project/app/build.gradle.kts', 'project/app/src/test/**', 'nesland-island-kit/gradle/libs.versions.toml', 'nesland-island-kit/**/*.gradle.kts', 'nesland-island-kit/**/src/test/**') }}
+          restore-keys: |
+            robolectric-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: Test libraries and application (no APK assembly)
         working-directory: project
         env:
-          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
+          CI_MAVEN_MIRROR: "1"
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2 -Dmaven.repo.local=${{ runner.temp }}/robolectric-maven
         run: |
           python3 scripts/ci_gradle.py bash gradlew --no-daemon --build-cache -p ../nesland-island-kit testDebugUnitTest
           python3 scripts/ci_gradle.py bash gradlew --no-daemon --build-cache :app:testDebugUnitTest
+      - name: Save Robolectric Android runtime cache
+        if: success() && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && steps.robolectric-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ runner.temp }}/robolectric-maven/org/robolectric
+          key: ${{ steps.robolectric-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
