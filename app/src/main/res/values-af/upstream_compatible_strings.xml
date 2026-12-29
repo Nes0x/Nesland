@@ -56,7 +56,6 @@
   <string name="cat_interface">Koppelvlak</string>
   <string name="cat_protection">Beskerming</string>
   <string name="cat_system">Stelsel</string>
-  <string name="cat_tools">Gereedskap</string>
   <string name="content_desc_back">Terug</string>
   <string name="content_desc_drag_reorder">Sleep om te herrangskik</string>
   <string name="content_desc_settings">Instellings</string>
@@ -228,7 +227,6 @@
   <string name="status_bar_category_oem_specific">OEM Spesifiek</string>
   <string name="status_bar_category_phone_network">Telefoon en netwerk</string>
   <string name="status_bar_category_system_status">Stelsel Status</string>
-  <string name="status_bar_icons_disclaimer">Neem asseblief kennis dat die implementering van hierdie opsies van die OEM kan afhang en dat sommige glad nie funksioneel sal wees nie.</string>
   <string name="status_bar_section_advanced">Meer instellings</string>
   <string name="status_up_to_date">Jy is op datum</string>
   <string name="stb_battery_percentage">Battery persentasie</string>

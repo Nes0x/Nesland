@@ -80,10 +80,10 @@
     <string name="label_open_with">Otwórz</string>
     <string name="preview_web_title">Podgląd strony</string>
     <string name="preview_web_desc">Otwórz link w prywatnym oknie nad innymi aplikacjami</string>
-    <string name="setting_hidden_debugging_title">Wykrywanie ukrytego stanu debugowania</string>
-    <string name="setting_hidden_debugging_help_1">Od Androida 17 QPR1 system ukrywa przed aplikacjami innych firm stan opcji programisty i debugowania USB. Zawsze zgłasza, że są wyłączone.</string>
-    <string name="setting_hidden_debugging_help_2">Ogranicza to możliwość sprawdzania stanu debugowania przez aplikacje, np. bankowe. Podobne działanie ma funkcja Shut Up.</string>
-    <string name="setting_hidden_debugging_help_3">Dotyczy to również Nesland. Włącz tę opcję, aby sprawdzać stan tych ustawień za pomocą Shizuku. Android nadal udostępnia informację o stanie debugowania bezprzewodowego.</string>
+    <string name="setting_hidden_debugging_title">Wykrywaj ukryte ustawienia debugowania</string>
+    <string name="setting_hidden_debugging_help_1">Od Androida 17 QPR1 aplikacje mogą widzieć opcje programisty i debugowanie USB jako wyłączone, nawet gdy są włączone.</string>
+    <string name="setting_hidden_debugging_help_2">Dotyczy to też aplikacji, które sprawdzają te ustawienia przed logowaniem.</string>
+    <string name="setting_hidden_debugging_help_3">Włącz tę opcję, aby Nesland mógł sprawdzać te ustawienia przez Shizuku. Stan debugowania bezprzewodowego jest nadal widoczny.</string>
     <string name="setting_hidden_debugging_auto_title">Automatyczne wykrywanie</string>
     <string name="setting_hidden_debugging_auto_help">Włącz opcje programistyczne i debugowanie USB.</string>
     <string name="setting_hidden_debugging_shizuku_required">Wymagana usługa Shizuku</string>
@@ -329,7 +329,7 @@
     <string name="hide_clock_desc">Usuń całkowicie zegar z paska stanu</string>
     <string name="hide_notification_icons_title">Ukryj ikony powiadomień</string>
     <string name="hide_notification_icons_desc">Ukryj wszystkie ikony nowych powiadomień</string>
-    <string name="status_bar_icons_disclaimer">Działanie tych opcji zależy od producenta telefonu. Niektóre mogą nie działać.</string>
+    <string name="status_bar_icons_disclaimer">Na niektórych telefonach część opcji może nie działać.</string>
     <string name="network_type_other">Inny</string>
     <string name="search_clock_seconds_title">Sekundy na zegarze</string>
     <string name="search_clock_seconds_desc">Pokaż sekundy na zegarze na pasku stanu</string>
@@ -436,7 +436,7 @@
     <string name="perm_action_granted">Zezwolono</string>
     <string name="perm_action_grant_shizuku">Przyznaj przez Shizuku</string>
     <string name="perm_action_grant_root">Przyznaj z użyciem roota</string>
-    <string name="perm_write_secure_instructions">Możesz nadać to uprawnienie z komputera przez ADB. Skopiuj polecenie i uruchom je w powłoce ADB.\n\nMożesz też użyć Shizuku, wybierając przycisk poniżej.\n\nWystarczy zrobić to raz.</string>
+    <string name="perm_write_secure_instructions">Użyj Shizuku lub skopiuj polecenie i uruchom je w powłoce ADB na komputerze.\n\nWystarczy zrobić to raz.</string>
     <string name="perm_battery_optimization_title">Optymalizacja baterii</string>
     <string name="perm_battery_optimization_desc">Wyłącz optymalizację baterii dla Nesland, aby Android nie zatrzymywał wyspy w tle.</string>
     <string name="action_select_app">Wybierz aplikację</string>
@@ -463,9 +463,9 @@
     <string name="welcome_developer_attribution">autor: Nes0x</string>
     <string name="action_lets_begin">Rozpocznij</string>
     <string name="acknowledgement_title">Potwierdzenie</string>
-    <string name="acknowledgement_desc">Nesland zawiera narzędzia, które mogą zmieniać ustawienia i sposób działania Androida. Niektóre zmiany mogą mieć nieoczekiwane skutki.\n\nTo Ty decydujesz, z jakich funkcji korzystasz. Przyznaj tylko te uprawnienia, których wymagają wybrane funkcje.\n\nAplikacja nie śledzi Cię ani nie przechowuje Twoich danych osobowych. Szczegóły możesz sprawdzić w kodzie źródłowym.\n\nNesland ma otwarty kod źródłowy i zawsze będzie bezpłatna. Nie płać za aplikację i nie instaluj jej z nieznanych źródeł.</string>
+    <string name="acknowledgement_desc">Niektóre funkcje Nesland zmieniają ustawienia systemu i mogą wpływać na działanie telefonu. Nadaj tylko potrzebne uprawnienia.\n\nNesland jest bezpłatny, ma otwarty kod źródłowy i nie śledzi użytkowników. Pobieraj go tylko z zaufanych źródeł.</string>
     <string name="acknowledgement_warning">Zachowaj ostrożność. Twórca aplikacji nie odpowiada za niestabilne działanie systemu, utratę danych ani inne problemy wynikające z korzystania z aplikacji.</string>
-    <string name="acknowledgement_footer">Jeśli potrzebujesz pomocy, skontaktuj się z twórcą aplikacji lub zapytaj społeczność.</string>
+    <string name="acknowledgement_footer">Potrzebujesz pomocy? Zapytaj twórcę aplikacji lub społeczność.</string>
     <string name="action_i_understand">Rozumiem</string>
     <string name="feature_intro_desc">Przytrzymaj nazwę funkcji lub kafelek szybkich ustawień i wybierz „Co to jest?”, aby sprawdzić, jak działa i jakich uprawnień wymaga.</string>
     <string name="feature_intro_footer">W ustawieniach aplikacji można zgłaszać błędy lub znaleźć pomocne przewodniki.</string>
@@ -506,7 +506,7 @@
     <string name="location_reached_no_saved_dest">Brak zapisanych celów.</string>
     <string name="location_reached_tracking_now">Śledzenie włączone</string>
     <string name="location_reached_restart_btn">Uruchom ponownie</string>
-    <string name="location_reached_instructional_desc">Aby zapisać cel podróży, upuść pinezkę w Mapach Google i udostępnij jej współrzędne aplikacji Nesland.\n\nOdległość do celu jest mierzona w linii prostej, bez uwzględnienia przebiegu dróg.\n\nPodane czasy i odległości są orientacyjne.</string>
+    <string name="location_reached_instructional_desc">Upuść pinezkę w Mapach Google i udostępnij ją aplikacji Nesland, aby zapisać cel podróży.\n\nOdległość jest mierzona w linii prostej. Podane czasy i odległości są orientacyjne.</string>
     <string name="location_reached_pause">Wstrzymaj</string>
     <string name="location_reached_resume">Wznów</string>
     <string name="location_reached_radius_label">Promień: %1$d m</string>
@@ -1749,7 +1749,7 @@
     <string name="island_progressive_blur_exact_title">Dokładne rozmycie podczas pulsowania</string>
     <string name="island_progressive_blur_exact_desc">Rozmywa wyspę i poświatę podczas pulsowania. Na wolniejszych telefonach animacja może działać mniej płynnie.</string>
     <string name="label_reduced_visual_cost">Lekkie animacje</string>
-    <string name="desc_reduced_visual_cost">Poświata i drobne elementy na wyspie odświeżają się najwyżej 30 razy na sekundę. Animacje przechodzenia między ekranami się nie zmieniają.</string>
+    <string name="desc_reduced_visual_cost">Ogranicza poświatę i animacje cząsteczek na wyspie do 30 klatek na sekundę. Animacje przejść pozostają bez zmian.</string>
     <string name="label_visual_diagnostics">Sprawdź płynność aplikacji</string>
     <string name="desc_visual_diagnostics">Rozpocznij pomiar i przez 10 sekund przewijaj lub przełączaj ekrany. Wynik dotyczy tylko otwartej aplikacji, nie wyspy ani animacji Androida.</string>
     <string name="visual_diagnostics_start">Rozpocznij pomiar</string>

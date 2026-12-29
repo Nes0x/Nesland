@@ -5,7 +5,6 @@
   <string name="about_desc_maps_power_saving">Få Pixel 10-seriens eksklusive strømsparingsmodus for Google Maps med den minimale kulesvarte bakgrunnen som kan vises over låseskjermen på hvilken som helst Android-enhet. Start en navigasjonsøkt, slå skjermen av og på igjen.</string>
   <string name="action_add">Legg til</string>
   <string name="action_back">Tilbake</string>
-  <string name="action_cancel">Kansellere</string>
   <string name="action_collapse">Kollapse</string>
   <string name="action_delete">Slett</string>
   <string name="action_done">Ferdig</string>
@@ -20,7 +19,6 @@
   <string name="action_reset_all_icons">Tilbakestill alle ikoner</string>
   <string name="action_restart_systemui">Start SystemUI på nytt</string>
   <string name="action_retry">Prøv på nytt</string>
-  <string name="action_save">Spare</string>
   <string name="action_search">Søk</string>
   <string name="action_select_app">Velg app</string>
   <string name="action_select_apps">Velg apper</string>
@@ -266,7 +264,6 @@
   <string name="status_bar_category_oem_specific">OEM spesifikt</string>
   <string name="status_bar_category_phone_network">Telefon og nettverk</string>
   <string name="status_bar_category_system_status">Systemstatus</string>
-  <string name="status_bar_icons_disclaimer">Vær oppmerksom på at implementeringen av disse alternativene kan avhenge av OEM og at noen kanskje ikke fungerer i det hele tatt.</string>
   <string name="status_bar_section_advanced">Flere innstillinger</string>
   <string name="status_up_to_date">Du er oppdatert</string>
   <string name="stb_battery_percentage">Batteriprosent</string>

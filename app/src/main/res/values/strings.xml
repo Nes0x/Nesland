@@ -32,10 +32,10 @@
 
 
     <!-- App Lock -->
-    <string name="setting_hidden_debugging_title">Hidden debugging support</string>
-    <string name="setting_hidden_debugging_help_1">In Android 17 QPR1 Google introduced a change where developer options and USB debugging options status is hidden for 3rd party apps and always reports 0.</string>
-    <string name="setting_hidden_debugging_help_2">This helps to counter the garbage banking and other apps with BS security measures which we also counter with the "Shut Up" feature.</string>
-    <string name="setting_hidden_debugging_help_3">But this also breaks the detection for Nesland. In this case, enable this option to use Shizuku shell to detect the status which is still possible. Keep in mind that wireless debugging is not concealed.</string>
+    <string name="setting_hidden_debugging_title">Detect hidden debugging settings</string>
+    <string name="setting_hidden_debugging_help_1">Since Android 17 QPR1, apps may see developer options and USB debugging as off even when they are on.</string>
+    <string name="setting_hidden_debugging_help_2">This also affects apps that check these settings before they let you sign in.</string>
+    <string name="setting_hidden_debugging_help_3">Enable this option to let Nesland check these settings with Shizuku. Android still shows the status of wireless debugging.</string>
     <string name="setting_hidden_debugging_auto_title">Auto detect</string>
     <string name="setting_hidden_debugging_auto_help">Turn on Developer options and USB debugging.</string>
     <string name="setting_hidden_debugging_shizuku_required">Shizuku required</string>
@@ -306,7 +306,7 @@
     <string name="hide_clock_desc">Completely remove the clock from the status bar</string>
     <string name="hide_notification_icons_title">Hide notifications</string>
     <string name="hide_notification_icons_desc">Hide all incoming notification icons</string>
-    <string name="status_bar_icons_disclaimer">Please note that the implementation of these options may depend on the OEM and some may not be functional at all.</string>
+    <string name="status_bar_icons_disclaimer">Some options may be unavailable on your phone.</string>
 
     <!-- Network Type Picker -->
     <string name="network_type_other">Other</string>
@@ -430,7 +430,7 @@
     <string name="perm_action_granted">Granted</string>
     <string name="perm_action_grant_shizuku">Grant using Shizuku</string>
     <string name="perm_action_grant_root">Grant using Root</string>
-    <string name="perm_write_secure_instructions">This permission can be granted either via a PC using ADB. Copy the ADB command and run on the shell.\n\nOr you can easily grant it using Shizuku from the below button.\n\nThis permission only needs to be granted once.</string>
+    <string name="perm_write_secure_instructions">Use Shizuku below or copy the command and run it in an ADB shell on your computer.\n\nYou only need to grant this permission once.</string>
     <string name="perm_battery_optimization_title">Battery optimization</string>
     <string name="perm_battery_optimization_desc">Turn off battery optimization for Nesland to keep the Island running in the background.</string>
 
@@ -467,15 +467,15 @@
     <string name="welcome_title">Welcome to Nesland</string>
     <string name="welcome_subtitle">A Toolbox for Android Nerds</string>
     <string name="welcome_developer_attribution">by Nes0x</string>
-    <string name="action_lets_begin">Let\'s Begin</string>
+    <string name="action_lets_begin">Get started</string>
     <string name="acknowledgement_title">Acknowledgement</string>
-    <string name="acknowledgement_desc">This app is a collection of utilities that can interact deeply with your device system. Using some features might modify system settings or behavior in unexpected ways. \n\nYou only need to grant necessary permissions which are required for selected features you are using giving you full control over the app\'s behavior. \n\nFurther more, the app does not track or store any of your personal data, I don\'t need them... Keep to yourself safe. You can refer to the source code for more information. \n\nThis app is fully open source and is and always will be free to use. Do not pay or install from unknown sources.</string>
+    <string name="acknowledgement_desc">Some Nesland features change system settings and may affect how your phone works. Grant only the permissions you need.\n\nNesland is free and open source. It does not track you. Only install it from a trusted source.</string>
     <string name="acknowledgement_warning">WARNING: Proceed with caution. The developer takes no responsibility for any system instability, data loss, or other issues caused by the use of this app. By proceeding, you acknowledge these risks.</string>
-    <string name="acknowledgement_footer">I know you didn\'t even read this carefully but, in case you need any help, feel free to reach out the developer or the community.</string>
-    <string name="action_i_understand">I Understand</string>
-    <string name="feature_intro_desc">Anytime you are clueless on a feature or a Quick Settings Tile on what it does and what permissions may necessary for it, just long press it and pick \'What is this?\' to learn more.</string>
+    <string name="acknowledgement_footer">Need help? Ask the developer or the community.</string>
+    <string name="action_i_understand">I understand</string>
+    <string name="feature_intro_desc">Press and hold a feature or Quick Settings tile and choose “What is this?” to see how it works and which permissions it needs.</string>
     <string name="feature_intro_footer">You can report bugs or find helpful guides anytime in the app settings.</string>
-    <string name="action_let_me_in">Let Me in Already</string>
+    <string name="action_let_me_in">Go to app</string>
     <string name="preferences_title">Preferences</string>
     <string name="preferences_desc">Configure some basic settings to get started.</string>
     <string name="label_app_settings">App Settings</string>
@@ -513,7 +513,7 @@
     <string name="location_reached_no_saved_dest">No saved destinations.</string>
     <string name="location_reached_tracking_now">Tracking Now</string>
     <string name="location_reached_restart_btn">Re-Start</string>
-    <string name="location_reached_instructional_desc">Share coordinates (Dropped pin) from Google Maps to Nesland to save as a destination.\n\nThe distance shown is the direct distance to the destination, not the distance along the roads.\n\nTake all calculations of time and distance with a grain of salt as they are not always accurate.</string>
+    <string name="location_reached_instructional_desc">Drop a pin in Google Maps and share it with Nesland to save your destination.\n\nDistance is measured in a straight line. Times and distances are estimates.</string>
     <string name="location_reached_pause">Pause</string>
     <string name="location_reached_resume">Resume</string>
     <string name="location_reached_radius_label">Radius: %1$d m</string>
@@ -1019,7 +1019,7 @@
     <string name="label_battery_serial_number">Serial Number</string>
     <string name="label_battery_part_status">Part Status</string>
     <string name="label_battery_grant_stats_title">Unlock Advanced Battery Info</string>
-    <string name="label_battery_grant_stats_desc">Grant BATTERY_STATS permission via Shizuku/ADB to see battery health %, manufacturing date &amp; first usage date.</string>
+    <string name="label_battery_grant_stats_desc">Grant BATTERY_STATS with Shizuku or ADB to see battery health (%), the manufacture date and the date of first use.</string>
     <string name="action_grant_shizuku">Grant via Shizuku</string>
     <string name="label_battery_capacity">Capacity</string>
     <string name="label_battery_mode">Mode</string>
@@ -1040,9 +1040,9 @@
     <string name="label_thermal_status_shutdown">Shutdown Imminent</string>
     <string name="action_reset_battery_stats">Reset stats</string>
     <string name="label_reset_battery_stats_title">Reset Battery Statistics</string>
-    <string name="label_reset_battery_stats_desc">Resets system battery statistics (dumpsys batterystats --reset). This clears historical battery usage and app drain data so it starts tracking fresh from the current charge.</string>
+    <string name="label_reset_battery_stats_desc">Clears battery usage history, including usage by app, and starts measuring again from the current charge level (dumpsys batterystats --reset).</string>
     <string name="label_auto_reset_battery_stats_title">Auto reset</string>
-    <string name="label_auto_reset_battery_stats_desc">Reset battery statistics when unplugged above 90 percent charge.</string>
+    <string name="label_auto_reset_battery_stats_desc">Reset battery statistics when you unplug the charger if the battery is above 90 percent.</string>
     <string name="label_usage_data">Usage Data</string>
     <string name="label_no_data">No data</string>
     <string name="label_marquee_speed">Text scroll speed</string>
@@ -1934,7 +1934,7 @@
     <string name="island_progressive_blur_exact_title">Precise progressive blur</string>
     <string name="island_progressive_blur_exact_desc">Blurs the surface and glow during pulses. May reduce performance.</string>
     <string name="label_reduced_visual_cost">Lightweight animations</string>
-    <string name="desc_reduced_visual_cost">Reduces decorative Island glow and particles to up to 30 FPS. Navigation animations are unchanged.</string>
+    <string name="desc_reduced_visual_cost">Limit the Island’s glow and particle effects to 30 FPS. Navigation animations stay the same.</string>
     <string name="label_visual_diagnostics">Frame timing diagnostic</string>
     <string name="desc_visual_diagnostics">Record 10 seconds of app window frames. Scroll or navigate, then return here. Does not measure the Island overlay or system compositor.</string>
     <string name="visual_diagnostics_start">Start measurement</string>

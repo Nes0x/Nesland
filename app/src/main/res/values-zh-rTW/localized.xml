@@ -1,0 +1,2951 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_automation_catalog.xml -->
+    <string name="app_automation_catalog_invalid">設定值無效</string>
+    <string name="app_automation_catalog_read_only">此設定為唯讀</string>
+    <string name="app_automation_catalog_unavailable">此設定在目前的設定中無法使用</string>
+    <string name="app_automation_catalog_inherit">使用預設值</string>
+    <string name="app_automation_catalog_pattern">振動模式</string>
+    <string name="app_automation_catalog_intensity">強度</string>
+    <string name="app_automation_catalog_off">關</string>
+
+    <!-- app_automation_integration.xml -->
+    <string name="app_automation_access_change_failed">無法變更應用程式自動化存取。</string>
+
+    <!-- app_picker_strings.xml -->
+    <string name="app_picker_empty">沒有找到任何應用程式。</string>
+
+    <!-- app_tasker_strings.xml -->
+    <string name="app_tasker_label_action">應用程式操作</string>
+    <string name="app_tasker_label_state">應用程式狀態</string>
+    <string name="app_tasker_label_event">應用程式活動</string>
+    <string name="app_tasker_access_title">應用程式自動化存取</string>
+    <string name="app_tasker_access_summary">讓可信的自動化應用程式讀取設定、變更並回應更新。</string>
+    <string name="app_tasker_access_revoke_summary">關閉此功能可撤銷存取權限。 如果重新開啟,請再次儲存您的應用程式區塊。</string>
+    <string name="app_tasker_access_consent">透過可信任的自動化應用程式,授予設定和讀取支援 Nesland 設定的權限? 應用程式自動化與 Island 操作分開。 無法以這種方式更改任何權限或私人憑證。 您可以撤銷整合中的存取權限。</string>
+    <string name="app_tasker_access_denied">允許應用程式自動化,並再次儲存此區塊。</string>
+    <string name="app_tasker_allow">允許並儲存</string>
+    <string name="app_tasker_grant_on_save">您將被要求在儲存前允許應用程式自動化。</string>
+    <string name="app_tasker_action_summary">閱讀、變更或切換設定。</string>
+    <string name="app_tasker_state_summary">檢查一個設定是否與數值。</string>
+    <string name="app_tasker_event_summary">當設定在 Nesland 或透過自動化時,執行一項任務。</string>
+    <string name="app_tasker_all_settings">所有受支援的設定</string>
+    <string name="app_tasker_group">分類</string>
+    <string name="app_tasker_setting">設定</string>
+    <string name="app_tasker_choose_setting">選擇一個設定</string>
+    <string name="app_tasker_operation">行動</string>
+    <string name="app_tasker_value">價值</string>
+    <string name="app_tasker_set">設定值</string>
+    <string name="app_tasker_toggle">切換</string>
+    <string name="app_tasker_read">讀取數值</string>
+    <string name="app_tasker_equals">平等</string>
+    <string name="app_tasker_not_equals">不等</string>
+    <string name="app_tasker_any">任何變更</string>
+    <string name="app_tasker_outputs">結果變數</string>
+    <string name="app_tasker_output_help" formatted="false">%nesland_app_setting 標示設定。 %nesland_app_value 包含其目前值。</string>
+    <string name="app_tasker_event_output_help" formatted="false">%nesland_app_setting 標示設定。 %nesland_app_value 是新值,%nesland_app_previous 是先前的值。</string>
+    <string name="app_tasker_var_setting">設定識別碼</string>
+    <string name="app_tasker_var_value">目前或新數值</string>
+    <string name="app_tasker_var_previous">先前值</string>
+    <string name="app_tasker_unknown_setting">此設定無法使用。</string>
+    <string name="app_tasker_invalid_operation">為此設定選擇不同的操作。</string>
+    <string name="app_tasker_not_writable">您只能閱讀此設定。</string>
+    <string name="app_tasker_invalid_value">檢查其值及其範圍。 如果使用變數,請確保其存在。</string>
+    <string name="app_tasker_change_failed">無法更改此設定。 檢查值和裝置支援。</string>
+    <string name="app_tasker_variable">使用變數</string>
+    <string name="app_tasker_variable_hint">輸入一個變數名稱。 Nesland 在動作執行時檢查其值。</string>
+    <string name="app_tasker_on">開</string>
+    <string name="app_tasker_off">關</string>
+    <string name="app_tasker_choose_value">選擇一個數值</string>
+    <string name="app_tasker_range_hint">輸入 %1$s 至 %2$s 的值。</string>
+    <string name="app_tasker_text_hint">字元限制:%1$d。</string>
+    <string name="app_tasker_search_setting">搜尋設定</string>
+    <string name="app_tasker_no_settings">無相符設定。</string>
+    <string name="app_tasker_variable_example" formatted="false">%my_value</string>
+
+    <!-- automation_guide.xml -->
+    <string name="guide_title">開始</string>
+    <string name="guide_summary">使用您的自動化應用程式來控制島並變更 Nesland 設定。</string>
+    <string name="guide_connect">在 Tasker 中,在外掛程式 → Nesland 下新增一個動作。 在MacroDroid中,選擇Tasker/Locale Plugin。 在 Automate 中,使用外掛程式動作區塊。</string>
+    <string name="guide_show">選擇「島」操作並設定一個元件,例如緊湊的條形或開關。 點選「儲存」,然後執行動作以顯示該元素。</string>
+    <string name="guide_query">選擇取得資訊以檢查島或特定元素。</string>
+    <string name="guide_event">在 Tasker 中,使用 Event → 外掛程式。 在 MacroDroid 中,加入一個 Tasker/Locale Plugin 觸發。 在 Automate 中,使用外掛程式事件。 選擇 Nesland → 島事件以回應輕點或按鈕按鈕。</string>
+    <string name="guide_activity">在島活動期間,選擇何時執行任務,例如島何時展開或計時器啟動。</string>
+    <string name="guide_broadcast">自訂元素也會透過以下欄位傳送Android廣播:%1$s。</string>
+    <string name="guide_variables" formatted="false">Tasker 變數以 %nesland_ 開頭。 例如,%nesland_value 持有該元素所傳送的值。</string>
+    <string name="guide_app">若要變更 Nesland 設定,請在整合中啟用應用程式自動化功能。 選擇應用程式操作,選擇設定和數值,然後儲存。</string>
+    <string name="guide_access">使用應用程式狀態來檢查設定和應用程式事件,以回應變更。 您可以撤銷對整合中設定的存取權限,並保留島的存取權限。</string>
+    <string name="guide_key">該外掛程式會自動儲存其存取金鑰。 保持包含金鑰私密的設定。</string>
+
+    <!-- backup_workflow.xml -->
+    <string name="backup_save_title">儲存設定</string>
+    <string name="backup_save_summary">儲存完整的備份或選取的設定。</string>
+    <string name="backup_load_title">負載設定</string>
+    <string name="backup_load_summary">載入設定由 Nesland 或 Essentials 儲存。</string>
+    <string name="backup_all_title">完整備份</string>
+    <string name="backup_all_desc">儲存所有受支援的應用程式設定。</string>
+    <string name="backup_selected_title">選取的設定</string>
+    <string name="backup_selected_desc">選擇區段並命名您自己的設定。</string>
+    <string name="backup_source_nesland">從 Nesland</string>
+    <string name="backup_source_nesland_desc">載入完整、個人化或功能設定。</string>
+    <string name="backup_choose_essentials_notice">此檔案來自 Essentials。 從 Essentials 中選擇「匯入」。</string>
+    <string name="backup_full_detected">這是完整的備份。 如果來自 Essentials,請返回並選擇 Essentials 的 Import。</string>
+    <string name="backup_restore_merge_desc">備份中的更新設定。 保留所有其他數值。</string>
+    <string name="backup_restore_replace_desc">將此備份所涵蓋的設定替換為已儲存的值。</string>
+    <string name="backup_restore_replace_warning">備份中缺少的設定將會移除。 請先備份您目前的設定。</string>
+    <string name="backup_apply_title">套用</string>
+
+    <!-- bluetooth_icons.xml -->
+    <string name="bt_icon_group_audio">音訊</string>
+    <string name="bt_icon_headphones">耳機</string>
+    <string name="bt_icon_earbuds_2">耳塞</string>
+    <string name="bt_icon_earbud_left">左耳塞</string>
+    <string name="bt_icon_earbud_right">右耳塞</string>
+    <string name="bt_icon_earbud_case">耳塞盒</string>
+    <string name="bt_icon_earbuds">無線耳機</string>
+    <string name="bt_icon_headset_mic">耳機</string>
+    <string name="bt_icon_speaker">講者</string>
+    <string name="bt_icon_speaker_group">演講小組</string>
+    <string name="bt_icon_soundbar">聲吧</string>
+    <string name="bt_icon_home_speaker">家庭喇叭</string>
+    <string name="bt_icon_nest_audio">智慧型喇叭</string>
+    <string name="bt_icon_hearing_aid">助聽器</string>
+    <string name="bt_icon_hearing">聽力</string>
+    <string name="bt_icon_music_note">音樂</string>
+    <string name="bt_icon_radio">收音機</string>
+    <string name="bt_icon_piano">鋼琴</string>
+    <string name="bt_icon_mic">麥克風</string>
+    <string name="bt_icon_group_wearables">穿戴式裝置</string>
+    <string name="bt_icon_watch">觀看</string>
+    <string name="bt_icon_watch_wake">智慧手錶</string>
+    <string name="bt_icon_fitness_center">健身</string>
+    <string name="bt_icon_monitor_heart">心臟監測器</string>
+    <string name="bt_icon_ecg_heart">ECG</string>
+    <string name="bt_icon_directions_run">跑步</string>
+    <string name="bt_icon_eyeglasses">眼鏡</string>
+    <string name="bt_icon_view_in_ar">VR / AR</string>
+    <string name="bt_icon_scale">刻度</string>
+    <string name="bt_icon_group_input">輸入</string>
+    <string name="bt_icon_keyboard">鍵盤</string>
+    <string name="bt_icon_keyboard_alt">鍵盤替代</string>
+    <string name="bt_icon_mouse">滑鼠</string>
+    <string name="bt_icon_trackpad_input">觸控板</string>
+    <string name="bt_icon_stylus_note">觸控筆</string>
+    <string name="bt_icon_stylus">筆</string>
+    <string name="bt_icon_joystick">搖桿</string>
+    <string name="bt_icon_gamepad">遊戲手板</string>
+    <string name="bt_icon_stadia_controller">控制器</string>
+    <string name="bt_icon_sports_esports">遊戲</string>
+    <string name="bt_icon_videogame_asset">主控台</string>
+    <string name="bt_icon_settings_remote">遠端</string>
+    <string name="bt_icon_remote_gen">智慧型遙控器</string>
+    <string name="bt_icon_group_computers">電腦與手機</string>
+    <string name="bt_icon_laptop_mac">筆記型電腦</string>
+    <string name="bt_icon_laptop_windows">Windows 筆記型電腦</string>
+    <string name="bt_icon_laptop_chromebook">Chromebook</string>
+    <string name="bt_icon_computer">電腦</string>
+    <string name="bt_icon_desktop_windows">桌面</string>
+    <string name="bt_icon_desktop_mac">iMac</string>
+    <string name="bt_icon_monitor">螢幕</string>
+    <string name="bt_icon_tv">TV</string>
+    <string name="bt_icon_tv_gen">智慧型電視</string>
+    <string name="bt_icon_smart_display">智慧型顯示螢幕</string>
+    <string name="bt_icon_tablet">平板電腦</string>
+    <string name="bt_icon_tablet_android">Android 平板電腦</string>
+    <string name="bt_icon_tablet_mac">iPad</string>
+    <string name="bt_icon_smartphone">電話</string>
+    <string name="bt_icon_phone_android">Android 電話</string>
+    <string name="bt_icon_phone_iphone">iPhone</string>
+    <string name="bt_icon_group_cameras">相機與印表機</string>
+    <string name="bt_icon_photo_camera">相機</string>
+    <string name="bt_icon_camera">鏡頭</string>
+    <string name="bt_icon_videocam">攝影機</string>
+    <string name="bt_icon_print">印表機</string>
+    <string name="bt_icon_group_vehicles">車輛</string>
+    <string name="bt_icon_directions_car">汽車</string>
+    <string name="bt_icon_electric_car">電動車</string>
+    <string name="bt_icon_two_wheeler">摩托車</string>
+    <string name="bt_icon_pedal_bike">自行車</string>
+    <string name="bt_icon_electric_bike">電動自行車</string>
+    <string name="bt_icon_electric_scooter">滑板車</string>
+    <string name="bt_icon_local_shipping">貨車</string>
+    <string name="bt_icon_directions_bus">公車</string>
+    <string name="bt_icon_train">火車</string>
+    <string name="bt_icon_flight">飛機</string>
+    <string name="bt_icon_directions_boat">船</string>
+    <string name="bt_icon_sports_motorsports">頭盔</string>
+    <string name="bt_icon_ev_station">電動車充電器</string>
+    <string name="bt_icon_group_trackers">追蹤器及其他</string>
+    <string name="bt_icon_key">金鑰</string>
+    <string name="bt_icon_nfc">NFC</string>
+    <string name="bt_icon_sell">標籤</string>
+    <string name="bt_icon_luggage">行李</string>
+    <string name="bt_icon_backpack">背包</string>
+    <string name="bt_icon_pets">寵物</string>
+    <string name="bt_icon_lock">鎖</string>
+    <string name="bt_icon_usb">USB</string>
+    <string name="bt_icon_memory">晶片</string>
+    <string name="bt_icon_sensors">感測器</string>
+    <string name="bt_icon_thermostat">恆溫器</string>
+    <string name="bt_icon_lightbulb">燈光</string>
+    <string name="bt_icon_power">電力</string>
+    <string name="bt_icon_router">路由器</string>
+    <string name="bt_icon_hub">中心</string>
+    <string name="bt_icon_cast">演員</string>
+    <string name="bt_icon_robot_2">機器人</string>
+    <string name="bt_icon_vacuum">真空</string>
+    <string name="bt_icon_mop">拖地</string>
+    <string name="bt_icon_cleaning_services">清潔</string>
+    <string name="bt_icon_microwave">家電</string>
+    <string name="bt_icon_smart_toy">玩具</string>
+    <string name="bt_icon_toys">玩具</string>
+    <string name="bt_icon_health_and_safety">健康</string>
+    <string name="bt_icon_sports_soccer">足球</string>
+    <string name="bt_icon_sports_tennis">網球</string>
+    <string name="bt_icon_sports_basketball">籃球</string>
+    <string name="bt_icon_sports_baseball">棒球</string>
+    <string name="bt_icon_bluetooth">Bluetooth</string>
+    <string name="bt_icon_bluetooth_connected">Bluetooth 連線</string>
+    <string name="bt_icon_devices_other">其他裝置</string>
+    <string name="bt_icon_bed">床</string>
+    <string name="bt_icon_bedtime">睡眠</string>
+    <string name="bt_icon_restaurant">廚房</string>
+    <string name="bt_icon_dock">碼頭</string>
+    <string name="bt_icon_cable">纜線</string>
+    <string name="bt_icon_light_mode">燈</string>
+
+    <!-- brief_fixes.xml -->
+    <string name="island_brief_show_below_title">概覽下方的清單</string>
+    <string name="island_brief_show_below_last">最後已開啟的清單</string>
+    <string name="island_brief_show_below_hidden">隱藏的島元素</string>
+    <string name="island_brief_carousel_prefers_help">選擇概述下方的清單。 如果是空的,另一個清單就會出現。</string>
+    <string name="island_brief_alarm_help">顯示下一個時鐘鬧鐘,包括日後的鬧鐘。</string>
+    <string name="island_brief_alarm_masked">Tasker 正在遮蔽下一個警報器。 Shizuku 無法確認其時間。 檢查 Shizuku 是否正在執行,Nesland 已存取。</string>
+    <string name="island_brief_devices_section_title">裝置電池</string>
+    <string name="island_brief_section_devices_help">具備電池資料的連網裝置。 啟用上方的手機電池選項以包含手機。</string>
+    <string name="island_brief_section_live_help">顯示主動計時器、導覽及其他即時活動。 空的部分被隱藏。</string>
+    <string name="island_brief_section_provider_help">顯示此應用程式的概觀元素。</string>
+    <string name="island_brief_section_calendar_help">開啟行事曆並允許日曆存取。</string>
+    <string name="island_brief_header_section_title">標頭</string>
+    <string name="island_brief_header_clock">時鐘</string>
+    <string name="island_brief_header_date">日期</string>
+    <string name="island_brief_header_battery">手機電池</string>
+    <string name="island_brief_header_battery_help">當手機列在裝置清單上時,避免兩次顯示電池。</string>
+    <string name="island_brief_header_signal">行動信號與Wi-Fi</string>
+    <string name="island_brief_header_sound">聲音模式</string>
+    <string name="island_brief_sections_personalization_help">僅啟用您需要的章節。 如果無法在螢幕上顯示,請滾動概覽。</string>
+    <string name="island_brief_section_options_title">區段設定</string>
+    <string name="island_brief_section_media_title">媒體播放器</string>
+    <string name="island_brief_section_media_help">在媒體播放期間與藝術作品一起出現。</string>
+    <string name="island_brief_below_section_title">概覽如下</string>
+    <string name="island_brief_live_sources_title">即時活動類型</string>
+    <string name="island_brief_live_sources_help">選擇概覽中出現的活動。</string>
+    <string name="island_brief_empty_content">無話可說。 在每日概覽設定中選擇內容。</string>
+
+    <!-- builder_dependencies.xml -->
+    <string name="builder_dependency_open_settings">開啟設定</string>
+    <string name="builder_dependency_line_disabled">在島設定中,線路顯示已關閉。</string>
+    <string name="builder_dependency_hold_brief">保持緊湊的條形結構可開啟每日概覽。 關閉此操作以使用此操作。</string>
+    <string name="builder_dependency_hold_action">握住緊湊的條形器,會使用您的全域手勢。 請明確此手勢來使用此動作。</string>
+
+    <!-- compatibility_strings.xml -->
+    <string name="compatibility_title">相容性模式</string>
+    <string name="compatibility_summary">在選定的應用程式中,僅關閉 Nesland 可存取性。</string>
+    <string name="compatibility_intro">Nesland 關閉其在特定應用程式中的可存取服務,並在經過驗證的退出後進行還原。 通知不會重設。</string>
+    <string name="compatibility_manual_pause">手動暫停</string>
+    <string name="compatibility_manual_pause_summary">請暫停Nesland,直到您關閉此按鈕為止。</string>
+    <string name="compatibility_apps_title">受保護的應用程式</string>
+    <string name="compatibility_apps_summary">啟用您想要關閉 Nesland 無障礙功能的應用程式。 這需要授權Shizuku。</string>
+    <string name="compatibility_choose_apps">選擇應用程式</string>
+    <string name="compatibility_no_apps">未選取任何應用程式。</string>
+    <string name="compatibility_resume_delay">離開應用程式後請繼續</string>
+    <string name="compatibility_delay_immediate">立即</string>
+    <string name="compatibility_delay_seconds">%1$d 秒</string>
+    <string name="compatibility_accessibility_title">Nesland 無障礙服務</string>
+    <string name="compatibility_accessibility_summary">某些應用程式可能仍會限制存取。 相容性模式不會變更其安全檢查或保證存取權限。</string>
+    <string name="compatibility_disable_accessibility">關閉 Nesland 無障礙功能</string>
+    <string name="compatibility_open_accessibility">開啟 Android 無障礙設定</string>
+    <string name="compatibility_disable_confirm">僅Nesland無障礙服務將關閉。 準備好時,請手動開啟 Android 無障礙設定。</string>
+    <string name="compatibility_disable_confirm_button">關閉</string>
+    <string name="compatibility_disable_requested">已傳送關閉請求。 準備好時,請手動開啟 Nesland 以 Android 進行無障礙設定。</string>
+    <string name="compatibility_disable_failed">無法要求變更。 請使用 Android 無障礙設定。</string>
+    <string name="compatibility_open_accessibility_failed">從 Android 設定中開啟可存取設定。</string>
+    <string name="compatibility_manual_paused_status">手動暫停已開啟。</string>
+    <string name="compatibility_not_connected">本服務未連線。 請檢查 Android 無障礙設定以再次使用該島。</string>
+    <string name="compatibility_suspend_accessibility">透過Shizuku關閉可及性</string>
+    <string name="compatibility_suspend_accessibility_summary">離開此應用程式後,僅關閉 Nesland 並進行還原。</string>
+    <string name="compatibility_suspend_accessibility_help">要求 Android 12 或更晚且授權 Shizuku。 如果啟用了其他服務,恢復需要在下方進行獨立的選擇。 如果無法進行安全還原,請在 Android 中手動開啟 Nesland。 該應用程式不會改變其他應用程式的安全檢查。</string>
+    <string name="compatibility_automatic_recovery_status">Nesland 可用性已暫停。 如果未自動恢復,請開啟 Android 無障礙設定。</string>
+    <string name="compatibility_recovery_notification">Nesland 無障礙功能已關閉。 點選以開啟 Android 無障礙設定。</string>
+    <string name="compatibility_cancel_restore">取消復原</string>
+    <string name="compatibility_preserve_other_services">使用其他正在運作的服務進行還原</string>
+    <string name="compatibility_preserve_other_services_summary">保留其他服務並重新加入 Nesland。 同時發生的改變可能會產生衝突。</string>
+    <string name="compatibility_preserve_other_services_help">Android將所有有效的無障礙服務儲存於單一清單中。 Nesland 僅加入目前清單並檢查變更,但同時系統變更無法完全排除。 若偵測到變更,請在 Android 設定中還原 Nesland。 其他服務或全球旗幟均無故意變更。</string>
+    <string name="compatibility_recovery_requested">Android 收到恢復請求。 如果 Nesland 仍然關閉,請在無障礙設定中啟用。</string>
+    <string name="compatibility_recovery_permission_unavailable">Shizuku 無法使用。 請檢查 Android 無障礙設定和 Shizuku。</string>
+    <string name="compatibility_recovery_conflict">服務清單已變更或無法驗證。 在可及性設定中啟用 Nesland。</string>
+    <string name="compatibility_recovery_write_failed">無法完成還原請求。 在可及性設定中啟用 Nesland。</string>
+    <string name="compatibility_recovery_unconfirmed">無法確認恢復請求。 檢查無障礙設定。</string>
+    <string name="compatibility_recovery_stopped">自動恢復在恢復前停止。 在可及性設定中啟用 Nesland。</string>
+
+    <!-- compatibility_tile_strings.xml -->
+    <string name="compatibility_tile_label">Nesland 暫停</string>
+    <string name="compatibility_tile_paused">手動停頓</string>
+    <string name="compatibility_tile_running">手動暫停</string>
+    <string name="compatibility_tile_resume">履歷 Nesland</string>
+    <string name="compatibility_tile_pause">暫停Nesland</string>
+
+    <!-- island_icon_threshold.xml -->
+    <string name="island_rule_app_icon_threshold">何時使用應用程式圖示</string>
+    <string name="island_rule_app_icon_count">最低限度通知</string>
+    <string name="island_rule_app_icon_count_help">個別通知算為單一。 在群組中,計算該群組中顯示的通知。</string>
+    <string name="island_rule_app_icon_count_error">輸入一個數字為 1 或更多。</string>
+    <plurals name="island_rule_app_icon_from">
+        <item quantity="other">%1$d 則通知的應用程式圖示</item>
+    </plurals>
+
+    <!-- island_lifecycle_strings.xml -->
+    <string name="island_lifecycle_expanded">島擴建</string>
+    <string name="island_lifecycle_collapsed">島崩塌了</string>
+    <string name="island_lifecycle_stage_description">島在預演之外擴大或崩潰。</string>
+    <string name="island_lifecycle_notification">新島通知</string>
+    <string name="island_lifecycle_notification_description">螢幕上已解鎖時,通知已送達島。 其ID和內容保持私密。</string>
+    <string name="island_lifecycle_source_started">活動出現了</string>
+    <string name="island_lifecycle_source_stopped">活動消失了</string>
+    <string name="island_lifecycle_source_description">來源的第一個元素出現了,或最後一個消失了。 變更來源設定也可能導致此情況。</string>
+    <string name="island_lifecycle_source_filter">來源</string>
+    <string name="island_builtin_any">任何內建活動</string>
+    <string name="island_builtin_any_description">選擇一個來源來限制哪些內建事件會啟動您的任務。</string>
+    <string name="island_builtin_tap">元素已被輕觸</string>
+    <string name="island_builtin_long_press">元素被保留</string>
+    <string name="island_builtin_interaction_description">內建元素的觸控僅與其來源類型共用。</string>
+    <string name="island_builtin_open">應用程式開啟請求</string>
+    <string name="island_builtin_open_description">一個元件試圖開啟一個應用程式。 該應用程式可能仍處於關閉狀態。</string>
+    <string name="island_builtin_dismiss">拒絕手勢</string>
+    <string name="island_builtin_dismiss_description">島接受了這個舉動。 Android 可能會保留通知或活動內容。</string>
+    <string name="island_builtin_shown">來源顯示</string>
+    <string name="island_builtin_hidden">隱藏來源</string>
+    <string name="island_builtin_visibility_description">此來源的第一個元素出現,或最後一個元素消失了。 活動可能仍在進行中。</string>
+    <string name="island_builtin_expanded">來源擴充</string>
+    <string name="island_builtin_collapsed">來源崩潰了</string>
+    <string name="island_builtin_expanded_description">擴展的來源會隨著您開啟、關閉或切換島視圖而改變。</string>
+    <string name="island_lifecycle_clear_filters">清除不相容的過濾器</string>
+    <string name="island_lifecycle_call">電話</string>
+    <string name="island_lifecycle_timer">計時器與碼錶</string>
+    <string name="island_lifecycle_progress">即時活動</string>
+    <string name="island_lifecycle_media">媒體</string>
+    <string name="island_lifecycle_navigation">導航</string>
+    <string name="island_lifecycle_travel">距離目的地</string>
+    <string name="island_lifecycle_caffeinate">繼續開啟螢幕</string>
+    <string name="island_lifecycle_flashlight">手電筒</string>
+    <string name="island_lifecycle_hotspot">熱點</string>
+    <string name="island_lifecycle_custom_any">任何自訂元素事件</string>
+    <string name="island_lifecycle_custom_any_description">僅限自訂元素執行。 為其他元素選擇內建的事件。</string>
+    <string name="island_lifecycle_group">島活動</string>
+    <string name="island_lifecycle_shown">島顯示</string>
+    <string name="island_lifecycle_hidden">島隱藏</string>
+    <string name="island_lifecycle_visibility_description">島出現了或消失了。 預覽和螢幕鎖定會被忽略。</string>
+    <string name="island_builtin_advance">排隊進階版</string>
+    <string name="island_builtin_advance_description">島接受了一個手勢,以顯示下一個要素。</string>
+
+    <!-- island_news_232.xml -->
+    <string name="news_232_defaults_title">單一位置的顯示設定</string>
+    <string name="news_232_defaults_summary">為每個來源提供明確的類別和大量設定</string>
+    <string name="news_232_defaults_body">在「島」分頁中,選擇元素出現的時間,並調整來源、通知、氣泡、附加元件以及每日概覽。 您可以一次將選取的設定套用至多個來源。</string>
+    <string name="news_232_rules_title">顯示與通知規則</string>
+    <string name="news_232_rules_summary">選擇會出現的內容、時間以及如何選擇</string>
+    <string name="news_232_rules_body">匹配應用程式、通知標題、訊息或元素識別碼。 選擇如何分組通知、何時變更圖示,以及如何顯示清單。 其他設定會保留其預設值。</string>
+    <string name="news_232_panel_summary">設定手勢和面板,同時不會失去您的視線</string>
+    <string name="news_232_panel_body">滑動或觸碰並按住時,選擇開啟的面板。 調整手勢區域。 點選通知以取得詳細資訊或圖示以開啟應用程式。 您可以在快速面板中分別對靜音通知進行分組。</string>
+    <string name="news_232_notifications_title">完整的通知清單</string>
+    <string name="news_232_notifications_summary">瀏覽群組並保持獨立警示的獨特性</string>
+    <string name="news_232_notifications_body">點選群組計數即可查看其通知。 預覽結束後,主動通知仍可繼續提供。 編輯過的訊息會更新對話記錄,且無需新增重複內容。</string>
+    <string name="news_232_brief_title">今日概覽</string>
+    <string name="news_232_brief_summary">選擇出現的確切內容</string>
+    <string name="news_232_brief_body">在「島」分頁上開啟每日概覽。 選擇要顯示的區段和活動,然後拖曳以重新排序。 如果Tasker隱藏下一個警報,Nesland 可以透過Shizuku 來確認其時間,並取得您的同意。</string>
+    <string name="news_232_music_title">播放指標</string>
+    <string name="news_232_music_summary">追蹤藝術作品、藝術家與下一步行動</string>
+    <string name="news_232_music_body">指標顯示曲目、藝術家以及封面或應用程式圖示。 點選以跳過您的玩家是否支援。 允許通知存取並顯示其他應用程式。 Shizuku 為選擇性。</string>
+    <string name="news_232_motion_title">島動畫</string>
+    <string name="news_232_motion_summary">尊重Android動畫速度</string>
+    <string name="news_232_motion_body">島的轉換現在遵循Android系統動畫規模。</string>
+    <string name="news_232_layout_title">島與雙人組的精緻設計</string>
+    <string name="news_232_layout_summary">提升緊湊型預覽與景觀定位</string>
+    <string name="news_232_layout_body">緊湊的預覽版現在更適合了。 在風景中,島與相機對齊。 當島觸及邊緣時,額外的氣泡會隱藏。 雙手勢的效果和以往一樣。</string>
+
+    <!-- island_rule_redesign.xml -->
+    <string name="island_rule_step_content_tab">什麼?</string>
+    <string name="island_rule_step_when_tab">什麼時候?</string>
+    <string name="island_rule_step_how_tab">如何?</string>
+    <string name="island_rule_step_content_hint">選擇此規則適用於哪些項目。</string>
+    <string name="island_rule_step_when_hint">選擇規則生效的時間。</string>
+    <string name="island_rule_step_how_hint">選擇島上的變更。</string>
+    <string name="island_rule_step_progress">%2$d 中的步驟 %1$d</string>
+    <string name="island_rule_step_next">下一步</string>
+    <string name="island_rule_advanced_filters">特定濾波器</string>
+    <string name="island_rule_owner_section">在原始碼應用程式中</string>
+    <string name="island_rule_foreground_summary">使用時 %1$s</string>
+    <string name="island_rule_list_intro">規則是您島設定的例外情況。</string>
+    <string name="island_rule_list_count">規則:%1$d</string>
+    <string name="island_rule_unnamed">規則%1$d</string>
+    <string name="island_rule_check_intro">試著了解這個島的行為會如何。 沒有任何事物被拯救。</string>
+    <string name="island_rule_more_info">它是如何運作的?</string>
+    <string name="rule_effect_pulse">脈動:%1$s</string>
+    <string name="rule_effect_panel">快速面板:%1$s</string>
+    <string name="rule_effect_list">清單:%1$s</string>
+    <string name="rule_effect_both_lists">面板與清單:%1$s</string>
+    <string name="rule_effect_keep_visible">保持可見度:%1$s</string>
+
+    <!-- island_rules.xml -->
+    <string name="island_rule_sources_title">來源設定</string>
+    <string name="island_rule_sources_summary">選擇每個元素出現的時間與地點。</string>
+    <string name="island_rule_title">顯示規則</string>
+    <string name="island_rule_defaults_title">預設值</string>
+    <string name="island_rule_defaults_summary">為島或單一來源選擇預設值。</string>
+    <string name="island_rule_defaults">預設可見性</string>
+    <string name="island_rule_override">選擇何時顯示該元素,即使您的一般設定會隱藏。 其他限制仍然適用。</string>
+    <string name="island_rule_check">測試規則</string>
+    <string name="island_rule_unknown">未明確說明</string>
+    <string name="island_rule_portrait">人像導向</string>
+    <string name="island_rule_full_portrait">全螢幕以人像為單位</string>
+    <string name="island_rule_scope">預覽假設元素已開啟。 鎖定畫面、通知面板、可摺疊的螢幕設定或元件本身的設定仍可隱藏。</string>
+    <string name="island_rule_add">加入規則</string>
+    <string name="island_rule_remove">刪除</string>
+    <string name="island_rule_mode">螢幕模式</string>
+    <string name="island_rule_group">島元素</string>
+    <string name="island_rule_source">提供該元素的應用程式</string>
+    <string name="island_rule_foreground">您正在使用的應用程式</string>
+    <string name="island_rule_when_owner">來源應用程式的使用</string>
+    <string name="island_rule_when_owner_inside">原始應用程式內部</string>
+    <string name="island_rule_when_owner_outside">來源應用程式之外</string>
+    <string name="island_rule_when_owner_help">僅在所選的情況下套用所有選取的選項。</string>
+    <string name="island_rule_test_open_source">在預覽中開啟原始碼應用程式</string>
+    <string name="island_rule_all">所有應用程式</string>
+    <string name="island_rule_whole">整個島</string>
+    <string name="island_rule_search">搜尋應用程式</string>
+    <string name="island_rule_always">任何模式</string>
+    <string name="island_rule_landscape">景觀導向</string>
+    <string name="island_rule_fullscreen">全螢幕</string>
+    <string name="island_rule_both">全螢幕在景觀中</string>
+    <string name="island_rule_normal">標準視圖</string>
+    <string name="island_rule_expanded">展開</string>
+    <string name="island_rule_line">一條線</string>
+    <string name="island_rule_compact">僅限圖示</string>
+    <string name="island_rule_hidden">隱藏</string>
+    <string name="island_rule_replace">一項規則已經符合這些條件。 儲蓄將會取代它。</string>
+    <string name="island_rule_hint">圖示仍可手動開啟。 未設定視圖的元素會保持緊湊。</string>
+    <string name="island_rule_remote">附加功能及其他應用程式的元件</string>
+    <string name="island_other_pulse_title">活動光采(非通知)</string>
+    <string name="island_rule_icon_location">通知圖示放置</string>
+    <string name="island_rule_auto_bubble">啟用泡泡時</string>
+    <string name="island_rule_inline">總是在島上</string>
+    <string name="island_notif_section_messages">對話與重複</string>
+    <string name="island_notif_section_queue">排隊人潮</string>
+    <string name="island_rule_empty">目前尚無自訂規則。 您的一般設定適用。</string>
+    <string name="island_rule_exception_short">可見性例外</string>
+    <string name="island_rule_enabled">啟用規則</string>
+    <string name="island_rule_edit">編輯規則</string>
+    <string name="island_rule_editor_presentation">如何展示</string>
+    <string name="island_rule_editor_no_exceptions">無例外</string>
+    <string name="island_rule_step_content">什麼</string>
+    <string name="island_rule_step_when">何時</string>
+    <string name="island_rule_step_how">如何</string>
+    <string name="island_rule_normal_desc">使用標準的島行為。</string>
+    <string name="island_rule_expanded_desc">自動顯示完整元素。</string>
+    <string name="island_rule_line_desc">在一行中顯示簡短的預覽。</string>
+    <string name="island_rule_compact_desc">在不開啟預覽的情況下顯示圖示。</string>
+    <string name="island_rule_hidden_desc">請勿顯示匹配的元素。</string>
+    <string name="island_rule_windowed">非全螢幕</string>
+    <string name="island_rule_windowed_portrait">人像,而非全螢幕</string>
+    <string name="island_rule_windowed_landscape">風景,而非全螢幕</string>
+    <string name="island_rule_save">儲存規則</string>
+    <string name="island_rule_exception_landscape">景觀導向</string>
+    <string name="island_rule_exception_fullscreen">全螢幕</string>
+    <string name="island_rule_exception_owner">來源應用程式中的可視性</string>
+    <string name="island_rule_owner_show">顯示一般視圖</string>
+    <string name="island_rule_owner_hide">隱藏</string>
+    <string name="island_rule_owner_summary">在原始碼應用程式中 · %1$s</string>
+    <string name="island_rule_outer_presentation">常見觀點</string>
+    <string name="island_rule_owner_presentation_help">此處選取的檢視畫面即使在應用程式中通常隱藏,仍能保持該元素的可見度。</string>
+    <string name="island_rule_owner_notification_options">此應用程式中的通知</string>
+    <string name="island_rule_owner_options_help">「沒有變更」會使價值不受此規則影響。 如果未設定,Nesland 會檢查其他相符的規則,然後您的預設值。</string>
+    <string name="island_rule_owner_visibility_help">選擇「顯示一般檢視」以在開啟該應用程式時保持該元素的可見度。</string>
+    <string name="island_rule_inherit_view_desc">除非另有相符的規則設定視圖,否則請保留一般視圖。</string>
+    <string name="island_rule_exception_all">全部選取</string>
+    <string name="island_rule_exception_clear">清除所有</string>
+    <string name="island_rule_multi_help">每個欄位選擇多個選項。 該規則在每個已完成的欄位中都需要一場比賽。 空欄位與任何事物相符。</string>
+    <string name="island_rule_more_selected">%1$s + %2$d 更多</string>
+    <string name="island_rule_selected_count">選中:%1$d</string>
+    <string name="island_rule_selection_done">完成</string>
+    <string name="island_rule_text_title">標題</string>
+    <string name="island_rule_text_body">訊息</string>
+    <string name="island_rule_text_either">標題或訊息</string>
+    <string name="island_rule_text_contains">包含</string>
+    <string name="island_rule_text_exact">完全匹配</string>
+    <string name="island_rule_text_summary">%1$s · %2$s: %3$s</string>
+    <string name="island_rule_test_title">範例標題</string>
+    <string name="island_rule_test_body">範例訊息</string>
+    <string name="island_rule_text_query">在通知中搜尋文字</string>
+    <string name="island_rule_text_help">可選。 留空白以忽略文字。 若填寫,此規則僅適用於通知,並忽略信件案例。</string>
+    <string name="island_rule_text_field">哪裡可以看</string>
+    <string name="island_rule_text_match">如何配對</string>
+    <string name="island_rule_grouping">通知分組</string>
+    <string name="island_rule_grouping_merge">集團</string>
+    <string name="island_rule_grouping_separate">分開顯示</string>
+    <string name="island_rule_grouping_help">此變更在島上的分組,而非在 Android 通知面板中。 無關聊天的通知會保持不同。</string>
+    <string name="island_rule_options_default">沒有改變</string>
+    <string name="island_rule_group_icon">通知圖示</string>
+    <string name="island_rule_group_app">應用程式圖示</string>
+    <string name="island_rule_group_original">通知圖片(如有)</string>
+    <string name="island_rule_pulse">抵達時請脈搏</string>
+    <string name="island_rule_pulse_off">關</string>
+    <string name="island_rule_pulse_all">所有提醒</string>
+    <string name="island_rule_pulse_group">僅限團體</string>
+    <string name="island_rule_pulse_single">僅限單一提醒</string>
+    <string name="island_rule_panel_layout">快速面板佈局</string>
+    <string name="island_rule_carousel_layout">島下方列表</string>
+    <string name="island_rule_layout_all">個別提醒</string>
+    <string name="island_rule_layout_group">群組與單一警示</string>
+    <string name="island_rule_layout_groups_only">僅限群組 (2 個以上)</string>
+    <string name="island_rule_layout_help">點選或切換至群組以查看相同的清單。 一行人試圖駁回該通知;島解僱手勢則移除第一項。 快速面板還可透過點擊來開啟群組。 請分別顯示,可防止分組相符的提醒。</string>
+    <string name="island_rule_open_group">全部看(%1$d)</string>
+    <string name="island_rule_group_count">%1$s · %2$d</string>
+    <string name="island_rule_name">規則名稱(可選)</string>
+    <string name="island_rule_more_apps">以及%1$d 更多</string>
+    <string name="island_rule_priority_title">優先順序與預設值</string>
+    <string name="island_rule_notification_help_title">分組如何運作</string>
+    <string name="island_rule_view_help_title">關於可用視圖</string>
+    <string name="island_rule_review_inherited">設定保持不變:%1$s</string>
+    <string name="island_rule_details_shown">詳情顯示</string>
+    <string name="island_rule_details_hidden">隱藏的詳細資料</string>
+    <string name="island_rule_priority_help">最明確的規則優先處理。 如果兩個規則同樣具體,則清單上較高的規則優先。 若有任何遺失的設定,Nesland 請檢查下一個相符的規則,然後確認您的預設值。</string>
+    <string name="island_rule_options_inheritance">使用「不變更」時,Nesland 會先檢查其他相符的規則,然後使用您的預設值。</string>
+    <string name="island_rule_conversation_help">個別通知會影響清單,而非訊息記錄。 若要將單一對話的訊息串連在一起,請在島設定中開啟群組對話訊息。</string>
+    <string name="island_rule_conversation_on">繼續。 同一聊天的訊息會保持在一起。</string>
+    <string name="island_rule_conversation_off">關閉。 在「島」設定中開啟,以將相同聊天訊息的訊息串聯在一起。</string>
+    <string name="island_rule_provider_surface">可查看</string>
+    <string name="island_rule_provider_any_surface">任何觀點</string>
+    <string name="island_rule_provider_pill">精簡列</string>
+    <string name="island_rule_provider_expanded">擴大視野</string>
+    <string name="island_rule_provider_surface_help">提供此視圖的匹配元素。 選擇下一步要顯示的內容。</string>
+    <string name="island_rule_provider_id">元素ID(可選)</string>
+    <string name="island_rule_provider_id_help">請輸入附加元件的確切識別碼,包括大寫字母。 所有身分證件皆留空。</string>
+    <string name="island_rule_provider_id_summary">ID:%1$s</string>
+    <string name="island_rule_provider_one_app_help">選擇一個可依照 ele场ID 進行篩選的應用程式。</string>
+    <string name="island_rule_provider_action_help">附加功能必須提供所選的視圖。 若要自動開啟新元素,請與其 ID 或檢視類型相符。 沒有任一篩選條件,您只能顯示或隱藏元素。</string>
+    <string name="island_rule_provider_tester_help">使用實際附加元件測試 ID 並檢視篩選條件。 預覽會跳過這些篩選條件。</string>
+    <string name="island_rule_provider_view_help">如果附加元件提供此視圖,請顯示此視圖。</string>
+    <string name="island_rule_provider_compact_help">如果附加功能提供,請顯示緊湊的條狀。</string>
+    <string name="island_rule_manage">新增和測試顯示例外情況</string>
+    <string name="island_rule_result">結果</string>
+    <string name="island_source_bulk_title">編輯所有來源</string>
+    <string name="island_source_bulk_description">選擇要套用至所有相容來源的設定。</string>
+    <string name="island_source_bulk_no_change">保持不變</string>
+    <string name="island_source_bulk_apply">套用變更</string>
+    <string name="island_source_bulk_confirm">適用於所有支援的來源?</string>
+    <string name="island_source_bulk_scope">受至少一項變更影響的來源:%1$d 的 %2$d。 顯示規則保持不變。</string>
+    <string name="island_rule_delete_confirm">刪除此規則?</string>
+    <string name="island_defaults_visibility_title">可見度</string>
+    <string name="island_defaults_visibility_desc">螢幕、鎖定狀態、元素限制和狀態列。</string>
+    <string name="island_defaults_bubbles_title">氣泡與附加功能</string>
+    <string name="island_defaults_bubbles_desc">泡泡位置、數量與內容。</string>
+    <string name="island_defaults_brief_desc">選擇每日概覽中出現的內容。</string>
+    <string name="island_help_rules">為應用程式、來源或通知內容新增例外狀況。 正常設定位於「島」分頁中。 一條規則可以在其原始應用程式內部和外部使用不同的視圖。 使用前請先測試結果。</string>
+    <string name="island_help_defaults">設定島的慣常行為。 開放原始碼可自訂一個元素。 一個匹配的規則可以覆蓋這些設定。</string>
+    <string name="island_help_visibility">選擇島出現的時間與地點:解鎖後、螢幕開啟時、在景觀中或全螢幕應用程式中。 限制元素數量並自訂狀態列。 規則可以覆蓋這些設定。</string>
+    <string name="island_help_bubbles">額外氣泡會顯示相機旁邊的元素,例如通知和媒體。 選擇他們的側邊、號碼和外觀。 您也可以允許使用已連線的應用程式附加元件提供內容。</string>
+    <string name="island_help_brief">選擇每日概覽中出現的章節以及順序。 某些區段僅在資料可用時才會出現。</string>
+    <string name="island_help_timing">選擇島顯示預覽、擴充視圖和圖示的時間長短。 較短的持續時間會更早恢復到緊湊的視野。</string>
+    <string name="island_help_sources">使用 Elements 來開啟或關閉來源、調整選項並變更其順序。 在「顯示」中,選擇一個或多個來源何時出現。 非活躍來源會保留其設定。</string>
+    <string name="island_help_source_detail">選擇此來源何時出現。 泡泡和每日概覽選項取決於您啟用的功能。 對應的顯示規則可能會覆寫這些設定。</string>
+    <string name="island_help_bulk">僅選取您要在各個相關來源中變更的選項。 未選取的選項保持不變。 在申請之前,請先檢視有多少來源會受到影響。</string>
+    <string name="island_help_check">選擇一個範例情境、原始碼和應用程式,以查看適用哪個規則。 您也可以輸入通知標題或正文。 測試不會變更設定。</string>
+    <string name="island_help_editor">選擇規則涵蓋的元素、何時適用以及其外觀。 您也可以新增例外情況。 儲存以套用您的變更。</string>
+    <string name="island_rule_test_other_app">在原始應用程式外進行測試</string>
+
+    <!-- island_source_state.xml -->
+    <string name="island_sources_active">主動來源</string>
+    <string name="island_sources_inactive">非活動來源</string>
+
+    <!-- localized_status.xml -->
+    <string name="travel_paused">暫停了</string>
+    <string name="travel_arrived">抵達</string>
+    <string name="travel_remaining">剩餘時間:%1$s</string>
+    <string name="duration_hours_short">%1$d 小時</string>
+    <string name="duration_days_short">%1$d 天</string>
+    <string name="duration_days_hours_short">%1$d 天 %2$d 小時</string>
+    <string name="flashlight_dimmer">調暗</string>
+    <string name="flashlight_brighter">亮面</string>
+    <string name="github_name">GitHub</string>
+    <string name="welcome_version">Nesland v%1$s</string>
+    <string name="studio_copy_failed">無法複製該元素。 再試一次。</string>
+    <string name="studio_share_failed">無法開啟分享選單。</string>
+    <string name="duration_less_than_minute">1分鐘</string>
+    <plurals name="relative_weeks_ago">
+        <item quantity="other">%1$d 週前</item>
+    </plurals>
+    <plurals name="relative_months_ago">
+        <item quantity="other">%1$d 個月前</item>
+    </plurals>
+
+    <!-- native_brief_capacity.xml -->
+    <string name="studio_brief_capacity">您可以持續追蹤 %1$d 的動態概覽元素。 在新增另一個之前先移除一個。</string>
+
+    <!-- native_island_actions.xml -->
+    <string name="island_native_action_title">島操作</string>
+    <string name="island_native_action_intro">建立並管理您自己的元素,或控制內建元素在島上所顯示的內容。</string>
+    <string name="island_native_choose_action">選擇行動</string>
+    <string name="island_native_custom_builder">創造者與命令</string>
+    <string name="island_native_custom_hint">建立、編輯或刪除您自己的元素。</string>
+    <string name="island_native_hide_all">隱藏所有元素</string>
+    <string name="island_native_restore_all">還原所有元素</string>
+    <string name="island_native_hide">隱藏目前的元素</string>
+    <string name="island_native_restore">還原隱藏的元素</string>
+    <string name="island_native_expand">擴展元素</string>
+    <string name="island_native_collapse">崩塌元件</string>
+    <string name="island_native_peek">展覽預覽</string>
+    <string name="island_native_target">適用於</string>
+    <string name="island_native_choose_source">選擇元素</string>
+    <string name="island_native_all_builtin">所有內建元件</string>
+    <string name="island_native_all_elements">內建且自有元件</string>
+    <string name="island_native_hide_hint">暫時將目前的元素隱藏在島上。 不會忽略Android通知、停止播放、結束計時器或刪除已儲存的元素。 新元素可能會正常出現。</string>
+    <string name="island_native_restore_hint">再次顯示此命令隱藏的元素,視您的顯示設定情況而定。</string>
+    <string name="island_native_collapse_hint">如果與選取項目相符,請關閉目前的擴充檢視或預覽。 該元件仍然可用。</string>
+    <string name="island_native_active_hint">打開島並解鎖螢幕。 該元素必須處於活動狀態,並提供所選的視圖。</string>
+    <string name="island_native_all_hint">包含內建和自訂元素。 其他應用程式的觀看次數保持不變。</string>
+    <string name="island_native_duration">ms 的預覽時間(1000 至 10000)</string>
+
+    <!-- navigation_swipe_strings.xml -->
+    <string name="setting_app_navigation_swipe_title">在應用程式中滑動導覽</string>
+    <string name="setting_app_navigation_swipe_desc">在分頁和步驟畫面的任意位置向左或右滑動,包括教學和顯示規則。 控制工具會保留自己的手勢。</string>
+    <string name="setting_builder_step_swipe_title">在「建立者」分頁之間滑動</string>
+    <string name="setting_builder_step_swipe_desc">向左或向右滑動,切換內容、選項與匯出,同時編輯元素。</string>
+
+    <!-- nesland_host_strings.xml -->
+    <string name="plugin_event_support">選擇開始任務的內容。 將所有自訂元素的篩選條件保留為空白。</string>
+    <string name="plugin_event_open_description">Nesland 請開啟該元素。 它的視野可能仍然隱藏著。</string>
+    <string name="variable_priority_hint" formatted="false">Nesland 使用從 11 到 100 的全數。 例如,將 %priority 設定為 30。</string>
+    <string name="form_color_host">Nesland 背景</string>
+    <string name="builder_mode_option_description">當島事件的變化時,這個開關會引發一個事件。</string>
+    <string name="builder_action_default">Nesland 行為</string>
+    <string name="query_installed">Nesland 已安裝嗎?</string>
+    <string name="query_connected">與 Nesland 的連接</string>
+    <string name="query_version">Nesland 版本</string>
+    <string name="query_fork">舊版支票</string>
+    <string name="event_open">開放請求來自 Nesland</string>
+    <string name="plugin_island_action">島操作</string>
+    <string name="event_tap">元素已被輕觸</string>
+    <string name="plugin_installedstate">Nesland 已安裝</string>
+    <string name="plugin_connectedstate">已連接 Nesland</string>
+    <string name="plugin_forkstate">舊版支票</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">請勿執行任何操作。 獨立操作,Skip 不會使用預設的 Nesland 操作。</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">讓 Nesland 開啟擴充的檢視或概覽頁面。</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">移除此元素並重新整理 Nesland。</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">在設定中允許開啟 Nesland。 否則就寄送一個島活動。</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">輸入 1000 至 8000 ms(1 至 8 秒)。 保持空白 5 秒,或輸入 0 以使用 Nesland 設定。</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">相容 Nesland 版本。 目前的版本使用其主題的文字顏色,因此此設定可能不會影響外觀。</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">將緊湊的桿子隱藏在相機旁。 線路與擴充的視野可持續使用。</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">固定式緊湊型條材可放置於相機附近。 動態緊湊型條材採用可用空間。</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Nesland 使用 11 到 100 的數值。 較低的數字優先。 預設值為 30。 您在Nesland中的訂單將優先處理。</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">輸入 11 到 100 的優先順序,以Nesland 覆寫您的訂單。 較低的數字優先。</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">發送後請Nesland 短暫顯示該線路。 每次嘗試等待10秒。 如果面板在傳送後開啟,則優先處理。</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">發送後請Nesland 擴充緊湊型列。 先啟用擴充的檢視。 請求之間等待30秒。</string>
+    <string name="inline_card_shape_help_sdk">在概述中選擇此元素的形狀。 給每個元素一個唯一的ID。 以 Nesland 為整個附加元件設定的形狀為優先。</string>
+    <string name="inline_draw_card_content_help">即使在元素上,即使頁面關閉,也會顯示自訂的標題、描述、圖片或進度。 需要自訂的形狀支援。</string>
+    <string name="inline_card_tap_action_help_sdk">點選該元素而非開啟頁面時,選擇實際發生的情況。 寄送一個島事件或合併多個活動。</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">變更元素左側圖示的色調。 文字仍然遵循 Nesland 主題。</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">右側圖示色調。 文字使用 Nesland 顏色。</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">輸入 80 到 640 dp。 網頁開頭為 240 dp,包含自訂內容,或 96 dp 未使用。 Nesland 可能會調整大小。</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">輸入完整曲目標題。 Nesland 忽略結尾處的案例和空格。 當沒有附件匹配時,請留有空白顯示此面板。</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">當光暈脈衝時會移動。 先設定一個脈衝週期。 Nesland 還需要了解賽道的目前位置。</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">輸入 1 到 86400 秒,在 Nesland 計時器上留空,或輸入 0 以關閉。 面板會在時間用完時關閉,除非您設定其他動作。</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">選擇一種顏色,或輸入 #101820 等代碼。 Nesland 背景使用島色彩。</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">為全島提供長篇新聞媒體優先。</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">當 Nesland 要求該元素開啟時,請選擇該事件發生的情況。 這與出現的視圖是分開的。</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">每次Nesland 載入面板時,包括重新開啟時,都會執行。</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">包含 Nesland 功能</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">長按:若Nesland 處理手勢,自動化應用程式將不會收到此事件。</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">請Nesland從島上開啟其應用程式。</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">島口音如下Nesland。 當自動啟用顏色時,可以依照專輯的美術方式進行。</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">警告使用 Nesland 的警示顏色。</string>
+    <string name="command_expand">要求Nesland開啟精簡列的擴充視野。 等待30秒後再再試一次。</string>
+    <string name="compatibility">Nesland 的其他版本</string>
+    <string name="portable_explanation">在匯出中加入計時器和滑動動作。 它們僅在相容的 Nesland 版本中運作。</string>
+    <string name="after_send_variable_conflict">如果Tasker開啟兩個選項,附加元件會要求Nesland展開檢視,而非顯示該行。</string>
+    <string name="line_hint_host_controls">若要顯示該行,請開啟 Nesland 中的「線窺探」。</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">在不移除元素的情況下,將擴充的檢視或元素頁面關閉。</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">開啟這個元素。 使用 expand:key 來開啟另一個元素。 從緊湊的酒吧中,expand:brief 開啟每日概覽。</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">這條線是相機旁邊簡短而寬的預覽。 啟用它不會自動顯示。</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">初始檢視高度:80-640 dp,音訊附加元件為 40-240 dp。 另一個元素頁面高度優先。</string>
+    <string name="inline_on_open_f551468d" formatted="false">開放請求</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">再次將所有儲存的元素和開關再次傳送至 Nesland。</string>
+    <string name="template_brief_battery_desc">在概述中顯示手機電池。 與另一個方形元素配對,以便並排顯示。</string>
+    <string name="template_light_desc">使用 Tasker 中的元素頁面點擊以切換光源。</string>
+    <string name="builder_action_callback">寄送島活動</string>
+    <string name="event_any">任何島活動</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">選擇開關是否啟動。 變更會引發島事件。</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">選擇頁面變更時會發生什麼情況。 傳送島事件會傳回 %nesland_value 中的頁碼(起始於 1)。</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">選擇提交文字時會發生什麼情況。 傳送島事件會傳回提交的文字 %nesland_value。</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">加入 + 行動。 您也可以輸入 %actions 並設定為 callback 在 Tasker 中傳送一個島事件。</string>
+    <string name="plugin_event_any_description">針對每個符合篩選條件的島事件執行任務。</string>
+    <string name="plugin_identifier">按鈕、欄位或切換識別碼</string>
+    <string name="plugin_task_variables">資料已返回應用程式</string>
+    <string name="plugin_active_entry_description">元素在儲存時處於活動狀態,且未過期。 它不必被看見。</string>
+    <string name="builder_haptic_pill_help">預設值使用島振動設定。 關閉會抑制振動。 客製化讓您自行選擇。</string>
+    <string name="builder_haptic_button_help">針對此元素上的所有按鈕設定震動,或針對個別按鈕選擇不同的回饋。</string>
+    <string name="builder_haptic_switch_help">當開關改變狀態時,震動。</string>
+    <string name="builder_haptic_type_tick">短刻度</string>
+    <string name="builder_haptics_option">切換振動</string>
+    <string name="builder_hint_tasker_value">當任務執行時,您的自動化應用程式會填入此值。 預覽使用範例資料。</string>
+    <string name="warn_timer">顯示時間已關閉。 清除欄位以使用「島」設定,或輸入 1 至 86400 秒。</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">寄送島活動後,文字內容可於 %nesland_value 中取得。</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">為擴充的檢視選擇一個影像:包含 Base64 影像資料的檔案、連結或變數。</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">選擇您自己的圖片以取代緊湊的條形圖示。</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">選擇您自己的圖片以取代元素的左側圖示。</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">為這行選擇屬於你自己的圖像。 沒有一條線或緊湊的條形圖示,便被使用。</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">為元素右側的圖示選擇您自己的圖片。</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">文字透過島事件傳遞。 在 Tasker 中,請閱讀 %nesland_data。</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">輸入提示,例如「新增備註」。 如果您傳送島事件,Tasker 會收到 %nesland_value 中輸入的文字。</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">在擴充的視圖中新增按鈕。 透過「傳送島」活動,Tasker 將接收 %nesland_id 和 %nesland_value。</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">選項 - %nesland_id = 開關識別碼,%nesland_value = true/false</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">網頁 - %nesland_value = 頁碼</string>
+
+    <!-- notification_group_badges.xml -->
+    <string name="island_notif_group_badge_style">團體計數徽章</string>
+    <string name="island_notif_group_badge_position">徽章位置</string>
+    <string name="island_notif_group_badge_off">關</string>
+    <string name="island_notif_group_badge_contrast">高對比度</string>
+    <string name="island_notif_group_badge_accent">口音顏色</string>
+    <string name="island_notif_group_badge_top">右上</string>
+    <string name="island_notif_group_badge_bottom">右下角</string>
+    <string name="island_notif_group_badge_preview">包含 3 個通知的群組範例。</string>
+    <plurals name="island_notif_group_badge_count">
+        <item quantity="other">%d 則通知</item>
+    </plurals>
+
+    <!-- notification_rule_conditions.xml -->
+    <string name="island_rule_notification_category">通知類別</string>
+    <string name="island_rule_notification_channel">通知通道</string>
+    <string name="island_rule_category_any">任何類別</string>
+    <string name="island_rule_channel_any">任何頻道</string>
+    <string name="island_rule_category_unknown">其他類別</string>
+    <string name="island_rule_channel_unavailable">頻道:%1$s</string>
+    <string name="island_rule_channel_wait">發布此應用程式的通知,以發現可用的頻道。</string>
+    <string name="island_rule_category_message">訊息</string>
+    <string name="island_rule_category_email">電子郵件</string>
+    <string name="island_rule_category_call">電話</string>
+    <string name="island_rule_category_missed_call">錯過的來電</string>
+    <string name="island_rule_category_alarm">警報</string>
+    <string name="island_rule_category_event">活動</string>
+    <string name="island_rule_category_reminder">提醒事項</string>
+    <string name="island_rule_category_progress">進展</string>
+    <string name="island_rule_category_navigation">導航</string>
+    <string name="island_rule_category_social">社交</string>
+    <string name="island_rule_category_promo">促銷活動</string>
+    <string name="island_rule_category_service">服務</string>
+    <string name="island_rule_category_status">狀態</string>
+    <string name="island_rule_category_system">系統</string>
+    <string name="island_rule_category_error">錯誤</string>
+    <string name="island_rule_category_transport">運輸</string>
+    <string name="island_rule_category_recommendation">建議</string>
+    <string name="island_rule_category_location">地點</string>
+    <string name="island_rule_category_workout">運動</string>
+    <string name="island_rule_category_stopwatch">監視停止</string>
+    <string name="island_rule_channel_refresh">重新整理頻道</string>
+
+    <!-- personal_configs.xml -->
+    <string name="preset_catalog_title">現成的配置</string>
+    <string name="preset_catalog_summary">選擇您島上出現的內容。</string>
+    <string name="preset_minimal_title">極簡</string>
+    <string name="preset_minimal_summary">僅是基本功能:時鐘、電池和通知。</string>
+    <string name="preset_daily_title">每天都要</string>
+    <string name="preset_daily_summary">日常活動與每日概覽。</string>
+    <string name="preset_active_title">活躍</string>
+    <string name="preset_active_summary">更多即時活動與連線功能。</string>
+    <string name="preset_confirm_notice">保留您的規則、自訂元素及其他設定。</string>
+    <string name="preset_status_bar_notice">某些系統圖示可能會依您的手機和權限而定,保持可見度。</string>
+    <string name="preset_apply">套用設定</string>
+    <string name="personal_config_export_title">建立您自己的設定</string>
+    <string name="personal_config_export_summary">將指定的設定和儲存至可重複使用的檔案。</string>
+    <string name="personal_config_import_title">載入個人設定</string>
+    <string name="personal_config_import_summary">檢視並套用檔案中選取的設定。</string>
+    <string name="personal_config_export_notice">選擇要包含的儲存設定。 存取金鑰、帳戶、權限、私人規則和應用程式清單皆不包含在內。</string>
+    <string name="personal_config_import_notice">僅選取的群組將會更新。 其他設定將會維持現狀。</string>
+    <string name="personal_config_name">設定名稱</string>
+    <string name="personal_config_empty">沒有相容的儲存設定可供使用。</string>
+    <string name="personal_config_invalid">此檔案並非有效的個人設定,或不包含任何相容的設定。</string>
+    <string name="personal_config_group_island">島</string>
+    <string name="personal_config_group_duo">存取列</string>
+    <string name="personal_config_group_status">狀態列</string>
+    <string name="personal_config_section_count">%1$s (%2$d)</string>
+    <string name="personal_config_save">儲存設定</string>
+    <string name="preset_preview_label">島範例</string>
+    <string name="preset_preview_notice">輕拍或按住島來嘗試。 僅限範例資料。</string>
+    <string name="preset_includes">你得到什麼</string>
+    <string name="preset_feature_base">時鐘、電池和通知</string>
+    <string name="preset_feature_daily">媒體、通話、計時器、警報器和導航</string>
+    <string name="preset_feature_overview">今日概覽</string>
+    <string name="preset_feature_active">行事曆、連線、即時更新與旅遊</string>
+    <string name="preset_feature_max_items">最多 %1$d 元素</string>
+    <string name="preset_feature_clean_status">隱藏支援的系統圖示</string>
+    <string name="preset_feature_normal_status">標準 Android 狀態列</string>
+    <string name="preset_permissions_notice">需要島及其許可。</string>
+    <string name="preset_sample_navigation">向右轉</string>
+    <string name="preset_sample_distance">300公尺</string>
+    <string name="preset_sample_calendar">會議</string>
+    <string name="preset_sample_track_next">下一條賽道</string>
+    <string name="preset_sample_artist">樣本藝術家</string>
+
+    <!-- quick_notification_previews.xml -->
+    <string name="panel_quick_group_preview_count">群組通知預覽</string>
+    <string name="panel_quick_group_preview_count_desc">下一個已崩潰的群組要顯示多少個預覽;0 僅顯示計數。</string>
+
+    <!-- sample_notifications.xml -->
+    <string name="sample_whatsapp">WhatsApp</string>
+    <string name="sample_whatsapp_1_sender">愛麗絲</string>
+    <string name="sample_whatsapp_1_body">中午12點30分吃午餐?</string>
+    <string name="sample_whatsapp_2_sender">家庭</string>
+    <string name="sample_whatsapp_2_body">我們正在途中。\n十分鐘後見!</string>
+    <string name="sample_whatsapp_3_sender">團隊</string>
+    <string name="sample_whatsapp_3_body">會議於上午10點開始。 你可以帶筆記嗎?</string>
+    <string name="sample_telegram">Telegram</string>
+    <string name="sample_telegram_1_sender">亞歷克斯</string>
+    <string name="sample_telegram_1_body">下班後散步怎麼樣?</string>
+    <string name="sample_telegram_2_sender">讀書會</string>
+    <string name="sample_telegram_2_body">我們為五月挑選了一本書。\n有空就看一下。</string>
+    <string name="sample_gmail">Gmail</string>
+    <string name="sample_gmail_1_sender">行事曆</string>
+    <string name="sample_gmail_1_title">會議提醒</string>
+    <string name="sample_gmail_1_body">團隊會議在15分鐘內開始。</string>
+    <string name="sample_gmail_2_sender">書店</string>
+    <string name="sample_gmail_2_title">準備好訂單</string>
+    <string name="sample_gmail_2_body">您的書籍已準備好收藏。\n營業時間至18:00。</string>
+    <string name="sample_github">GitHub</string>
+    <string name="sample_github_1_title">要求審查</string>
+    <string name="sample_github_1_body">可以查看新的通知版面配置嗎?</string>
+    <string name="sample_github_2_title">新評論</string>
+    <string name="sample_github_2_body">這些按鈕現在更容易閱讀。 謝謝!</string>
+    <string name="sample_messages">訊息</string>
+    <string name="sample_messages_1_sender">大衛</string>
+    <string name="sample_messages_1_body">回家的路上可以買些牛奶嗎?</string>
+    <string name="sample_messages_2_sender">驗證</string>
+    <string name="sample_messages_2_body">樣本驗證碼:849201。 有效期為5分鐘。</string>
+    <string name="sample_slack">Slack</string>
+    <string name="sample_slack_1_body">旅途中的照片已準備就緒。</string>
+    <string name="sample_slack_2_sender">設計</string>
+    <string name="sample_slack_2_body">請在暗色模式下查看新顏色。</string>
+    <string name="sample_reply">回覆</string>
+    <string name="sample_mark_read">如閱讀所示</string>
+    <string name="sample_mute">靜音</string>
+    <string name="sample_archive">存檔</string>
+    <string name="sample_changes">查看公關</string>
+    <string name="sample_approve">核准</string>
+    <string name="sample_channel">開放頻道</string>
+
+    <!-- strings.xml -->
+    <string name="app_name">Nesland</string>
+    <string name="action_dismiss">解僱</string>
+    <string name="message_information_title">資訊</string>
+    <string name="message_warning_title">警告</string>
+    <string name="message_error_title">錯誤</string>
+    <string name="message_show_information">顯示資訊</string>
+    <string name="message_show_warning">顯示警告</string>
+    <string name="message_show_error">顯示錯誤</string>
+    <string name="label_app_info">應用程式資訊</string>
+    <string name="label_unsupported">未支援</string>
+    <string name="label_legacy">傳承</string>
+    <string name="accessibility_service_description"><b>Nesland 無障礙服務</b>\n\n本服務適用於以下進階功能:\n\n<b>• 實體按鈕重新映射:</b>\n即使螢幕關閉時,仍能偵測到音量按鈕,以觸發手電筒等動作。\n\n<b>• 每款應用程式設定:</b>\n監控目前啟用的應用程式,以套用動態夜光、通知照明顏色和應用程式鎖定的特定設定檔。\n\n<b>• 螢幕控制:</b>\n允許應用程式鎖定螢幕(例如透過雙點按或小工具)並偵測螢幕狀態的變更。\n\n<b>• 安全性:</b>\n當裝置鎖定時,偵測視窗內容,以防止未經授權的變更。\n\n<small>不會收集或傳輸輸入文字或敏感使用者資料。</small></string>
+    <string name="label_toolbar">自訂工具列</string>
+    <string name="toolbar_section_hidden">隱藏在工具列中</string>
+    <string name="toolbar_hidden_hint">在這裡拖動項目以從工具列中移除它們。 它們會出現在 Nesland 分頁中。</string>
+    <string name="toolbar_show_tab_names">顯示分頁名稱</string>
+    <string name="toolbar_show_tab_names_unavailable">只有在工具列上有最多 %1$d 項目時,才能顯示標籤名稱。 隱藏一些分頁以騰出空間來容納他們的名字。</string>
+    <string name="action_customize">客製化</string>
+    <string name="header_greeting_name">哈囉%1$s!</string>
+    <string name="label_your_name">你的名字</string>
+    <string name="about_desc_tab_your_android">一目了然地查看您裝置的規格,並追蹤您追蹤的應用程式GitHub。</string>
+    <string name="toolbar_tab_your_android_desc">規格與追蹤應用程式更新</string>
+    <string name="label_open_with">開啟</string>
+    <string name="preview_web_title">預覽網頁</string>
+    <string name="preview_web_desc">在私人浮動網頁預覽中開啟連結</string>
+    <string name="setting_hidden_debugging_title">偵測隱藏的除錯設定</string>
+    <string name="setting_hidden_debugging_help_1">由於 Android 17 QPR1,應用程式在啟動時仍可能將開發選項和 USB 除錯視為關閉。</string>
+    <string name="setting_hidden_debugging_help_2">這也會影響在這些設定允許您登入之前檢查這些設定的應用程式。</string>
+    <string name="setting_hidden_debugging_help_3">啟用此選項,讓 Nesland 以 Shizuku 檢查這些設定。 Android 仍顯示無線偵錯的狀態。</string>
+    <string name="setting_hidden_debugging_auto_title">自動偵測</string>
+    <string name="setting_hidden_debugging_auto_help">開啟開發人員選項並 USB 進行除錯。</string>
+    <string name="setting_hidden_debugging_shizuku_required">Shizuku 必填</string>
+    <string name="setting_hidden_debugging_detected">偵測到隱藏狀態。 支援已啟用。</string>
+    <string name="setting_hidden_debugging_not_hidden">此裝置上未隱藏狀態。</string>
+    <string name="setting_hidden_debugging_inconclusive">無法判斷。 開啟開發人員選項或 USB 偵錯,然後再試一次。</string>
+    <string name="setting_hidden_debugging_needs_shizuku">先啟動Shizuku並授予許可。</string>
+    <string name="action_got_it">得到它</string>
+    <string name="setting_use_usage_access_desc">使用使用權而非可及性來偵測目前的應用程式,例如延遲應用程式啟動時。</string>
+    <string name="conscious_gate_enable_title">啟用應用程式開啟延遲</string>
+    <string name="conscious_gate_select_apps_title">選擇已進入的應用程式</string>
+    <string name="conscious_gate_select_apps_desc">選擇哪些應用程式在開啟前需要短暫暫停。</string>
+    <string name="conscious_gate_delay_title">暫停延遲</string>
+    <string name="conscious_gate_delay_desc">持續多久會停用</string>
+    <string name="conscious_gate_delay_seconds_value">%1$d 秒</string>
+    <string name="conscious_gate_reappear_title">使用後重新恢復使用</string>
+    <string name="conscious_gate_reappear_desc">連續使用一段時間後,再次顯示暫停畫面。</string>
+    <string name="conscious_gate_reappear_off">關</string>
+    <string name="conscious_gate_reappear_5min">5分鐘</string>
+    <string name="conscious_gate_reappear_10min">10分鐘</string>
+    <string name="conscious_gate_reappear_15min">15分鐘</string>
+    <string name="conscious_gate_delay_custom_label">自訂秒數</string>
+    <string name="conscious_gate_reappear_custom_label">自訂分鐘數(0 = 關閉)</string>
+    <string name="conscious_gate_reappear_minutes_value">%1$d 分鐘</string>
+    <string name="conscious_gate_selected_apps_more_suffix">+%1$d 更多</string>
+    <string name="conscious_gate_feel_every_second_title">感受每一分浪費</string>
+    <string name="conscious_gate_preview_button">預覽暫停畫面</string>
+    <string name="conscious_gate_preview_placeholder_app">一個門控應用程式</string>
+    <string name="conscious_gate_custom_option_label">客製化</string>
+    <string name="conscious_gate_appearance_title">暫停螢幕外觀</string>
+    <string name="conscious_gate_title_label">標題</string>
+    <string name="conscious_gate_message_label">訊息</string>
+    <string name="conscious_gate_default_title">保持正念停頓</string>
+    <string name="conscious_gate_default_message">您確定現在要開啟這個應用程式嗎?</string>
+    <string name="conscious_gate_please_wait">請稍等……</string>
+    <string name="conscious_gate_hold_to_continue">繼續繼續下去</string>
+    <string name="conscious_gate_close_button">關閉</string>
+    <string name="conscious_gate_description">在開啟您選擇更刻意使用的應用程式(例如社群媒體)之前,先先稍作暫停一下。</string>
+    <string name="button_remap_enable_title">自訂硬體按鈕</string>
+    <string name="button_remap_pause_on_volume_dialog_title">在音量面板開啟時暫停</string>
+    <string name="setting_app_color_title">應用程式顏色</string>
+    <string name="setting_use_system_font_title">使用系統字型</string>
+    <string name="app_color_variant_soft">柔軟</string>
+    <string name="app_color_variant_bright">明亮</string>
+    <string name="app_color_variant_neutral">中立</string>
+    <string name="feat_essentials_on_display_title">Nesland 展示中</string>
+    <string name="button_remap_screen_off_hint">關閉螢幕後,按住所選按鈕以執行其操作。 Pixel 手機需要隨時保持螢幕。</string>
+    <string name="button_remap_screen_on_hint">開啟螢幕後,按住所選按鈕以執行其操作。</string>
+    <string name="button_remap_add_action">新增操作</string>
+    <string name="button_remap_no_actions">沒有任何行為。 按鈕正常運作。</string>
+    <string name="button_remap_sequence_hint">動作從上到下按順序執行。 拖曳至重新排序。</string>
+    <string name="button_remap_section_button">按鈕</string>
+    <string name="button_remap_power">電力</string>
+    <string name="button_remap_double_press">雙壓</string>
+    <string name="button_remap_press_and_hold">按住</string>
+    <string name="button_remap_default_suffix">%1$s(預設)</string>
+    <string name="button_remap_power_assistant">數位助理</string>
+    <string name="button_remap_power_menu">電源選單</string>
+    <string name="button_remap_power_actions">自訂動作</string>
+    <string name="button_remap_power_no_actions">沒有任何行為。 這個手勢什麼也做不了。</string>
+    <string name="button_remap_power_hint">雙壓機始終使用Android的相機手勢。 數位助理使用Android自己的手勢,同時兩個螢幕狀態都保留了它。</string>
+    <string name="button_remap_power_hold_handled_hint">Nesland 執行此手勢,請開啟「%1$s」。 除非您選擇,否則保持停止開啟電源選單。</string>
+    <string name="button_remap_power_camera_flip_title">雙壓式翻轉相機</string>
+    <string name="button_remap_power_camera_flip_desc">雙壓機開啟了相機。 當相機應用程式開啟時,前置與後置相機之間可切換雙按。 需求%1$s。 可能無法在每一款相機應用程式中使用。</string>
+    <string name="activity_icon_source_activity">活動</string>
+    <string name="activity_icon_source_app">應用程式</string>
+    <string name="activity_icon_source_custom">圖像</string>
+    <string name="diy_category_pixel_shortcuts">像素快捷鍵</string>
+    <string name="diy_action_toggle_dnd">切換 請勿打擾</string>
+    <string name="diy_action_open_camera">開啟攝影機</string>
+    <string name="diy_action_open_video_camera">開放式攝影機</string>
+    <string name="diy_action_open_qr_scanner">開啟 QR 碼掃描器</string>
+    <string name="feat_text_snippets_title">文字片段</string>
+    <string name="permission_post_notifications_desc">允許即時更新、持續開啟螢幕通知以及位置警報。</string>
+    <string name="caffeinate_notification_title">螢幕會持續開啟</string>
+    <string name="caffeinate_skip_countdown_desc">立即保持螢幕開啟,無需倒數。</string>
+    <string name="perm_notif_policy_desc">必須從島切換聲音、震動模式和靜音模式。</string>
+    <string name="caffeinate_live_channel_desc">螢幕持續開啟時持續通知</string>
+    <string name="freeze_tag_icon_picker_label">選擇一個圖示</string>
+    <string name="perm_usage_stats_title">使用權限</string>
+    <string name="perm_usage_stats_desc">偵測目前螢幕上的應用程式是否開啟延遲和熱點指示。</string>
+    <string name="island_dynamic_hide_status_bar_title">擴充時隱藏狀態列圖示</string>
+    <string name="island_hide_icons_title">在島可見時隱藏狀態列圖示</string>
+    <string name="island_hide_icon_system">系統圖示</string>
+    <string name="island_hide_icon_notifications">通知圖示</string>
+    <string name="island_hide_icon_clock">時鐘</string>
+    <string name="usb_debugging_title">USB 除錯</string>
+    <string name="usb_debugging_desc">啟用 Android Debug Bridge (ADB) 於 USB 上</string>
+    <string name="wireless_debugging_title">無線偵錯</string>
+    <string name="wireless_debugging_desc">啟用 Android Debug Bridge (ADB) 於 Wi-Fi 上</string>
+    <string name="debugging_default_tap_action_title">預設點選動作</string>
+    <string name="debugging_tap_action_both">兩者皆是</string>
+    <string name="debugging_tap_action_usb">USB</string>
+    <string name="debugging_tap_action_wireless">無線</string>
+    <string name="auto_backup_title">自動備份設定</string>
+    <string name="auto_backup_folder">備份資料夾</string>
+    <string name="auto_backup_never">絕不</string>
+    <string name="auto_backup_updating">更新</string>
+    <string name="auto_backup_daily">每日</string>
+    <string name="auto_backup_weekly">每週</string>
+    <string name="import_backup_picker_title">自動備份</string>
+    <string name="import_backup_none">未偵測到自動備份</string>
+    <string name="import_backup_pick_custom">選擇較舊或客製化</string>
+    <string name="island_alarm_hide_time_title">隱藏時間</string>
+    <string name="island_alarm_show_remaining_title">顯示剩餘時間</string>
+    <string name="on">開</string>
+    <string name="off">關</string>
+    <string name="dns_preset_adguard">AdGuard DNS</string>
+    <string name="dns_preset_cloudflare">Cloudflare DNS</string>
+    <string name="dns_preset_quad9">Quad9 DNS</string>
+    <string name="dns_preset_cleanbrowsing">清潔瀏覽</string>
+    <string name="label_charging_mode_title">充電模式</string>
+    <string name="label_charging_mode_off">關</string>
+    <string name="label_charging_mode_limited">有限公司</string>
+    <string name="sound_mode_use_shizuku_title">使用 Shizuku</string>
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="icon_nfc">NFC / Felica</string>
+    <string name="icon_vpn">VPN</string>
+    <string name="icon_volte">VoLTE / VoNR</string>
+    <string name="icon_motorola_ims">摩托羅拉IMS圖示</string>
+    <string name="icon_motorola_ims_desc">支援時請顯示 IMS 狀態圖示。 關閉此功能會隱藏圖示,且不會停用 VoLTE 或 IMS 服務。</string>
+    <string name="icon_wifi_calling">Wi-Fi 呼叫/VosWiFi</string>
+    <string name="icon_tty">TTY</string>
+    <string name="icon_dmb">DMB</string>
+    <string name="icon_network_speed">網路速度</string>
+    <string name="icon_glove_mode">手套模式</string>
+    <string name="icon_frame_rate">更新率/幀率</string>
+    <string name="icon_no_sim">無SIM卡</string>
+    <string name="stb_clock_position">時鐘位置</string>
+    <string name="stb_clock_position_left">左側</string>
+    <string name="stb_clock_position_center">中心</string>
+    <string name="stb_clock_position_right">右側</string>
+    <string name="stb_privacy_chip">相機與麥克風指示燈</string>
+    <string name="stb_privacy_chip_summary">由 Android 管理</string>
+    <string name="stb_privacy_chip_info">Android 12 及更新版本顯示應用程式存取這些感測器時的相機或麥克風指示器。 Nesland 無法可靠地控制此系統指示器。 它不屬於該島。</string>
+    <string name="permission_read_phone_state_desc">必須在島上顯示通話狀態和SIM卡詳細資訊。</string>
+    <string name="smart_wifi_title">聰明 Wi-Fi</string>
+    <string name="smart_wifi_desc">連接Wi-Fi時隱藏行動資料</string>
+    <string name="stb_info_broken_android_17_qpr1">17 之後不得工作Android QPR1</string>
+    <string name="stb_info_broken_android_16_qpr1">16後不得工作Android QPR1</string>
+    <string name="stb_info_not_effective">已知無效</string>
+    <string name="status_bar_icons_disclaimer">您的手機可能無法使用某些選項。</string>
+    <string name="search_privacy_chip_desc">相機與麥克風存取系統指示器</string>
+    <string name="action_reorder">重新訂購</string>
+    <string name="search_placeholder">搜尋 Nesland</string>
+    <string name="feature_device_unsupported_title">此裝置不支援</string>
+    <string name="feature_device_unsupported_desc">這支手機或Android版本不支援此功能。</string>
+    <string name="status_bar_settings_title">狀態列</string>
+    <string name="feat_statusbar_icons_title">狀態列圖示</string>
+    <string name="feat_statusbar_icons_desc">狀態列圖示、時鐘及島行為</string>
+    <string name="status_bar_section_island">島地位酒吧</string>
+    <string name="feat_caffeinate_title">繼續開啟螢幕</string>
+    <string name="island_battery_charge_limited">收費限制</string>
+    <string name="feat_flashlight_title">手電筒</string>
+    <string name="feat_button_remap_title">硬體按鈕操作</string>
+    <string name="feat_conscious_gate_title">應用程式開啟延遲</string>
+    <string name="feat_conscious_gate_desc">在開啟選定的應用程式之前先暫停</string>
+    <string name="search_smart_wifi_title">聰明 Wi-Fi</string>
+    <string name="search_smart_wifi_desc">連接Wi-Fi時隱藏行動資料</string>
+    <string name="search_caffeinate_abort_screen_off_title">當螢幕關閉時請停止</string>
+    <string name="search_caffeinate_abort_screen_off_desc">手動鎖定手機時,請停止保持螢幕開啟。</string>
+    <string name="search_remap_enable_title">自訂硬體按鈕</string>
+    <string name="search_remap_power_camera_flip_title">雙壓式翻轉相機</string>
+    <string name="search_remap_power_camera_flip_desc">雙按電源按鈕,切換前後相機</string>
+    <string name="search_remap_power_hold_title">按下並按住電源按鈕</string>
+    <string name="search_remap_power_hold_desc">數位助理、電源選單或自訂動作</string>
+    <string name="search_flashlight_pocket_title">手電筒口袋偵測</string>
+    <string name="search_flashlight_pocket_desc">放入口袋時自動關閉手電筒</string>
+    <string name="search_conscious_gate_enable_title">啟用應用程式開啟延遲</string>
+    <string name="search_conscious_gate_enable_desc">關閉指定應用程式的暫停畫面。</string>
+    <string name="search_conscious_gate_pick_title">選擇已進入的應用程式</string>
+    <string name="search_conscious_gate_pick_desc">選擇顯示暫停畫面的應用程式。</string>
+    <string name="search_conscious_gate_delay_title">暫停延遲</string>
+    <string name="search_conscious_gate_delay_desc">持續多久會停用</string>
+    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_desc">可實現進階功能,例如地圖省電和硬體按鈕自訂。</string>
+    <string name="perm_porter_install_action">安裝 Porter</string>
+    <string name="perm_shizuku_grant_desc">允許Shizuku在Google Maps導覽期間存取使用省電功能。</string>
+    <string name="perm_root_title">根存取</string>
+    <string name="perm_root_desc">使用 root 存取時需要具備進階功能。</string>
+    <string name="perm_notif_listener_title">通知存取</string>
+    <string name="perm_notif_listener_desc">允許島、即時更新和播放指示器讀取通知。</string>
+    <string name="perm_accessibility_desc_common">啟用島手勢和硬體按鈕自訂功能。</string>
+    <string name="perm_install_packages_title">安裝未知應用程式</string>
+    <string name="perm_install_packages_desc">需要安裝已下載的Nesland更新。</string>
+    <string name="action_install_update">安裝更新</string>
+    <string name="downloading_update_progress">下載更新(%1$d%%)</string>
+    <string name="perm_accessibility_desc_remap">偵測硬體按鈕按壓。</string>
+    <string name="perm_accessibility_desc_essentials_on_display">當螢幕關閉時,必須截取音量鍵事件,才能觸發 Nesland On Display 的疊加層。</string>
+    <string name="perm_write_secure_title">修改受保護的系統設定</string>
+    <string name="perm_write_secure_desc_common">啟用狀態列圖示變更,以及部分島與硬體按鈕功能。</string>
+    <string name="perm_write_settings_desc">允許對狀態列圖示的系統設定進行變更。</string>
+    <string name="perm_overlay_title">顯示於其他應用程式上</string>
+    <string name="perm_overlay_desc">允許播放指示器顯示於其他應用程式上。</string>
+    <string name="perm_xiaomi_background_popup_title">背景中的彈出視窗</string>
+    <string name="perm_xiaomi_background_popup_desc">在小米裝置上,允許 Nesland 在背景顯示彈出視窗,以便應用程式開啟延遲能正常運作。</string>
+    <string name="perm_action_grant">補助權</string>
+    <string name="perm_action_copy_adb">複製 ADB 命令</string>
+    <string name="perm_action_enable">在設定中啟用</string>
+    <string name="perm_action_how_to">如何授予存取權限</string>
+    <string name="perm_action_granted">已允許</string>
+    <string name="perm_action_grant_shizuku">使用Shizuku 進行補助</string>
+    <string name="perm_action_grant_root">使用 Root 進行補助</string>
+    <string name="perm_write_secure_instructions">請在下方使用Shizuku或複製此命令,並將其執行於您電腦上的ADB殼層中。\n\n您只需要授予此許可一次。</string>
+    <string name="perm_battery_optimization_title">電池優化</string>
+    <string name="perm_battery_optimization_desc">關閉電池優化功能,Nesland 以維持島在背景中運行。</string>
+    <string name="btn_export_config">匯出設定</string>
+    <string name="btn_import_config">匯入設定</string>
+    <string name="toast_onboarding_reset">內建重設</string>
+    <string name="label_developer_options">開發者選項</string>
+    <string name="whats_new_clear_title">清晰的新功能亮點</string>
+    <string name="whats_new_clear_summary">移除所有目前新增且變更的功能重點。</string>
+    <string name="whats_new_clear_empty">所有變更均已確認。</string>
+    <string name="whats_new_marked">新功能或變更功能</string>
+    <string name="welcome_title">歡迎使用 Nesland</string>
+    <string name="welcome_developer_attribution">由 Nes0x 提出</string>
+    <string name="action_lets_begin">開始</string>
+    <string name="acknowledgement_desc">某些Nesland 功能可變更系統設定,並可能影響您的手機運作方式。 僅授予您需要的權限。\n\nNesland 是自由且開放原始碼的。 它不會追蹤你。 僅從可信任的來源安裝。</string>
+    <string name="acknowledgement_footer">需要幫助嗎? 請詢問開發者或社群。</string>
+    <string name="action_i_understand">我知道了</string>
+    <string name="feature_intro_desc">按住功能或快速設定圖塊,然後選擇「這是什麼?」,以查看其運作方式以及需要哪些權限。</string>
+    <string name="action_let_me_in">進入應用程式</string>
+    <string name="welcome_back_title">歡迎回來Nesland</string>
+    <string name="action_restart_systemui">重新啟動 SystemUI</string>
+    <string name="action_view_on_web">在網頁上觀看</string>
+    <string name="about_desc_statusbar_icons">完全掌控您的狀態列。\n\n隱藏像Wi-Fi、Bluetooth或行動通訊資料等個別圖示,同時隱藏所有系統或通知圖示,或僅在裝置鎖定時隱藏系統圖示。 智慧型可視性可在 Wi-Fi 連線或特定模式下自動隱藏行動資料。\n\n您也可以在時鐘中顯示秒數、變更其位置或隱藏位置、顯示電池百分比,或隱藏整個狀態列。 Android 獨立管理相機和麥克風指示燈。 某些進階旗標需要 Shizuku 或 Root。\n\n這些是AOSP控制項,因此您的裝置作業系統可能不會完全尊重它們。</string>
+    <string name="about_desc_caffeinate">防止螢幕在設定時間內或無限期內自動關閉。 閱讀或遵循食譜時很有用。</string>
+    <string name="about_desc_conscious_gate">在開啟特定應用程式(例如社群媒體)之前先暫停一下。 幾秒鐘後,「繼續」按鈕即可使用。 使用較長時間的應用程式後,您也可以再次顯示暫停狀態。</string>
+    <string name="about_desc_location_reached">抵達目的地後立即通知,確保您不會錯過停留時間。\n\n前往Google Maps,長按靠近目的地的針腳,並確保其標示為「下落的針」(否則距離計算可能不準確),然後將位置分享至Nesland應用程式並開始追蹤。</string>
+    <string name="location_reached_add_title">新增目的地</string>
+    <string name="location_reached_edit_title">編輯目的地</string>
+    <string name="location_reached_saved_destinations">已儲存的目的地</string>
+    <string name="location_reached_no_saved_dest">沒有被保存的目的地。</string>
+    <string name="location_reached_instructional_desc">在 Google Maps 中放下一個引腳,並與 Nesland 分享以儲存您的目的地。\n\n距離以一條直線來衡量。 時間與距離都是估計值。</string>
+    <string name="location_reached_pause">暫停</string>
+    <string name="location_reached_resume">履歷表</string>
+    <string name="location_reached_to_go">距離目的地</string>
+    <string name="location_reached_service_remaining_with_eta">剩餘距離:%1$s (%2$d%%) · 剩餘時間:%3$s</string>
+    <string name="diy_category_calendar">行事曆</string>
+    <string name="diy_category_connectivity">連線與網路</string>
+    <string name="diy_category_display">顯示與螢幕</string>
+    <string name="diy_category_apps">應用程式</string>
+    <string name="diy_category_system">系統</string>
+    <string name="diy_category_sound_media">聲音與媒體</string>
+    <string name="location_reached_new_destination">新目的地</string>
+    <string name="diy_action_caffeinate_on">繼續開啟螢幕</string>
+    <string name="diy_action_caffeinate_off">恢復螢幕超時功能</string>
+    <string name="diy_action_wifi_on">開啟 Wi-Fi</string>
+    <string name="diy_action_wifi_off">關閉Wi-Fi</string>
+    <string name="diy_action_wifi_toggle">切換 Wi-Fi</string>
+    <string name="diy_action_cellular_on">開啟行動網路資料</string>
+    <string name="diy_action_cellular_off">關閉行動網路資料</string>
+    <string name="diy_action_location_on">開啟位置</string>
+    <string name="diy_action_location_off">關閉位置</string>
+    <string name="diy_action_location_toggle">切換位置</string>
+    <string name="diy_action_cellular_toggle">切換行動數據</string>
+    <string name="diy_action_state_unknown">%1$s:無法讀取目前的狀態</string>
+    <string name="diy_action_auto_brightness_on">開啟自動亮度</string>
+    <string name="diy_action_auto_brightness_off">關閉自動亮度</string>
+    <string name="diy_action_auto_brightness_toggle">切換自動亮度</string>
+    <string name="diy_action_cycle_sound_modes">循環音效模式</string>
+    <string name="diy_action_toggle_mute">切換靜音</string>
+    <string name="diy_action_toggle_vibrate">切換震動</string>
+    <string name="diy_action_open_now_playing_app">開啟現在正在播放的應用程式</string>
+    <string name="diy_action_split_screen">切換分割畫面</string>
+    <string name="diy_action_open_app">開放式應用程式</string>
+    <string name="diy_action_island_turnon">打開島</string>
+    <string name="diy_action_island_turnoff">關閉島</string>
+    <string name="diy_action_island_toggle">切換島</string>
+    <string name="diy_action_hotspot_on">開啟熱點</string>
+    <string name="diy_action_hotspot_off">關閉熱點</string>
+    <string name="diy_action_hotspot_toggle">切換熱點</string>
+    <string name="hotspot_tethering_failed">熱點無法變更(連線錯誤 %1$d)</string>
+    <string name="action_reset">重置</string>
+    <string name="app_detection_service_channel_name">應用程式偵測服務</string>
+    <string name="app_detection_service_running_title">應用程式偵測主動式</string>
+    <string name="app_detection_service_running_desc">監控應用程式活動</string>
+    <string name="update_channel_name">應用程式更新</string>
+    <string name="notification_update_subtext">請查看 Nesland v%1$s 中的新功能</string>
+    <string name="action_update_to_version">更新至 Nesland v%1$s</string>
+    <string name="network_type_5g">5G</string>
+    <string name="network_type_4g">4G</string>
+    <string name="network_type_3g">3G</string>
+    <string name="label_recent_searches">近期搜尋</string>
+    <string name="label_no_recent_searches">近期未進行任何搜尋</string>
+    <string name="label_clear_all">清除所有</string>
+    <string name="error_loading_apps">無法載入應用程式清單。 再試一次。</string>
+    <string-array name="keywords_haptic">
+        <item>振動</item>
+        <item>觸控</item>
+        <item>感受</item>
+    </string-array>
+    <string-array name="keywords_network_visibility">
+        <item>網路</item>
+        <item>可見性</item>
+        <item>汽車</item>
+        <item>隱藏</item>
+    </string-array>
+    <string-array name="keywords_restore_default">
+        <item>還原</item>
+        <item>預設</item>
+        <item>圖示</item>
+    </string-array>
+    <string-array name="keywords_keyboard">
+        <item>鍵盤</item>
+        <item>高度</item>
+        <item>填充</item>
+        <item>觸覺</item>
+        <item>輸入</item>
+    </string-array>
+    <string-array name="keywords_flashlight">
+        <item>光</item>
+        <item>火炬</item>
+    </string-array>
+    <string-array name="keywords_flashlight_pulse">
+        <item>光</item>
+        <item>火炬</item>
+        <item>脈衝</item>
+        <item>通知</item>
+    </string-array>
+    <string-array name="keywords_power_camera_flip">
+        <item>權力</item>
+        <item>相機</item>
+        <item>翻轉</item>
+        <item>自拍</item>
+        <item>雙</item>
+    </string-array>
+    <string-array name="keywords_power_hold">
+        <item>權力</item>
+        <item>保持</item>
+        <item>長按</item>
+        <item>助理</item>
+        <item>電源選單</item>
+    </string-array>
+    <string-array name="keywords_pocket_detection">
+        <item>口袋</item>
+        <item>鄰近</item>
+        <item>感測器</item>
+        <item>火炬</item>
+        <item>汽車</item>
+    </string-array>
+    <string-array name="keywords_qs_stay_awake">
+        <item>清醒</item>
+        <item>開發者</item>
+        <item>權力</item>
+        <item>收費</item>
+    </string-array>
+    <string-array name="keywords_notification_lighting">
+        <item>發光</item>
+        <item>通知</item>
+        <item>領導</item>
+    </string-array>
+    <string-array name="keywords_round_shape">
+        <item>圓形</item>
+        <item>形狀</item>
+        <item>邊緣</item>
+    </string-array>
+    <string-array name="keywords_privacy">
+        <item>安全</item>
+        <item>隱私</item>
+        <item>生物特徵</item>
+        <item>臉</item>
+        <item>指紋</item>
+    </string-array>
+    <string-array name="keywords_sound_accessibility">
+        <item>聲音</item>
+        <item>無障礙設施</item>
+        <item>聽</item>
+    </string-array>
+    <string-array name="keywords_timeout">
+        <item>留下</item>
+        <item>在</item>
+        <item>逾時</item>
+    </string-array>
+    <string-array name="keywords_wake_display">
+        <item>觸控</item>
+        <item>覺醒</item>
+        <item>顯示</item>
+    </string-array>
+    <string-array name="keywords_timer">
+        <item>計時器</item>
+        <item>等待</item>
+        <item>逾時</item>
+    </string-array>
+    <string-array name="keywords_selection">
+        <item>清單</item>
+        <item>選手</item>
+        <item>選擇</item>
+    </string-array>
+    <string-array name="keywords_visual_style">
+        <item>動畫</item>
+        <item>視覺</item>
+        <item>看</item>
+    </string-array>
+    <string-array name="keywords_quiet_filter">
+        <item>安靜</item>
+        <item>忽略</item>
+        <item>篩選條件</item>
+    </string-array>
+    <string-array name="keywords_automation_lock">
+        <item>自動化</item>
+        <item>汽車</item>
+        <item>鎖</item>
+    </string-array>
+    <string-array name="keywords_adb_debug">
+        <item>adb</item>
+        <item>usb</item>
+        <item>偵錯</item>
+    </string-array>
+    <string-array name="keywords_float_window">
+        <item>浮力</item>
+        <item>視窗</item>
+        <item>覆蓋層</item>
+    </string-array>
+    <string-array name="keywords_always_display">
+        <item>始終</item>
+        <item>顯示</item>
+        <item>時鐘</item>
+    </string-array>
+    <string-array name="keywords_audio_mute">
+        <item>音訊</item>
+        <item>靜音</item>
+        <item>體積</item>
+    </string-array>
+    <string-array name="keywords_blue_filter">
+        <item>藍色</item>
+        <item>篩選條件</item>
+        <item>汽車</item>
+    </string-array>
+    <string-array name="keywords_app_freezing">
+        <item>冷凍</item>
+        <item>石宿</item>
+    </string-array>
+    <string-array name="keywords_manual_now">
+        <item>手動</item>
+        <item>現在</item>
+        <item>石宿</item>
+    </string-array>
+    <string-array name="keywords_proximity_sensor">
+        <item>鄰近</item>
+        <item>感測器</item>
+        <item>臉</item>
+        <item>向下</item>
+    </string-array>
+    <string-array name="keywords_switch_master">
+        <item>切換</item>
+        <item>大師</item>
+    </string-array>
+    <string-array name="keywords_vibration">
+        <item>振動</item>
+        <item>感受</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>電池</item>
+        <item>收費</item>
+        <item>優化</item>
+        <item>像素</item>
+    </string-array>
+    <string name="license_emojis_title">emojis.json</string>
+    <string name="license_watch_esim_title">觀看 eSIM 助手</string>
+    <string name="license_kaomoji_title">生成-高輔音</string>
+    <string name="license_mit">MIT License</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_unknown">未指定授權</string>
+    <string name="action_website">網站</string>
+    <string name="app_overcast">過度播報</string>
+    <string name="island_providers_title">島應用程式</string>
+    <string name="island_provider_pair_title">允許%1$s進入該島嗎?</string>
+    <string name="island_provider_pair_subtitle">%1$s 希望在您的島上展示其內容。</string>
+    <string name="island_provider_cap_show">在島上顯示%1$s</string>
+    <string name="island_provider_cap_views">在那裡顯示其自身的視圖</string>
+    <string name="island_provider_cap_open">從島上開%1$s</string>
+    <string name="island_provider_detail_key">簽名鍵</string>
+    <string name="island_provider_allow">允許</string>
+    <string name="island_provider_deny">否認</string>
+    <string name="island_provider_pair_failed">無法連接到應用程式</string>
+    <string name="island_provider_pair_refused">這個應用程式不信任這個版本的 Nesland</string>
+    <string name="app_airsync">AirSync</string>
+    <string name="app_minus">減去</string>
+    <string name="app_synced">同步</string>
+    <string name="label_feature_credits">由以下人士貢獻</string>
+    <string name="action_collapse">收合</string>
+    <string name="feat_smart_pixels_title">智慧型像素</string>
+    <string name="feat_location_reached_title">目的地警示</string>
+    <string name="perm_location_desc">讓我們Nesland在目的地附近提醒您。</string>
+    <string name="location_reached_notification_title">抵達目的地</string>
+    <string name="location_reached_notification_desc">您已經到達目的地。</string>
+    <string name="location_reached_service_remaining">剩餘距離:%1$s (%2$d%%)</string>
+    <string name="location_reached_channel_desc">顯示您距離目的地的距離。</string>
+    <string name="location_reached_alarm_title">附近目的地</string>
+    <string name="setting_location_reached_full_screen_alarm_title">全螢幕警報器</string>
+    <string name="setting_location_reached_full_screen_alarm_desc">抵達時播放鬧鐘鈴聲並顯示全螢幕警報</string>
+    <string name="setting_privileged_mode_title">特權存取權限</string>
+    <string name="privileged_mode_auto">自動</string>
+    <string name="privileged_mode_shizuku">Shizuku</string>
+    <string name="privileged_mode_dhizuku">水庫</string>
+    <string name="privileged_mode_porter">波特</string>
+    <string name="privileged_mode_root">根</string>
+    <string name="perm_nearby_devices_desc">允許在島上及即時更新中顯示連網Bluetooth裝置。</string>
+    <plurals name="relative_years_ago">
+        <item quantity="other">%1$d 年前</item>
+    </plurals>
+    <string name="cat_interaction">互動</string>
+    <string name="cat_interface">介面</string>
+    <string name="cat_protection">保護</string>
+    <string name="feat_screen_refresh_rate_title">螢幕更新率</string>
+    <string name="settings_section_animations">動畫</string>
+    <string name="refresh_rate_system_default">系統</string>
+    <string name="label_help_guide">協助與指南</string>
+    <string name="tab_your_android">你的Android</string>
+    <string name="label_device_storage">儲存</string>
+    <string name="label_device_ram">記憶</string>
+    <string name="label_battery_health">健康</string>
+    <string name="label_battery_temperature">溫度</string>
+    <string name="label_battery_voltage">電壓</string>
+    <string name="label_battery_technology">科技</string>
+    <string name="label_battery_capacity_health">能力健康</string>
+    <string name="label_battery_charge_counter">現行收費</string>
+    <string name="label_battery_max_current">最大充電電流</string>
+    <string name="label_battery_max_voltage">最大充電電壓</string>
+    <string name="label_battery_charging_policy">充電政策</string>
+    <string name="label_battery_current_now">即時即時</string>
+    <string name="label_battery_section_health">健康</string>
+    <string name="label_battery_section_charging">充電</string>
+    <string name="label_battery_section_specs">規格</string>
+    <string name="label_battery_tab_info">資訊</string>
+    <string name="label_battery_tab_apps">應用程式</string>
+    <string name="action_show_all">顯示全部</string>
+    <string name="action_show_top_apps">僅顯示頂級應用程式</string>
+    <string name="label_battery_cycle_count">週期計數</string>
+    <string name="label_battery_charging_status">充電狀態</string>
+    <string name="label_battery_charge_time_remaining">時間到滿</string>
+    <string name="label_battery_current_avg">平均電流</string>
+    <string name="label_battery_remaining_energy">剩餘能源</string>
+    <string name="label_battery_state_of_health">健康狀況</string>
+    <string name="label_battery_manufacturing_date">製造日期</string>
+    <string name="label_battery_first_usage_date">首次使用日期</string>
+    <string name="label_battery_serial_number">序號</string>
+    <string name="label_battery_part_status">部分狀態</string>
+    <string name="label_battery_grant_stats_title">解鎖進階電池資訊</string>
+    <string name="label_battery_grant_stats_desc">透過 Shizuku 或 ADB 授予 BATTERY_STATS 權限，即可查看電池健康度 (%)、製造日期和首次使用日期。</string>
+    <string name="action_grant_shizuku">透過 Shizuku 獲得補助</string>
+    <string name="label_battery_capacity">容量</string>
+    <string name="label_battery_mode">模式</string>
+    <string name="label_battery_avg_remaining">平均剩餘</string>
+    <string name="label_thermal_system_thermals">系統熱能</string>
+    <string name="label_thermal_cpu">中央處理器溫度</string>
+    <string name="label_thermal_gpu">GPU 溫度</string>
+    <string name="label_thermal_skin">皮膚溫度</string>
+    <string name="label_thermal_throttling_status">節省狀態</string>
+    <string name="label_thermal_status_none">正常</string>
+    <string name="label_thermal_status_light">輕薄的節拍</string>
+    <string name="label_thermal_status_moderate">中度節節</string>
+    <string name="label_thermal_status_severe">嚴重節制</string>
+    <string name="label_thermal_status_critical">臨界節制</string>
+    <string name="label_thermal_status_emergency">緊急推力</string>
+    <string name="label_thermal_status_shutdown">即將停擺</string>
+    <string name="action_reset_battery_stats">重設統計資料</string>
+    <string name="label_reset_battery_stats_title">重置電池統計資料</string>
+    <string name="label_reset_battery_stats_desc">清除電池使用紀錄（包括各應用程式的耗電量），從目前電量開始重新統計。 (dumpsys batterystats --reset)</string>
+    <string name="label_auto_reset_battery_stats_title">自動重設</string>
+    <string name="label_auto_reset_battery_stats_desc">電量超過 90% 時，拔掉充電器會重設電池統計資料。</string>
+    <string name="label_usage_data">使用數據</string>
+    <string name="label_no_data">無資料</string>
+    <string name="label_marquee_speed">文字捲動速度</string>
+    <string name="setting_swipe_tabs_title">在分頁之間滑動</string>
+    <string name="label_diagnostics">診斷</string>
+    <string name="label_device_check">裝置檢查</string>
+    <string name="msg_flashbang">準備好要被猛烈地擊倒!</string>
+    <string name="action_abort">墮胎</string>
+    <string name="action_continue">繼續</string>
+    <string name="prank_trial_expired_title">您的Nesland試驗已過期</string>
+    <string name="prank_trial_expired_desc">您的Nesland年免費試用期已結束。 使用進階功能,例如按鈕重新映射、應用程式凍結功能,以及使用進階版進行 DIY 自動化。</string>
+    <string name="prank_reveal_desc">開個玩笑！Nesland 永遠免費且開放原始碼。祝你使用愉快！(っ◕‿◕)っ</string>
+    <string name="label_none">無</string>
+    <string name="feat_shut_up_title">閉嘴!</string>
+    <string-array name="keywords_back_gesture">
+        <item>回來</item>
+        <item>滑動</item>
+        <item>邊緣</item>
+        <item>手勢</item>
+        <item>敏感度</item>
+    </string-array>
+    <string name="external_control_token_saved">已儲存存取金鑰</string>
+    <string name="perm_external_control_label">控制 Nesland 功能</string>
+    <string name="perm_external_control_desc">讀取、更新與控制 Nesland 功能與設定</string>
+    <string name="msg_missing_accessibility_permission">缺少無障礙權限!</string>
+    <string name="msg_device_admin_required_lockdown">請啟用裝置管理員以封鎖此裝置。</string>
+    <string name="msg_shizuku_root_required_lock">輸入方法缺少 Shizuku 或 Root 權限!</string>
+    <string name="msg_feature_not_supported">您的裝置不支援功能!</string>
+    <string name="action_clear">清晰</string>
+    <string name="app_medrop">Medrop</string>
+    <string name="licenses_credits_title">授權與抵免額</string>
+    <string name="licenses_credits_subtitle">Nesland 中使用的開源專案</string>
+    <string name="action_license">授權</string>
+    <string name="action_source_code">原始碼</string>
+    <string name="perm_contacts_title">聯絡人存取</string>
+    <string name="perm_contacts_desc">必須在島上顯示來電者姓名。</string>
+    <string name="bubble_web_link_copied">複製到剪貼簿的連結</string>
+    <string name="action_show_more">顯示更多</string>
+    <string name="action_show_less">顯示較少</string>
+    <string name="action_view_all">查看所有</string>
+    <string name="settings_section_permissions">權限</string>
+    <string name="perm_calendar_title">行事曆</string>
+    <string name="perm_calendar_desc">允許日曆事件在島上及即時更新中顯示。</string>
+    <string name="action_show_granted">已授予的節目</string>
+    <string name="action_hide_granted">隱藏權</string>
+    <string name="perm_sensitive_notifications_title">讀取敏感通知</string>
+    <string name="perm_sensitive_notifications_desc">Android 將一次性代碼隱藏在通知監聽器上。 Nesland 需要此權限才能在島上顯示代碼。</string>
+    <string name="perm_sensitive_notifications_instructions">以 Shizuku 或 root 來授予它,或將指令 ADB 執行。</string>
+    <string name="island_auto_align_camera">自動與相機對齊</string>
+    <string name="island_auto_align_toast">可能並不總是準確的</string>
+    <string name="foldable_camera_profile_hint">此螢幕設有專屬的相機位置。 將裝置摺疊或展開以設定其他相機。</string>
+    <string name="foldable_orientation_profiles_title">獨立的人像與景觀定位</string>
+    <string name="foldable_hide_current_orientation_title">將此畫面隱藏在此方向</string>
+    <string name="duo_section_what_to_show">要展示什麼</string>
+    <string name="duo_battery_options_title">電池選項</string>
+    <string name="duo_battery_charging_color_auto">自動充電速度</string>
+    <string name="duo_battery_low_level_title">電池電量過低</string>
+    <string name="duo_media_skip_apps_title">選擇要跳過的應用程式</string>
+    <string name="duo_show_media_title">媒體播放</string>
+    <string name="duo_section_behavior">行為</string>
+    <string name="duo_section_actions">行動</string>
+    <string name="duo_action_long_press_title">長按</string>
+    <string name="duo_action_horizontal_slide_title">水平滑梯</string>
+    <string name="duo_action_horizontal_slide_none">無</string>
+    <string name="duo_action_horizontal_slide_volume">成交量</string>
+    <string name="duo_action_horizontal_slide_brightness">亮度</string>
+    <string name="duo_action_horizontal_slide_track">變更路徑</string>
+    <string name="duo_action_horizontal_slide_track_desc">只有在媒體播放時才活躍</string>
+    <string name="duo_action_horizontal_slide_sound_mode">聲音模式</string>
+    <string name="duo_action_pick_title">選擇行動</string>
+    <string name="duo_action_none">無</string>
+    <string name="duo_slide_mirror_direction_title">鏡像方向</string>
+    <string name="status_glance_show_calendar_title">日曆事件</string>
+    <string name="status_glance_section_appearance">外觀</string>
+    <string name="status_glance_battery_mode_both">兩者皆是</string>
+    <string name="status_glance_calendar_options_title">日曆事件選項</string>
+    <string name="status_glance_calendar_timeframe_title">在以下地點展示即將舉行的活動</string>
+    <string name="status_glance_calendar_timeframe_15_mins">15分鐘</string>
+    <string name="status_glance_calendar_timeframe_30_mins">30分鐘</string>
+    <string name="status_glance_calendar_timeframe_1_hour">1小時</string>
+    <string name="status_glance_calendar_timeframe_2_hours">2小時</string>
+    <string name="status_glance_calendar_timeframe_6_hours">6小時</string>
+    <string name="status_glance_calendar_timeframe_24_hours">24小時</string>
+    <string name="status_glance_calendar_timeframe_today">今天</string>
+    <string name="status_glance_calendar_timeframe_next">下一步</string>
+    <string name="status_glance_calendar_show_all_day_title">全天顯示活動</string>
+    <string name="status_glance_calendar_select_calendars_title">要顯示的行事曆</string>
+    <string name="status_glance_calendar_no_calendars">在裝置上找不到任何行事曆</string>
+    <string name="status_glance_calendar_event_in_time">在 %1$s 中</string>
+    <string name="status_glance_calendar_event_now">現在</string>
+    <string name="action_backup_app_list">備份應用程式列表</string>
+    <string name="msg_backup_app_list_success">應用程式清單成功備份</string>
+    <string name="msg_backup_app_list_failed">備份應用程式清單失敗</string>
+    <string name="island_title">島</string>
+    <string name="island_desc">動態島</string>
+    <string name="about_desc_island">前置相機周圍的島會顯示通知、音樂、計時器、導覽、電池及其他即時資訊。 在編輯器中建立您自己的元素,或從相容的應用程式顯示內容。\n\n點擊島以擴大其規模。 使用手勢來控制音量、亮度或執行自己的動作。\n\n自訂其外觀、位置、顯示持續時間和可視性。 將敏感內容隱藏在鎖定畫面上,或將島與 Duo 結合。</string>
+    <string name="island_enable_title">啟用島</string>
+    <string name="island_section_position">位置與尺寸</string>
+    <string name="island_section_placement">位置與尺寸</string>
+    <string name="disable_interactions_in_full_screen_title">在全螢幕中停用互動</string>
+    <string name="island_keep_on_landscape_title">繼續關注風景</string>
+    <string name="island_landscape_top_spacing_title">景觀頂端間距</string>
+    <string name="island_bond_edge_title">不活動時與切口結合</string>
+    <string name="island_bond_scale_title">附著時縮放</string>
+    <string name="island_always_bond_title">肖像刻字</string>
+    <string name="island_bond_keep_gap_title">保持相機間隙</string>
+    <string name="island_section_statusbar">狀態列</string>
+    <string name="island_hide_in_fullscreen_title">隱藏在全螢幕中</string>
+    <string name="island_secondary_bubble_title">次要泡沫</string>
+    <string name="island_balance_compact_title">視覺平衡緊湊型島</string>
+    <string name="island_balance_split_unavailable">在二次氣泡被分割時無法使用</string>
+    <string name="island_neural_expressive_title">神經表達式擴充動畫</string>
+    <string name="island_neural_expressive_always_title">隨時在擴充中顯示</string>
+    <string name="island_statusbar_aware_width_title">狀態列感知寬度</string>
+    <string name="island_max_items_title">最大可見元素</string>
+    <string name="island_always_gestures_title">隨時可用的手勢</string>
+    <string name="island_always_gestures_desc">即使島被隱藏,仍可保留手勢區域</string>
+    <string name="island_section_visuals">視覺</string>
+    <string name="island_section_duration">時機</string>
+    <string name="island_section_notifications">通知</string>
+    <string name="island_camera_offset_x_title">水平位置</string>
+    <string name="island_camera_offset_y_title">垂直位置</string>
+    <string name="island_camera_size_title">相機尺寸</string>
+    <string name="island_max_width_title">最大寬度</string>
+    <string name="island_peek_width_title">微量寬度</string>
+    <string name="island_max_width_desc">限制整個螢幕的擴充寬度</string>
+    <string name="island_section_interactions">觸控與手勢</string>
+    <string name="island_section_gestures">手勢</string>
+    <string name="island_section_expanded">擴大視野</string>
+    <string name="island_section_landscape">景觀與相機切割</string>
+    <string name="island_section_attachments">附件</string>
+    <string name="island_attachments_title">允許應用程式附件</string>
+    <string name="island_attachments_info">連接的應用程式會顯示擴充島下方附加的額外內容,例如媒體播放器下方的同步歌詞。 關閉此功能以隱藏每個應用程式的附件。 您也可以將其關閉,使其在島選項中為單一應用程式關閉。</string>
+    <string name="island_section_experimental">實驗</string>
+    <string name="island_suppress_system_heads_up_title">隱藏系統通知橫幅</string>
+    <string name="island_suppress_system_heads_up_desc">防止預設 Android 抬頭橫幅</string>
+    <string name="island_timeout_title">預覽持續時間</string>
+    <string name="island_show_time_title">時間</string>
+    <string name="island_section_icon_color">圖示顏色</string>
+    <string name="island_themed_text_title">主題文字色彩</string>
+    <string name="island_icon_color_dynamic">動態</string>
+    <string name="island_icon_color_custom">客製化</string>
+    <string name="island_icon_material_you_title">使用材質供您選擇</string>
+    <string name="island_time_format_title">時間格式</string>
+    <string name="island_time_format_system">系統</string>
+    <string name="island_time_format_12h">12小時</string>
+    <string name="island_time_format_24h">24小時</string>
+    <string name="island_time_period_title">AM / PM</string>
+    <string name="island_time_period_am_pm">AM / PM</string>
+    <string name="island_time_period_none">無</string>
+    <string name="island_time_leading_zero_title">顯示領先 0</string>
+    <string name="island_time_show_seconds_title">顯示秒數</string>
+    <string name="island_show_battery_title">電池</string>
+    <string name="island_battery_style_title">電池樣式</string>
+    <string name="island_battery_style_ring">戒指</string>
+    <string name="island_battery_style_icon">圖示</string>
+    <string name="slider_value_label">價值</string>
+    <string name="island_font_scale_title">字型大小</string>
+    <string name="island_animation_speed_title">動畫速度</string>
+    <string name="island_hide_in_owner_app_title">將元素隱藏在其原始碼應用程式中</string>
+    <string name="island_hide_media_in_owner_app_title">將媒體隱藏在其原始碼應用程式中</string>
+    <string name="island_hide_on_shade_title">狀態列擴充時隱藏</string>
+    <string name="island_hide_status_bar_title">隱藏狀態列</string>
+    <string name="island_hide_status_bar_info">使用超過的填充物來隱藏整個狀態列。 這也將從鎖定畫面中移除,並隱藏所有內容,包括即時更新和螢幕錄影機。</string>
+    <string name="island_hide_status_bar_info_static">這不是動態設定,因此狀態列不會自動顯示。 申請必須強制。</string>
+    <string name="stb_hide_entire_status_bar_title">隱藏整個狀態列</string>
+    <string name="island_hide_live_updates_title">在島可見期間移除即時更新</string>
+    <string name="island_tap_to_open_expanded_title">擴充後點選以開啟</string>
+    <string name="island_dismiss_on_outside_title">取消對外活動</string>
+    <string name="island_gesture_hints_title">顯示手勢提示</string>
+    <string name="island_like_while_playing_title">就像演奏時的音樂</string>
+    <string name="island_gesture_visuals_hint">開啟時間與電池,即可看到島上的音量、亮度和聲音模式變化。</string>
+    <string name="island_battery_percentage_title">顯示電池百分比</string>
+    <string name="island_battery_percentage_conditional_title">只有當電池變色時</string>
+    <string name="island_battery_status_icon_title">顯示狀態圖示</string>
+    <string name="island_battery_icon_conditional_title">單獨顯示時,請隱藏閒置的電池圖示</string>
+    <string name="island_show_glow_title">擴增重調的光芒</string>
+    <string name="island_glow_intensity_title">發光強度</string>
+    <string name="island_glow_size_title">發光尺寸</string>
+    <string name="island_glow_rim_title">邊緣燈</string>
+    <string name="island_expanded_dark_theme_warning">展開的深色主題已展開。 如果島文字或顏色看起來錯誤,請在顯示設定中篩選 Nesland 。</string>
+    <string name="island_expanded_dark_theme_action">開啟顯示設定</string>
+    <string name="island_prefer_still_title">偏愛靜止的島</string>
+    <string name="island_prefer_still_info">幾秒鐘後停止島的動畫,無需互動,使螢幕能降至低更新率並節省電池電量。 媒體視覺化工具,以第二位為第二台的計數器和其他循環動畫會暫停,直到您再次與島互動為止。</string>
+    <string name="island_border_outline_dynamic_title">動態色彩</string>
+    <string name="island_border_outline_title">邊界大綱</string>
+    <string name="island_border_outline_thickness_title">輪廓厚度</string>
+    <string name="island_border_outline_hide_expanded_title">擴充時隱藏</string>
+    <string name="island_border_outline_hide_expanded_desc">僅概述這座緊湊且引人注目的島</string>
+    <string name="island_pulse_shadow_blur_title">模糊</string>
+    <string name="island_pulse_shadow_offset_y_title">垂直偏移</string>
+    <string name="island_pulse_shadow_spread_title">擴散</string>
+    <string name="island_pulse_shadow_opacity_title">不透明</string>
+    <string name="island_pulse_shadow_duration_title">脈衝持續時間</string>
+    <string name="island_notif_themed_bubble_title">使用應用程式顏色來製作泡泡</string>
+    <string name="island_notif_themed_bubble_needs_themed_icons">開啟 Visuals 中的「使用」主題應用程式圖示</string>
+    <string name="island_expanded_width_title">擴大寬度</string>
+    <string name="island_cutout_gap_title">攝影機間隙</string>
+    <string name="island_padding_around_title">圍著鋪路</string>
+    <string name="island_expanded_roundness_title">角落半徑</string>
+    <string name="island_expanded_timeout_title">擴大檢視持續時間</string>
+    <string name="island_expanded_timeout_desc">此時間過後,自動將擴充的視圖完全崩潰。 零功能會停用計時器。</string>
+    <string name="island_timeout_infinity">無限</string>
+    <string name="island_reply_sent">回覆已發送</string>
+    <string name="island_reply_hint">輸入訊息…</string>
+    <string name="island_expanded_padding_title">內向間距</string>
+    <string name="island_expanded_top_padding_title">頂間距</string>
+    <string name="island_expanded_offset_y_title">擴大垂直偏移</string>
+    <string name="island_expanded_bottom_padding_title">底部間距</string>
+    <string name="island_catch_up_title">預覽後保留圖示</string>
+    <string name="island_catch_up_desc">預覽關閉後,請保留通知圖示。</string>
+    <string name="island_catch_up_timeout_title">圖示顯示時間</string>
+    <string name="island_expanded_scale_title">擴大規模</string>
+    <string name="island_expanded_scale_desc">在各個方面均能均勻地種植擴建的島</string>
+    <string name="island_carousel_scale_title">旋轉木馬秤</string>
+    <string name="island_carousel_scale_desc">改變擴展島下方條條的尺寸。</string>
+    <string name="island_camera_position_title">相機位置</string>
+    <string name="island_calendar_priority_title">關閉時優先</string>
+    <string name="island_calendar_priority_disabled">身心障礙者</string>
+    <string name="island_calendar_priority_minutes">%1$d 分鐘</string>
+    <string name="island_calendar_priority_hours">%1$d 小時</string>
+    <string name="island_show_when_title">向島展示時間</string>
+    <string name="island_show_when_unlocked">解鎖</string>
+    <string name="island_show_when_screen_on">螢幕上</string>
+    <string name="island_show_when_always">永遠</string>
+    <string name="island_notif_conceal_locked_title">隱藏通知內容</string>
+    <string name="island_notif_conceal_chat_pictures_title">隱藏聊天圖片</string>
+    <string name="island_call_options_title">電話</string>
+    <string name="island_call_show_mode_title">如何展示</string>
+    <string name="island_call_show_expanded">擴展</string>
+    <string name="island_call_show_peek">皮克</string>
+    <string name="island_call_show_compact">緊湊型</string>
+    <string name="island_call_sticky_title">請勿自動倒車</string>
+    <string name="island_call_ring_shake_title">響鈴時搖晃</string>
+    <string name="island_sound_mode_vibrate_shake_title">切換到震動時搖晃</string>
+    <string name="island_battery_charging_anim_title">充電時的動畫大綱</string>
+    <string name="island_battery_critical_anim_title">關鍵電池的脈衝輪廓</string>
+    <string name="island_brief_two_line_header_title">2 行頭</string>
+    <string name="island_brief_event_count_title">日曆事件</string>
+    <string name="island_preview_ring_title">顯示對齊提示</string>
+    <string name="island_preview_stage_title">預覽階段</string>
+    <string name="island_preview_stage_auto">自動</string>
+    <string name="island_preview_stage_peek">皮克</string>
+    <string name="island_preview_stage_expanded">擴展</string>
+    <string name="island_preview_sample_title">樣本通知</string>
+    <string name="island_preview_sample_text">使島對齊</string>
+    <string name="island_camera_position_left">左側</string>
+    <string name="island_camera_position_center">中心</string>
+    <string name="island_camera_position_right">右側</string>
+    <string name="island_show_calls_title">電話</string>
+    <string name="island_status_permissions_title">檢查權限</string>
+    <string name="island_status_accessibility_missing">島若無Nesland無障礙服務便不可現身。</string>
+    <string name="island_status_notification_access_missing">允許 Nesland 讀取此功能的通知以運作。</string>
+    <string name="island_status_shown">在島上顯示</string>
+    <string name="island_status_detected_hidden">已偵測到,但目前隱藏在島上。 檢查可視性和優先順序。</string>
+    <string name="island_progress_notifications_title">進度通知</string>
+    <string name="island_progress_notifications_desc">顯示其他應用程式(例如下載)所分享的進度。 適用於 Android 15。</string>
+    <string name="live_updates_android_version_desc">系統即時更新需要 Android 16 或更晚。 島仍可顯示標準進度通知。</string>
+    <string name="live_updates_permissions_missing">允許 Nesland 讀取並傳送通知以建立即時更新。</string>
+    <string name="island_flashlight_device_blocked">Nesland 無法安全地監控此裝置上的手電筒,因其可能干擾相機。</string>
+    <string name="island_flashlight_no_flash">Android 未在此裝置上報告相機閃光燈。</string>
+    <string name="island_flashlight_observation_failed">Nesland 無法讀取手電筒狀態 Android。</string>
+    <string name="island_flashlight_unavailable">Android 報導指出,手電筒無法使用。 請嘗試關閉使用相機的應用程式。</string>
+    <string name="island_flashlight_waiting">手電筒已經關閉了。 開啟時會出現圖示。</string>
+    <string name="island_flashlight_source_desc">手電筒開啟時會顯示控制功能。</string>
+    <string name="island_timers_source_desc">顯示時鐘和螢幕錄製通知的經過或剩餘時間。</string>
+    <string name="island_timers_waiting">等待計時器、碼錶或螢幕錄影。 某些通知格式不受支援。</string>
+    <string name="island_timers_filtered">檢查應用程式清單和螢幕錄製開關。 您的過濾器會隱藏所有活動計數器。</string>
+    <string name="island_navigation_source_desc">顯示下一個轉位,以及與支援的導覽通知之間的距離。</string>
+    <string name="island_navigation_waiting">等待方向。 在地圖或其他可傳送導覽通知的應用程式中啟動路由。</string>
+    <string name="island_navigation_android_auto_hidden">隱藏是因為Android Auto是相連的。 您可以在導覽選項中變更此功能。</string>
+    <string name="island_calendar_permission_missing">允許 Nesland 讀取您的行事曆以顯示即將舉行的活動。</string>
+    <string name="island_calendar_no_matching_events">島上沒有任何活動。 檢查所選的行事曆、時間範圍和隱藏事件。</string>
+    <string name="island_show_timers_title">計時器與碼錶</string>
+    <string name="island_timer_diagnostic_title">複製時鐘診斷</string>
+    <string name="island_timer_diagnostic_desc">複製前請先啟動計時器或碼表。 報表包含通知元數據,並跳過通知文字。</string>
+    <string name="island_timer_diagnostic_copied">時鐘診斷複製</string>
+    <string name="island_timer_options_title">計時器、碼錶和錄音</string>
+    <string name="island_caffeinate_options_title">在選項上保持螢幕畫面</string>
+    <string name="island_caffeinate_show_time_title">顯示時間</string>
+    <string name="island_timers_show_screen_recorder_title">顯示螢幕錄製</string>
+    <string name="island_timers_filter_apps_title">僅顯示所選應用程式</string>
+    <string name="island_reorder_title">重新訂購</string>
+    <string name="island_reorder_hide_line">往下拖動以隱藏</string>
+    <string name="island_show_network_title">網路</string>
+    <string name="island_show_signal_title">顯示行動訊號</string>
+    <string name="island_signal_options_title">網路選項</string>
+    <string name="island_signal_types_title">顯示信號</string>
+    <string name="island_network_activity_title">顯示網路活動</string>
+    <string name="island_signal_low_only_title">低訊號時顯示</string>
+    <string name="island_signal_wifi_title">顯示 Wi-Fi 信號</string>
+    <string name="island_signal_show_mode_title">顯示網路模式</string>
+    <string name="island_brief_title">今日概覽</string>
+    <string name="island_brief_desc">觸摸並按住島,查看您的日常、連接的裝置以及主動任務。</string>
+    <string name="island_brief_no_events">沒有安排任何事項</string>
+    <string name="island_brief_all_day">整天</string>
+    <string name="island_brief_in_minutes">%1$d分鐘</string>
+    <string name="island_brief_in_hours">%1$d 小時內</string>
+    <string name="island_brief_in_hours_minutes">%1$d小時%2$d分鐘</string>
+    <string name="island_brief_today">今天 %1$s</string>
+    <string name="island_brief_tomorrow">明天%1$s</string>
+    <string name="island_brief_now_until">現在 · 直到%1$s</string>
+    <string name="island_show_devices_title">裝置</string>
+    <string name="island_show_navigation_title">導航</string>
+    <string name="island_navigation_desc">下一次轉折與距離地圖及其他導航應用程式</string>
+    <string name="island_navigation_options_title">導航</string>
+    <string name="island_navigation_exit">出口</string>
+    <string name="island_navigation_on_new_title">新指令</string>
+    <string name="island_navigation_on_new_desc">島在下一個方向出現時會做些什麼</string>
+    <string name="island_navigation_on_new_expand">展開</string>
+    <string name="island_navigation_on_new_peek">線窺</string>
+    <string name="island_navigation_expand_title">轉彎前展開</string>
+    <string name="island_navigation_expand_off">關</string>
+    <string name="island_navigation_expand_meters">%d m</string>
+    <string name="island_navigation_peek_after_expand_title">繼續在窺視中顯示</string>
+    <string name="island_navigation_hide_while_driving_title">開車時隱藏</string>
+    <string name="island_show_hotspot_title">熱點</string>
+    <string name="island_lock_mode_after_lock_screen">@string/island_device_state_unlocked</string>
+    <string name="island_lock_mode_on_lock_screen">@string/island_device_state_locked</string>
+    <string name="island_hotspot_desc">當您的熱點開啟時顯示,並共用已連接的裝置和資料</string>
+    <string name="island_show_starlink_title">星鏈</string>
+    <string name="island_starlink_desc">連接到 Starlink 網路時顯示菜餚狀態</string>
+    <string name="island_starlink_compact_title">在緊湊型島中展示</string>
+    <string name="island_starlink_speeds_title">以緊湊模式顯示速度</string>
+    <string name="island_starlink_speed_mode_title">速度顯示</string>
+    <string name="island_starlink_speed_up">向上</string>
+    <string name="island_starlink_speed_combined">合併</string>
+    <string name="island_starlink_unit_title">單位</string>
+    <string name="island_starlink_hide_unit_title">隱藏單位</string>
+    <string name="island_starlink_hide_arrow_title">隱藏箭頭</string>
+    <string name="island_starlink_searching">搜尋</string>
+    <string name="island_starlink_booting">開機</string>
+    <string name="island_starlink_obstructed">受阻</string>
+    <string name="island_starlink_alert_motors">汽車卡住了</string>
+    <string name="island_starlink_alert_thermal_shutdown">熱封關</string>
+    <string name="island_starlink_alert_thermal_throttle">熱氣門</string>
+    <string name="island_starlink_alert_location">意想不到的地點</string>
+    <string name="island_starlink_alert_mast">桁架不垂直</string>
+    <string name="island_starlink_alert_ethernet">慢速以太網</string>
+    <plurals name="island_hotspot_clients">
+        <item quantity="other">%d 部裝置</item>
+    </plurals>
+    <string name="island_devices_connected">已連接</string>
+    <string name="island_devices_disconnected">斷開連接</string>
+    <string name="island_devices_unknown">Bluetooth 裝置</string>
+    <string name="island_devices_battery_title">裝置電池</string>
+    <string name="island_battery_only_low_title">只有在低時才顯示</string>
+    <string name="island_devices_manage_in_batteries">管理裝置</string>
+    <string name="island_battery_peek_alerts_title">顯示偷看提醒</string>
+    <string name="island_battery_state_low">電池電量過低</string>
+    <string name="island_battery_state_critical">關鍵電池</string>
+    <string name="island_battery_state_saver">節省電池</string>
+    <string name="island_battery_charging">充電</string>
+    <string name="island_live_updates_title">即時更新</string>
+    <string name="island_secondary_bubbles_count_title">泡泡與圖示限制</string>
+    <string name="island_secondary_bubble_side_title">氣泡位置</string>
+    <string name="island_brief_only_title">僅顯示在概覽中</string>
+    <string name="island_progress_open">開啟</string>
+    <string name="island_travel_pause">暫停</string>
+    <string name="island_travel_resume">履歷表</string>
+    <string name="island_show_sound_mode_title">聲音模式</string>
+    <string name="island_sound_mode_options_title">聲音模式選項</string>
+    <string name="island_sound_mode_keep_icon_title">繼續顯示圖示</string>
+    <string name="island_show_alarm_title">警報</string>
+    <string name="island_alarm_options_title">警報選項</string>
+    <string name="island_brief_show_alarm_title">顯示下一個警報</string>
+    <string name="island_brief_options_title">概述設定</string>
+    <string name="island_launcher_mode_title">發射器</string>
+    <string name="island_mode_default">預設</string>
+    <string name="island_launcher_mode_hide">隱藏在啟動器中</string>
+    <string name="island_launcher_mode_only">僅限啟動器中</string>
+    <string name="island_rotation_mode_title">旋轉</string>
+    <string name="island_rotation_mode_portrait">僅限肖像拍攝時</string>
+    <string name="island_rotation_mode_landscape">僅限景觀時</string>
+    <string name="island_show_on_update_title">定期顯示更新</string>
+    <string name="island_provider_chip_title">以膠囊呈現</string>
+    <string name="island_provider_attachments_title">允許附件</string>
+    <string name="island_alarm_window_title">內部顯示警報器</string>
+    <string name="island_alarm_window_hours">%1$d 小時</string>
+    <string name="island_sound_mode_sound">聲音</string>
+    <string name="island_sound_mode_vibrate">振動</string>
+    <string name="island_sound_mode_silent">寂靜</string>
+    <string name="island_sound_mode_mode_fallback">模式</string>
+    <string name="island_network_wifi">Wi-Fi</string>
+    <string name="island_network_connected_to">連接至</string>
+    <string name="island_network_disconnected_from">斷開連結</string>
+    <string name="island_timer_default">計時器</string>
+    <string name="island_stopwatch_default">監視停止</string>
+    <string name="island_recording_default">錄音</string>
+    <string name="island_call_incoming">來電</string>
+    <string name="island_call_incoming_app">%1$s 電話</string>
+    <string name="island_call_answer">答案</string>
+    <string name="island_call_decline">衰退</string>
+    <string name="island_call_end">結束</string>
+    <string name="island_calendar_view_event">查看活動</string>
+    <string name="island_calendar_all_day">整天</string>
+    <string name="island_action_hide">隱藏</string>
+    <string name="island_action_show">顯示</string>
+    <string name="island_notif_conversations_title">群組對話訊息</string>
+    <string name="island_notif_conversations_desc">一起顯示單一對話的即時訊息。</string>
+    <string name="island_touch_pause">觸碰時請暫停倒數</string>
+    <string name="island_touch_pause_desc">保持通知,使其在全螢幕中仍能保持可見。 長報將不再開啟該應用程式。</string>
+    <string name="island_app_durations">按應用程式顯示時間</string>
+    <string name="island_app_durations_desc">選擇一個應用程式來設定其彈出式視窗的持續時間。 其他應用程式使用預設。 一次性代碼可保持其各自的持續時間。</string>
+    <string name="island_reset_duration">恢復%1$s的預設持續時間</string>
+    <string name="island_notif_skip_shown_title">請勿重複預覽</string>
+    <string name="island_notif_skip_shown_desc">避免再次顯示相同的通知預覽。 仍可能出現新訊息。</string>
+    <string name="island_notif_queue_title">通知隊列</string>
+    <string name="island_notification_options_title">通知選項</string>
+    <string name="screenshot_action_undo">復原</string>
+    <plurals name="screenshot_days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="screenshot_auto_clean_notification_title">
+        <item quantity="other">螢幕截圖將在 %d 天後移至垃圾桶</item>
+    </plurals>
+    <string name="island_notif_skip_silent_title">跳過靜音通知</string>
+    <string name="island_notif_filter_apps_title">篩選應用程式</string>
+    <string name="island_notif_expand_apps_title">隨時擴大</string>
+    <string name="island_notif_condensed_info_title">輕度風格</string>
+    <string name="island_notif_peek_style_compact">緊湊型</string>
+    <string name="island_notif_peek_style_full">寬</string>
+    <string name="island_notif_peek_style_expanded">擴展</string>
+    <string name="island_notif_peek_style_search_desc">選擇一個廣泛、緊湊或擴充的通知預覽。</string>
+    <string name="island_notif_hub_desc">在島上保留主動通知圖示,直到Android移除為止。 需要顯示通知。</string>
+    <string name="island_notif_hub_chat_pictures">偏愛對話照片</string>
+    <string name="island_notif_hub_overflow_title">更多通知</string>
+    <string name="island_notif_hub_overflow_number">數字</string>
+    <string name="island_notif_hub_overflow_dot">點</string>
+    <string name="island_notif_hub_overflow_none">無</string>
+    <string name="island_notif_hub_title">通知中心</string>
+    <string name="island_notif_dismiss_elasticity">滑動電阻</string>
+    <string name="island_notif_preview_lines_title">預覽中的線條</string>
+    <string name="island_notif_shade_section">陰影(Essentials)</string>
+    <string name="island_notif_dismissal_undo">在陰影關閉前,允許復原</string>
+    <string name="island_notif_tap_to_expand">點選以擴充通知</string>
+    <string name="island_notif_summaries">使用人工智慧彙整群組</string>
+    <string name="island_summary_urgent">緊急:%d</string>
+    <string name="island_summary_pulls">拉取請求:%d</string>
+    <string name="island_summary_issues">問題:%d</string>
+    <string name="island_summary_reviews">評論:%d</string>
+    <string name="island_summary_mentions">提及:%d</string>
+    <string name="island_notif_hub_icons_auto">自動</string>
+    <string name="island_notif_hub_order_title">圖示順序</string>
+    <string name="island_notif_hub_include_silent">保留圖示以接收靜音通知</string>
+    <string name="island_notif_hub_panel">通知面板與手勢</string>
+    <string name="island_notif_hub_panel_desc">選擇一個面板,並在泡泡和螢幕頂端設定手勢。</string>
+    <string name="island_notif_clear_group">解散團體</string>
+    <string name="island_notif_hub_panel_clear">明確通知「%1$s」</string>
+    <string name="island_notif_hub_group_apps">按應用程式分組</string>
+    <string name="island_notif_force_dismiss_on_open">開啟原始應用程式時請清楚</string>
+    <string name="island_notif_hub_order_dynamic">動態</string>
+    <string name="island_notif_hub_order_priority">優先事項</string>
+    <string name="island_notif_hub_order_recent">最新第一</string>
+    <string name="island_notif_section_sources">哪些通知</string>
+    <string name="island_notif_section_heads_up">島上的通知預覽</string>
+    <string name="island_notif_section_in_island">在島上</string>
+    <string name="island_notif_section_lock_screen">鎖定螢幕</string>
+    <string name="island_otp_section">OTP 代碼</string>
+    <string name="island_otp_enabled_title">偵測OTP代碼</string>
+    <string name="island_otp_enabled_desc">使用複製按鈕顯示通知中的一次性代碼</string>
+    <string name="island_otp_tap_to_copy_title">點選以複製</string>
+    <string name="island_otp_tap_to_copy_desc">點閱偷窺時,複製了程式碼</string>
+    <string name="island_otp_dismiss_after_copy_title">複製後解除通知</string>
+    <string name="island_otp_bypass_filter_title">顯示任何應用程式的代碼</string>
+    <string name="island_otp_bypass_filter_desc">即使在通知篩選條件之外的應用程式中,程式碼也會出現</string>
+    <string name="island_otp_timeout_title">顯示代碼以支援</string>
+    <string name="island_otp_label">OTP 程式碼</string>
+    <string name="island_otp_copy">複製程式碼</string>
+    <string name="island_otp_dismiss">解僱</string>
+    <string name="island_otp_copied">程式碼複製</string>
+    <string name="island_otp_show_message">顯示訊息</string>
+    <string name="island_otp_clip_label">一次性代碼</string>
+    <string name="island_notif_filter_apps_desc">僅顯示您選擇的應用程式的通知</string>
+    <string name="island_notif_skip_silent_desc">忽略那些沒有聲音的通知</string>
+    <string name="island_notif_follow_dnd_title">追蹤:請勿打擾</string>
+    <string name="island_notif_follow_dnd_desc">隱藏「請勿打擾」的通知</string>
+    <string name="island_notif_queue_desc">一次一個顯示預覽。</string>
+    <string name="island_media_peek_song_change_title">偷聽歌曲改變</string>
+    <string name="island_media_keep_when_paused_title">暫停後,請將圖示保留在島上</string>
+    <string name="island_media_show_previous_title">顯示先前的音軌按鈕</string>
+    <string name="shizuku_not_running_title">Shizuku 未執行</string>
+    <string name="shizuku_not_running_desc">請啟動 Shizuku 以啟用功能。</string>
+    <string name="shizuku_not_running_feature_desc">請開始 Shizuku 以使用 %1$s。</string>
+    <string name="shizuku_permission_missing_title">Shizuku 授權遺失</string>
+    <string name="shizuku_permission_missing_desc">允許 Nesland 在 Shizuku 中存取。</string>
+    <string name="shizuku_permission_missing_feature_desc">若要使用 %1$s,請在 Shizuku 中允許 Nesland 存取。</string>
+    <string name="shizuku_status_alerts_channel_name">Shizuku 狀態警示</string>
+    <string name="conscious_gate_island_wasting_time">浪費時間</string>
+    <string name="action_expand_notifications">擴大通知範圍</string>
+    <string name="action_expand_settings">展開設定</string>
+    <string name="action_collapse_status_bar">崩潰狀態列</string>
+    <string name="island_media_show_like_title">顯示類似追蹤按鈕</string>
+    <string name="island_media_show_other_actions_title">其他</string>
+    <string name="island_media_buttons_title">按鈕</string>
+    <string name="island_media_button_shuffle_title">舒芙</string>
+    <string name="island_media_button_repeat_title">重複</string>
+    <string name="island_media_button_dislike_title">不喜歡</string>
+    <string name="island_media_button_playlist_title">加入播放清單</string>
+    <string name="island_media_button_radio_title">啟動廣播</string>
+    <string name="island_media_use_art_color_title">廣告專輯藝術色彩</string>
+    <string name="island_media_player_style_title">玩家風格</string>
+    <string name="widget_stack_empty">點選以將此小工具加入此堆疊</string>
+    <string name="widget_stack_previous">上一個小工具</string>
+    <string name="widget_stack_next">下一個小工具</string>
+    <string name="widget_stack_show_controls_handle">顯示箭頭和點</string>
+    <string name="feature_reset_hold">按住以重新設定</string>
+    <string name="settings_reset_all_hold">請按住以重設所有資料</string>
+    <string name="settings_reset_all_info_title">重設 Nesland 資料</string>
+    <string name="settings_reset_all_info_desc">將所有 Nesland 設定和資料重新設定為全新開始。 系統設定、權限以及裝置上變更的任何 Nesland 項目(例如安全設定)均未恢復。</string>
+    <string name="feature_reset_done">設定重設</string>
+    <string name="feature_reset_info_title">重設此功能</string>
+    <string name="feature_reset_info_desc">將此功能的每個 Nesland 設定重設為預設。 系統設定和權限不會變更。</string>
+    <string name="island_time_chip_title">以晶片顯示</string>
+    <string name="island_calendar_compact_time_title">緊湊的時間</string>
+    <string name="island_calendar_hide_now_title">隱藏「現在」</string>
+    <string name="island_calendar_show_ongoing_title">顯示持續進行中的事件</string>
+    <string name="icon_category_general">一般</string>
+    <string name="icon_category_celebrations">慶祝活動</string>
+    <string name="icon_category_people">人物</string>
+    <string name="icon_category_work">工作</string>
+    <string name="icon_category_education">教育與科技</string>
+    <string name="icon_category_health">健康與照護</string>
+    <string name="icon_category_sports">體育</string>
+    <string name="icon_category_motorsport">賽車運動</string>
+    <string name="icon_category_food">食物與飲料</string>
+    <string name="icon_category_shopping">購物與金錢</string>
+    <string name="icon_category_home">首頁與地點</string>
+    <string name="icon_category_civic">信仰與公民</string>
+    <string name="icon_category_entertainment">娛樂</string>
+    <string name="icon_category_travel">旅遊</string>
+    <string name="icon_category_nature">自然與天氣</string>
+    <string name="island_themed_app_icons_title">使用主題應用程式圖示</string>
+    <string name="island_time_day_suffix_title">顯示日期尾碼</string>
+    <string name="island_time_tap_opens_clock_title">輕觸以開啟時鐘</string>
+    <string name="diy_cts_method_title">觸發方法</string>
+    <string name="diy_cts_method_accessibility">無障礙功能</string>
+    <string name="diy_cts_method_shizuku">Shizuku / Root</string>
+    <string name="island_statusbar_ignore_notifications_title">忽略通知</string>
+    <string name="island_statusbar_aware_width_info">這可能無法在所有裝置上運作。 它在 Pixels 和靠近 AOSP 的狀態列的裝置上效果最佳。</string>
+    <string name="island_statusbar_aware_width_info_tip">即使在這些裝置上,也可嘗試減少可見狀態列圖示的數量,以增加島的空間。</string>
+    <string name="island_dismiss_direction_title">取消滑動</string>
+    <string name="island_dismiss_direction_horizontal">水平</string>
+    <string name="island_dismiss_direction_down">向下</string>
+    <string name="island_media_bubble_title">在泡泡中展示</string>
+    <string name="island_media_bubble_fill_art_title">用封面藝術填滿泡泡</string>
+    <string name="island_transparency_title">島透明度</string>
+    <string name="island_transparency_intensity_title">透明度強度</string>
+    <string name="island_backdrop_blur_title">背景模糊</string>
+    <string name="island_backdrop_blur_incompatible_chip">裝置表示不相容</string>
+    <string name="island_backdrop_blur_unavailable_os">背景模糊需要 Android 12 或更新版本。 此裝置運行較舊版本,因此系統無法模糊島後方的內容。</string>
+    <string name="island_backdrop_blur_unavailable_disabled">Android 已關閉視窗模糊。 檢查電池儲存器和開發人員選項。 當模糊值可用時,設定會返回。</string>
+    <string name="island_backdrop_blur_unavailable_api">此裝置不支援島上的背景模糊功能。</string>
+    <string name="island_backdrop_blur_available_title">據報導,Blur 已根據此裝置的支援進行</string>
+    <string name="island_backdrop_blur_available_note">在某些裝置上可能仍然無法使用。 電池保護程式、開發人員選項中「停用視窗模糊」等系統設定,以及製造商的限制,可隨時關閉視窗模糊功能。</string>
+    <string name="island_backdrop_blur_radius_title">模糊金額</string>
+    <string name="island_progressive_blur_title">漸進式模糊動畫</string>
+    <string name="label_feature_designed_by">設計依據</string>
+    <string name="label_how_to_use">如何使用</string>
+    <string name="content_desc_developer_avatar">開發者頭像</string>
+    <string name="license_emojis_desc">內建鍵盤所使用的完整表情符號資料集與分類。</string>
+    <string name="license_watch_esim_desc">Pixel Watch eSIM 交接與啟用碼解析,用於手錶 eSIM 安裝程式。</string>
+    <string name="license_kaomoji_desc">Kaomoji 資料集與 unicode 字元組合,適用於鍵盤 kaomojis。</string>
+    <string name="maps_power_saving_detection_channels">偵測通道</string>
+    <string name="maps_power_saving_no_channels">目前尚未發現任何地圖頻道。 一旦偵測到它們在導航時就會出現在此處。</string>
+    <string name="action_start">開始</string>
+    <string name="location_reached_coordinates">座標</string>
+    <string name="content_desc_decrease">減少</string>
+    <string name="content_desc_increase">增加</string>
+    <string name="settings_config_imported">設定成功匯入</string>
+    <string name="settings_config_import_failed">匯入設定失敗</string>
+    <string name="settings_config_exported">設定成功匯出</string>
+    <string name="settings_config_export_failed">匯出設定失敗</string>
+    <string name="label_notify_new_updates">新增更新通知</string>
+    <string name="device_android_version">Android %1$s (%2$s)</string>
+    <string name="device_api_patch">API %1$s • 補丁:%2$s</string>
+    <string name="device_build">製作:%1$s</string>
+    <string name="travel_compass_map_settings">地圖設定</string>
+    <string name="auth_required_title">需要驗證</string>
+    <string name="auth_confirm_identity_proceed">確認您的身分以繼續</string>
+    <string name="input_listener_channel_name">背景服務</string>
+    <string name="input_listener_running_title">音量聆聽者 正在運行</string>
+    <string name="input_listener_running_text">長時間按壓音量按鈕聆聽</string>
+    <string name="flashlight_channel_name">手電筒控制</string>
+    <string name="flashlight_channel_desc">主動式手電筒的控制功能</string>
+    <string name="flashlight_active_title">手電筒啟動</string>
+    <string name="flashlight_brightness">亮度:%1$d%%</string>
+    <string name="location_reached_destination">目的地</string>
+    <string name="calendar_unnamed">未命名的日曆</string>
+    <string name="calendar_local">當地</string>
+    <string name="github_auth_device_code_failed">請求裝置程式碼失敗</string>
+    <string name="github_auth_code_expired">程式碼已過期。 請再試一次。</string>
+    <string name="github_auth_failed">驗證失敗:%1$s</string>
+    <string name="content_desc_hide_token">隱藏存取金鑰</string>
+    <string name="content_desc_show_token">顯示存取金鑰</string>
+    <string name="developer_options_enabled_toast">啟用開發人員選項</string>
+    <string name="developer_options_disabled_toast">開發人員選項已停用</string>
+    <string name="prank_reset_toast">用於測試的 Prank 重置</string>
+    <string name="accessibility_auto_granted">可自動授予的可及性</string>
+    <string name="button_remap_root_granted">授予的根存取</string>
+    <string name="button_remap_root_found">根部存取:已找到</string>
+    <string name="button_remap_root_not_found">根部存取:找不到</string>
+    <string name="battery_status_discharging">放電</string>
+    <string name="battery_status_full">完整</string>
+    <string name="battery_status_not_charging">不充電</string>
+    <string name="battery_health_good">很好</string>
+    <string name="battery_health_overheat">過熱</string>
+    <string name="battery_health_dead">死亡</string>
+    <string name="battery_health_over_voltage">過電壓</string>
+    <string name="battery_health_failure">未指明的失敗</string>
+    <string name="battery_health_cold">寒冷</string>
+    <string name="battery_plugged_ac">交流電充電器</string>
+    <string name="battery_plugged_usb">USB 港口</string>
+    <string name="battery_plugged_wireless">無線</string>
+    <string name="battery_plugged_dock">碼頭</string>
+    <string name="battery_unplugged">拔掉插頭</string>
+    <string name="battery_plugged">插電式</string>
+    <string name="battery_policy_not_optimized">未最佳化</string>
+    <string name="battery_policy_limited">容量有限</string>
+    <string name="battery_policy_adaptive">適應性充電</string>
+    <string name="battery_part_original">原創</string>
+    <string name="battery_part_replaced">已更換</string>
+    <string name="battery_level_critical">關鍵</string>
+    <string name="battery_level_low">低</string>
+    <string name="battery_level_normal">正常</string>
+    <string name="battery_level_high">高</string>
+    <string name="battery_time_hm">%1$d 小時 %2$d 分鐘</string>
+    <string name="battery_time_m">%1$d 分鐘</string>
+    <string name="like_song_already_liked">已經按讚了 ♥</string>
+    <string name="like_song_liked">喜歡的歌 ♥</string>
+    <string name="diy_no_foreground_task">未發現主動前景任務</string>
+    <string name="diy_pin_app_failed">無法固定該應用程式。</string>
+    <string name="label_feature_settings">功能設定</string>
+    <string name="island_action_open_label">開放島</string>
+    <string name="island_persistent_order_title">持續訂購</string>
+    <string name="island_persistent_order_info">將元素保留在所選的順序中,即使它們之間的間隙不均勻。</string>
+    <string name="island_timeout_after_marquee_title">等到文字完成滾動為止</string>
+    <string name="island_calendar_icon_only_title">僅限圖示</string>
+    <string name="config_share_row_title">分享我的設定</string>
+    <string name="config_share_action_share">分享</string>
+    <string name="config_share_action_import">匯入</string>
+    <string name="config_share_save_file">儲存至檔案</string>
+    <string name="config_share_saved">已儲存的設定</string>
+    <string name="config_share_failed">無法共用設定</string>
+    <string name="config_share_sheet_title">分享設定</string>
+    <string name="config_share_sheet_desc">選擇要包含的內容。 應用程式清單、配對和私人資料絕不會被分享。</string>
+    <string name="config_share_section_placement">實習</string>
+    <string name="config_share_section_visuals">視覺</string>
+    <string name="config_share_section_plugins">外掛程式</string>
+    <string name="config_share_section_interactions">互動</string>
+    <string name="config_share_section_timing">時機</string>
+    <string name="config_share_section_device">裝置特定覆寫</string>
+    <string name="config_import_sheet_title">匯入設定</string>
+    <string name="config_import_from_version">版本%1$s</string>
+    <string name="config_import_older_warning">此設定是在較舊版本上進行的(%1$s,您有%2$s)。 某些設定的行為可能會有所不同。</string>
+    <string name="config_import_newer_warning">此設定是在較新版本上進行的(%1$s,您有%2$s)。 某些設定可能會被忽略或行為不同。</string>
+    <string name="config_import_replace_note">選取的設定將會取代您目前的設定。 此檔案中未設定保持不變。</string>
+    <string name="config_import_apply">套用</string>
+    <string name="config_import_proceed">繼續進行</string>
+    <string name="config_import_confirm_title">取代目前的設定?</string>
+    <string name="config_import_confirm_desc">選取的區段將使用匯入的值進行覆蓋。 這無法挽回。</string>
+    <string name="config_import_done">已匯入的設定</string>
+    <string name="config_import_error_invalid">這不是一個有效的設定檔</string>
+    <string name="config_import_error_too_large">這個檔案太大</string>
+    <string name="config_import_error_wrong_feature">此設定適用於其他功能</string>
+    <string name="config_import_error_newer_schema">此設定需要應用程式的新版本</string>
+    <string name="config_import_error_empty">此檔案中無法匯入任何內容</string>
+    <string name="config_share_section_icons">圖示</string>
+    <string name="config_share_section_smart">智慧切換</string>
+    <string name="config_share_section_clock_battery">時鐘和電池</string>
+    <string name="config_share_section_hiding">隱藏</string>
+    <string name="diy_share_copy">複製</string>
+    <string name="diy_share_copied">複製到剪貼簿</string>
+    <string name="diy_import_paste">從剪貼簿貼上</string>
+    <string name="diy_paste_action_empty">無需複製操作以貼上</string>
+    <string name="island_timers_stack_title">堆疊個別計時器</string>
+    <string name="island_brief_live_activities_title">即時活動</string>
+    <string name="island_brief_square_hint">當至少有 2 個可用的瓷磚時,將會進行平整的設定</string>
+    <string name="island_notif_peek_on_landscape_title">在景觀中使用一條線</string>
+    <string name="island_timers_stack_info">某些時鐘應用程式會將所有執行計時器作為單一通知發送。\n\n關閉:每個計時器都是其自身的即時活動。\n\n上:計時器分享一項即時活動。 緊湊的視圖顯示倒數時間,剩下的時間最短,而擴充的視圖則全部列出。\n\n按鈕來自時鐘應用程式。 有數台計時器正在執行中,Google Clock 僅提供一個能重設所有計時器的計時器,因此只要點選,就會影響每個計時器。</string>
+    <string name="diy_paste_action_unsupported">此操作在此無法使用</string>
+    <string name="diy_action_dark_theme_on">開啟黑暗主題</string>
+    <string name="diy_action_dark_theme_off">關閉暗黑主題</string>
+    <string name="diy_action_dark_theme_toggle">切換黑暗主題</string>
+    <string name="diy_action_show_taps_on">開啟顯示點</string>
+    <string name="diy_action_show_taps_off">關閉顯示點</string>
+    <string name="diy_action_show_taps_toggle">切換顯示點</string>
+    <string name="island_camera_gap_toggle_title">攝影機間隙</string>
+    <string name="island_starlink_status_color_title">狀態顏色</string>
+    <string name="island_starlink_offline">離線</string>
+    <string name="tour_toolbar">長按工具列以自訂</string>
+    <string name="tour_feature_item">長按任何功能或類別以偏好或了解更多</string>
+    <string name="tour_search_fab">在 Nesland 中搜尋任何內容</string>
+    <string name="tour_bug_report_fab">有些事情不對? 從這裡回報一個錯誤</string>
+    <string name="tour_help_fab">隨時使用此工具以獲得協助</string>
+    <string name="tour_design_switch">偏好材質表現設計嗎? 在設定中切換</string>
+    <string name="feat_live_updates_desc">狀態列晶片中的您資訊</string>
+    <string name="live_updates_enable_title">啟用即時更新</string>
+    <string name="live_updates_promotion_blocked_title">在系統設定中允許即時更新</string>
+    <string name="live_updates_battery_always_title">隨時顯示</string>
+    <string name="live_updates_battery_until_full">%1$s 直至滿</string>
+    <string name="live_updates_media_chip_title">晶片文字</string>
+    <string name="live_updates_media_chip_song">歌曲</string>
+    <string name="live_updates_media_chip_artist">藝術家</string>
+    <string name="live_updates_media_like_title">以類似方式取代先前</string>
+    <string name="live_updates_temporary_duration_title">顯示變更</string>
+    <string name="live_updates_seconds">%1$d 秒</string>
+    <string name="live_updates_calendar_lead_title">開始前先顯示</string>
+    <string name="live_updates_any_time">隨時</string>
+    <string name="live_updates_sound_mode_keep_title">活動期間請持續顯示</string>
+    <string name="live_updates_starlink_speed_chip_title">顯示晶片中的速度</string>
+    <string name="live_updates_media_chip_liked">按讚</string>
+    <string name="live_updates_starlink_only_offline_title">僅顯示離線時</string>
+    <string name="live_updates_marquee_title">捲動長片文字</string>
+    <string name="hide_clock_on_launcher_title">在啟動器上隱藏時間</string>
+    <string name="island_dismissible_title">可拆除的島</string>
+    <string name="deep_link_unsupported">此連結不支援此版本 Nesland</string>
+    <string name="action_copy_link">複製連結</string>
+    <string name="action_set_value">設定值</string>
+    <string name="duo_outline_color_auto">自動</string>
+    <string name="duo_outline_color_dark">深色</string>
+    <string name="duo_outline_color_light">淺色</string>
+    <string name="media_output_this_phone">這支手機</string>
+    <string name="media_output_wired">有線</string>
+    <string name="button_remap_idle_actions_title">其他毫無發揮的行為</string>
+    <string name="island_still_hide_media_icon_title">隱藏媒體播放圖示</string>
+    <string name="island_navigation_hide_in_app_title">在導覽應用程式中隱藏方向</string>
+    <string name="bubble_mode_title">Android 對話泡泡</string>
+    <string name="bubble_mode_desc">選擇島處理Android對話氣泡的方式。</string>
+    <string name="bubble_show">顯示全部</string>
+    <string name="bubble_open">跳過開啟對話</string>
+    <string name="bubble_all">無自動預覽</string>
+    <string name="island_settings_categories">可見度與控制</string>
+    <string name="island_settings_placement_summary">相機剪裁、尺寸與間距</string>
+    <string name="island_settings_visuals_summary">色彩、效果、文字和動畫</string>
+    <string name="island_settings_duration_summary">預覽、擴充檢視和圖示持續時間</string>
+    <string name="island_settings_behavior_summary">應用程式、來源與情況的例外情況</string>
+    <string name="island_haptics_title">震動</string>
+    <string name="island_haptics_summary">每種元素的振動風格與強度</string>
+    <string name="island_haptics_section_global">一般設定</string>
+    <string name="island_haptics_enabled_title">島震動</string>
+    <string name="island_haptics_enabled_desc">打開或關閉所有島振動。</string>
+    <string name="island_haptics_unavailable_title">無法啟動震動</string>
+    <string name="island_haptics_no_vibrator">此裝置沒有振動馬達,因此島觸覺會持續運作。</string>
+    <string name="island_haptics_system_disabled_desc">在Android 聲音和振動設定中啟用觸控回饋。</string>
+    <string name="island_haptics_section_default">預設設定</string>
+    <string name="island_haptics_default_desc">元素設定為預設使用這些設定。</string>
+    <string name="island_haptics_intensity">強度</string>
+    <string name="island_haptics_test">測試</string>
+    <string name="island_haptics_section_elements">元素</string>
+    <string name="island_haptics_section_gestures">手勢與島</string>
+    <string name="island_haptics_mode_default">預設</string>
+    <string name="island_haptics_mode_off">關</string>
+    <string name="island_haptics_mode_custom">客製化</string>
+    <string name="island_haptics_inherits">使用預設設定</string>
+    <string name="island_haptics_disabled_hint">此元素的震動是無效的</string>
+    <string name="island_haptics_type_default">預設</string>
+    <string name="island_haptics_type_subtle">細微之處</string>
+    <string name="island_haptics_type_tick">短刻度</string>
+    <string name="island_haptics_type_click">按一下</string>
+    <string name="island_haptics_type_double">雙倍</string>
+    <string name="island_haptics_type_strong">強</string>
+    <string name="island_haptics_type_rumble">隆隆</string>
+    <string name="island_haptics_target_pill_title">緊湊型條</string>
+    <string name="island_haptics_target_pill_desc">敲擊緊湊型棒材及其他緊湊元件時,會產生震動。</string>
+    <string name="island_haptics_target_line_title">文字列</string>
+    <string name="island_haptics_target_line_desc">點選該線路並切換排隊預覽。</string>
+    <string name="island_haptics_target_card_title">元素</string>
+    <string name="island_haptics_target_card_desc">點選元素、擴展的檢視內容及其背景。</string>
+    <string name="island_haptics_target_button_title">按鈕</string>
+    <string name="island_haptics_target_button_desc">元素、通知和擴充的檢視按鈕。</string>
+    <string name="island_haptics_target_switch_title">開關</string>
+    <string name="island_haptics_target_switch_desc">變更開關與選項。</string>
+    <string name="island_haptics_target_notification_title">通知</string>
+    <string name="island_haptics_target_notification_desc">通知、圖示、動作和陰影手勢</string>
+    <string name="island_haptics_target_gesture_title">手勢</string>
+    <string name="island_haptics_target_gesture_desc">滑動、拖動和滾動時會震動。</string>
+    <string name="island_haptics_target_hold_title">觸控並按住</string>
+    <string name="island_haptics_target_hold_desc">長時間按壓與反饋,同時保持。</string>
+    <string name="island_haptics_target_threshold_title">手勢啟動</string>
+    <string name="island_haptics_target_threshold_desc">當一個手勢到達其啟動點或移回上方時,會給予回饋。</string>
+    <string name="island_haptics_target_island_title">擴張與崩潰</string>
+    <string name="island_haptics_target_island_desc">開放、關閉及調整島的規模。</string>
+    <string name="island_settings_interactions_summary">在島上輕拍、按住並滑動</string>
+    <string name="island_settings_notifications_summary">集線器、面板、預覽版和 OTP 代碼</string>
+    <string name="island_settings_daily_summary">@string/island_brief_title</string>
+    <string name="island_settings_group_communication">通訊與警示</string>
+    <string name="island_settings_group_daily">時間與日常活動</string>
+    <string name="island_settings_group_media">媒體</string>
+    <string name="island_settings_group_device">電話與系統</string>
+    <string name="island_settings_group_connection">連接與配件</string>
+    <string name="island_settings_group_external">外部應用程式</string>
+    <string name="island_settings_priority_title">顯示優先順序</string>
+    <string name="island_settings_priority_hint">編輯順序以變更先顯示的來源或還原隱藏的來源。</string>
+    <string name="island_settings_priority_edit_hint">拖曳至重新排序。 儲存會隱藏線下的元素。 開關立即生效。</string>
+    <string name="island_settings_cancel_order">取消訂單變更</string>
+    <string name="island_settings_preview_stage">簡短預覽</string>
+    <string name="island_settings_card_stage">@string/island_section_expanded</string>
+    <string name="island_settings_icon_stage">預覽後的圖示</string>
+    <string name="island_settings_app_timing">特定應用程式的時間</string>
+    <string name="island_settings_preview_duration_desc">短暫更新的預設時間。 特定於應用程式的通知持續時間可覆寫。</string>
+    <string name="island_settings_hub_keeps_icons">通知中心會顯示主動通知,直到 Android 移除為止。</string>
+    <string name="island_settings_dynamic_pin_duration">最新圖示優先持續時間</string>
+    <string name="island_settings_dynamic_pin_desc">在動態排序中,最新的預覽會在此時先進行。 圖示之後不會消失。</string>
+    <string name="island_settings_icon_duration_desc">圖示在簡短預覽關閉後,當集線器關閉時,仍能維持多久。</string>
+    <string name="island_settings_landscape_desc">讓島進入景觀。 個別顯示規則可能會覆寫此預設值。</string>
+    <string name="island_settings_owner_inherited">上述一般規則早已隱藏這一點。</string>
+    <string name="island_settings_media_owner_desc">在其原始應用程式開啟時,僅隱藏媒體控制。</string>
+    <string name="island_settings_navigation_owner_desc">切換至另一個應用程式時,請在島上保持方向。</string>
+    <string name="island_settings_preview_behavior">預覽風格</string>
+    <string name="island_notif_keep_reading_title">讀取時保持通知開啟</string>
+    <string name="island_notif_keep_reading_desc">您進行擴充的通知會持續開啟,直到關閉或 Android 移除為止。 自動預覽和一次性代碼可保留其一般計時器。</string>
+    <string name="island_settings_queue_hub">通知中心始終會保留通知的排隊狀態。</string>
+    <string name="bubble_show_desc">即使有氣泡開啟,也能顯示預覽。</string>
+    <string name="bubble_open_desc">隱藏Android在對話泡泡開啟時會抑制的通知。</string>
+    <string name="bubble_all_desc">當手機解鎖時,關閉的氣泡仍可在通知中心中顯示,無需預覽。 開放式抑制氣泡會持續隱藏。</string>
+    <string name="island_progressive_blur_light_desc">開啟分層元素時,以及脈衝期間,表面邊緣會軟化。 除非啟用精確模糊,否則應使用輕量化效果。</string>
+    <string name="island_progressive_blur_exact_title">精確漸進模糊</string>
+    <string name="island_progressive_blur_exact_desc">脈衝時會模糊表面並發出光。 可能會降低效能。</string>
+    <string name="label_reduced_visual_cost">輕量動畫</string>
+    <string name="desc_reduced_visual_cost">將島的光光和粒子效應限制在30FPS。 導覽動畫保持不變。</string>
+    <string name="label_visual_diagnostics">幀時序診斷</string>
+    <string name="desc_visual_diagnostics">錄製 10 秒的應用程式視窗畫面。 滾動或導航,然後返回此處。 不測量島覆蓋面積或系統合成器。</string>
+    <string name="visual_diagnostics_start">開始測量</string>
+    <string name="visual_diagnostics_stop">完成測量</string>
+    <string name="visual_diagnostics_running">錄製應用程式框架…</string>
+    <string name="visual_diagnostics_empty">未記錄有效畫面。</string>
+    <string name="visual_diagnostics_error">此視窗無法開啟畫面設定。</string>
+    <string name="visual_diagnostics_report">%1$d 畫面 · 中位數 %2$.1f ms · 第95百分位 %3$.1f ms</string>
+    <string name="visual_diagnostics_deadlines">未完成的幀期限:%1$d / %2$d</string>
+    <string name="visual_diagnostics_no_deadlines">框架期限暫不適用。</string>
+    <string name="visual_diagnostics_omitted">遺失樣本:%1$d</string>
+    <string name="island_progressive_blur_strength_title">軟邊強度</string>
+    <string name="island_progressive_blur_reach_title">軟邊觸角</string>
+    <string name="island_progressive_blur_preview">燈光效果預覽</string>
+    <string name="island_progressive_blur_preview_desc">調整滑桿,以在樣本背景的峰值處看到效果。</string>
+    <string name="island_progressive_blur_replay">播放脈衝</string>
+    <string name="island_brief_app_search_title">滑動至搜尋應用程式的捷徑</string>
+    <string name="island_available_when_title">可在</string>
+    <string name="island_live_updates_count_title">即時更新計數</string>
+    <string name="island_media_bubble_wide_title">寬闊的玩家泡泡</string>
+    <string name="island_section_compact_layout">緊湊的版面配置</string>
+    <string name="island_line_peek_title">顯示簡短預覽</string>
+    <string name="island_line_peek_desc">在返回緊湊視圖之前,先簡要顯示更新。</string>
+    <string name="island_secondary_bubble_split_title">使用相機的兩側</string>
+    <string name="island_expanded_bubbles_title">寬氣泡</string>
+    <string name="island_expanded_bubbles_info">更詳細地展示媒體、即時更新及其他活動,以更廣泛地呈現。</string>
+    <string name="island_chips_title">島膠囊</string>
+    <string name="diy_action_clear_recents">清晰的近期報導</string>
+    <string name="island_notif_show_time_title">顯示時間</string>
+    <string name="island_time_ago_now">現在</string>
+    <string name="island_time_ago_min">%d 分鐘</string>
+    <string name="island_time_ago_hr">%d 小時</string>
+    <string name="island_time_ago_day">%d 天</string>
+    <string name="feat_media_chip_title">播放指標</string>
+    <string name="feat_media_chip_desc">請參閱島下方的曲目與藝術家。 點選以跳過是否支援。</string>
+    <string name="about_desc_media_chip">指標顯示封面、標題和藝術家。 允許通知存取並顯示其他應用程式。 點選以跳過您的玩家是否支援,或向上滑動以隱藏指示燈。 您也可以新增暫停按鈕。</string>
+    <string name="media_chip_next">下一條賽道</string>
+    <string name="media_chip_pause">暫停</string>
+    <string name="media_chip_new_track">當賽道改變時</string>
+    <string name="media_chip_resume">播放時恢復</string>
+    <string name="media_chip_duration">顯示時間</string>
+    <string name="media_chip_undo">顯示暫停按鈕</string>
+    <string name="island_brief_app_search_bubbles_title">泡泡應用程式</string>
+    <string name="setting_force_mobile_layout_title">強制行動布局</string>
+    <string name="island_notif_skip_chat_pictures_title">跳過聊天圖片</string>
+    <string name="island_always_gestures_portrait_only_title">僅以肖像形式呈現的隱藏島手勢</string>
+    <string name="app_sort_recent">近期</string>
+    <string name="island_live_order_title">訂購</string>
+    <string name="island_live_order_recent">近期</string>
+    <string name="island_live_order_priority">優先事項</string>
+    <string name="diy_action_bluetooth_on">開啟 Bluetooth</string>
+    <string name="diy_action_bluetooth_off">關閉Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">切換 Bluetooth</string>
+    <string name="island_shadow_title">島陰影</string>
+    <string name="island_shadow_blur_title">模糊</string>
+    <string name="island_shadow_spread_title">擴散</string>
+    <string name="island_shadow_offset_y_title">垂直偏移</string>
+    <string name="island_shadow_opacity_title">不透明</string>
+    <string name="island_shadow_dynamic_title">使用重音色</string>
+    <string name="island_shadow_when_title">顯示陰影</string>
+    <string name="island_shadow_when_always">永遠</string>
+    <string name="island_shadow_when_compact">緊湊型</string>
+    <string name="island_shadow_when_expanded">擴展</string>
+    <string name="island_shadow_invert_dark_title">深色主題的反轉</string>
+    <string name="island_brief_phone_battery_title">在裝置清單中顯示手機電池</string>
+    <string name="island_brief_wifi_name_title">顯示 Wi-Fi 網路名稱</string>
+    <string name="island_brief_translucent_cards_title">半透明元素</string>
+    <string name="island_shade_theme_title">面板主題</string>
+    <string name="island_timers_peek_on_start_title">當計數器啟動時,請先顯示預覽</string>
+    <string name="island_brief_app_search_help">無需離開概覽即可尋找並開啟應用程式。</string>
+    <string name="island_brief_keep_expanded_help">保持概覽開放,直到您手動關閉為止。</string>
+    <string name="island_bubbles_layout_section">攝影機周圍的泡泡</string>
+    <string name="island_other_pulse_description">當計時器或導航活動開始或改變時,可立即點亮島。 若要脈衝通知圖示,請使用顯示規則。</string>
+    <string name="island_inline_peek_title">在島內展示預覽</string>
+    <string name="island_inline_peek_info">有些警報符合島內部的訊號,因此側邊氣泡會保持可見。</string>
+    <string name="panel_opening_section">打開面板</string>
+    <string name="panel_shared_settings">兩個面板</string>
+    <string name="panel_quick_silent_heading">靜音通知</string>
+    <string name="panel_quick_show_silent">顯示靜音通知</string>
+    <string name="panel_quick_show_silent_desc">僅變更快速面板。 它不會改變島上出現的圖示。</string>
+    <string name="panel_style">首選面板</string>
+    <string name="panel_hold">觸控並按住</string>
+    <string name="panel_default">標準行動</string>
+    <string name="panel_selected">首選面板</string>
+    <string name="panel_quick">快速面板</string>
+    <string name="panel_essentials">陰影(Essentials)</string>
+    <string name="panel_android">Android 面板</string>
+    <string name="panel_off">無任何行動</string>
+    <string name="panel_edge_hint">在風景中,在狀態列被隱藏時,拖得更遠。 一旦出現,正常的滑動就會開啟面板。 在選定區域外,Android 負責手勢。</string>
+    <string name="panel_reset">重置面板和手勢</string>
+    <string name="panel_open_notification">開放通知</string>
+    <string name="panel_empty">無通知</string>
+    <string name="panel_left_half">左半</string>
+    <string name="panel_right_half">右半</string>
+    <string name="panel_full">全寬</string>
+    <string name="panel_show_edge">展示手勢區域</string>
+    <string name="panel_edge_start">刷卡開始</string>
+    <string name="panel_edge_start_auto">自動</string>
+    <string name="panel_edge_start_top">在頂端邊緣</string>
+    <string name="panel_edge_start_below">狀態列下方</string>
+    <string name="island_screen_recording">螢幕錄製</string>
+    <string name="island_settings_layout">版面配置與外觀</string>
+    <string name="island_settings_visibility">螢幕與鎖定狀態</string>
+    <string name="island_notification_source_title">通知</string>
+    <string name="island_owner_all_desc">也隱藏著媒體和方向。 在顯示規則下設定例外。</string>
+    <string name="island_duration_seconds">%1$d 秒</string>
+    <string name="island_duration_minutes">%1$d 分鐘</string>
+    <string name="panel_edge_title">從頂端向下滑動</string>
+    <string name="panel_edge_width">手勢區域寬度</string>
+    <string name="panel_android_hint">選擇快速面板或遮罩(Essentials)來設定下拉區域。</string>
+    <string name="content_desc_feature_settings">%1$s 的設定</string>
+    <string name="island_android_system">Android 系統</string>
+    <string name="island_notification_fallback">通知</string>
+    <string name="island_recording_stop_hint">點選以停止錄製</string>
+    <string name="island_panel_summary">首選面板 · %1$s\n觸摸並按住 · %2$s</string>
+    <string name="island_brief_hold_desc">關閉每日概覽,以為此手勢指定不同的動作。</string>
+    <string name="island_discard_title">丟棄變更?</string>
+    <string name="island_discard_desc">你未得救的改變將會消失。</string>
+    <string name="island_discard_action">丟棄</string>
+    <string name="island_discard_stay">繼續編輯</string>
+    <string name="card_studio_leave_title">離開編輯嗎?</string>
+    <string name="card_studio_leave_desc">你有未儲存的變更。</string>
+    <string name="card_studio_leave_exit">離開</string>
+    <string name="card_studio_leave_stay">留下</string>
+    <string name="card_studio_host_description">在 Nesland 島上預覽</string>
+    <string name="card_studio_save_library">儲存至圖書館</string>
+    <string name="card_studio_library_title">元素函式庫</string>
+    <string name="card_studio_library_empty">尚未儲存任何元素。 從 JSON 建立一個或匯入現有元素。</string>
+    <string name="card_studio_close">關閉</string>
+    <string name="card_studio_delete">刪除</string>
+    <string name="card_studio_import_title">匯入 JSON</string>
+    <string name="card_studio_import_hint">將 JSON 貼到一個或多個元素上。</string>
+    <string name="card_studio_import_action">匯入</string>
+    <string name="card_studio_import_library">加入圖書館</string>
+    <string name="card_studio_imported">元素載入中。</string>
+    <string name="card_studio_import_failed">無法載入該元件。 檢查JSON。</string>
+    <string name="card_studio_library_added">儲存至函式庫的元素:%1$d</string>
+    <string name="card_studio_saved">元素儲存到函式庫中。</string>
+    <string name="card_studio_save_failed">無法儲存該元素。</string>
+    <string name="card_studio_save_title">儲存元素</string>
+    <string name="card_studio_save_hint">元素名稱</string>
+    <string name="card_studio_save_action">儲存</string>
+    <string name="card_studio_copy_extra">自動化的複製</string>
+    <string name="card_studio_share">分享 JSON</string>
+    <string name="card_studio_copied">複製到剪貼簿。</string>
+    <string name="card_studio_export_actions">儲存並分享</string>
+    <string name="card_studio_preview_event">最後行動:%1$s</string>
+    <string name="card_studio_test_sent">被送往島上。</string>
+    <string name="card_studio_test_staged">已保存。 當島準備好時,該元素就會出現。</string>
+    <string name="card_studio_test_blocked">允許Nesland從島進入整合中開啟。</string>
+    <string name="card_studio_test_missing">這個元素在島上遺失了。</string>
+    <string name="card_studio_test_no_view">此元素沒有擴充的視圖。</string>
+    <string name="card_studio_test_rejected">無法顯示該元素。 請檢查編輯的回饋意見。</string>
+    <string name="card_studio_test_attach">面板已儲存。 要觀察它,請打出一條匹配的賽道,並擴大玩家的陣容。</string>
+    <string name="card_studio_test_failed">無法測試該元素。 檢查其設定後再試一次。</string>
+    <string name="card_studio_unsupported">跳過的欄位:%1$s</string>
+    <string name="card_diag_title">診斷</string>
+    <string name="card_diag_refresh">重新整理</string>
+    <string name="card_diag_summary_title">島地位</string>
+    <string name="card_diag_services">功能狀態</string>
+    <string name="card_diag_service_island">島</string>
+    <string name="card_diag_service_accessibility">無障礙服務</string>
+    <string name="card_diag_service_cards">元素顯示</string>
+    <string name="card_diag_service_brief">今日概覽</string>
+    <string name="card_diag_status_active">活躍</string>
+    <string name="card_diag_status_off">關</string>
+    <string name="card_diag_status_waiting">等待</string>
+    <string name="card_diag_environment">警告</string>
+    <string name="card_diag_cards">已儲存的元素</string>
+    <string name="card_diag_empty">沒有儲存的元素</string>
+    <string name="card_diag_empty_desc">在編輯器中建立元素,或從自動化應用程式傳送一個。 它將會出現在這裡。</string>
+    <string name="card_diag_delete_title">刪除元素?</string>
+    <string name="card_diag_delete_desc">移除島上的元素及其已儲存的設定。</string>
+    <string name="card_diag_deleted">已移除 %1$s。</string>
+    <string name="card_diag_delete_failed">無法移除該元素。</string>
+    <string name="card_diag_card_meta">%1$s · %2$s</string>
+    <string name="card_diag_state_live">現場直播</string>
+    <string name="card_diag_state_staged">已儲存</string>
+    <string name="card_diag_state_hidden">隱藏</string>
+    <string name="card_diag_state_blocked">已封鎖</string>
+    <string name="card_diag_state_expired">已過期</string>
+    <string name="card_diag_island_off">島已關閉。</string>
+    <string name="card_diag_accessibility_off">在 Android 設定中啟用 Nesland 無障礙服務。</string>
+    <string name="card_diag_service_off">島還沒準備好。 已儲存的元素正等待它開始。</string>
+    <string name="card_diag_brief_off">每日概覽已關閉,因此其內容被隱藏。</string>
+    <string name="card_diag_expired">該元素已過期並被移除。</string>
+    <string name="card_diag_no_content">新增內容並啟用緊湊的條形、線條或擴充的視圖。</string>
+    <string name="card_diag_compact_only">相機不會顯示該元件。 您可以透過自動化應用程式開啟其視圖。</string>
+    <string name="card_diag_open_blocked">允許 Nesland 開啟整合功能,以便此操作得以運作。</string>
+    <string name="card_diag_attach">面板已儲存。 啟用附件並展開玩家,同時播放相符的曲目。</string>
+    <string name="card_diag_duplicate">多種元素類型使用 ID %1$s。 在自動化濾波器中選擇一種類型,僅針對其中一個。</string>
+    <string name="card_diag_essentials">已安裝另一個 Island 應用程式。 一次只使用一座島。</string>
+    <string name="card_diag_essentials_accessibility">另一個島正在活躍。 啟用前請先關閉Nesland。</string>
+    <string name="card_diag_tasker_integration">Tasker Island Integration 也已安裝。 其元素分別儲存。</string>
+    <string name="automation_plugin_allow_open">允許 Nesland 開啟</string>
+    <string name="automation_plugin_templates">如何連接</string>
+    <string name="automation_plugin_allow_open_desc">允許自動化應用程式開啟 Nesland 或其 Island 元件。</string>
+    <string name="automation_plugin_hosts_title">支援的應用程式</string>
+    <string name="automation_plugin_status_installed">已安裝</string>
+    <string name="automation_plugin_status_missing">未安裝</string>
+    <string name="automation_host_tasker_support">在「事件」→「外掛程式」設定檔中使用「島事件」或「應用程式事件」。</string>
+    <string name="automation_host_macrodroid_support">將 Tasker/Locale Plugin 作為觸發或動作加入,然後選擇 Nesland。</string>
+    <string name="automation_host_automate_support">在外掛程式操作、外掛程式決定或外掛程式事件中選擇 Nesland。</string>
+    <string name="automation_plugin_copy_template">複製指南</string>
+    <string name="automation_plugin_copy_event_name">複製廣播動作</string>
+    <string name="island_tasker_size_reduce">設定對自動化應用程式來說太大。 移除嵌入式影像。</string>
+    <string name="island_tasker_label_action">@string/plugin_island_action</string>
+    <string name="island_tasker_label_json">自訂 JSON</string>
+    <string name="island_tasker_label_query">@string/plugin_island_query</string>
+    <string name="island_tasker_label_event">@string/plugin_anyevent</string>
+    <string name="island_tasker_label_installed">@string/plugin_installedstate</string>
+    <string name="island_tasker_label_connected">@string/plugin_connectedstate</string>
+    <string name="island_tasker_label_fork">Nesland 版本</string>
+    <string name="island_tasker_label_active">島元素活躍</string>
+    <string name="island_tasker_var_delivery">命令狀態碼</string>
+    <string name="island_tasker_var_feedback">命令結果</string>
+    <string name="island_tasker_var_installed">是否安裝 Nesland</string>
+    <string name="island_tasker_var_connected">島是否已準備就緒</string>
+    <string name="island_tasker_var_version">Nesland 版本</string>
+    <string name="island_tasker_var_fork">是否為Nesland</string>
+    <string name="island_tasker_var_active">選取的 ID 元素是否處於活動狀態</string>
+    <string name="island_tasker_var_items">活躍島元素的識別</string>
+    <string name="island_tasker_var_kind">島元素類型</string>
+    <string name="island_tasker_var_key">元素識別碼</string>
+    <string name="island_tasker_var_gesture">觸發事件的動作或手勢</string>
+    <string name="island_tasker_var_id">按鈕、欄位或切換識別碼</string>
+    <string name="island_tasker_var_value">按鈕值、提交文字、頁碼或切換狀態</string>
+    <string name="island_tasker_var_data">由島元素傳回的資料</string>
+    <string name="island_tasker_err_configuration">無法讀取動作設定。 開啟動作並再次儲存。</string>
+    <string name="island_tasker_err_token">Nesland 存取已遺失。 在您的自動化應用程式中開啟動作,並再次儲存。</string>
+    <string name="island_tasker_err_action">Nesland 不支持此行動。</string>
+    <string name="island_tasker_err_query">選擇查詢類型。</string>
+    <string name="island_tasker_err_unknown_var">未知外掛程式變數:%1$s</string>
+    <string name="nesland_tab_island">島</string>
+    <string name="nesland_tab_builder">編輯器</string>
+    <string name="nesland_tab_integrations">整合</string>
+    <string name="nesland_tab_tools">工具</string>
+    <string name="nesland_tab_settings">設定</string>
+    <string name="island_tab_section_elements">島元素</string>
+    <string name="island_tab_elements_hint">選擇元素、設定順序,並決定何時出現。</string>
+    <string name="island_notifications_required">請先開啟顯示通知</string>
+    <string name="island_tab_section_behavior">行為</string>
+    <string name="island_media_playback_indicator_title">播放指標</string>
+    <string name="island_media_chip_permissions_hint">允許通知存取並顯示其他應用程式。</string>
+    <string name="setting_show_tools_title">顯示工具</string>
+    <string name="setting_show_tools_desc">設定前,請在 Dock 上顯示「工具」標籤</string>
+    <string name="integrations_external_title">外部控制</string>
+    <string name="integrations_external_desc">無需外掛程式即可控制 Nesland 的應用程式需要此存取金鑰。 保持私密。</string>
+    <string name="ns_settings_help">協助與指導</string>
+    <string name="ns_settings_bug_report">回報一個錯誤</string>
+    <string name="ns_settings_updates">更新</string>
+    <string name="ns_settings_updates_version">版本 %1$s</string>
+    <string name="ns_settings_advanced">進階與API</string>
+    <string name="ns_settings_shizuku_token">Shizuku 真實代幣</string>
+    <string name="ns_settings_shizuku_token_desc">用於在需要時重新啟動 Shizuku。</string>
+    <string name="ns_settings_shizuku_token_label">Shizuku 真實代幣</string>
+    <string name="ns_settings_external_token">存取金鑰</string>
+    <string name="ns_settings_backup">備份</string>
+    <string name="ns_settings_reset_info">什麼會重置</string>
+    <string name="permission_what_for">它有什麼用?</string>
+    <string name="ns_settings_about">關於</string>
+    <string name="ns_settings_privileged_mode">@string/setting_privileged_mode_title</string>
+    <string name="ns_action_generate">產生</string>
+    <string name="ns_updates_check_failed">無法檢查是否有更新</string>
+    <string name="ns_shizuku_help_title">Shizuku 真實代幣</string>
+    <string name="ns_shizuku_help_desc">在 Shizuku 中,開啟「使用自動化應用程式控制 Shizuku,點選「檢視意圖」並從 Extras 複製 auth 代幣。 Nesland 在需要時使用它來重新啟動 Shizuku。</string>
+    <string name="ns_about_description">動態島,元素與整合Android。</string>
+    <string name="ns_about_built_on">Nesland 由 Sameera Sandakelum 及貢獻者(MIT 授權)根據 Essentials 制定。</string>
+    <string name="ns_about_licenses">授權條款</string>
+    <string name="ns_help_title">協助與指導</string>
+    <string name="ns_help_subtitle">獲取更多內容的實用技巧 Nesland。</string>
+    <string name="ns_help_island_title">島</string>
+    <string name="ns_help_island_step_1">在設定中開啟權限並啟用無障礙服務。 如果您希望在島上看到通知,請提供通知存取權限。</string>
+    <string name="ns_help_island_step_2">打開島,然後將其與前置相機對齊。</string>
+    <string name="ns_help_island_step_3">在「來源」中,選擇島上出現的內容以及何時出現。 使用顯示規則來區分例外,例如將元素隱藏在一個應用程式中。</string>
+    <string name="ns_help_builder_title">編輯器</string>
+    <string name="ns_help_builder_step_1">從範本開始,或從零開始建立元素。 試著顯示室溫或電池電量。</string>
+    <string name="ns_help_builder_step_2">請查看元素預覽。 將其擴展以查看其他觀點和行動。</string>
+    <string name="ns_help_builder_step_3">將你的元素保存下來,待之後使用。 您也可以從 Tasker、MacroDroid 或 Automate 執行它。</string>
+    <string name="ns_help_api_title">自動化</string>
+    <string name="ns_help_api_step_1">開啟整合以查看支援的應用程式:Tasker、MacroDroid 和 Automate。</string>
+    <string name="ns_help_api_step_2">在您的自動化應用程式中新增 Nesland 動作,選擇元件類型並儲存。</string>
+    <string name="ns_help_api_step_3">點選元件時,選擇「島事件」來執行自動化。</string>
+    <string name="ns_help_perms_title">權限</string>
+    <string name="ns_help_perms_step_1">無障礙服務可讓 Nesland 顯示島,並處理手勢和硬體按鈕。</string>
+    <string name="ns_help_perms_step_2">通知存取可讓 Nesland 顯示通知並更新其內容。</string>
+    <string name="ns_help_perms_step_3">需要在其他應用程式上顯示,例如播放指示器等其他元件。</string>
+    <string name="whats_new_release_notes">完整發行說明</string>
+    <string name="ns_updates_notes_unavailable">發行說明無法提供</string>
+    <string name="card_studio_preview_pill">精簡列</string>
+    <string name="card_studio_preview_line">文字列</string>
+    <string name="card_studio_preview_card">元素</string>
+    <string name="card_studio_preview_expanded">擴大視野</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">概觀元素</string>
+    <string name="builder_brief_options">概觀元素</string>
+    <string name="builder_brief_page">元素頁面</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">元素外觀</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">開啟元素</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">選擇連續最多數量的按鈕。 預設為元素頁面上的兩個,其他面板上則有四個。</string>
+    <string name="builder_haptic_card_help">當此元素被點擊時,會震動。</string>
+    <string name="event_card_tap">概覽卡已點擊</string>
+    <string name="template_group_brief">概觀元素</string>
+    <string name="builder_mode_brief_description">一個可開啟包含按鈕頁面的概覽元素。</string>
+    <string name="ns_help_island_step_4">如果通知遺失,請檢查通知存取、應用程式篩選,以及是否會跳過靜音通知。</string>
+    <string name="ns_help_island_step_5">選擇在手勢設定中,使用點擊、握持或滑動島的動作。 探索每日概覽與通知中心。</string>
+    <string name="ns_help_island_step_6">按住設定或導覽列圖示以複製直接連結。</string>
+    <string name="ns_help_builder_step_4">給每個元素一個唯一的ID。 使用相同的ID來更新它。</string>
+    <string name="ns_help_builder_step_5">預覽可能會顯示變數名稱。 在您的自動化應用程式中執行此操作以查看其價值。</string>
+    <string name="ns_help_api_step_4">更新元素,因為其資料會在不再需要時變更並移除。</string>
+    <string name="ns_help_api_step_5">如果使用外部 API,請保持存取金鑰為私密性。 在整合中尋找設定詳細資料。</string>
+    <string name="ns_help_perms_step_4">展開「它有什麼用途?」來查看哪些功能需要授權。 僅給予你需要的。</string>
+    <string name="ns_help_perms_step_5">如果功能停止運作,請檢查其權限。 更新前,您可以備份您的設定。</string>
+
+    <!-- studio_messages.xml -->
+    <string name="studio_no_line">先為這個緊湊的條線啟用。</string>
+    <string name="studio_wrong_type">此命令僅適用於小型列。</string>
+    <string name="studio_inactive_page">開啟元素頁面並再試一次。</string>
+    <string name="studio_name_required">輸入該元素的名稱。</string>
+    <string name="studio_type_mismatch">元素類型與儲存的專案不符。</string>
+    <string name="studio_paste_first">先貼上元素JSON。</string>
+    <string name="studio_entry_invalid">請查看 JSON 以取得元素 %1$d。</string>
+    <string name="studio_empty_list">該清單沒有要匯入的元素。</string>
+    <string name="studio_command_import">在將元素匯入函式庫之前,請先移除命令。</string>
+    <string name="studio_unknown_type">不支援的元素類型:%1$s</string>
+    <string name="studio_batch_limit">一次發送 1 到 %1$d 元素。</string>
+    <string name="studio_batch_actions">分別傳送指令、行預覽和擴充請求。</string>
+
+    <!-- tasker_migration.xml -->
+    <string name="tasker_migration_source">從 Tasker Island Integration</string>
+    <string name="tasker_migration_source_desc">將匯出的設定檔、工作或專案轉換為 Nesland。</string>
+    <string name="tasker_migration_title">離開 Tasker Island Integration</string>
+    <string name="tasker_migration_intro">保持你的 Tasker 設定。 將「島」外掛程式變更為匯出的副本。</string>
+    <string name="tasker_migration_export_help">在 Tasker 中,將設定檔、任務或專案匯出為 XML。 在此選擇檔案。 請勿選擇完整的 Tasker 備份。</string>
+    <string name="tasker_migration_pick">選擇 XML 檔案</string>
+    <string name="tasker_migration_review">可以移動什麼</string>
+    <string name="tasker_migration_actions">行動與查詢</string>
+    <string name="tasker_migration_events">活動</string>
+    <string name="tasker_migration_states">各國</string>
+    <string name="tasker_migration_unsupported">需要手動修改</string>
+    <string name="tasker_migration_unsupported_hint">無法辨識的外掛程式區塊仍然指舊外掛程式。 其存取金鑰已從副本中移除。 切換前,請先在 Tasker 中更新這些區塊。</string>
+    <string name="tasker_migration_none">此檔案中找不到相容的區塊。</string>
+    <string name="tasker_migration_preserves">任務名稱、連結、變數及其他操作保持不變。 在啟用之前,請先先檢視 Tasker 中的副本。</string>
+    <string name="tasker_migration_key_notice">私人副本包含現有的Nesland存取金鑰,而非舊金鑰。</string>
+    <string name="tasker_migration_no_key">尚未有Nesland存取金鑰。 先將「島」行動儲存至 Tasker 後再回來,或立即儲存此複本,重新開啟並儲存每個遷移區塊至 Tasker。</string>
+    <string name="tasker_migration_keep_private">將此檔案保留在您的裝置上。 可能包含私人設定或存取金鑰。 請勿分享。</string>
+    <string name="tasker_migration_save_copy">儲存私人副本</string>
+    <string name="tasker_migration_done">完成</string>
+    <string name="tasker_migration_saved">您的副本已準備就緒</string>
+    <string name="tasker_migration_import_next">從 Tasker 中的「符合的設定檔、工作或專案」索引標籤中匯入副本。 檢查名稱衝突,測試遷移的區塊,並在啟用新設定檔之前停用舊的設定檔。</string>
+    <string name="tasker_migration_open_tasker">開啟 Tasker</string>
+    <string name="tasker_migration_invalid">選擇一個有效的匯出 Tasker 設定檔、任務或專案(XML,最多 8 MB)。 不支援完整的備份。</string>
+    <string name="tasker_migration_failed">無法儲存副本。 再試一次。</string>
+    <string name="tasker_migration_private_destination">在本地儲存空間中選擇不同的檔案。 原始檔案必須保持不變。</string>
+    <string name="tasker_migration_share_target">移至 Nesland</string>
+    <string name="tasker_migration_share_invalid">無法讀取共用內容XML。 選擇檔案。</string>
+    <string name="tasker_migration_share_help">您也可以直接開啟或分享 XML 檔案與 Nesland。</string>
+    <string name="tasker_migration_direct_import">匯入至 Tasker</string>
+    <string name="tasker_migration_direct_notice">Tasker 將收到一份私人臨時副本。 匯入可能會將設定檔或工作替換為相同的名稱或識別碼。 保留原始出口。</string>
+    <string name="tasker_migration_direct_opened">以 Tasker 開頭</string>
+    <string name="tasker_migration_direct_finish">檢閱 Tasker 中的匯入項目,檢查名稱衝突,並在啟用前測試新設定。 如果檔案未開啟,請儲存副本並手動匯入。</string>
+    <string name="tasker_migration_direct_unavailable">直接匯入無法使用。 儲存一份私人副本,然後匯入 Tasker。</string>
+
+    <!-- tasker_picker_strings.xml -->
+    <string name="tasker_picker_category_intro">選擇一個分類或按名稱搜尋所有選項。</string>
+    <string name="tasker_picker_search_all">搜尋所有選項</string>
+    <string name="tasker_picker_no_results">沒有相符的選項。</string>
+    <string name="tasker_picker_clear_search">清除搜尋</string>
+    <string name="tasker_picker_categories">分類</string>
+    <string name="tasker_picker_option_count">選項:%1$d</string>
+    <string name="tasker_picker_choose_option">選擇一個選項</string>
+    <string name="tasker_picker_all_changes_summary">回應所有受支援設定的變更。</string>
+    <string name="tasker_picker_elements">島元素</string>
+    <string name="tasker_picker_elements_summary">與個人或已儲存的元素一起使用。</string>
+    <string name="tasker_picker_commands">島指令</string>
+    <string name="tasker_picker_commands_summary">控制島上已經存在的事物。</string>
+    <string name="tasker_picker_visibility">顯示與可視性</string>
+    <string name="tasker_picker_visibility_summary">展示、擴展、崩潰或解僱。</string>
+    <string name="tasker_picker_manage_elements">管理元素</string>
+    <string name="tasker_picker_manage_summary">移除、重新發佈、更新到期或傳送多個元素。</string>
+    <string name="tasker_picker_apps">應用程式</string>
+    <string name="tasker_picker_apps_summary">使用 Island 命令開啟應用程式。</string>
+    <string name="tasker_picker_island_events">島</string>
+    <string name="tasker_picker_island_events_summary">整個島的變化。</string>
+    <string name="tasker_picker_any_event">任何元素事件</string>
+    <string name="tasker_picker_any_event_summary">當自訂元素傳送事件時,執行一項任務。</string>
+    <string name="tasker_picker_interactions">元素互動</string>
+    <string name="tasker_picker_interactions_summary">觸控、按鈕、輸入、頁面和切換事件。</string>
+    <string name="tasker_picker_element_lifecycle">元素生命週期</string>
+    <string name="tasker_picker_element_lifecycle_summary">開放、能見度、解僱及到期。</string>
+    <string name="tasker_picker_host">島地位</string>
+    <string name="tasker_picker_host_summary">連線與版本資訊。</string>
+    <string name="tasker_picker_other">其他</string>
+    <string name="tasker_picker_custom_elements_section">自訂元素</string>
+    <string name="tasker_picker_builtin_elements_section">內建元素</string>
+    <string name="tasker_picker_builtin_sources">來源與活動</string>
+    <string name="tasker_picker_builtin_sources_summary">來源活動的通知與變更。</string>
+    <string name="tasker_picker_builtin_interactions">元素互動</string>
+    <string name="tasker_picker_builtin_interactions_summary">輕觸、長按和其他手勢。</string>
+    <string name="tasker_picker_builtin_visibility">元素可視性</string>
+    <string name="tasker_picker_builtin_visibility_summary">顯示、隱藏、擴展和收縮檢視。</string>
+    <string name="tasker_picker_builtin_any">任何內建活動</string>
+    <string name="tasker_picker_builtin_any_summary">對任何內建事件的反應。</string>
+    <string name="tasker_picker_camera_position">相機與位置</string>
+    <string name="tasker_picker_layout_text">版面配置與文字</string>
+    <string name="tasker_picker_effects">效果</string>
+    <string name="tasker_picker_communication">溝通</string>
+    <string name="tasker_picker_time_calendar">時間與行事曆</string>
+    <string name="tasker_picker_device_connections">裝置與連線</string>
+    <string name="tasker_picker_notification_groups">分組與排隊</string>
+    <string name="tasker_picker_gesture_actions">行動</string>
+
+    <!-- ux_builder_haptics.xml -->
+    <string name="builder_test_vibration">測試振動</string>
+    <string name="builder_vibration_global_off">島振動在設定中會關閉。</string>
+    <string name="builder_vibration_value_unavailable">在自動化作業執行之前,無法提供振動值。</string>
+
+    <!-- ux_crash_reports.xml -->
+    <string name="crash_reports_title">事故報告</string>
+    <string name="crash_reports_privacy">事故後,報告會在當地儲存。 分享前請先檢視其內容;不會自動傳送任何內容。</string>
+    <string name="crash_reports_empty">目前尚未有記錄的事故。</string>
+    <string name="crash_reports_clear">清晰的事故報告</string>
+    <string name="crash_reports_back">返回報告</string>
+    <string name="crash_reports_reading">閱讀報告…</string>
+    <string name="crash_reports_preview_limit">預覽顯示本報告的開頭。 分享檔案以取得完整報告。</string>
+    <string name="crash_reports_copy">複製</string>
+    <string name="crash_reports_share">分享報告</string>
+    <string name="crash_reports_error">無法閱讀、複製或分享該報告。 如果檔案容量大,請嘗試分享。</string>
+    <string name="crash_reports_copied">報告已複製</string>
+    <string name="crash_reports_clear_confirm">刪除這支手機中所有已儲存的崩潰報告?</string>
+
+    <!-- ux_creator_visibility.xml -->
+    <string name="creator_visibility_description">使用原始碼設定或選擇您自己的設定。 先在島設定中啟用膠囊和氣泡。</string>
+
+    <!-- ux_diagnostics.xml -->
+    <string name="ux_diagnostics_help">檢查島上出現哪些元素、是否執行必要服務,以及為何一個元素被隱藏或封鎖。 重新整理以再次檢查。 移除元素也會刪除其儲存的設定。</string>
+
+    <!-- ux_help_permissions.xml -->
+    <string name="ux_help_permissions_required">權限</string>
+    <string name="ux_help_permissions_optional">可選,視已啟用的功能而定</string>
+
+    <!-- ux_integrations.xml -->
+    <string name="ux_integrations_guide_desc">顯示元素、檢查其狀態,並回應島事件。</string>
+    <string name="ux_integrations_advanced_desc">控制哪些應用程式可以開啟 Nesland 並找到 Android 廣播名稱。</string>
+
+    <!-- ux_island.xml -->
+    <string name="ux_island_look_title">外觀與位置</string>
+    <string name="ux_island_rules_section">例外</string>
+    <string name="ux_island_bulk_hint">一次為多個元素設定常見的顯示選項。</string>
+    <string name="ux_island_source_settings">元素</string>
+    <string name="ux_island_source_settings_hint">自訂此元素及其行為。</string>
+    <string name="ux_island_source_visibility">顯示</string>
+    <string name="ux_island_source_visibility_hint">選擇此元素出現的時間與地點。</string>
+    <string name="island_battery_percentage_shared_help">適用於手機及連網裝置。</string>
+    <string name="island_sources_title">資料來源</string>
+    <string name="island_expanded_shape">角落與間距</string>
+
+    <!-- ux_item_terms.xml -->
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">移除所有已儲存的元素、附件和選項。</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">選擇使用 Island 元素的操作,例如擴充緊湊型棒或移除元件。</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">元素標題</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">元素列中顯示的標題。</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">元素上的額外文字。 其位置取決於元素形狀。</string>
+    <string name="inline_card_shape_sdk">元素形狀</string>
+    <string name="inline_draw_card_content">自訂元素內容</string>
+    <string name="inline_card_tap_action_sdk">與其開啟元素頁面,不如開啟</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">元素左側的表情符號,例如 📅。</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">元素右側顯示的文字。</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">當元素標題為空白時使用。</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">新增一個頁面,包含按鈕、輸入及更多詳細資訊的空間。 關閉頁面可使元素保持可見。</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">當元素頁面開啟時</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">使用元素標頭</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">當頁面沒有標題或描述時,請使用元素標題或字幕。</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">緊湊型條狀與概覽卡</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">開啟元素頁面後,將採取更多動作</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">點選 · 當元素頁面開啟時</string>
+    <string name="template_brief_battery">方形電池元件</string>
+    <string name="template_batch_desc">將一個緊湊的條形和一張概覽卡以一個Tasker操作方式發送。</string>
+    <string name="builder_haptics_brief">元素振動</string>
+    <string name="builder_haptic_card">元素點擊</string>
+    <string name="builder_brief_panel_options">開啟元素時顯示的頁面</string>
+    <string name="builder_brief_custom_content">自訂元素內容</string>
+    <string name="ux_clipboard_item">Nesland 元素</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">啟用元素頁面</string>
+    <string name="warn_page">元素頁面已停用。 啟用它以使用其按鈕、欄位和操作。</string>
+    <string name="template_laundry_desc">顯示洗衣完成後。 完成移除元素。</string>
+    <string name="builder_haptic_background_help">當擴充的檢視背景被點擊時,會震動。</string>
+
+    <!-- ux_preview_interaction.xml -->
+    <string name="preview_send_events">傳送至自動化</string>
+    <string name="preview_send_events_warning">測試期間傳送的事件可以執行您的自動化作業。 變數的發送方式與預覽版中所示完全相同。</string>
+    <string name="preview_events_sent">傳送至自動化:%1$d/%2$d</string>
+    <string name="preview_events_simulated">模擬事件 · %1$d。 沒有寄送任何東西。</string>
+    <string name="preview_test_interaction">測試</string>
+    <string name="preview_all_views">觀點</string>
+    <string name="preview_test_events">觸發事件</string>
+    <string name="preview_restart">重新開始</string>
+    <string name="preview_trigger_open">開啟</string>
+    <string name="preview_trigger_dismiss">解僱</string>
+    <string name="preview_trigger_timeout">時間用盡了</string>
+    <string name="preview_trigger_shown">顯示</string>
+    <string name="preview_trigger_hidden">隱藏</string>
+    <string name="preview_trigger_expire">元素會過期</string>
+    <string name="preview_item_removed">從預覽中移除的元素。</string>
+    <string name="preview_switch_on">開</string>
+    <string name="preview_switch_off">關</string>
+    <string name="preview_events_none">未寄送任何活動。</string>
+    <string name="preview_gallery_hint">點選檢視即可開始測試。</string>
+    <string name="preview_result_title">最後結果</string>
+    <string name="preview_simulation_only">僅預覽變更。 不寄送任何活動。</string>
+    <string name="preview_test_hint">點選或按住該元素以嘗試其操作。</string>
+
+    <!-- ux_preview_presentation.xml -->
+    <string name="ux_preview_bubble">泡泡</string>
+
+    <!-- ux_search.xml -->
+    <string name="ux_search_title">搜尋設定</string>
+    <string name="ux_search_hint">尋找設定或功能</string>
+    <string name="ux_search_intro">搜尋通知、手勢或權限等事項。</string>
+    <string name="ux_search_clear">清除搜尋</string>
+    <string name="ux_search_media_visibility">媒體可見度</string>
+
+    <!-- ux_settings_explanations.xml -->
+    <string name="island_attachments_summary">在擴建後的島下方顯示額外內容。</string>
+    <string name="island_prefer_still_summary">暫停島動畫閒置時可節省電量。</string>
+    <string name="island_other_pulse_summary">當活動開始或改變時,請點亮島。</string>
+    <string name="island_progressive_blur_light_summary">擴張與脈動時,軟化島邊緣。</string>
+    <string name="island_app_durations_summary">為個別應用程式設定預覽時間。</string>
+    <string name="icon_motorola_ims_summary">在支援的摩托羅拉手機上顯示或隱藏IMS圖示。</string>
+    <string name="reduced_visual_cost_summary">將裝飾性島效果限制在30FPS。</string>
+    <string name="setting_use_usage_access_summary">無需使用可存取功能即可偵測開啟的應用程式。</string>
+    <string name="island_notif_hub_summary">在島上保留主動通知圖示。</string>
+    <string name="island_brief_sections_summary">選擇概述中出現的章節。</string>
+    <string name="location_reached_instructional_summary">分享 Google Maps 中的一個引腳以新增目的地。</string>
+
+    <!-- ux_settings_tools.xml -->
+    <string name="ux_settings_interface_title">應用程式介面</string>
+    <string name="ux_tools_display_activities">展示與活動</string>
+    <string name="ux_tools_buttons_apps">按鈕和應用程式</string>
+    <string name="ux_tools_travel_navigation">旅遊與導航</string>
+
+    <!-- ux_source_activation.xml -->
+    <string name="island_source_permission_required">授予使用此元素所需的權限。</string>
+    <string name="island_source_no_bluetooth">此裝置不表示 Bluetooth 支援。</string>
+
+    <!-- ux_source_items.xml -->
+    <string name="island_source_custom_items">自訂元素</string>
+    <string name="island_source_custom_items_desc">在建置工具中建立或從自動化應用程式傳送的元件</string>
+    <string name="island_source_notifications_bubble_hint">顯示規則可以覆寫此選擇。</string>
+
+    <!-- ux_tutorial.xml -->
+    <string name="tutorial_title">教學</string>
+    <string name="tutorial_exit">退出教學</string>
+    <string name="tutorial_back">上一個步驟</string>
+    <string name="tutorial_skip_all">跳過全部</string>
+    <string name="tutorial_progress">%1$d/%2$d</string>
+    <string name="tutorial_skip_step">跳過步驟</string>
+    <string name="tutorial_next">下一步</string>
+    <string name="tutorial_finish">完成</string>
+    <string name="tutorial_customize">客製化</string>
+    <string name="tutorial_hide_customization">隱藏設定</string>
+    <string name="tutorial_preferences_note">變更會自動儲存。</string>
+    <string name="tutorial_presets_title">選擇一個起始版面配置</string>
+    <string name="tutorial_presets_desc">選擇預設或跳過此步驟以保留您目前的設定。</string>
+    <string name="tutorial_dock_title">探索分頁</string>
+    <string name="tutorial_dock_desc">點按吧台上的圖示。</string>
+    <string name="tutorial_dock_island">外觀、元素和手勢。</string>
+    <string name="tutorial_dock_builder">創造屬於你自己的元素。</string>
+    <string name="tutorial_dock_integrations">連接您的自動化應用程式。</string>
+    <string name="tutorial_dock_tools">額外手機功能。</string>
+    <string name="tutorial_dock_settings">權限、主題和備份。</string>
+    <string name="tutorial_dock_tools_toggle">隱藏此分頁時,您的工具會持續運作。</string>
+    <string name="tutorial_links_hint">按住圖示或設定以複製其連結。</string>
+    <string name="tutorial_access_title">使用滑動開啟面板</string>
+    <string name="tutorial_access_desc">從標示區向下滑動。</string>
+    <string name="tutorial_panel_choice">哪個面板應該開啟?</string>
+    <string name="tutorial_zone_width">手勢區域:%1$d%%</string>
+    <string name="tutorial_zone_left">從左邊</string>
+    <string name="tutorial_zone_right">從右邊</string>
+    <string name="tutorial_zone_demo_only">示意手勢區域範例</string>
+    <string name="tutorial_zone_real_preview">您的手勢區域</string>
+    <string name="tutorial_zone_active_hint">在這個區域外,刷卡照常運作。</string>
+    <string name="tutorial_zone_a11y">嘗試在標示區域中滑動</string>
+    <string name="tutorial_zone_retry">試著在另一邊滑動。</string>
+    <string name="tutorial_access_permission">若要在 Nesland 之外使用手勢,請在「設定 → 權限」中啟用無障礙服務。</string>
+    <string name="tutorial_elements_title">島元素</string>
+    <string name="tutorial_elements_desc">選擇相機周圍出現的內容。</string>
+    <string name="tutorial_overview_hint">觸摸並按住島以開啟每日概覽。</string>
+    <string name="tutorial_element_rules_hint">使用顯示規則對特定應用程式或元素進行例外。</string>
+    <string name="tutorial_sample_label">互動式預覽</string>
+    <string name="tutorial_sample_island">島</string>
+    <string name="tutorial_sample_track">音樂</string>
+    <string name="tutorial_sample_opened_title">更多詳情</string>
+    <string name="tutorial_sample_opened_desc">您的資訊與快速行動。</string>
+    <string name="tutorial_sample_tap">點選以展開。</string>
+    <string name="tutorial_sample_collapse">輕觸即可崩潰。</string>
+    <string name="tutorial_sample_hold">請按住以開啟範例概覽</string>
+    <string name="tutorial_sample_gestures">點選或按住。</string>
+    <string name="tutorial_sample_overview_title">樣本每日概覽</string>
+    <string name="tutorial_sample_overview_text">時間、電池和活動。</string>
+    <string name="tutorial_notifications_title">一連串的通知</string>
+    <string name="tutorial_notifications_desc">無需離開目前應用程式即可閱讀通知。</string>
+    <string name="tutorial_sample_notification_count">2 個通知</string>
+    <string name="tutorial_sample_notification_title">新訊息</string>
+    <string name="tutorial_sample_notification_text">16點見?</string>
+    <string name="tutorial_sample_notification_second">提醒 · 17:00</string>
+    <string name="tutorial_notifications_permission">在設定 → 權限中允許接收通知。</string>
+    <string name="tutorial_notifications_permission_granted">通知存取已啟用。</string>
+    <string name="tutorial_creator_title">建立屬於你自己的元素</string>
+    <string name="tutorial_creator_desc">試著在島上顯示室溫。</string>
+    <string name="tutorial_sample_temperature">21°C · 房間</string>
+    <string name="tutorial_sample_temperature_title">室溫</string>
+    <string name="tutorial_sample_temperature_text">剛剛更新</string>
+    <string name="tutorial_creator_content_title">建立與測試</string>
+    <string name="tutorial_creator_content_desc">內容 · 選項 · 匯出</string>
+    <string name="tutorial_creator_automation_title">Automate 你的元素</string>
+    <string name="tutorial_creator_automation_desc">Tasker · MacroDroid · Automate</string>
+    <string name="tutorial_sample_disabled">啟用一個元素可在此進行嘗試。</string>
+    <string name="tutorial_sample_show_line">顯示線</string>
+    <string name="tutorial_sample_show_overview">每日概覽</string>
+    <string name="tutorial_example_local">僅限範例</string>
+    <string name="tutorial_try_sample">請嘗試一個範例</string>
+    <string name="tutorial_use_my_settings">使用我的設定</string>
+    <string name="tutorial_stage_compact">緊湊的視野</string>
+    <string name="tutorial_stage_line">行預覽</string>
+    <string name="tutorial_stage_expanded">擴大視野</string>
+    <string name="tutorial_collapse_action">收合</string>
+    <string name="tutorial_expand_action">擴大範例</string>
+    <string name="tutorial_receive_sample">收到樣品通知</string>
+    <string name="tutorial_temperature_value">%1$d°C</string>
+    <string name="tutorial_cue_appearance">島外觀</string>
+    <string name="tutorial_cue_elements">島元素</string>
+    <string name="tutorial_cue_test">測試元素</string>
+    <string name="tutorial_cue_apps">已連線應用程式</string>
+    <string name="tutorial_cue_actions">行動與事件</string>
+    <string name="tutorial_cue_screen">繼續開啟螢幕</string>
+    <string name="tutorial_cue_notifications">通知</string>
+    <string name="tutorial_cue_theme">主題與色彩</string>
+    <string name="tutorial_cue_backup">備份</string>
+    <string name="tutorial_zone_success">面板開啟了。</string>
+    <string name="tutorial_retry_sample">再試一次</string>
+    <string name="tutorial_creator_draft_hint">在預覽中變更溫度。</string>
+    <string name="tutorial_notification_demo_hint">此處僅會顯示範例訊息。</string>
+    <string name="tutorial_sample_time">12:00</string>
+    <string name="tutorial_sample_time_seconds">12:00:00</string>
+    <string name="tutorial_sample_battery">72%</string>
+
+    <!-- ux_welcome_migration.xml -->
+    <string name="welcome_nesland_title">歡迎使用 Nesland</string>
+    <string name="welcome_nesland_subtitle">讓這個島屬於你自己。 選擇你想如何開始。</string>
+    <string name="welcome_migration_title">從Essentials 遷移?</string>
+    <string name="welcome_migration_description">請開啟您相容的島設定。</string>
+    <string name="welcome_migration_action">匯入設定</string>
+    <string name="welcome_fresh_title">從頭開始</string>
+    <string name="welcome_fresh_description">探索這個島,並依照你的方式設定。</string>
+    <string name="welcome_start_tutorial">教學</string>
+    <string name="welcome_skip_tutorial">略過教學</string>
+    <string name="migration_title">從 Essentials 匯入</string>
+    <string name="migration_conflict_title">Essentials已安裝</string>
+    <string name="migration_conflict_description">如果兩個應用程式都處於活動狀態,其島、手勢和通知預覽可能會重疊。</string>
+    <string name="migration_conflict_active">Essentials 已具備可及性或通知存取權限。 活躍的島、手勢和預覽可能會重疊。</string>
+    <string name="migration_conflict_manual">選擇哪個應用程式能自行處理這些功能。 Nesland 不會自動更改任何內容。</string>
+    <string name="migration_instructions">在 Essentials 中,從「設定」&gt;「備份」匯出您的設定。 請在此選擇 JSON 檔案。</string>
+    <string name="migration_privacy">僅匯入相容的設定。 權限、帳戶、金鑰及其他應用程式資料會保持不變。</string>
+    <string name="migration_select_title">選擇要匯入的設定</string>
+    <string name="migration_group_general">其他設定</string>
+    <string name="migration_section_count">%1$s (%2$d)</string>
+    <string name="migration_ignored">跳過不相容或私人設定:%1$d。</string>
+    <string name="migration_choose_file">選擇 JSON 檔案</string>
+    <string name="migration_choose_another">選擇另一個檔案</string>
+    <string name="migration_apply">匯入選取的設定</string>
+    <string name="migration_confirm_title">匯入這些設定?</string>
+    <string name="migration_confirm_body">這僅會取代 Nesland 中選取的相容設定。 其他設定保持不變。</string>
+    <string name="migration_cancel">取消</string>
+    <string name="migration_back">返回</string>
+    <string name="migration_done">完成</string>
+    <string name="migration_success">匯入的設定:%1$d</string>
+    <string name="migration_success_note">開啟島時,請檢視版面配置與權限。 在Essentials中,沒有任何功能被停用。</string>
+    <string name="migration_no_changes">未匯入任何相容的設定。</string>
+    <string name="migration_apply_failed">無法匯入選取的設定。 檢查檔案後再試一次。</string>
+    <string name="settings_tutorial_replay">再次執行教學</string>
+    <string name="settings_tutorial_replay_desc">探索島、手勢和建造者。</string>
+    <string name="settings_essentials_import_desc">從 Essentials 備份匯入相容的設定。</string>
+
+    <!-- whats_new_summary.xml -->
+    <string name="whats_new_summary_setting_desc">請參閱最新更新中的變更內容。</string>
+    <string name="whats_new_summary_version">版本 %1$s</string>
+    <string name="update_apk_failed">無法下載或驗證更新。 請在 GitHub 上查看發行版本。</string>
+    <string name="audit_trip_title">抵達警報器</string>
+    <string name="audit_trip_body">無需事先完成行程,即可轉換目的地。 指南針僅在開啟時使用位置。</string>
+    <string name="audit_controls_title">通知與翻譯</string>
+    <string name="audit_controls_body">島在存取結束時會清除其通知清單。 以翻譯模式按住 Dock 動作來編輯其標籤。</string>
+    <string name="locale_update_title">新增翻譯</string>
+    <string name="locale_update_body">更多選單、設定和提示已支援繁體中文。</string>
+</resources>

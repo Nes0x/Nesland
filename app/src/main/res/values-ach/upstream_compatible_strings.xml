@@ -4,13 +4,8 @@
   <string name="about_desc_button_remap">Lok jami ma itiyo kwede me timo jami ma pat pat ki yoo ma cok.\n\nYub ngo ma time ka i dii bute me dwan pi kare malac ki jami mogo. \n\nTimo mogo calo tic ki mac ma ki lwongo ni screen off trigger onyo OEM twero bedo ni jenge i kom jami ma ki tiyo kwede pien pe tiyo maber ma ki tamo. Jami mogo ki twero tic kwede kun kitiyo ki twero pa Shizuku ento pe twero miiyo ngec acel pi kit ma ki tiimo kwede.</string>
   <string name="about_desc_maps_power_saving">Nongo Pixel 10 series ma ki yubu ki Google Maps Power Saving mode ki rangi macol manok me nyutu i kom gin ma ki lwongo ni lock screen i cim Android mo keken. Yab yub me wot, turo gin ma ki neno ni ki dok cen.</string>
   <string name="action_add">Med</string>
-  <string name="action_back">Cen</string>
-  <string name="action_cancel">Ngolo</string>
-  <string name="action_collapse">Poto</string>
-  <string name="action_delete">Weyo</string>
   <string name="action_done">Otime</string>
   <string name="action_download">Dawunlod</string>
-  <string name="action_expand">Nyayo</string>
   <string name="action_help_guide">Kony</string>
   <string name="action_invert_selection">Lok gin ma iyero</string>
   <string name="action_ok">AYA</string>
@@ -21,7 +16,6 @@
   <string name="action_reset_all_icons">Lok cal weng</string>
   <string name="action_retry">Tem doki</string>
   <string name="action_save">Gwok</string>
-  <string name="action_search">Moyo</string>
   <string name="action_select_app">Yer app</string>
   <string name="action_select_apps">Yer apps</string>
   <string name="action_sign_in_github">Dony ki GitHub</string>
@@ -56,10 +50,7 @@
   <string name="cat_interface">Kit me tic kwede</string>
   <string name="cat_protection">Gwok</string>
   <string name="cat_system">Cictim</string>
-  <string name="cat_tools">Jami</string>
-  <string name="content_desc_back">Cen</string>
   <string name="content_desc_drag_reorder">Yer me dwoko rwom piny</string>
-  <string name="content_desc_settings">Kit ma ki keto kwede</string>
   <string name="diy_action_flashlight_off">Neko mac ma ki lwongo ni Flashlight</string>
   <string name="diy_action_flashlight_on">Yab mac ma ki lwongo ni Flashlight</string>
   <string name="diy_action_flashlight_toggle">Lok mac ma ki lwongo ni Flashlight</string>
@@ -129,10 +120,6 @@
   <string name="label_disabled">Ngwalo</string>
   <string name="label_enabled">Ki yabo</string>
   <string name="label_help_guide">Kony ki lanyut</string>
-  <string name="label_search">Moyo</string>
-  <string name="label_search_content_description">Moyo</string>
-  <string name="label_settings">Kit ma ki keto kwede</string>
-  <string name="label_unknown">Ngeye ku</string>
   <string name="location_reached_alarm_subtitle">Yube me cito piny</string>
   <string name="location_reached_calculating">Kwano...</string>
   <string name="location_reached_channel_name">Wot tye ka mede anyim</string>
@@ -143,8 +130,6 @@
   <string name="location_reached_stop_tracking">Juk lubo kor</string>
   <string name="network_type_other">Mukene</string>
   <string name="notification_update_available">Lok manyen tye</string>
-  <string name="off">Pe tye</string>
-  <string name="on">I</string>
   <string name="perm_accessibility_desc_lighting">Mite me yabo lok ma ki cwalo i kom lok manyen</string>
   <string name="perm_accessibility_desc_night_light">Mite me neno jami ma tye anyim.</string>
   <string name="perm_accessibility_title">Tic me donyo i yoo maber</string>
@@ -205,7 +190,6 @@
   <string name="status_bar_category_oem_specific">OEM ma pat pat</string>
   <string name="status_bar_category_phone_network">Cim cim ki kubbe</string>
   <string name="status_bar_category_system_status">Kit ma jami tye kwede</string>
-  <string name="status_bar_icons_disclaimer">Nen ni keto i tic jami eni twero cung i kom OEM ki mogo twero bedo ni pe tiyo.</string>
   <string name="status_bar_section_advanced">Jami mukene ma ki keto</string>
   <string name="status_up_to_date">Itye ka ngeyo jami manyen</string>
   <string name="stb_battery_percentage">Pek pa batri</string>

@@ -100,13 +100,24 @@ object WhatsNewRegistry {
                 WhatsNewNote(KitR.drawable.rounded_translate_24, R.string.audit_controls_title, R.string.audit_controls_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 54,
+            items = listOf(
+                WhatsNewItem(AppSettingsRegistry.FEATURE_KEY, AppSettingsRegistry.LANGUAGE),
+                WhatsNewItem(AppSettingsRegistry.FEATURE_KEY, AppSettingsRegistry.TRANSLATION),
+                WhatsNewItem(SETTINGS),
+            ),
+            notes = listOf(
+                WhatsNewNote(KitR.drawable.rounded_translate_24, R.string.locale_update_title, R.string.locale_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
 
     // Keep the guided launch comparison available throughout the first public version.
     val latestSummary: List<WhatsNewNote> get() =
-        if (latestRevision <= 53) batches.first().notes else latestNotes(batches)
+        if (latestRevision <= 54) batches.first().notes else latestNotes(batches)
 
     internal fun latestNotes(batches: List<WhatsNewBatch>): List<WhatsNewNote> =
         batches.filter { it.notes.isNotEmpty() }.maxByOrNull { it.revision }?.notes.orEmpty()

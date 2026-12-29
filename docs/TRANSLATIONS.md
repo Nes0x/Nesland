@@ -6,7 +6,9 @@ Hold a Creator step, option row, switch or label to see the available actions in
 
 To contribute, export your changes as a UTF-8 Android XML file. Its keys describe the modified strings; do not copy it straight into an existing resource directory because that would duplicate keys. Open GitHub, fork the repository and merge the new values into the corresponding existing locale XML files, or upload the contribution into a separate `translations/contributions` directory for review. Create a pull request yourself, checking its contents before submission. The app does not collect GitHub tokens, upload anything automatically or claim to create a PR. Island Kit keys may require changes in the corresponding Kit source repository. Use the source path shown in the sequential editor or `app/src/main/assets/translation_keys.txt` to find the original file.
 
-Run `python scripts/generate_translation_catalog.py` after adding/removing default string resources. The generated keep file prevents release resource shrinking from removing strings needed by the sequential editor. The generator excludes branded app names, explicit non-translatable resources and styled XML.
+Edit app text in the corresponding language folder under `app/src/main/res`. Keep new translations in `localized.xml` or a feature file. The generated upstream import yields to these files. For text that the pinned Kit supplies only in English and Polish, this app adds translations in `island-kit-translations/src/main/res`. Check those entries when updating the Kit and remove redundant overrides.
+
+Run `python scripts/generate_translation_catalog.py` after changing any locale. The generated keep file prevents release resource shrinking from removing strings needed by the sequential editor. The generator excludes branded app names, explicit non-translatable resources and styled XML.
 
 The sequential editor can filter missing bundled keys using `translation_coverage.txt`; this does not mistake identical proper names for missing translations. The public repository must be available before a contribution can be opened.
 

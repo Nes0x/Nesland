@@ -32,6 +32,18 @@ class CommunityLocaleResourcesTest {
     }
 
     @Test
+    fun `setup and editor translations are listed for every community language`() {
+        val expected = listOf("welcome_nesland_title", "tutorial_finish", "builder_step_content", "locale_update_body")
+        val coverage = File(res.parentFile, "assets/translation_coverage.txt").readLines().toSet()
+        for (language in LanguageUtils.languages.filter { it.isCommunityTranslation }) {
+            for (name in expected) {
+                val entry = "${language.code}|$name"
+                assertTrue(entry, entry in coverage)
+            }
+        }
+    }
+
+    @Test
     fun `generated community imports retain existing keys and argument signatures`() {
         val base = File(res, "values").listFiles().orEmpty().filter { it.extension == "xml" }
             .flatMap(::entries).associateBy(::key)

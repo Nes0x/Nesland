@@ -104,13 +104,13 @@ try {
     $report.Add('')
     $report.Add("Pinned upstream: $UpstreamCommit (original Essentials; MIT license).")
     $report.Add('')
-    $report.Add('English and Polish remain maintained base translations. Other languages contain community translations, with Android English fallback for missing text. This count includes app resources only; shared Island Kit coverage is listed separately in the Kit LOCALIZATION_COVERAGE.md.')
+    $report.Add('English and Polish are the maintained base languages. The other 39 locales combine community and machine-assisted translations. Android falls back to English for new or missing text. This table counts app resources, including plurals, search keywords and formatted descriptions. The app supplies additional editor translations in `island-kit-translations/src/main/res`.')
     $report.Add('')
-    $report.Add('Only unchanged plain string resources with matching formatting, valid escaping and no old branding are imported. Plurals, arrays, rich markup and ambiguous wording remain for human translation. This is coverage, not a linguistic quality guarantee.')
+    $report.Add('The import keeps unchanged plain strings with compatible formatting, escaping and branding. App translations take priority. Counts measure coverage only. Native speakers can help refine wording using [the translation editor](TRANSLATIONS.md).')
     $report.Add('')
     $report.Add('Run `scripts/import_compatible_locales.ps1` to refresh imported resources and this report. Use `scripts/locale_missing_strings.ps1 -Language de` (substitute a canonical language tag) for a JSON list of missing strings and English XML. Add translations in a separate XML resource file; never edit generated upstream imports.')
     $report.Add('')
-    $report.Add('| Language | Imported | Manually translated | App translatable entries | Remaining |')
+    $report.Add('| Language | Imported | App translations | App translatable entries | Remaining |')
     $report.Add('| --- | ---: | ---: | ---: | ---: |')
     foreach ($tag in $tags) {
         if ($tag -in @('en','pl')) { continue }

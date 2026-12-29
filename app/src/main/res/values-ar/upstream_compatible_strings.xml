@@ -4,8 +4,6 @@
   <string name="about_desc_button_remap">أعد تعيين أزرار جهازك لتنفيذ إجراءات واختصارات مختلفة.\n\nخصص ما يحدث عند الضغط مطولاً على أزرار الصوت مع شروط معينة.\n\nقد تكون بعض السلوكيات مثل إيقاف تشغيل الشاشة أو التحكم في المصباح معتمدة على الشركة المصنعة وقد لا تعمل على جميع الأجهزة كما هو متوقع. يمكن حل بعض السيناريوهات باستخدام أذونات Shizuku لكنها قد لا تعطي نفس التجربة بسبب طرق التنفيذ.</string>
   <string name="about_desc_maps_power_saving">استخدم وضع توفير الطاقة في خرائط جوجل مع خلفية سوداء داكنة تعرض فوق شاشة القفل على أجهزة أندرويد المدعومة. ابدأ جلسة تنقل، أطفئ الشاشة ثم أعد تشغيلها.</string>
   <string name="accessibility_auto_granted">تم منح إمكانية الوصول تلقائيًا</string>
-  <string name="acknowledgement_desc">هذا التطبيق عبارة عن مجموعة من الأدوات التي تتفاعل بعمق مع نظام جهازك. قد يؤدي استخدام بعض الميزات إلى تعديل إعدادات النظام أو سلوكه بطرق غير متوقعة.\n\nتحتاج فقط إلى منح الأذونات الضرورية المطلوبة للميزات المحددة التي تستخدمها، مما يمنحك تحكماً كاملاً في سلوك التطبيق.\n\nعلاوة على ذلك، لا يتتبع التطبيق أو يخزن أي من بياناتك الشخصية، لست بحاجة إليها... حافظ على خصوصيتك. يمكنك الرجوع إلى الكود المصدري لمزيد من المعلومات.\n\nهذا التطبيق مفتوح المصدر بالكامل وهو مجاني الاستخدام وسيبقى كذلك دائماً. لا تدفع أي مبالغ ولا تقم بالتثبيت من مصادر غير معروفة.</string>
-  <string name="acknowledgement_footer">أعلم أنك لم تقرأ هذا بعناية، لكن إن احتجت إلى أي مساعدة، فلا تتردد في التواصل مع المطور أو المجتمع.</string>
   <string name="acknowledgement_title">إقرار</string>
   <string name="acknowledgement_warning">تحذير: تابع بحذر. المطور لا يتحمل أي مسؤولية عن أي عدم استقرار في النظام أو فقدان للبيانات أو مشاكل أخرى ناتجة عن استخدام هذا التطبيق. بمتابعتك، فإنك تقر بهذه المخاطر.</string>
   <string name="action_abort">إلغاء</string>
@@ -14,7 +12,6 @@
   <string name="action_back">رجوع</string>
   <string name="action_backup_app_list">نسخ قائمة التطبيقات احتياطيًا</string>
   <string name="action_cancel">إلغاء</string>
-  <string name="action_check_for_updates">التحقق من التحديثات</string>
   <string name="action_check_whats_new">تحقق من الجديد؟</string>
   <string name="action_clear">مسح</string>
   <string name="action_collapse">طي</string>
@@ -31,11 +28,8 @@
   <string name="action_grant_shizuku">المنح عبر Shizuku</string>
   <string name="action_help_guide">دليل المساعدة</string>
   <string name="action_hide_granted">إخفاء الممنوحة</string>
-  <string name="action_i_understand">أنا أفهم</string>
   <string name="action_install_update">تثبيت التحديث</string>
   <string name="action_invert_selection">عكس التحديد</string>
-  <string name="action_let_me_in">دعني أدخل</string>
-  <string name="action_lets_begin">لنبدأ</string>
   <string name="action_merge">دمج</string>
   <string name="action_ok">موافق</string>
   <string name="action_override">تجاوز</string>
@@ -167,7 +161,6 @@
   <string name="cat_interface">الواجهة</string>
   <string name="cat_protection">الحماية</string>
   <string name="cat_system">نظام</string>
-  <string name="cat_tools">أدوات</string>
   <string name="config_import_apply">تطبيق</string>
   <string name="config_import_confirm_desc">ستُستبدل الأقسام المحددة بالقيم المستوردة. لا يمكن التراجع عن هذا.</string>
   <string name="config_import_confirm_title">استبدال الإعدادات الحالية؟</string>
@@ -219,7 +212,6 @@
   <string name="conscious_gate_reappear_15min">15 دقيقة</string>
   <string name="conscious_gate_reappear_5min">5 دقائق</string>
   <string name="conscious_gate_reappear_custom_label">دقائق مخصصة (0 = إيقاف)</string>
-  <string name="conscious_gate_reappear_off">إيقاف</string>
   <string name="conscious_gate_reappear_title">إعادة الظهور بعد الاستخدام</string>
   <string name="conscious_gate_select_apps_title">تحديد التطبيقات الخاضعة للبوابة</string>
   <string name="conscious_gate_selected_apps_more_suffix">+%1$d أخرى</string>
@@ -304,7 +296,6 @@
   <string name="duo_action_horizontal_slide_track">تغيير المسار</string>
   <string name="duo_action_horizontal_slide_track_desc">نشط فقط أثناء تشغيل الوسائط</string>
   <string name="duo_action_horizontal_slide_volume">الصوت</string>
-  <string name="duo_action_long_press_title">ضغطة مطولة</string>
   <string name="duo_action_none">لا شيء</string>
   <string name="duo_action_pick_title">اختيار إجراء</string>
   <string name="duo_battery_charging_color_auto">سرعة الشحن التلقائية</string>
@@ -342,7 +333,6 @@
   <string name="feat_smart_pixels_title">البكسلات الذكية</string>
   <string name="feat_snooze_notifications_title">تأجيل إشعارات النظام</string>
   <string name="feat_text_snippets_title">مقتطفات نصية</string>
-  <string name="feature_intro_desc">في أي وقت تشعر فيه بالحيرة تجاه ميزة أو بلاطة إعدادات سريعة حول ما تفعله وما الأذونات المطلوبة لها، فقط اضغط مطولاً عليها واختر \'ما هذا؟\' لمعرفة المزيد.</string>
   <string name="feature_intro_footer">يمكنك الإبلاغ عن الأخطاء أو العثور على أدلة مفيدة في أي وقت من إعدادات التطبيق.</string>
   <string name="feature_reset_done">تمت إعادة تعيين الإعدادات</string>
   <string name="feature_reset_hold">اضغط مطولًا لإعادة التعيين</string>
@@ -572,7 +562,6 @@
   <string name="island_navigation_desc">المنعطف التالي والمسافة من خرائط Google وتطبيقات التنقل الأخرى</string>
   <string name="island_navigation_exit">خروج</string>
   <string name="island_navigation_expand_meters">%d م</string>
-  <string name="island_navigation_expand_off">إيقاف</string>
   <string name="island_navigation_expand_title">التوسيع قبل المنعطف</string>
   <string name="island_navigation_hide_while_driving_title">الإخفاء أثناء القيادة</string>
   <string name="island_navigation_on_new_desc">ما الذي تفعله الجزيرة عند ظهور الاتجاه التالي</string>
@@ -791,7 +780,6 @@
   <string name="label_battery_voltage">الجهد</string>
   <string name="label_beta">بيتا</string>
   <string name="label_charging_mode_limited">محدود</string>
-  <string name="label_charging_mode_off">إيقاف</string>
   <string name="label_charging_mode_title">وضع الشحن</string>
   <string name="label_clear_all">مسح الكل</string>
   <string name="label_default_tab">علامة التبويب الافتراضية</string>
@@ -811,9 +799,7 @@
   <string name="label_no_data">لا توجد بيانات</string>
   <string name="label_no_recent_searches">لا توجد عمليات بحث حديثة</string>
   <string name="label_notify_new_updates">إشعار بالتحديثات الجديدة</string>
-  <string name="label_open_with">فتح باستخدام</string>
   <string name="label_recent_searches">عمليات البحث الأخيرة</string>
-  <string name="label_reset_battery_stats_desc">إعادة تعيين إحصائيات بطارية النظام (dumpsys batterystats --reset). يمسح بيانات استهلاك البطارية التاريخية وبيانات استنزاف التطبيقات ليبدأ التتبع من جديد من الشحنة الحالية.</string>
   <string name="label_reset_battery_stats_title">إعادة تعيين إحصائيات البطارية</string>
   <string name="label_search">بحث</string>
   <string name="label_search_content_description">بحث</string>
@@ -865,7 +851,6 @@
   <string name="location_reached_save_btn">حفظ</string>
   <string name="location_reached_service_title">السفر إلى %1$s</string>
   <string name="location_reached_stop_tracking">إيقاف</string>
-  <string name="location_reached_to_go">متبقي</string>
   <string name="location_reached_tracking_now">جارٍ التتبع الآن</string>
   <string name="lock_screen_clock_weather">الطقس</string>
   <string name="maps_power_saving_detection_channels">قنوات الاكتشاف</string>
@@ -879,15 +864,12 @@
   <string name="msg_shizuku_root_required_lock">إذن Shizuku أو Root مطلوب لهذه الميزة</string>
   <string name="network_type_other">أخرى</string>
   <string name="notification_update_available">تحديث متاح!</string>
-  <string name="off">إيقاف</string>
-  <string name="on">تشغيل</string>
   <string name="perm_accessibility_desc_lighting">مطلوب لتشغيل إضاءة الإشعارات عند الإشعارات الجديدة</string>
   <string name="perm_accessibility_desc_night_light">مطلوب لمراقبة التطبيقات في المقدمة.</string>
   <string name="perm_accessibility_title">خدمة إمكانية الوصول</string>
   <string name="perm_action_check">تحقق</string>
   <string name="perm_action_grant_root">المنح باستخدام Root</string>
   <string name="perm_action_grant_shizuku">المنح باستخدام Shizuku</string>
-  <string name="perm_action_granted">ممنوح</string>
   <string name="perm_bg_location_desc">مطلوب لمراقبة وصولك أثناء إغلاق التطبيق أو إيقاف تشغيل الشاشة.</string>
   <string name="perm_bg_location_title">الموقع في الخلفية</string>
   <string name="perm_calendar_title">التقويم</string>
@@ -904,7 +886,6 @@
   <string name="perm_shizuku_title">شيزوكو</string>
   <string name="perm_usage_stats_desc_app_lock">مطلوب لاكتشاف التطبيقات في المقدمة لميزات قفل التطبيقات عند عدم استخدام إمكانية الوصول.</string>
   <string name="perm_write_secure_desc_night_light">مطلوب لتبديل الإضاءة الليلية. امنحه عبر ADB أو الجذر.</string>
-  <string name="perm_write_secure_instructions">يمكن منح هذا الإذن عبر جهاز كمبيوتر باستخدام ADB. انسخ أمر ADB وشغّله في الطرفية.\n\nأو يمكنك منحه بسهولة باستخدام Shizuku من الزر أدناه.\n\nيحتاج هذا الإذن إلى المنح مرة واحدة فقط.</string>
   <string name="perm_write_settings_title">تعديل إعدادات النظام</string>
   <string name="permission_grant_action">منح الإذن</string>
   <string name="permission_post_notifications_title">إرسال الإشعارات</string>
@@ -955,13 +936,10 @@
   <string name="setting_app_color_title">لون التطبيق</string>
   <string name="setting_hidden_debugging_auto_title">اكتشاف تلقائي</string>
   <string name="setting_hidden_debugging_detected">تم اكتشاف الحالة المخفية. الدعم مفعّل.</string>
-  <string name="setting_hidden_debugging_help_1">في Android 17 QPR1، أدخلت Google تغييرًا يخفي حالة خيارات المطوّر وخيارات تصحيح أخطاء USB عن تطبيقات الطرف الثالث وتُبلّغ دائمًا عن 0.</string>
-  <string name="setting_hidden_debugging_help_2">يساعد ذلك على مواجهة تطبيقات البنوك وغيرها من التطبيقات ذات إجراءات الأمان غير المجدية، والتي نواجهها أيضًا بميزة \"Shut Up\".</string>
   <string name="setting_hidden_debugging_inconclusive">تعذّر تحديد ذلك. فعّل خيارات المطوّر أو تصحيح أخطاء USB وحاول مرة أخرى.</string>
   <string name="setting_hidden_debugging_needs_shizuku">ابدأ Shizuku وامنح الإذن أولًا.</string>
   <string name="setting_hidden_debugging_not_hidden">الحالة غير مخفية على هذا الجهاز.</string>
   <string name="setting_hidden_debugging_shizuku_required">يتطلب Shizuku</string>
-  <string name="setting_hidden_debugging_title">دعم التصحيح المخفي</string>
   <string name="setting_location_reached_full_screen_alarm_desc">شغل نغمة رنين المنبه وعرض تنبيه في ملء الشاشة عند الوصول</string>
   <string name="setting_location_reached_full_screen_alarm_title">منبه في وضع ملء الشاشة</string>
   <string name="setting_pitch_black_theme_desc">استخدم خلفية سوداء نقية في الوضع الداكن</string>
@@ -977,7 +955,6 @@
   <string name="settings_reset_all_hold">اضغط مطولًا لإعادة تعيين جميع البيانات</string>
   <string name="settings_section_animations">الحركات</string>
   <string name="settings_section_haptic">الاهتزاز</string>
-  <string name="settings_section_permissions">الصلاحيات</string>
   <string name="settings_section_smart_visibility">الرؤية الذكية</string>
   <string name="shizuku_detected_prefix">تم اكتشاف %1$s</string>
   <string name="shizuku_not_running_desc">يرجى بدء Shizuku لتفعيل الميزات.</string>
@@ -1000,7 +977,6 @@
   <string name="status_bar_category_oem_specific">خاص بالشركة المصنعة</string>
   <string name="status_bar_category_phone_network">الهاتف والشبكة</string>
   <string name="status_bar_category_system_status">حالة النظام</string>
-  <string name="status_bar_icons_disclaimer">يرجى ملاحظة أن تنفيذ هذه الخيارات قد يعتمد على الشركة المصنعة وقد لا يعمل بعضها إطلاقاً.</string>
   <string name="status_bar_section_advanced">مزيد من الإعدادات</string>
   <string name="status_glance_battery_mode_both">كلاهما</string>
   <string name="status_glance_calendar_event_in_time">خلال %1$s</string>

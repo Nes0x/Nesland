@@ -2539,6 +2539,8 @@ local_translation_summary|nesland-island-kit/island-cards-ui/src/main/res/values
 local_translation_title|nesland-island-kit/island-cards-ui/src/main/res/values/local_translation.xml
 local_translation_value|nesland-island-kit/island-cards-ui/src/main/res/values/local_translation.xml
 local_translation_visible|nesland-island-kit/island-cards-ui/src/main/res/values/local_translation.xml
+locale_update_body|app/src/main/res/values/whats_new_summary.xml
+locale_update_title|app/src/main/res/values/whats_new_summary.xml
 location_reached_add_title|app/src/main/res/values/strings.xml
 location_reached_alarm_subtitle|app/src/main/res/values/strings.xml
 location_reached_alarm_title|app/src/main/res/values/strings.xml

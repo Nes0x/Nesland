@@ -1,0 +1,2235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_automation_catalog.xml -->
+    <string name="app_automation_catalog_invalid">Құсбелгісіз орнату мәні</string>
+    <string name="app_automation_catalog_read_only">Бұл параметр тек оқуға арналған</string>
+    <string name="app_automation_catalog_unavailable">Бұл параметр ағымдағы конфигурацияда жоқ</string>
+    <string name="app_automation_catalog_inherit">Әдетті қолданылсын</string>
+    <string name="app_automation_catalog_pattern">Түйіну үлгісі</string>
+    <string name="app_automation_catalog_intensity">Қаттылық</string>
+    <string name="app_automation_catalog_off">Өшірулі</string>
+
+    <!-- app_automation_integration.xml -->
+    <string name="app_automation_access_change_failed">Қолданба автоматтандырылған кіруді өзгерте алмадым.</string>
+
+    <!-- app_picker_strings.xml -->
+    <string name="app_picker_empty">Қолданба табылмады.</string>
+
+    <!-- app_tasker_strings.xml -->
+    <string name="app_tasker_label_action">Қолданба әрекеті</string>
+    <string name="app_tasker_label_state">Қолданбаның жағдайы</string>
+    <string name="app_tasker_label_event">Қолданба оқиғасы</string>
+    <string name="app_tasker_access_title">Қолданбаларды автоматтандыруға қол жеткізу</string>
+    <string name="app_tasker_access_summary">Сенімделген автоматтандыру қолданбаларына параметрлерді оқу, оларды өзгерту және жаңартуларға жауап беруді рұқсат етіңіз.</string>
+    <string name="app_tasker_access_revoke_summary">Бұл құрылғыны өшіру кіруді тоқтатады. Егер оны қайта қосу болсаңыз, қосымша блоктарын қайта сақтаңыз.</string>
+    <string name="app_tasker_access_consent">Сенімделген автоматтандыру қолданбалары арқылы қолданатын Nesland параметрлерді баптау және оқуға қол жеткізуді беру? Қолданбаларды автоматтандыру арал әрекеттерінен бөлек. Осылайша рұқсаттар мен жеке куәліктерді өзгертуге болмайды. Интеграцияларды қайтарып алуға болады.</string>
+    <string name="app_tasker_access_denied">Қолданбаларды автоматтандыруға рұқсат етіңіз және бұл блокты қайта сақтаңыз.</string>
+    <string name="app_tasker_allow">Рұқсат етіңіз және сақтаңыз</string>
+    <string name="app_tasker_grant_on_save">Сақтаудан бұрын қолданбаларды автоматтандыруға рұқсат етіледі.</string>
+    <string name="app_tasker_action_summary">Оқыңыз, баптауды өзгертіңіз немесе ауыстырыңыз.</string>
+    <string name="app_tasker_state_summary">Құндылықпен параметрлерді тексеріңіз.</string>
+    <string name="app_tasker_event_summary">Құрылғының өзгеруі Nesland немесе автоматтандырылған түрде болған кезде тапсырманы орындаңыз.</string>
+    <string name="app_tasker_all_settings">Барлық қолданатын параметрлер</string>
+    <string name="app_tasker_group">Категория</string>
+    <string name="app_tasker_setting">Қалыптау</string>
+    <string name="app_tasker_choose_setting">Қалыпты таңдау</string>
+    <string name="app_tasker_operation">Іс-қимыл</string>
+    <string name="app_tasker_value">Құны</string>
+    <string name="app_tasker_set">Белгіленген мән</string>
+    <string name="app_tasker_toggle">Таңда</string>
+    <string name="app_tasker_read">Оқылу мәні</string>
+    <string name="app_tasker_equals">Тең</string>
+    <string name="app_tasker_not_equals">Тең емес</string>
+    <string name="app_tasker_any">Кез келген өзгеріс</string>
+    <string name="app_tasker_outputs">Нәтиже түрлендіргіштер</string>
+    <string name="app_tasker_output_help" formatted="false">%nesland_app_setting орнатуды анықтайды. %nesland_app_value оның ағымдағы құнын қамтиды.</string>
+    <string name="app_tasker_event_output_help" formatted="false">%nesland_app_setting орнатуды анықтайды. %nesland_app_value - жаңа мән, ал %nesland_app_previous - бұрынғы мән.</string>
+    <string name="app_tasker_var_setting">Куәлікті орнату</string>
+    <string name="app_tasker_var_value">Ағымдағы немесе жаңа мән</string>
+    <string name="app_tasker_var_previous">Бұрынғы құны</string>
+    <string name="app_tasker_unknown_setting">Бұл параметр қолжетімді емес.</string>
+    <string name="app_tasker_invalid_operation">Бұл параметр үшін басқа әрекет таңдаңыз.</string>
+    <string name="app_tasker_not_writable">Сіз тек осы баптауды ғана оқи аласыз.</string>
+    <string name="app_tasker_invalid_value">Құнды және оның диапазонын тексеріңіз. Егер сіз бір өзгерісті қолдансаңыз, оның бар екеніне көз жеткізіңіз.</string>
+    <string name="app_tasker_change_failed">Бұл жағдайды өзгерте алмадым. Құнды және құрылғыны тексеру.</string>
+    <string name="app_tasker_variable">Өзгерістерді қолдану</string>
+    <string name="app_tasker_variable_hint">Өзгерістердің атауын келтіріңіз. Nesland әрекет орындалған кезде оның құнын тексереді.</string>
+    <string name="app_tasker_on">Қосулы</string>
+    <string name="app_tasker_off">Өшірулі</string>
+    <string name="app_tasker_choose_value">Бағасын таңдау</string>
+    <string name="app_tasker_range_hint">Құнды %1$s -ден %2$s-ге келтіріңіз.</string>
+    <string name="app_tasker_text_hint">Категориялық шегі: %1$d.</string>
+    <string name="app_tasker_search_setting">Іздеу параметрлері</string>
+    <string name="app_tasker_no_settings">Қатысу параметрлері жоқ.</string>
+    <string name="app_tasker_variable_example" formatted="false">%my_value</string>
+
+    <!-- automation_guide.xml -->
+    <string name="guide_title">Басталу</string>
+    <string name="guide_summary">Оралды басқару және параметрлерді өзгерту үшін автоматтандыру қолданбаңызды қолданыңыз Nesland.</string>
+    <string name="guide_connect">Tasker-де Plugin → Nesland-де әрекет қосу. MacroDroid-де таңдаңыз Tasker/Locale Plugin. Automate-де \"Қойырмалы\" әрекет блогын пайдаланыңыз.</string>
+    <string name="guide_show">Орал әрекетін таңдаңыз және компактты бар немесе коммутатор сияқты элементті орнатыңыз. Сақтауға түртіңіз, содан кейін элементті көрсету үшін әрекетті орындаңыз.</string>
+    <string name="guide_query">Оралды немесе белгілі бір элементті тексеру үшін ақпарат алуды таңдаңыз.</string>
+    <string name="guide_event">Tasker-де Event → Plugin-ді пайдаланыңыз. MacroDroid-де триггерді қосу Tasker/Locale Plugin. Automate-де Plug-in іс-шарасын қолдану. Таспаны немесе батырманы басып, реакция жасау үшін Nesland → арал оқиғасын таңдаңыз.</string>
+    <string name="guide_activity">Орал қызметі бөлімінде тапсырманы орындау үшін, мысалы, арал кеңейген кезде немесе таймер басталған кезде таңдаңыз.</string>
+    <string name="guide_broadcast">Әдеттегі элементтер сондай-ақ Android осы өрістермен хабарларын жібереді: %1$s.</string>
+    <string name="guide_variables" formatted="false">Tasker өзгерістер %nesland_ -ден басталады. Мысалы, %nesland_value элементтің жіберген мәнін қамтиды.</string>
+    <string name="guide_app">Nesland параметрлерді өзгерту үшін интеграциялар бағдарламасының автоматтандырылуын рұқсат етіңіз. Қолданба әрекеті, параметр мен мәнді таңдаңыз, содан кейін сақтау.</string>
+    <string name="guide_access">Қолданба күйін қолдану арқылы параметрлерді және өзгерістерге реакция жасау үшін қолданба оқиғасын тексеріңіз. Сіз интеграция параметрлеріне қол жеткізуді тоқтата аласыз және аралға қол жеткізуді сақтай аласыз.</string>
+    <string name="guide_key">Қосымша автоматты түрде кілтісін сақтайды. Кілті бар конфигурацияларды құпия сақтаңыз.</string>
+
+    <!-- backup_workflow.xml -->
+    <string name="backup_save_title">Конфигурацияны сақтау</string>
+    <string name="backup_save_summary">Толық резервті сақтау немесе таңдалған параметрлерді сақтау.</string>
+    <string name="backup_load_title">Жүкті баптау</string>
+    <string name="backup_load_summary">Жүкті орнатулар Nesland немесе Essentials арқылы сақталған.</string>
+    <string name="backup_all_title">Толық күтіп-ұстау</string>
+    <string name="backup_all_desc">Қолданылатын барлық қосымшаның параметрлерін сақтау.</string>
+    <string name="backup_selected_title">Таңдалған параметрлер</string>
+    <string name="backup_selected_desc">Бөлімдерді таңдаңыз және өзіңіздің конфигурацияңызды атаңыз.</string>
+    <string name="backup_source_nesland">Nesland жылдан бастап</string>
+    <string name="backup_source_nesland_desc">Толық, жеке немесе функция конфигурациясын жүктеңіз.</string>
+    <string name="backup_choose_essentials_notice">Бұл файл Essentials. Essentials-ден импортты таңдаңыз.</string>
+    <string name="backup_full_detected">Бұл толық қосалқы. Егер ол Essentials,-ден келсе, қайта барып, импортты Essentials-ден таңдаңыз.</string>
+    <string name="backup_restore_merge_desc">Жаңарту параметрлері резервтік қосалқыдан табылды. Басқа құндылықтарды сақтаңыз.</string>
+    <string name="backup_restore_replace_desc">Бұл резервтік қосалқы қойындыларды сақталған мәндермен ауыстыру.</string>
+    <string name="backup_restore_replace_warning">Қосымшадан жоғалған параметрлер алынып тасталады. Алдымен қазіргі параметрлеріңізді қалпына келтіріңіз.</string>
+    <string name="backup_apply_title">Қолдану</string>
+
+    <!-- bluetooth_icons.xml -->
+    <string name="bt_icon_group_audio">Аудио</string>
+    <string name="bt_icon_headphones">Құлақыштар</string>
+    <string name="bt_icon_earbuds_2">Құлағы бар</string>
+    <string name="bt_icon_earbud_left">Сол жақ құлақ қақпағы</string>
+    <string name="bt_icon_earbud_right">Оң құлақ</string>
+    <string name="bt_icon_earbud_case">Құлақ қайырық</string>
+    <string name="bt_icon_earbuds">Бәдер</string>
+    <string name="bt_icon_headset_mic">Құлағы</string>
+    <string name="bt_icon_speaker">Спикер</string>
+    <string name="bt_icon_speaker_group">Спикерлер тобы</string>
+    <string name="bt_icon_soundbar">Дыбыс панелі</string>
+    <string name="bt_icon_home_speaker">Үй маңдай аспаптары</string>
+    <string name="bt_icon_nest_audio">Данышпан динамик</string>
+    <string name="bt_icon_hearing_aid">Құлағы естілетін құралдар</string>
+    <string name="bt_icon_hearing">Құлағы</string>
+    <string name="bt_icon_music_note">Музыка</string>
+    <string name="bt_icon_radio">Радио</string>
+    <string name="bt_icon_piano">Пианино</string>
+    <string name="bt_icon_mic">Микрофон</string>
+    <string name="bt_icon_group_wearables">Қолданбалар</string>
+    <string name="bt_icon_watch">Байқа</string>
+    <string name="bt_icon_watch_wake">Ақыл-ой сағаты</string>
+    <string name="bt_icon_fitness_center">Дене шынықтыру</string>
+    <string name="bt_icon_monitor_heart">Жүрек мониторы</string>
+    <string name="bt_icon_ecg_heart">ECG</string>
+    <string name="bt_icon_directions_run">Жарыш</string>
+    <string name="bt_icon_eyeglasses">Күзет көзілдірік</string>
+    <string name="bt_icon_view_in_ar">VR / AR</string>
+    <string name="bt_icon_scale">Үлгі</string>
+    <string name="bt_icon_group_input">Кіріс</string>
+    <string name="bt_icon_keyboard">Клавиатура</string>
+    <string name="bt_icon_keyboard_alt">Клавиатураның басқа түрі</string>
+    <string name="bt_icon_mouse">Тышқан</string>
+    <string name="bt_icon_trackpad_input">Трекпад</string>
+    <string name="bt_icon_stylus_note">Стил</string>
+    <string name="bt_icon_stylus">Қалам</string>
+    <string name="bt_icon_joystick">Жойстик</string>
+    <string name="bt_icon_gamepad">Ойын палубасы</string>
+    <string name="bt_icon_stadia_controller">Бақылаушы</string>
+    <string name="bt_icon_sports_esports">Ойын</string>
+    <string name="bt_icon_videogame_asset">Консоль</string>
+    <string name="bt_icon_settings_remote">Қашықтықтан</string>
+    <string name="bt_icon_remote_gen">Ақылды қашықтықтан басқару</string>
+    <string name="bt_icon_group_computers">Компьютерлер &amp; телефондар</string>
+    <string name="bt_icon_laptop_mac">Ноутбук</string>
+    <string name="bt_icon_laptop_windows">Windows ноутбугы</string>
+    <string name="bt_icon_laptop_chromebook">Chromebook</string>
+    <string name="bt_icon_computer">Компьютер</string>
+    <string name="bt_icon_desktop_windows">Үстел</string>
+    <string name="bt_icon_desktop_mac">iMac</string>
+    <string name="bt_icon_monitor">Мониторинг</string>
+    <string name="bt_icon_tv">TV</string>
+    <string name="bt_icon_tv_gen">Ақылды теледидар</string>
+    <string name="bt_icon_smart_display">Ақылды дисплей</string>
+    <string name="bt_icon_tablet">Таблет</string>
+    <string name="bt_icon_tablet_android">Android таблетка</string>
+    <string name="bt_icon_tablet_mac">iPad</string>
+    <string name="bt_icon_smartphone">Телефон</string>
+    <string name="bt_icon_phone_android">Android телефон</string>
+    <string name="bt_icon_phone_iphone">iPhone</string>
+    <string name="bt_icon_group_cameras">Камералар &amp; принтерлер</string>
+    <string name="bt_icon_photo_camera">Камера</string>
+    <string name="bt_icon_camera">Оқабақтар</string>
+    <string name="bt_icon_videocam">Видеокамера</string>
+    <string name="bt_icon_print">Принтер</string>
+    <string name="bt_icon_group_vehicles">Көлік құралдары</string>
+    <string name="bt_icon_directions_car">Автомобиль</string>
+    <string name="bt_icon_electric_car">Электр көлігі</string>
+    <string name="bt_icon_two_wheeler">Мотоцикл</string>
+    <string name="bt_icon_pedal_bike">Велосипед</string>
+    <string name="bt_icon_electric_bike">Электрондық велосипед</string>
+    <string name="bt_icon_electric_scooter">Скутер</string>
+    <string name="bt_icon_local_shipping">Жүк тасушы</string>
+    <string name="bt_icon_directions_bus">Автобус</string>
+    <string name="bt_icon_train">Поезд</string>
+    <string name="bt_icon_flight">Ұшақ</string>
+    <string name="bt_icon_directions_boat">Кеме</string>
+    <string name="bt_icon_sports_motorsports">Қалқа</string>
+    <string name="bt_icon_ev_station">ЕВ-ді зарядтаушы</string>
+    <string name="bt_icon_group_trackers">Трекерлер және басқалар</string>
+    <string name="bt_icon_key">Кілті</string>
+    <string name="bt_icon_nfc">NFC</string>
+    <string name="bt_icon_sell">Белгілеу</string>
+    <string name="bt_icon_luggage">Багаж</string>
+    <string name="bt_icon_backpack">Арқалық</string>
+    <string name="bt_icon_pets">Үй жануарлары</string>
+    <string name="bt_icon_lock">Қалқы</string>
+    <string name="bt_icon_usb">USB</string>
+    <string name="bt_icon_memory">Қисық</string>
+    <string name="bt_icon_sensors">Сенсор</string>
+    <string name="bt_icon_thermostat">Термостат</string>
+    <string name="bt_icon_lightbulb">Жарық</string>
+    <string name="bt_icon_power">Қуат</string>
+    <string name="bt_icon_router">Бағдарлаушы</string>
+    <string name="bt_icon_hub">Наб</string>
+    <string name="bt_icon_cast">Алып тастау</string>
+    <string name="bt_icon_robot_2">Робот</string>
+    <string name="bt_icon_vacuum">Вакуум</string>
+    <string name="bt_icon_mop">Маска</string>
+    <string name="bt_icon_cleaning_services">Тазалау</string>
+    <string name="bt_icon_microwave">Құрылғы</string>
+    <string name="bt_icon_smart_toy">Ойыншық</string>
+    <string name="bt_icon_toys">Ойыншық</string>
+    <string name="bt_icon_health_and_safety">Денсаулық</string>
+    <string name="bt_icon_sports_soccer">Футбол</string>
+    <string name="bt_icon_sports_tennis">Тенис</string>
+    <string name="bt_icon_sports_basketball">Баскетбол</string>
+    <string name="bt_icon_sports_baseball">Бейсбол</string>
+    <string name="bt_icon_bluetooth">Bluetooth</string>
+    <string name="bt_icon_bluetooth_connected">Bluetooth қосылған</string>
+    <string name="bt_icon_devices_other">Басқа құрылғы</string>
+    <string name="bt_icon_bed">Төсегі</string>
+    <string name="bt_icon_bedtime">Ұйқы</string>
+    <string name="bt_icon_restaurant">Астық үйі</string>
+    <string name="bt_icon_dock">Док</string>
+    <string name="bt_icon_cable">Кабель</string>
+    <string name="bt_icon_light_mode">Жарық</string>
+
+    <!-- brief_fixes.xml -->
+    <string name="island_brief_show_below_title">Жалпыға арналған тізім</string>
+    <string name="island_brief_show_below_last">Соңғы рет ашылған тізім</string>
+    <string name="island_brief_show_below_hidden">Жасырын арал элементтері</string>
+    <string name="island_brief_carousel_prefers_help">Жалпыға арналған тізімнің төменгі бөлігін таңдаңыз. Егер ол бос болса, екінші тізім пайда болады.</string>
+    <string name="island_brief_alarm_help">Келесі сағаттан кейінгі күндері ескертулерді көрсету.</string>
+    <string name="island_brief_alarm_masked">Tasker келесі қоңырауды жасырады. Shizuku оның уақытын тексеру мүмкін емес. Shizuku орындалып жатқанын және Nesland қолжетімді екенін тексеріңіз.</string>
+    <string name="island_brief_devices_section_title">Құрылғы батареялары</string>
+    <string name="island_brief_section_devices_help">Батарея деректері бар қосылған құрылғылар. Телефонды қосу үшін жоғарыдағы телефон батареясын қосу.</string>
+    <string name="island_brief_section_live_help">Белсенді уақыт, навигация және басқа да тірі іс-шаралар көрсетіледі. Бос бөліктер жасырылған.</string>
+    <string name="island_brief_section_provider_help">Бұл қосымшадан жалпыға көрініс элементтерін көрсетеді.</string>
+    <string name="island_brief_section_calendar_help">Күнтізбеді қосу және күнтізбеге қол жеткізуді рұқсат ету.</string>
+    <string name="island_brief_header_section_title">Басты бет</string>
+    <string name="island_brief_header_clock">Сағат</string>
+    <string name="island_brief_header_date">Күні</string>
+    <string name="island_brief_header_battery">Телефон батареясы</string>
+    <string name="island_brief_header_battery_help">Телефон құрылғылар тізіміне кірген кезде батареяны екі рет көрсетуден аулақ болу керек.</string>
+    <string name="island_brief_header_signal">Қозғалтқыш сигнал және Wi-Fi</string>
+    <string name="island_brief_header_sound">Дыбыс режимі</string>
+    <string name="island_brief_sections_personalization_help">Сізге қажет бөлімдерді ғана қосу. Егер олар экранға сәйкес келмейтін болса, жалпыға қарап қарауды бұрып тастаңыз.</string>
+    <string name="island_brief_section_options_title">Бөлімнің параметрлері</string>
+    <string name="island_brief_section_media_title">Медиа ойнатушы</string>
+    <string name="island_brief_section_media_help">Сәндікпен бірге медиа ойнату кезінде пайда болады.</string>
+    <string name="island_brief_below_section_title">Жалпыға арналған</string>
+    <string name="island_brief_live_sources_title">Тірі қызмет түрлері</string>
+    <string name="island_brief_live_sources_help">Жалпыға назардан қандай іс-шаралар көрсетілсе, таңдаңыз.</string>
+    <string name="island_brief_empty_content">Көрініс жоқ. Күнделікті шолу параметрлерінен мазмұнды таңдаңыз.</string>
+
+    <!-- builder_dependencies.xml -->
+    <string name="builder_dependency_open_settings">Ашық параметрлер</string>
+    <string name="builder_dependency_line_disabled">Жероде орнатылған жерде желілік дисплей сөндірілген.</string>
+    <string name="builder_dependency_hold_brief">Жігіт қойындысын ұстап, күнделікті көзқарасты ашады. Осы әрекетті қолдану үшін оны өшіріңіз.</string>
+    <string name="builder_dependency_hold_action">Жігіт қолына тығыз таяқты ұстап, бүкіл әлемге әсер етуіңізді қолданады. Бұл әрекетті қолдану үшін осы ишараны тазалаңыз.</string>
+
+    <!-- compatibility_strings.xml -->
+    <string name="compatibility_title">Қатысу режимі</string>
+    <string name="compatibility_summary">Таңдалған қолданбаларда ғана Nesland қолжетімділікті өшіру.</string>
+    <string name="compatibility_intro">Nesland таңдалған қолданбаларда өзінің қолжетімділік қызметін өшіріп, тексерілген шығудан кейін қалпына келтіреді. Хабарламалар қайта орнатылмайды.</string>
+    <string name="compatibility_manual_pause">Қолмен тоқтату</string>
+    <string name="compatibility_manual_pause_summary">Мұны өшіргенше тоқтап тұрыңыз Nesland.</string>
+    <string name="compatibility_apps_title">Қорғалған қолданбалар</string>
+    <string name="compatibility_apps_summary">Қолданбаларды қалаған жерінде Nesland рұқсат етіңіз. Бұл үшін рұқсат қажет Shizuku.</string>
+    <string name="compatibility_choose_apps">Қолданбаларды таңдау</string>
+    <string name="compatibility_no_apps">Қолданбалар таңдалмаған.</string>
+    <string name="compatibility_resume_delay">Қолданбадан шыққаннан кейін қайта қарау</string>
+    <string name="compatibility_delay_immediate">Тез арада</string>
+    <string name="compatibility_delay_seconds">%1$d с</string>
+    <string name="compatibility_accessibility_title">Nesland қолжетімділік қызметі</string>
+    <string name="compatibility_accessibility_summary">Кейбір қолданбалар әлі де қол жеткізуді шектеуі мүмкін. Қатысу режимі олардың қауіпсіздік тексерулерін өзгертпейді немесе қолжетімділікті кепілдендіретпейді.</string>
+    <string name="compatibility_disable_accessibility">Қолжетімділікті сөндіру Nesland</string>
+    <string name="compatibility_open_accessibility">Ашық Android қолжетімділік параметрлері</string>
+    <string name="compatibility_disable_confirm">Тек Nesland қолжетімділік қызметі ғана өшіріледі. Қолданбалы түрде қосыңыз Android қолжетімділік параметрлері дайын болған кезде.</string>
+    <string name="compatibility_disable_confirm_button">Алып тастаңыз</string>
+    <string name="compatibility_disable_requested">Жіберуді тоқтату туралы өтініш жіберілді. Қолданбалы түрде Nesland дайын болған кезде Android қолжетімділік параметрлерін қосу.</string>
+    <string name="compatibility_disable_failed">Өзгерістерді сұрауға болмайды. Қолжетімділік параметрлерін қолдану Android.</string>
+    <string name="compatibility_open_accessibility_failed">Қолжетімділік параметрлерін ашу Android Параметрлер.</string>
+    <string name="compatibility_manual_paused_status">Қолмен тоқтату басталды.</string>
+    <string name="compatibility_not_connected">Қызмет қосылмаған. аралды қайта пайдалану үшін қолжетімділік параметрлерін тексеріңіз Android.</string>
+    <string name="compatibility_suspend_accessibility">Қолжетімділікті өшіру Shizuku</string>
+    <string name="compatibility_suspend_accessibility_summary">Тек Nesland өшіріп, осы қолданбаны тастағаннан кейін қалпына келтіріңіз.</string>
+    <string name="compatibility_suspend_accessibility_help">Android 12 немесе одан кейінгі және рұқсат етіледі Shizuku. Егер басқа қызметтер қосылса, қалпына келтіру төмендегі бөлек қосылуды қажет етеді. Егер қауіпсіз қалпына келтіру мүмкін болмаса, Nesland-ді қолмен қосуға тырысыңыз Android. Қолданба басқа қолданбалардың қауіпсіздік тексерулерін өзгертпейді.</string>
+    <string name="compatibility_automatic_recovery_status">Nesland қолжетімділік тоқтатылады. Егер ол автоматты түрде қайталанбаса, қолжетімділік параметрлерін ашу Android.</string>
+    <string name="compatibility_recovery_notification">Nesland қолжетімділік бұғатталған. Қол жеткізу параметрлерін ашу үшін түртіңіз Android.</string>
+    <string name="compatibility_cancel_restore">Ауыруды тоқтату</string>
+    <string name="compatibility_preserve_other_services">Басқа қызметтері белсенді қалпына келтіру</string>
+    <string name="compatibility_preserve_other_services_summary">Басқа қызметтерді сақтаңыз және Nesland қайта қосыңыз. Бір мезгілдегі өзгерістер қақтығысқа ұшырауы мүмкін.</string>
+    <string name="compatibility_preserve_other_services_help">Android барлық белсенді қолжетімділік қызметтерін бір тізімде сақтау. Nesland ағымдағы тізімге тек өзін ғана қосып, өзгерістерді тексеріп отырады, бірақ жүйедегі бір мезгілдегі өзгерістерді толықтай болдырмау мүмкін емес. Егер өзгерістер анықталса, Nesland Android параметрлерін қалпына келтіріңіз. Басқа қызметтер мен әлемдік байрақтар қасақана өзгертілмейді.</string>
+    <string name="compatibility_recovery_requested">Android қалпына келтіру өтініші қабылданды. Егер Nesland әлі де сөндірілген болса, оны қолжетімділік параметрлерінде рұқсат етіңіз.</string>
+    <string name="compatibility_recovery_permission_unavailable">Shizuku қолжетімді емес. Қол жеткізу параметрлерін тексеру Android және Shizuku.</string>
+    <string name="compatibility_recovery_conflict">Қызмет тізімі өзгерді немесе тексерілмеді. Қолжетімділік параметрлерінде Nesland рұқсат етілсін.</string>
+    <string name="compatibility_recovery_write_failed">Қайта қалпына келтіру сұрауы орындалмады. Қолжетімділік параметрлерінде Nesland рұқсат етілсін.</string>
+    <string name="compatibility_recovery_unconfirmed">Қайта қалпына келтіру туралы өтінішті растауға болмайды. Қолжетімділік параметрлерін тексеріңіз.</string>
+    <string name="compatibility_recovery_stopped">Автоматты қалпына келтіру қалпына келтіру алдында тоқтатылды. Қолжетімділік параметрлерінде Nesland рұқсат етілсін.</string>
+
+    <!-- compatibility_tile_strings.xml -->
+    <string name="compatibility_tile_label">Nesland тоқтату</string>
+    <string name="compatibility_tile_paused">Қолмен тоқтатылған</string>
+    <string name="compatibility_tile_running">Қолмен тоқтату</string>
+    <string name="compatibility_tile_resume">Өмірін қайта қарау Nesland</string>
+    <string name="compatibility_tile_pause">Табыс Nesland</string>
+
+    <!-- island_icon_threshold.xml -->
+    <string name="island_rule_app_icon_threshold">Қолданба таңбасын қашан пайдалану керек</string>
+    <string name="island_rule_app_icon_count">Минималды хабарламалар</string>
+    <string name="island_rule_app_icon_count_help">Жеке хабарлама бір рет есептеледі. Топ бойынша осы топта көрсетілген хабарламаларды санаңыз.</string>
+    <string name="island_rule_app_icon_count_error">1 немесе одан да көп санды келтіріңіз.</string>
+    <plurals name="island_rule_app_icon_from">
+        <item quantity="one">%1$d хабарламадан қосымша таңбашасы</item>
+        <item quantity="other">%1$d хабарламадан қосымша таңбашасы</item>
+    </plurals>
+
+    <!-- island_lifecycle_strings.xml -->
+    <string name="island_lifecycle_expanded">Арал кеңейтілді</string>
+    <string name="island_lifecycle_collapsed">Арал құлап кетті</string>
+    <string name="island_lifecycle_stage_description">Бұл арал көрініссіз кеңейді немесе құлдырады.</string>
+    <string name="island_lifecycle_notification">Жаңа арал туралы хабарлама</string>
+    <string name="island_lifecycle_notification_description">Экран ашқан кезде аралға хабар келді. Құжаттың жеке басын және мазмұнын сақтау.</string>
+    <string name="island_lifecycle_source_started">Қызмет пайда болды</string>
+    <string name="island_lifecycle_source_stopped">Қызмет жоғалды</string>
+    <string name="island_lifecycle_source_description">Бір көзден шыққан алғашқы элемент пайда болды немесе соңғысы жоғалды. Бұған бастапқы параметрлерді өзгерту себеп болуы мүмкін.</string>
+    <string name="island_lifecycle_source_filter">Көзге</string>
+    <string name="island_builtin_any">Кез келген кіріктірілген оқиға</string>
+    <string name="island_builtin_any_description">Сіздің тапсырмаңызды бастайтын ішкі оқиғаларды шектеу үшін қай көзді таңдаңыз.</string>
+    <string name="island_builtin_tap">Елементтер</string>
+    <string name="island_builtin_long_press">Ұсталған элемент</string>
+    <string name="island_builtin_interaction_description">Құрылған элементке тигізу оның бастапқы түрімен ғана бөліседі.</string>
+    <string name="island_builtin_open">Қолданбаны ашуды сұра</string>
+    <string name="island_builtin_open_description">Бір элемент қосымшаны ашуды ұмтылды. Қолданба әлі де жабық болуы мүмкін.</string>
+    <string name="island_builtin_dismiss">Алып тастау ымдары</string>
+    <string name="island_builtin_dismiss_description">Орал бұл ишараны қабылдады. Android хабарламаны немесе қызметті сақтай алады.</string>
+    <string name="island_builtin_shown">Қайта келтірілген</string>
+    <string name="island_builtin_hidden">Құпия көз</string>
+    <string name="island_builtin_visibility_description">Бұл көздің алғашқы элементі пайда болды немесе соңғысы жоғалды. Бұл іс-әрекет әлі де жалғасып жатқан шығар.</string>
+    <string name="island_builtin_expanded">Ресурс кеңейтілді</string>
+    <string name="island_builtin_collapsed">Көз бұзылып кетті</string>
+    <string name="island_builtin_expanded_description">Көбейтілген көздің өзгеруі арал көрінісін ашу, жабу немесе ауыстыру арқылы болады.</string>
+    <string name="island_lifecycle_clear_filters">Қатысусыз сүзгілерді тазалау</string>
+    <string name="island_lifecycle_call">Зерттеулер</string>
+    <string name="island_lifecycle_timer">Уақытша және тоқтаушы сағат</string>
+    <string name="island_lifecycle_progress">Тірілік іс-шаралар</string>
+    <string name="island_lifecycle_media">БАҚ</string>
+    <string name="island_lifecycle_navigation">Кеме қатынасы</string>
+    <string name="island_lifecycle_travel">Мақсатқа дейінгі қашықтық</string>
+    <string name="island_lifecycle_caffeinate">Экранды күйде ұстаңыз</string>
+    <string name="island_lifecycle_flashlight">Фонарь</string>
+    <string name="island_lifecycle_hotspot">Ыстық нүкте</string>
+    <string name="island_lifecycle_custom_any">Кез келген әдетті элемент оқиғасы</string>
+    <string name="island_lifecycle_custom_any_description">Тек жеке элементтер үшін жұмыс істейді. Басқа элементтер үшін ішкі оқиғаны таңдаңыз.</string>
+    <string name="island_lifecycle_group">Арал қызметі</string>
+    <string name="island_lifecycle_shown">Көрсетiлген арал</string>
+    <string name="island_lifecycle_hidden">Жасырған арал</string>
+    <string name="island_lifecycle_visibility_description">Арал пайда болды немесе жоғалды. Алдын ала қарау және экранды бекіту ескерілмейді.</string>
+    <string name="island_builtin_advance">Кезек алға</string>
+    <string name="island_builtin_advance_description">Аралда келесі элементті көрсету үшін ым қабылдады.</string>
+
+    <!-- island_news_232.xml -->
+    <string name="news_232_defaults_title">Бір жерде көрсетілсін</string>
+    <string name="news_232_defaults_summary">Әр қайнар үшін нақты санаттар мен көпшілік параметрлері</string>
+    <string name="news_232_defaults_body">\"Арал\" қойындысында элементтер қай уақытта пайда болады және көздер, хабарламалар, бауыршақтар, қосымшалар және күнделікті шолуды баптау. Таңдалған параметрлерді бір мезгілде бірнеше көзге қолдануға болады.</string>
+    <string name="news_232_rules_title">Көрініс және хабарлама қағидалары</string>
+    <string name="news_232_rules_summary">Қайда, не пайда болатынын және қалай таңдаңыз</string>
+    <string name="news_232_rules_body">Қолданба, хабарлама атауы, хабарлама немесе элемент идентификаторымен сәйкес келу. Хабарламаларды топтауды, таңбашаны қай уақытта өзгертуді және тізімді қалай көрсетуді таңдаңыз. Басқа параметрлер демейкес сақталады.</string>
+    <string name="news_232_panel_summary">Көріністі жоғалтпай , ишаралар мен панельдерді баптау</string>
+    <string name="news_232_panel_body">Төменге сүргенде не қолын ұстағанда қай панель ашылады деп таңдаңыз. Жіс-қимыл аймағын түзету. Қолданбаны ашу үшін нақты мәліметтерді немесе оның таңбасын көрсету туралы хабарламаға басыңыз. Сіз жылдам панельде үнсіз хабарламаларды бөлек топтауға болады.</string>
+    <string name="news_232_notifications_title">Анонстықтардың толық тізімі</string>
+    <string name="news_232_notifications_summary">Топтарды қарап шығыңыз және тәуелсіз ескертулерді бөлек ұстаңыз</string>
+    <string name="news_232_notifications_body">Хабарламаларды көру үшін топ санын басу. Белсенді хабарламалар алдын ала қарау аяқталғаннан кейін қол жетімді болады. Жасалған хаттар дубликаттарды қосусыз әңгіме тарихын жаңартады.</string>
+    <string name="news_232_brief_title">Күн қорытындысы</string>
+    <string name="news_232_brief_summary">Көрініс тапқанды таңдаңыз</string>
+    <string name="news_232_brief_body">Күнделікті қарауды арал парағында ашу. Қай бөлімдер мен іс-шаралар көрсетілсін деп таңдаңыз, содан кейін оларды қайта реттеп қою үшін сүйретіңіз. Егер Tasker келесі қоңырауды жасырып жатса, Nesland сіздің рұқсатыңызбен Shizuku арқылы уақытын тексеріп алады.</string>
+    <string name="news_232_music_title">Қайта ойнау көрсеткіші</string>
+    <string name="news_232_music_summary">Трек-арт, суретші және келесі іс-әрекет</string>
+    <string name="news_232_music_body">Көрсеткіш тректі, суретші және тышқанды немесе қосымшаның таңбасын көрсетеді. Егер ойыншыңыз оны қолдаса, өткізіп тастау үшін бас қоңыз. Басқа қолданбаларда хабарламаларға қол жеткізуге және көрсетуге рұқсат етілсін. Shizuku - ерікті.</string>
+    <string name="news_232_motion_title">Арал анимациялары</string>
+    <string name="news_232_motion_summary">Анимациялық жылдамдықты сақтау Android</string>
+    <string name="news_232_motion_body">Қазір аралдық өтпелер Android жүйелік анимация масштабынан өтеді.</string>
+    <string name="news_232_layout_title">Арал және дуо өңдеу зауыттары</string>
+    <string name="news_232_layout_summary">Жақсырақ компакт-бағдарланған көріністер және пейзаж орналасуы</string>
+    <string name="news_232_layout_body">Жасық көрініс қазір жақсырақ келеді. Матурлықта арал камераға сәйкес келеді. Арал шетке жеткенде қосымша бауыршақтар жасырылады. Екі жаңсақ игілік бұрынғыдай жұмыс істейді.</string>
+
+    <!-- island_rule_redesign.xml -->
+    <string name="island_rule_step_content_tab">Неге?</string>
+    <string name="island_rule_step_when_tab">Қайда?</string>
+    <string name="island_rule_step_how_tab">Қалай?</string>
+    <string name="island_rule_step_content_hint">Бұл ереже не үшін қолданылатынын таңдаңыз.</string>
+    <string name="island_rule_step_when_hint">Қағиданы орындауды таңдаңыз.</string>
+    <string name="island_rule_step_how_hint">Оралдағы өзгерістерді таңдаңыз.</string>
+    <string name="island_rule_step_progress">%2$d кезең %1$d</string>
+    <string name="island_rule_step_next">Келесі</string>
+    <string name="island_rule_advanced_filters">Арнайы сүзгілер</string>
+    <string name="island_rule_owner_section">Бастапқы қолданбада</string>
+    <string name="island_rule_foreground_summary">Қолданылған кезде %1$s</string>
+    <string name="island_rule_list_intro">Ережелер - аралдың ережелеріне қатысты ерекшелік.</string>
+    <string name="island_rule_list_count">Ереже: %1$d</string>
+    <string name="island_rule_unnamed">Қағидат %1$d</string>
+    <string name="island_rule_check_intro">Орал қалай әрекет ететінін көру үшін жағдайды сынап көріңіз. Еш нәрсе сақталмаған.</string>
+    <string name="island_rule_more_info">Бұл қалай жұмыс істейді?</string>
+    <string name="rule_effect_pulse">Импульс: %1$s</string>
+    <string name="rule_effect_panel">Жедел панель: %1$s</string>
+    <string name="rule_effect_list">Тізім: %1$s</string>
+    <string name="rule_effect_both_lists">Панел және тізім: %1$s</string>
+    <string name="rule_effect_keep_visible">Көріністі сақтаңыз: %1$s</string>
+
+    <!-- island_rules.xml -->
+    <string name="island_rule_sources_title">Ресурс параметрлері</string>
+    <string name="island_rule_sources_summary">Әрбір элементтің қай уақытта және қай жерде пайда болатынын таңдаңыз.</string>
+    <string name="island_rule_title">Көрініс ережелері</string>
+    <string name="island_rule_defaults_title">Әдеттілік</string>
+    <string name="island_rule_defaults_summary">Оралға немесе бір ғана көзге әдетті таңдау.</string>
+    <string name="island_rule_defaults">Әдетті көрініс</string>
+    <string name="island_rule_override">Жалпы параметрлеріңіз оны жасырып жатса да, элементті қай кезде көрсету керектігін таңдаңыз. Басқа шектеулер әлі де қолданылады.</string>
+    <string name="island_rule_check">Сынақ ережелері</string>
+    <string name="island_rule_unknown">Белгісі жоқ</string>
+    <string name="island_rule_portrait">Портреттік бағыт</string>
+    <string name="island_rule_full_portrait">Портреттегі толық экран</string>
+    <string name="island_rule_scope">Алдын ала қарау элемент қосылған деп болжайды. Қалқыма экран, хабарлама панелі, қаптамалы экранның параметрлері немесе элементтің өзіндік параметрлері оны әлі де жасыра алады.</string>
+    <string name="island_rule_add">Қағиданы қосу</string>
+    <string name="island_rule_remove">Жою</string>
+    <string name="island_rule_mode">Экран режимі</string>
+    <string name="island_rule_group">Арал элементі</string>
+    <string name="island_rule_source">Элементті ұсынатын қосымша</string>
+    <string name="island_rule_foreground">Қолданатын қолданба</string>
+    <string name="island_rule_when_owner">Бастапқы қолданбаны пайдалану</string>
+    <string name="island_rule_when_owner_inside">Ресурс қосымшасының ішінде</string>
+    <string name="island_rule_when_owner_outside">Ресурс қолданбасының сыртында</string>
+    <string name="island_rule_when_owner_help">Барлық таңдалған опцияны таңдалған жағдайда ғана қолдану.</string>
+    <string name="island_rule_test_open_source">Бастапқы көріністе бастапқы қолданбаны ашу</string>
+    <string name="island_rule_all">Барлық қосымшалар</string>
+    <string name="island_rule_whole">Бүкіл арал</string>
+    <string name="island_rule_search">Іздеу қолданбалары</string>
+    <string name="island_rule_always">Кез келген режим</string>
+    <string name="island_rule_landscape">Ландшафттық бағыт</string>
+    <string name="island_rule_fullscreen">Толық экран</string>
+    <string name="island_rule_both">Бейнеде толық экран</string>
+    <string name="island_rule_normal">Стандартты көрініс</string>
+    <string name="island_rule_expanded">Кеңейту</string>
+    <string name="island_rule_line">Бір жол</string>
+    <string name="island_rule_compact">Тек таңбалар</string>
+    <string name="island_rule_hidden">Жасыру</string>
+    <string name="island_rule_replace">Бұл шарттарға сәйкес келетін ереже бар. Оны құтқару алмастырады.</string>
+    <string name="island_rule_hint">Айкондарын әлі де қолмен ашуға болады. Сұралған көрініссіз элементтер компакт болып қалады.</string>
+    <string name="island_rule_remote">Қосымшалар мен басқа қолданбалардан элементтер</string>
+    <string name="island_other_pulse_title">Қызмет жарығы (хабарламалар емес)</string>
+    <string name="island_rule_icon_location">Хабарлама таңбасын орналастыру</string>
+    <string name="island_rule_auto_bubble">Құрылғы қосылған жағдайда</string>
+    <string name="island_rule_inline">Әрқашан аралда</string>
+    <string name="island_notif_section_messages">Әңгіме және қайталау</string>
+    <string name="island_notif_section_queue">Кезек</string>
+    <string name="island_rule_empty">Әлі де ереже жоқ. Жалпы параметрлеріңіз қолданылады.</string>
+    <string name="island_rule_exception_short">Көріністіктен ерекшеліктер</string>
+    <string name="island_rule_enabled">Қосымша рұқсат ету ережесі</string>
+    <string name="island_rule_edit">Қағиданы өңдеу</string>
+    <string name="island_rule_editor_presentation">Көрсеткіш</string>
+    <string name="island_rule_editor_no_exceptions">Ешбір ерекшелік жоқ</string>
+    <string name="island_rule_step_content">Неге?</string>
+    <string name="island_rule_step_when">Қашан</string>
+    <string name="island_rule_step_how">Қалай ?</string>
+    <string name="island_rule_normal_desc">Стандартты арал мінез-құлықтарын қолданыңыз.</string>
+    <string name="island_rule_expanded_desc">Автоматты түрде толық элементті көрсету.</string>
+    <string name="island_rule_line_desc">Бір жолмен қысқаша алдын ала қарауды көрсету.</string>
+    <string name="island_rule_compact_desc">Бастапқы көріністі ашусыз таңбаларды көрсету.</string>
+    <string name="island_rule_hidden_desc">Келесі элементті көрсетіңіз.</string>
+    <string name="island_rule_windowed">Толық экран жоқ</string>
+    <string name="island_rule_windowed_portrait">Портрет, толық экран емес</string>
+    <string name="island_rule_windowed_landscape">Сценарий, толық экран емес</string>
+    <string name="island_rule_save">Құпиялау ережесі</string>
+    <string name="island_rule_exception_landscape">Ландшафттық бағыт</string>
+    <string name="island_rule_exception_fullscreen">Толық экран</string>
+    <string name="island_rule_exception_owner">Бастапқы қолданбадағы көрініс</string>
+    <string name="island_rule_owner_show">Әдеттегі көріністі көрсету</string>
+    <string name="island_rule_owner_hide">Жасыру</string>
+    <string name="island_rule_owner_summary">Бастапқы қолданбада · %1$s</string>
+    <string name="island_rule_outer_presentation">Әдеттегі көрініс</string>
+    <string name="island_rule_owner_presentation_help">Мұнда таңдалған көрініс элементті әдетте оны оның қосымшасында жасырып тұрғаныңызда да көзге көрінеді.</string>
+    <string name="island_rule_owner_notification_options">Осы қосымшада хабарламалар</string>
+    <string name="island_rule_owner_options_help">No change осы ережеден құндылықты сақтайды. Егер ешқандай белгі қойылбаса, Nesland басқа сәйкестікті тексеру ережесі, онда сіздің әдеттілеріңіз.</string>
+    <string name="island_rule_owner_visibility_help">Елементті оның қосымшасын ашатын кезде көрінетін етіп қалдыру үшін ′′Сүргізу әдеттегі көрінісі′′ дегенді таңдаңыз.</string>
+    <string name="island_rule_inherit_view_desc">Егер басқа да сәйкес келетін ереже белгілеген болмаса, әдеттегідей көзқарасты сақтаңыз.</string>
+    <string name="island_rule_exception_all">Барлық таңдау</string>
+    <string name="island_rule_exception_clear">Барлық таза</string>
+    <string name="island_rule_multi_help">Әр өріске бірнеше опцияны таңдаңыз. Ережеге сәйкес әрбір орындалған алаңға бір матч қажет. Бос өрістер кез келген нәрсеге сәйкес келеді.</string>
+    <string name="island_rule_more_selected">%1$s + %2$d көбірек</string>
+    <string name="island_rule_selected_count">Таңдалған: %1$d</string>
+    <string name="island_rule_selection_done">Дайын</string>
+    <string name="island_rule_text_title">Атауы</string>
+    <string name="island_rule_text_body">Хат</string>
+    <string name="island_rule_text_either">Атауы немесе хабарлама</string>
+    <string name="island_rule_text_contains">Құрамында</string>
+    <string name="island_rule_text_exact">Дәл сәйкес келеді</string>
+    <string name="island_rule_text_summary">%1$s · %2$s: %3$s</string>
+    <string name="island_rule_test_title">Үлгі атау</string>
+    <string name="island_rule_test_body">Үлгілік хабарлама</string>
+    <string name="island_rule_text_query">Хабарламаларда мәтін іздеу</string>
+    <string name="island_rule_text_help">Бұл ерікті. Мәтінді елемеу үшін бос қалдырыңыз. Егер толтырылса, бұл ереже тек хабарламаларға ғана қолданылады және хат жағдайын елемейді.</string>
+    <string name="island_rule_text_field">Қайда іздеу керек</string>
+    <string name="island_rule_text_match">Қалай сәйкестікті</string>
+    <string name="island_rule_grouping">Хабарламаларды топтамалау</string>
+    <string name="island_rule_grouping_merge">Топ</string>
+    <string name="island_rule_grouping_separate">Жеке көрсетілсін</string>
+    <string name="island_rule_grouping_help">Бұл аралдағы топтаманы өзгертеді, Android хабарлама панеліне емес. Қауымсыз әңгімелесушілерден хабарлаулар бөлек болып қалады.</string>
+    <string name="island_rule_options_default">Өзгерістер жоқ</string>
+    <string name="island_rule_group_icon">Хабарлама таңбашасы</string>
+    <string name="island_rule_group_app">Қолданба таңбашасы</string>
+    <string name="island_rule_group_original">Аңдау кескіні, егер бар болса</string>
+    <string name="island_rule_pulse">Келе жатқанда ұн ұнтағы</string>
+    <string name="island_rule_pulse_off">Өшірулі</string>
+    <string name="island_rule_pulse_all">Барлық ескертулер</string>
+    <string name="island_rule_pulse_group">Топтар ғана</string>
+    <string name="island_rule_pulse_single">Тек бірден ескертулер</string>
+    <string name="island_rule_panel_layout">Жедел панельдің орналасуы</string>
+    <string name="island_rule_carousel_layout">Аралдың төменгі тізімі</string>
+    <string name="island_rule_layout_all">Жеке ескертулер</string>
+    <string name="island_rule_layout_group">Топтар және жеке ескертулер</string>
+    <string name="island_rule_layout_groups_only">Топтар ғана (2+)</string>
+    <string name="island_rule_layout_help">Бір тізімді көру үшін топқа түртіңіз немесе ауыстырыңыз. Аталған хабарламаны жоққа шығару үшін бір қатарды терістеңіз; аралдан босату жесірі бірінші тармақты алып тастайды. Жедел панель, сондай-ақ, топтарды басып, ашу. Бөлек көрсетіңіз сәйкесті ескертулерді топтамалауды болдырмайды.</string>
+    <string name="island_rule_open_group">Барлық (%1$d)</string>
+    <string name="island_rule_group_count">%1$s · %2$d</string>
+    <string name="island_rule_name">Қағиданың атауы (желгісі)</string>
+    <string name="island_rule_more_apps">және %1$d көбірек</string>
+    <string name="island_rule_priority_title">Алғашқы және соңғы кезең</string>
+    <string name="island_rule_notification_help_title">Топтамалау қалай жұмыс істейді</string>
+    <string name="island_rule_view_help_title">Қолжетімді көріністер туралы</string>
+    <string name="island_rule_review_inherited">Өзгермеген қойылымдар: %1$s</string>
+    <string name="island_rule_details_shown">Көрсетілген мәліметтер</string>
+    <string name="island_rule_details_hidden">Жасылған мәліметтер</string>
+    <string name="island_rule_priority_help">Ең нақты ереже басымдық береді. Егер екі ереже бірдей нақты болса, онда тізімдегі жоғарыдағысы бірінші орында тұрады. Кез келген жоғалған параметр үшін Nesland келесі сәйкестік ережесін, содан кейін әдетті параметрлеріңізді тексеріңіз.</string>
+    <string name="island_rule_options_inheritance">\??No change ?? дегенмен Nesland алдымен басқа сәйкестік ережелерін тексеріп, кейін әдетті параметрлеріңізді қолданады.</string>
+    <string name="island_rule_conversation_help">Жеке хабарламалар тізімге емес, хабарламалар тарихын әсер етеді. Бір әңгімеден келген хаттарды біріктіру үшін, арал параметрлерінде Топтық әңгімелесу хаттарын қосу.</string>
+    <string name="island_rule_conversation_on">Алып жатыр. Бір әңгімеден келген хаттар бірге тұрады.</string>
+    <string name="island_rule_conversation_off">Алып кетіпті. Айленд параметрлерінде қосыңыз, сол әңгімеден келген хаттарды бірге ұстаңыз.</string>
+    <string name="island_rule_provider_surface">Қолжетімді көрініс</string>
+    <string name="island_rule_provider_any_surface">Кез келген көрініс</string>
+    <string name="island_rule_provider_pill">Шағын жолақ</string>
+    <string name="island_rule_provider_expanded">Кеңейтілген көрініс</string>
+    <string name="island_rule_provider_surface_help">Осы көріністі ұсынатын элементтермен сәйкес келеді. Келесі қадамда не көрсету керектігін таңдаңыз.</string>
+    <string name="island_rule_provider_id">Элемент идентификаторы (желгі)</string>
+    <string name="island_rule_provider_id_help">Қосымшадан нақты идентификаторды, оның ішінде үлкен әріптерді келтіріңіз. Барлық жеке куәліктерді бос қалдырыңыз.</string>
+    <string name="island_rule_provider_id_summary">ТН: %1$s</string>
+    <string name="island_rule_provider_one_app_help">Еліздегі элемент ID бойынша сүзгілеу үшін бір қосымшаны таңдаңыз.</string>
+    <string name="island_rule_provider_action_help">Қосымша таңдалған көріністі ұсынуы тиіс. Жаңа элементті автоматты түрде ашу үшін оның ID немесе көрініс түріне сәйкес келу. Фильтрсіз сіз элементтерді ғана көрсете аласыз немесе жасыра аласыз.</string>
+    <string name="island_rule_provider_tester_help">Тест ID және нақты қосымшамен сүзгілерді қарау. Алдын ала көрініс осы сүзгілерді өткізіп алады.</string>
+    <string name="island_rule_provider_view_help">Қосымшаны қамтамасыз еткен жағдайда осы көріністі көрсетіңіз.</string>
+    <string name="island_rule_provider_compact_help">Қосымшадан бірін көрсеткен жағдайда, компактты жолақты көрсетіңіз.</string>
+    <string name="island_rule_manage">Қосымша және сынақ көрсету ерекшеліктері</string>
+    <string name="island_rule_result">Нәтижесі</string>
+    <string name="island_source_bulk_title">Барлық көздерді өңдеу</string>
+    <string name="island_source_bulk_description">Барлық үйлесімді көздерге қолданылатын параметрлерді таңдаңыз.</string>
+    <string name="island_source_bulk_no_change">Өзгермеген жағдайда қалдырыңыз</string>
+    <string name="island_source_bulk_apply">Өзгерістерді қолдану</string>
+    <string name="island_source_bulk_confirm">Барлық қолданатын көздерге қатысты ма?</string>
+    <string name="island_source_bulk_scope">Кем дегенде бір өзгеріске ұшыраған көздер: %1$d %2$d Көрініс ережелері бірдей.</string>
+    <string name="island_rule_delete_confirm">Бұл ережеді өшіру?</string>
+    <string name="island_defaults_visibility_title">Көрініс</string>
+    <string name="island_defaults_visibility_desc">Экран, құлыпталу жағдайы, элементтің шегі және күй жолағы.</string>
+    <string name="island_defaults_bubbles_title">Бульбочкалар және қосымшалар</string>
+    <string name="island_defaults_bubbles_desc">Бауыршақтың орны, саны және мазмұны.</string>
+    <string name="island_defaults_brief_desc">Күнделікті шолудан қандай материалды таңдаңыз.</string>
+    <string name="island_help_rules">Қолданбалар, көздер немесе хабарламалар мазмұны үшін ерекшеліктер қосу. Әдеттегі параметрлер арал парағында. Бір ереже өзінің бастапқы қосымшасының ішінде және сыртында әртүрлі көріністерді пайдалана алады. Нәтижесін тікелей пайдаланудан бұрын тексеріңіз.</string>
+    <string name="island_help_defaults">Оралдың әдеттегі мінез-құлқын орнату. Бір элементті баптау үшін ашық көздер. Бұл параметрлерді сәйкес келетін ережемен жоюға болады.</string>
+    <string name="island_help_visibility">Арал қай уақытта және қай жерде пайда болады: ашылғаннан кейін, экран күйдірілген кезде, пейзажда немесе толық экранды қолданбаларда. Элементтердің санын шектеңіз және күй жолын баптау. Бұл параметрлерді ережелер бұза алады.</string>
+    <string name="island_help_bubbles">Қосымша бауыршақтар камерамен қатар хабарламалар мен медиа сияқты элементтерді көрсетеді. Олардың жағын, санын және сыртқы түрін таңдаңыз. Сонымен қатар қосылған қосымшалардан мазмұнды рұқсат ете аласыз.</string>
+    <string name="island_help_brief">Күнделікті шолудың қандай бөлімдері және қандай ретпен көрсетілетынын таңдаңыз. Кейбір бөлімдер деректер бар кезде ғана пайда болады.</string>
+    <string name="island_help_timing">Аралдың алдын ала қарау, кеңейтілген көрініс және бейнелерді көрсету ұзақтығын таңдаңыз. Қысқа уақыт өте келе, тез арада көрініс көрінеді.</string>
+    <string name="island_help_sources">Көздерді қосу немесе сөндіру үшін, олардың параметрлерін өзгерту және олардың тәртібін өзгерту үшін Элементтерді қолданыңыз. Көрсетуде бір немесе бірнеше көз пайда болған кезде таңдаңыз. Белсенсіз көздер өздерінің параметрлерін сақтайды.</string>
+    <string name="island_help_source_detail">Бұл көздің қай кезде пайда болғанын таңдаңыз. Бауыршақ пен күнделікті шолу параметрлері сіз рұқсат еткен мүмкіндіктерге байланысты. Осы параметрлерді сәйкес келетін дисплей ережесі өзгерте алады.</string>
+    <string name="island_help_bulk">Қолданыстағы көздер бойынша өзгертуге болатын параметрлерді ғана таңдаңыз. Таңдалмаған таңдауларың өзгермейді. Қолданудан бұрын қанша көзге әсер ететінін қараңыз.</string>
+    <string name="island_help_check">Қандай ереже қолданылатындығын білу үшін, мысалдық жағдайды, көзді және қолданбаны таңдаңыз. Сондай-ақ, хабарламаның атауын немесе органын келтіре аласыз. Сынақтардың параметрлерін өзгертпейді.</string>
+    <string name="island_help_editor">Қағиданы қамтитын элементтерді, оны қашан және қалай қолдану керектігін таңдаңыз. Сонымен қатар, сіз ерекшеліктер қоса аласыз. Өзгерістеріңізді қолдану үшін сақтаңыз.</string>
+    <string name="island_rule_test_other_app">Ресурс қолданбасының сыртында сынақ</string>
+
+    <!-- island_source_state.xml -->
+    <string name="island_sources_active">Белсенді көздер</string>
+    <string name="island_sources_inactive">Белсенсіз көздер</string>
+
+    <!-- localized_status.xml -->
+    <string name="travel_paused">Тынық</string>
+    <string name="travel_arrived">Келді</string>
+    <string name="travel_remaining">Қалған уақыт: %1$s</string>
+    <string name="duration_hours_short">%1$d сағ</string>
+    <string name="duration_days_short">%1$d күн</string>
+    <string name="duration_days_hours_short">%1$d күн %2$d сағ</string>
+    <string name="flashlight_dimmer">Ашығып</string>
+    <string name="flashlight_brighter">Жарықтайтын</string>
+    <string name="github_name">GitHub</string>
+    <string name="welcome_version">Nesland v %1$s</string>
+    <string name="studio_copy_failed">Елементті көшіріп ала алмадым. Тағы да сынап көріңіз.</string>
+    <string name="studio_share_failed">Ортақ ету мәзірін ашу мүмкін емес.</string>
+    <string name="duration_less_than_minute">&lt; 1 минут</string>
+    <plurals name="relative_weeks_ago">
+        <item quantity="one">%1$d апта бұрын</item>
+        <item quantity="other">%1$d апта бұрын</item>
+    </plurals>
+    <plurals name="relative_months_ago">
+        <item quantity="one">%1$d ай бұрын</item>
+        <item quantity="other">%1$d ай бұрын</item>
+    </plurals>
+
+    <!-- native_brief_capacity.xml -->
+    <string name="studio_brief_capacity">Сіз белсенді %1$d жалпыға ортақ элементтерді сақтай аласыз. Басқасын қосудан бұрын бірін алып тастаңыз.</string>
+
+    <!-- native_island_actions.xml -->
+    <string name="island_native_action_title">Арал әрекеті</string>
+    <string name="island_native_action_intro">Өз элементтеріңізді құру және басқару немесе аралдағы элементтерді басқару.</string>
+    <string name="island_native_choose_action">Іс-әрекет таңдау</string>
+    <string name="island_native_custom_builder">Жаратушы және бұйрықтары</string>
+    <string name="island_native_custom_hint">Өз элементтеріңізді құру, өңдеу немесе алып тастау.</string>
+    <string name="island_native_hide_all">Барлық элементтерді жасыру</string>
+    <string name="island_native_restore_all">Барлық элементтерді қалпына келтіру</string>
+    <string name="island_native_hide">Ағымдағы элементтерді жасыру</string>
+    <string name="island_native_restore">Жасылған элементтерді қалпына келтіру</string>
+    <string name="island_native_expand">Көбейту элементі</string>
+    <string name="island_native_collapse">Құлап кету элементі</string>
+    <string name="island_native_peek">Алдын ала қарау</string>
+    <string name="island_native_target">Қолданылады</string>
+    <string name="island_native_choose_source">Елементтерді таңдау</string>
+    <string name="island_native_all_builtin">Барлық ішкі элементтер</string>
+    <string name="island_native_all_elements">Құрылысқан және өз элементтері</string>
+    <string name="island_native_hide_hint">Уақытша аралдан қазіргі элементтерді жасырады. Ол хабарламаларды Android жоққа шығармайды, ойнатуды тоқтатпайды, уақыт белгілерін аяқтамайды немесе сақталған элементтерді өшірмейді. Жаңа элементтер қалыпты түрде пайда болуы мүмкін.</string>
+    <string name="island_native_restore_hint">Бұл командамен жасырылған элементтерді қайтадан көрсетеді, сіздің дисплей параметрлеріңізге байланысты.</string>
+    <string name="island_native_collapse_hint">Таңдалған параметрге сәйкес келетін болса, ағымдағы кеңейтілген көріністі немесе алдын ала қарауды жабу. Елемент әлі де қолжетімді.</string>
+    <string name="island_native_active_hint">Оралды қосып, экранды ашу. Элемент белсенді болуы және таңдалған көріністі ұсынуы тиіс.</string>
+    <string name="island_native_all_hint">Құрылымы бар және жеке элементтер. Басқа қолданбалардан көріністер өзгермейді.</string>
+    <string name="island_native_duration">ms (1000 - 10000) алдындағы көрініс уақыты</string>
+
+    <!-- navigation_swipe_strings.xml -->
+    <string name="setting_app_navigation_swipe_title">Қолданбадағы навигацияны жүгірту</string>
+    <string name="setting_app_navigation_swipe_desc">Таб және қадамдар экрандарының кез келген жеріне солға немесе оңға жылдырыңыз, соның ішінде оқу және көрсету ережелері. Басқарушылар өздерінің жесттерін сақтайды.</string>
+    <string name="setting_builder_step_swipe_title">Жаратушы параметрлері арасына ауысу</string>
+    <string name="setting_builder_step_swipe_desc">Элементті өңдеу кезінде мазмұн, параметрлер және экспорттау арасында ауысу үшін солға немесе оңға жүгіріңіз.</string>
+
+    <!-- nesland_host_strings.xml -->
+    <string name="plugin_event_support">Тапсырманы бастау үшін не істеу керектігін таңдаңыз. Барлық әдеттегі элементтер үшін сүзгілерді бос қалдырыңыз.</string>
+    <string name="plugin_event_open_description">Nesland элементті ашуды сұрады. Оның көзқарасы әлі де жасырын болуы мүмкін.</string>
+    <string name="variable_priority_hint" formatted="false">Nesland 11 - 100 дейінгі бүтін сандарды қолданады. Мысалы, %priority - 30 дегенді белгілеңіз.</string>
+    <string name="form_color_host">Nesland тіршілік ету</string>
+    <string name="builder_mode_option_description">Айуанның күйі өзгергенде, оқиғаны жіберген коммутатор.</string>
+    <string name="builder_action_default">Nesland мінез-құлық</string>
+    <string name="query_installed">Nesland орнатылған ба?</string>
+    <string name="query_connected">Nesland қосылым</string>
+    <string name="query_version">Nesland нұсқасы</string>
+    <string name="query_fork">Мұралық басылымдарды тексеру</string>
+    <string name="event_open">Ашық өтiнiш Nesland</string>
+    <string name="plugin_island_action">Арал әрекеті</string>
+    <string name="event_tap">Елементтер</string>
+    <string name="plugin_installedstate">Nesland орнатылған</string>
+    <string name="plugin_connectedstate">Қатынасы Nesland</string>
+    <string name="plugin_forkstate">Мұралық басылымдарды тексеру</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">Ағысымды жүргізбеңіз. Өздігінен Skip әдетті Nesland әрекетін пайдаланбайды.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Үлкен көріністі немесе жалпы көріністі ашуға рұқсат етіңіз Nesland.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">Бұл элементті алып тастаңыз және жаңартыңыз Nesland.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">Орнатулар кезінде рұқсат етілсе, ашу Nesland. Әйтпесе арал оқиғасын жіберіңіз.</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">1000-ден 8000-ге дейін ms (1 - 8 секунд) келтіріңіз. Nesland параметрін қолдану үшін 5 секунд бос қалдырыңыз немесе 0-ны келтіріңіз.</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">Үйлесімді Nesland нұсқалар үшін. Қазіргі нұсқа өз тақырыбы ̇s мәтін түсі қолданылады, сондықтан бұл параметр көрініске әсер етпейді.</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">Камераның жанында компактты тақтаны жасырыңыз. Сызық және кеңейтілген көрініс қолжетімді.</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">Жігітпен бекітілген жеңіл таяқтар камераның жанында қалады. Динамикалық компакт-барлар қол жетімді кеңістікті пайдаланады.</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Nesland 11 - 100 дейінгі мәндерді пайдаланады. Ең төмен сандар бірінші болып келеді. Алдымен 30 дегенді қояды. Nesland-дегі тапсырысыңыз басымдық береді.</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Өзімдікті жою үшін 11 -ден 100 -ге дейінгі басымдықты келтіріңіз Nesland. Ең төмен сандар бірінші болып келеді.</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Жібергеннен кейін тізбекті қысқаша көрсету үшін Nesland сұраңыз. Сынақтардың арасында 10 секунд күтіңіз. Егер панельді жібергеннен кейін ашу болса, ол басымдық алады.</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Жібергеннен кейін компактты жолақты кеңейтуді сұрау Nesland. Алдымен кеңейтілген көріністі рұқсат етіңіз. Сұраныстар арасында 30 секунд күтіңіз.</string>
+    <string name="inline_card_shape_help_sdk">Бұл элементтің пішінін жалпыға қарап таңдаңыз. Әр элементке бірегей ID беріңіз. Nesland толық қосымшаға арналған нысанның орнатылуы басымдық береді.</string>
+    <string name="inline_draw_card_content_help">Элементтің бетін сөндіру кезінде де әдетті атауын, сипаттамасын, суретті немесе прогресін көрсету. Өзгертілген пішіндерді қолдауды қажет етеді.</string>
+    <string name="inline_card_tap_action_help_sdk">Басты бетін ашудың орнына элементке тигенде не болады деп таңдаңыз. Бірнеше іс-шараларды біріктіру немесе арал оқиғасын жіберіңіз.</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">Элементтің сол жақ таңбасының түсі өзгертілсін. Текст әлі де Nesland тақырыбын жалғастырады.</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">Оң таңбаша түсі. Текст түстерді пайдаланады Nesland.</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">80-640-ға дейін dp келтірілсін. Бет әдетті мазмұнмен 240 dp немесе олсыз 96 dp дегеннен басталады. Nesland оның өлшемін өзгерте алады.</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">Толық трасса атауын келтіріңіз. Nesland аяқтағы қап және бос орындарды елемейді. Қосылмалар сәйкес келмегенде, осы панельді көрсету үшін бос қалдырыңыз.</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">Жарық ұшып жатқан кезде ауысады. Алдымен пульс кезеңін белгілеңіз. Nesland сонымен қатар трассадағы ағымдағы орналасуды білу керек.</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">1 - 86400 секундты келтіріңіз, Nesland таймерді бос қалдырыңыз немесе оны өшіру үшін 0-ді келтіріңіз. Егер сіз басқа әрекет жасамасаңыз, панель уақыт біткен кезде жабылады.</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">Түсті таңдаңыз немесе #101820. сияқты кодты келтіріңіз. Nesland фонода арал түстерін пайдаланады.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">Жалпы арал үшін ұзақ баспасөз жинағы басымдық береді.</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Nesland элементтің ашылуын сұрағанда не болады? Бұл көріністен бөлек.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Панелді жүктеген сайын Nesland орындалады, оның ішінде ол қайта ашылған кезде.</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Қатысу Nesland</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">Ұзын баспа: автоматтандыру қосымшасы бұл оқиғаны қабылдамайды, егер Nesland ымды орындаса.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Nesland өзінің қосымшасын аралдан ашуды сұрайды.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">Орал акценті келесідей Nesland. Автоматты түстер қосылған кезде, ол альбомды орындай алады.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">Ескертуде ескерту түсі қолданылады Nesland.</string>
+    <string name="command_expand">Nesland -ден компактты панельдің кеңейтілген көрінісін ашуды сұрайды. Тағы да тырысу үшін 30 секунд күтіңіз.</string>
+    <string name="compatibility">Nesland басқа нұсқалары</string>
+    <string name="portable_explanation">Экспортқа таймер және swipe әрекеттерін қосу. Олар тек үйлесімді Nesland нұсқаларда жұмыс істейді.</string>
+    <string name="after_send_variable_conflict">Егер Tasker екі опцияны қосу болса, қосымша Nesland көріністі кеңейтуді сұрайды, ал сызықты көрсетуді емес.</string>
+    <string name="line_hint_host_controls">Сызық көрінуі үшін, ??Line peek ??-ді қосу Nesland.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">Көбейтілген көрініс немесе элемент беттерін элементті алып тастамай-ақ құлаңыз.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">Бұл элементті ашыңыз. Басқа элементті ашу үшін expand:key қолданыңыз. Компактты бардан expand:brief күнделікті шолу ашылады.</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">Сызық камераның жанында қысқа, кеңінен көрініс береді. Оны рұқсат ету оны автоматты түрде көрсетуде емес.</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">Бастапқы көрініс биіктігі: 80-640 dp, немесе аудио қосымшалар үшін 40-240 dp. Бөлінген элементтің беттің биіктігі басымдық береді.</string>
+    <string name="inline_on_open_f551468d" formatted="false">Ашық сұраныс бойынша</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">Барлық сақталған элементтерді жібереді және қайтадан Nesland-ге ауысады.</string>
+    <string name="template_brief_battery_desc">Телефон батареясы көрінісінде көрсетіледі. Оны басқа шаршы элементпен біріктіріп, бір жақты көрсету.</string>
+    <string name="template_light_desc">Жарықтарды ауыстыру үшін элементтің бетіне тигізуді қолданыңыз Tasker.</string>
+    <string name="builder_action_callback">\"Жалғыз арал\" іс-шарасы</string>
+    <string name="event_any">Кез келген арал оқиғасы</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">Ағыштық қосылады ма, жоқ па, таңдаңыз. Өзгерістер арал оқиғасын жібереді.</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">Бет өзгергенде не болатынын таңдаңыз. Send Island оқиғасы беттегі нөмірді (1-ден бастау) қайтарады %nesland_value.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">Текст тапсырылған кезде не болатынын таңдаңыз. Send Island оқиғасы %nesland_value. дегенге жіберілген мәтінді қайтарады.</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">+ дегенді қосыңыз. Сіз сондай-ақ %actions кіре аласыз және оны callback-ге Tasker орнатып, арал оқиғасын жіберіңіз.</string>
+    <string name="plugin_event_any_description">Фильтрлерге сәйкес келетін әрбір арал оқиғасына тапсырманы орындайды.</string>
+    <string name="plugin_identifier">Батырма, өрістің немесе ауыстырғыш ID</string>
+    <string name="plugin_task_variables">Қолданбаға қайтару деректері</string>
+    <string name="plugin_active_entry_description">Елемент сақталған кезде белсенді және мерзімі өткен жоқ. Ол көрінетін болуы керек емес.</string>
+    <string name="builder_haptic_pill_help">Әдетті түрде арал дірілдік параметрлерін қолданады. Вибрацияны сөндіру. Өздігінен таңдау мүмкіндігі.</string>
+    <string name="builder_haptic_button_help">Осы элементтің барлық батырмалары үшін діріл орнату немесе әрбiр батырмалар үшін әртүрлi қайтарымдарды таңдау.</string>
+    <string name="builder_haptic_switch_help">Қимылдар коммутатордың күйін өзгерткенде.</string>
+    <string name="builder_haptic_type_tick">Қысқа ұя</string>
+    <string name="builder_haptics_option">Вибрацияны ауыстырып</string>
+    <string name="builder_hint_tasker_value">Бұл құнды тапсырма орындалған кезде автоматтандыру қолданбаңыз толтырады. Алдын ала қарау үлгі деректерін пайдаланады.</string>
+    <string name="warn_timer">Көрініс уақыты аяқталды. Орал параметрлерін қолдану үшін өрісін тазалаңыз немесе 1 - 86400 секундты келтіріңіз.</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">Орал оқиғасын жібергеннен кейін мәтін %nesland_value.</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">Кеңейтілген көрініс үшін суретті таңдаңыз: сурет деректерін қамтитын файл, сілтеме немесе ауытқушы Base64.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">Жігіт сымбасты таңбасын ауыстыру үшін өзіңіздің суретіңізді таңдаңыз.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">Елементтің сол жақ таңбасын алмастыру үшін өзіңіздің суретіңізді таңдаңыз.</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">Сызыққа өзіңіздің бейнеңізді таңдаңыз. Одан басқа, сызық немесе компактты бар таңбасы қолданылады.</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">Элементтің оң жағындағы таңбаша үшін өзіңіздің суретіңізді таңдаңыз.</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Бұл хат аралдағы оқиғамен бірге жіберілді. Tasker-де %nesland_data-ден оқыңыз.</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">Ескертуді қосу сияқты нөкерді келтіріңіз. Егер сіз арал оқиғасын жіберсеңіз, Tasker келтірілген мәтінді %nesland_value-де алады.</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">Кеңейтілген көрініске батырмаларды қосу. Send Island іс-шарасымен Tasker %nesland_id және %nesland_value алады.</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">параметр - %nesland_id = ауысу идентификаторы, %nesland_value = true/false</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">бет - %nesland_value = бет нөмірі</string>
+
+    <!-- notification_group_badges.xml -->
+    <string name="island_notif_group_badge_style">Топтық есеп белгісі</string>
+    <string name="island_notif_group_badge_position">Белгілердің орны</string>
+    <string name="island_notif_group_badge_off">Өшірулі</string>
+    <string name="island_notif_group_badge_contrast">Көберек контраст</string>
+    <string name="island_notif_group_badge_accent">Аңдау түсі</string>
+    <string name="island_notif_group_badge_top">Оң жақтан жоғары</string>
+    <string name="island_notif_group_badge_bottom">Оң жақ төменгі жағында</string>
+    <string name="island_notif_group_badge_preview">3 хабарламасы бар топтың мысалы.</string>
+    <plurals name="island_notif_group_badge_count">
+        <item quantity="one">%d хабарлама</item>
+        <item quantity="other">%d хабарлама</item>
+    </plurals>
+
+    <!-- notification_rule_conditions.xml -->
+    <string name="island_rule_notification_category">Хабарламалар санаты</string>
+    <string name="island_rule_notification_channel">Хабарлама арнасы</string>
+    <string name="island_rule_category_any">Кез келген санатты</string>
+    <string name="island_rule_channel_any">Кез келген арна</string>
+    <string name="island_rule_category_unknown">Басқа санаттар</string>
+    <string name="island_rule_channel_unavailable">Ауысым: %1$s</string>
+    <string name="island_rule_channel_wait">Қолжетімді арналарды ашу үшін осы қолданбадан хабарламаны басыңыз.</string>
+    <string name="island_rule_category_message">Хаттар</string>
+    <string name="island_rule_category_email">Электрондық пошта</string>
+    <string name="island_rule_category_call">Зерттеулер</string>
+    <string name="island_rule_category_missed_call">Ұсталған шақырулар</string>
+    <string name="island_rule_category_alarm">Ескертулер</string>
+    <string name="island_rule_category_event">Оқиғалар</string>
+    <string name="island_rule_category_reminder">Ескерткіштер</string>
+    <string name="island_rule_category_progress">Алға жылжу</string>
+    <string name="island_rule_category_navigation">Кеме қатынасы</string>
+    <string name="island_rule_category_social">Әлеуметтік</string>
+    <string name="island_rule_category_promo">Өнерлеу</string>
+    <string name="island_rule_category_service">Қызмет көрсету</string>
+    <string name="island_rule_category_status">Статус</string>
+    <string name="island_rule_category_system">Жүйе</string>
+    <string name="island_rule_category_error">Қателер</string>
+    <string name="island_rule_category_transport">Көлік</string>
+    <string name="island_rule_category_recommendation">Ұсыныстар</string>
+    <string name="island_rule_category_location">Орналасқан жері</string>
+    <string name="island_rule_category_workout">Жаттығу</string>
+    <string name="island_rule_category_stopwatch">Стоксаға</string>
+    <string name="island_rule_channel_refresh">Жаңару арналары</string>
+
+    <!-- personal_configs.xml -->
+    <string name="preset_catalog_title">Дайын жасалған конфигурациялар</string>
+    <string name="preset_catalog_summary">Өзіңіздің аралға түскен нәрсені таңдаңыз.</string>
+    <string name="preset_minimal_title">Ең төменгі</string>
+    <string name="preset_minimal_summary">Тек негізгі нәрселер: сағат, батарея және хабарламалар.</string>
+    <string name="preset_daily_title">Күн сайын</string>
+    <string name="preset_daily_summary">Күнделікті іс-әрекет және күнделікті шолу.</string>
+    <string name="preset_active_title">Белсенді</string>
+    <string name="preset_active_summary">Көбінде тікелей эфирлік іс-шаралар және байланыс.</string>
+    <string name="preset_confirm_notice">Ережелеріңізді, әдеттегі элементтеріңізді және басқа да параметрлеріңізді сақтайды.</string>
+    <string name="preset_status_bar_notice">Телефоныңыз бен рұқсаттарыңызға байланысты кейбір жүйелік таңбалар көзге көрінуі мүмкін.</string>
+    <string name="preset_apply">Конфигурацияны қолдану</string>
+    <string name="personal_config_export_title">Өз конфигурацияңызды құру</string>
+    <string name="personal_config_export_summary">Таңдалған параметрлерді қайтадан пайдалануға болатын файлға атау және сақтау.</string>
+    <string name="personal_config_import_title">Жеке конфигурацияны жүктеу</string>
+    <string name="personal_config_import_summary">Файлдан таңдалған параметрлерді қарап, қолдану.</string>
+    <string name="personal_config_export_notice">Сақталған параметрлерді таңдаңыз. Кілттер, тіркелгілер, рұқсаттар, жеке ережелер және қосымшалар тізімдері жоқ.</string>
+    <string name="personal_config_import_notice">Тек таңдалған топтар ғана жаңартылады. Басқа баптаулар бұрынғыдай қалады.</string>
+    <string name="personal_config_name">Конфигурация атауы</string>
+    <string name="personal_config_empty">Келесі параметрлер:</string>
+    <string name="personal_config_invalid">Бұл файл жарамды жеке конфигурация емес немесе үйлесімді параметрлерді қамтиды.</string>
+    <string name="personal_config_group_island">Арал</string>
+    <string name="personal_config_group_duo">Қолданба жолағы</string>
+    <string name="personal_config_group_status">Статус жолағы</string>
+    <string name="personal_config_section_count">%1$s (%2$d)</string>
+    <string name="personal_config_save">Конфигурацияны сақтау</string>
+    <string name="preset_preview_label">Арал үлгісі</string>
+    <string name="preset_preview_notice">Мұны сынап көріңіз. Тек үлгі деректері.</string>
+    <string name="preset_includes">Алдыңғысы</string>
+    <string name="preset_feature_base">Сағат, батарея және хабарламалар</string>
+    <string name="preset_feature_daily">Медиа, шақырулар, уақыт белгілері, ескертулер және навигация</string>
+    <string name="preset_feature_overview">Күн қорытындысы</string>
+    <string name="preset_feature_active">Күнтіз, байланыс, тікелей ақпарат және сапар</string>
+    <string name="preset_feature_max_items">%1$d элементке дейін</string>
+    <string name="preset_feature_clean_status">Қолданылатын жүйелік таңбашаларды жасыру</string>
+    <string name="preset_feature_normal_status">Стандартты Android мәртебе жолағы</string>
+    <string name="preset_permissions_notice">Бұл аралға және оның рұқсаттарына байланысты.</string>
+    <string name="preset_sample_navigation">Оңға бұрыңыз</string>
+    <string name="preset_sample_distance">300 м</string>
+    <string name="preset_sample_calendar">Кездесу</string>
+    <string name="preset_sample_track_next">Келесі жолы</string>
+    <string name="preset_sample_artist">Үлгі суретшісі</string>
+
+    <!-- quick_notification_previews.xml -->
+    <string name="panel_quick_group_preview_count">Топтамалы хабарлама алдын ала қарау</string>
+    <string name="panel_quick_group_preview_count_desc">Құралған топтың төменгі бөлігін көрсететін көріністер саны; 0 - тек санақты көрсетеді.</string>
+
+    <!-- sample_notifications.xml -->
+    <string name="sample_whatsapp">WhatsApp</string>
+    <string name="sample_whatsapp_1_sender">Алиса</string>
+    <string name="sample_whatsapp_1_body">Түскі ас сағат 12:30-да?</string>
+    <string name="sample_whatsapp_2_sender">Отбасы</string>
+    <string name="sample_whatsapp_2_body">Біз бара жатырмыз.\nОн минуттан көрінетін!</string>
+    <string name="sample_whatsapp_3_sender">Команда</string>
+    <string name="sample_whatsapp_3_body">Кездесу сағат 10-да басталады. Хаттарды алып келе аласың ба?</string>
+    <string name="sample_telegram">Телеграф</string>
+    <string name="sample_telegram_1_sender">Алекс</string>
+    <string name="sample_telegram_1_body">Жұмыстан кейін жүріп-тұрайық.</string>
+    <string name="sample_telegram_2_sender">Кітап клубы</string>
+    <string name="sample_telegram_2_body">Біз Май үшін кітап таңдадық.\nМүмкін болса, бір минут қараңыз.</string>
+    <string name="sample_gmail">Gmail</string>
+    <string name="sample_gmail_1_sender">Күнтіз</string>
+    <string name="sample_gmail_1_title">Кездесу туралы ескерту</string>
+    <string name="sample_gmail_1_body">Командалық кездесу 15 минуттан басталады.</string>
+    <string name="sample_gmail_2_sender">Кітапхана</string>
+    <string name="sample_gmail_2_title">Өзім тапсырыс бердім</string>
+    <string name="sample_gmail_2_body">Кітаптарыңыз жинауға дайын.\nБіз сағат 18:00-ге дейін ашықмыз.</string>
+    <string name="sample_github">GitHub</string>
+    <string name="sample_github_1_title">Тексеру сұралды</string>
+    <string name="sample_github_1_body">Жаңа хабарламаның орналасуын тексеріп көріңізші?</string>
+    <string name="sample_github_2_title">Жаңа түсінік</string>
+    <string name="sample_github_2_body">Батырмаларды қазір оқуға оңай. Рақмет!</string>
+    <string name="sample_messages">Хаттар</string>
+    <string name="sample_messages_1_sender">Дәуіт</string>
+    <string name="sample_messages_1_body">Үйге бара жатқанда сүт алып келе аласың ба?</string>
+    <string name="sample_messages_2_sender">Тексеру</string>
+    <string name="sample_messages_2_body">Үлгілік тексеру коды: 849201. 5 минутқа жарамды.</string>
+    <string name="sample_slack">Слак</string>
+    <string name="sample_slack_1_body">Саяхатта түсірілген суреттер дайын.</string>
+    <string name="sample_slack_2_sender">Дизайн</string>
+    <string name="sample_slack_2_body">Жаңа түстерді қара режимде тексеріңіз.</string>
+    <string name="sample_reply">Жауап беру</string>
+    <string name="sample_mark_read">Оқылған белгі</string>
+    <string name="sample_mute">Өркітсіз</string>
+    <string name="sample_archive">Архив</string>
+    <string name="sample_changes">ӨНД көрінісі</string>
+    <string name="sample_approve">Қабылдау</string>
+    <string name="sample_channel">Ашық арна</string>
+
+    <!-- strings.xml -->
+    <string name="app_name">Nesland</string>
+    <string name="message_information_title">Ақпарат</string>
+    <string name="message_warning_title">Ескерту</string>
+    <string name="message_error_title">Қате</string>
+    <string name="message_show_information">Ақпаратты көрсету</string>
+    <string name="message_show_warning">Ескертуді көрсету</string>
+    <string name="message_show_error">Қате көрсетілсін</string>
+    <string name="accessibility_service_description"><b>Nesland Қолжетімділік қызметі</b>\n\nБұл қызмет келесі озық мүмкіндіктерге қажет:\n\n<b>• Физикалық түймелерді қайта құру:</b>\nСкрийн сөндірілген кезде де, фонаршы сияқты әрекеттерді іске қосу үшін дауыстық батырманы басып отырады.\n\n<b>• Қолданбаға сәйкес параметрлері:</b>\nҚазіргі уақытта белсенді қолданбаны Dynamic Night Light, Notification Lighting Colors және App Lock үшін нақты профильдерді қолдану үшін бақылайды.\n\n<b>• Экранды басқару:</b>\nҚолданбаға экранды (мысалы, Double Tap немесе Widgets арқылы) бекітуге және экранның күйінің өзгеруін анықтауға мүмкіндік береді.\n\n<b>• Қауіпсіздік:</b>\nҚұрылғы жабық болған кезде терезе мазмұнын анықтау арқылы рұқсат етілмеген өзгерістерді болдырмайды.\n\n<small>Кіріс мәтіні немесе пайдаланушының сезімтал деректері жинақталмайды немесе жіберілмейді.</small></string>
+    <string name="label_toolbar">Құралдар жолағын баптау</string>
+    <string name="toolbar_section_hidden">Құралдар жолағынан жасырылған</string>
+    <string name="toolbar_hidden_hint">Құралдар жолағынан алып тастау үшін осы жерге бөліктерді сүйреп алыңыз. Олар Nesland қойындысында көрсетіледі.</string>
+    <string name="toolbar_show_tab_names">Қойындының атауларын көрсету</string>
+    <string name="toolbar_show_tab_names_unavailable">Теб атаулары тек құралдар жолағында %1$d элементтер бар кезде ғана көрсетіледі. Олардың есімдерін табу үшін бірнеше қойынды жасырыңыз.</string>
+    <string name="action_customize">Өзгерту</string>
+    <string name="header_greeting_name">Салам %1$s!</string>
+    <string name="label_your_name">Сіздің атыңыз</string>
+    <string name="about_desc_tab_your_android">Құрылғыңыздың ерекшеліктерін бір қарағанда қараңыз және қолданбаларыңыздың жаңартылуын қадағалаңыз GitHub.</string>
+    <string name="toolbar_tab_your_android_desc">Спецификациялар және бақылау қосымшаларын жаңарту</string>
+    <string name="label_open_with">Ашу</string>
+    <string name="setting_hidden_debugging_title">Жасырын дебэглеу параметрлерін анықтау</string>
+    <string name="setting_hidden_debugging_help_1">Android 17 QPR1, қолданбалар әзірлеуші параметрлерін және USB дебюгингті қосылғанда да өшіруі мүмкін.</string>
+    <string name="setting_hidden_debugging_help_2">Бұл осы параметрлерді тіркелу алдында тексеруге мүмкіндік беретін қолданбаларға да әсер етеді.</string>
+    <string name="setting_hidden_debugging_help_3">Бұл параметрді рұқсат ету Nesland осы параметрлерді Shizuku арқылы тексеру. Android әлі де сымсыз дебэглеудің жай-күйін көрсетеді.</string>
+    <string name="setting_hidden_debugging_auto_help">Девелопер параметрлерін және USB дебъгін қосу.</string>
+    <string name="setting_use_usage_access_desc">Қолданбаларды іске қосуды кешіктіргенде, қолжетімділік орнына пайдалану рұқсатын пайдалана отырып, ағымдағы қолданбаны анықтау.</string>
+    <string name="conscious_gate_enable_title">Қолданбаны ашуды кешіктіру</string>
+    <string name="conscious_gate_select_apps_desc">Ашылу алдында қандай қолданбалар қысқа уақыт үзіліс қажет екенін таңдаңыз.</string>
+    <string name="conscious_gate_delay_seconds_value">%1$d с</string>
+    <string name="conscious_gate_reappear_desc">Ұдайы пайдаланудың белгіленген уақыты өткен соң үзіліс терезесін қайта көрсету.</string>
+    <string name="conscious_gate_reappear_off">Өшірулі</string>
+    <string name="conscious_gate_reappear_minutes_value">%1$d мин</string>
+    <string name="conscious_gate_preview_button">Бастапқы қарау үзіліс экран</string>
+    <string name="conscious_gate_appearance_title">Сүргінді тоқтату</string>
+    <string name="button_remap_enable_title">Жабдық тетіктерін баптау</string>
+    <string name="button_remap_pause_on_volume_dialog_title">Аудиожады ашық болған кезде тыныстан</string>
+    <string name="setting_app_color_title">Қолданба түсі</string>
+    <string name="setting_use_system_font_title">Жүйе қаріпін қолдану</string>
+    <string name="app_color_variant_soft">Жүгірткі</string>
+    <string name="app_color_variant_bright">Жарық</string>
+    <string name="app_color_variant_neutral">Бейтарап</string>
+    <string name="feat_essentials_on_display_title">Nesland Көріністе</string>
+    <string name="button_remap_screen_off_hint">Экран өшірілген кезде, таңдалған батырманы басып, оның әрекеті орындалады. Пексель телефондарында әрдайым қосылатын дисплей қажет.</string>
+    <string name="button_remap_screen_on_hint">Экран қосылғанда, таңдалған батырманы ұстап, әрекетін орындаңыз.</string>
+    <string name="button_remap_power_hold_handled_hint">Nesland осы ишараны орындайды, сондықтан ?? %1$s Сіз оны таңдамасаңыз, ұстап тұру енді электр менюін ашпайды.</string>
+    <string name="permission_post_notifications_desc">Тікелей жаңартуларды, экранда сақталатын хабарламаларды және орналасқан жерді ескертулерді рұқсат етеді.</string>
+    <string name="caffeinate_notification_title">Экран күйдіреді</string>
+    <string name="caffeinate_skip_countdown_desc">Скритті дереу қосыңыз, кері есепсіз.</string>
+    <string name="perm_notif_policy_desc">Оралдан шыққан дыбыс, діріл және үнсіз режимдер арасында ауысу керек.</string>
+    <string name="caffeinate_timeout_infinity">∞</string>
+    <string name="caffeinate_live_channel_desc">Экран күйдірілген кезде тұрақты хабарлама</string>
+    <string name="action_remove">Алып тастау</string>
+    <string name="perm_usage_stats_title">Пайдалануға қол жеткізу</string>
+    <string name="perm_usage_stats_desc">Қолданбаның ашылуының кешігуі мен ыстық нүкте индикаторы үшін қазіргі уақытта экранға қойылған қолданбаны анықтайды.</string>
+    <string name="island_dynamic_hide_status_bar_title">Кеңейтілген жағдайда күй штрихінің таңбаларын жасыру</string>
+    <string name="island_hide_icons_title">Арал көрінетін кезде күйі бар таңбаларды жасыру</string>
+    <string name="action_add">Қосу</string>
+    <string name="debugging_tap_action_usb">USB</string>
+    <string name="on">Қосулы</string>
+    <string name="dns_preset_adguard">AdGuard DNS</string>
+    <string name="dns_preset_cloudflare">Cloudflare DNS</string>
+    <string name="dns_preset_quad9">Quad9 DNS</string>
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="icon_bluetooth">Bluetooth</string>
+    <string name="icon_nfc">NFC / Felica</string>
+    <string name="icon_vpn">VPN</string>
+    <string name="icon_volte">VoLTE / VoNR</string>
+    <string name="icon_motorola_ims">Motorola IMS таңбашасы</string>
+    <string name="icon_motorola_ims_desc">Қолданылған кезде IMS күй белгісін көрсету. Бұл құлыпты өшіру VoLTE немесе IMS қызметтерін өшірмей, таңбашаны жасырады.</string>
+    <string name="icon_wifi_calling">Wi-Fi Телефонда / VoWiFi</string>
+    <string name="icon_dmb">DMB</string>
+    <string name="stb_clock_position_left">Сол жақ</string>
+    <string name="stb_clock_position_right">Оң жақ</string>
+    <string name="stb_privacy_chip">Камера және микрофон индикаторлары</string>
+    <string name="stb_privacy_chip_summary">Басқарушы Android</string>
+    <string name="stb_privacy_chip_info">Android 12 және одан кейінгілер камера немесе микрофон индикаторынан осы сенсорларға қосымша қол жеткізген кезде көрсетіледі. Nesland бұл жүйелік индикаторды сенімді түрде бақылауға болмайды. Бұл аралға тиесілі емес.</string>
+    <string name="permission_read_phone_state_desc">Аралдағы шақырудың жағдайы мен SIM-тің деректерін көрсету қажет.</string>
+    <string name="smart_wifi_title">Ақылды Wi-Fi</string>
+    <string name="smart_wifi_desc">Wi-Fi қосылған кезде мобильді деректерді жасыру</string>
+    <string name="status_bar_icons_disclaimer">Телефоныңызда кейбір параметрлер жоқ болуы мүмкін.</string>
+    <string name="search_privacy_chip_desc">Камера мен микрофонға қол жеткізудің жүйелік индикаторы</string>
+    <string name="search_placeholder">Іздеу Nesland</string>
+    <string name="feature_device_unsupported_title">Бұл құрылғыда қолдауы жоқ</string>
+    <string name="feature_device_unsupported_desc">Бұл телефон немесе Android нұсқасы осы функцияны қолдамайды.</string>
+    <string name="status_bar_settings_title">Статус жолағы</string>
+    <string name="feat_statusbar_icons_title">Статус панелі таңбалары</string>
+    <string name="feat_statusbar_icons_desc">Статус панелі айнектер, сағат және арал мінез-құлықтары</string>
+    <string name="status_bar_section_island">Арал мәртебесінің жолағы</string>
+    <string name="feat_caffeinate_title">Экранды күйде ұстаңыз</string>
+    <string name="feat_button_remap_title">Жабдық батырмасының әрекеттері</string>
+    <string name="feat_conscious_gate_title">Қолданбаны ашуды кешіктіру</string>
+    <string name="search_smart_wifi_title">Ақылды Wi-Fi</string>
+    <string name="search_smart_wifi_desc">Wi-Fi қосылған кезде мобильді деректерді жасыру</string>
+    <string name="search_caffeinate_abort_screen_off_title">Экран өшірілгенде тоқтаңыз</string>
+    <string name="search_caffeinate_abort_screen_off_desc">Телефонды қолмен бекітіп тұрған кезде экранды күйдірмеңіз.</string>
+    <string name="search_remap_enable_title">Жабдық тетіктерін баптау</string>
+    <string name="search_conscious_gate_enable_title">Қолданбаны ашуды кешіктіру</string>
+    <string name="search_conscious_gate_enable_desc">Таңдалған қолданбалар үшін үзіліс экранды қосу немесе сөндіру.</string>
+    <string name="search_conscious_gate_pick_desc">Пауза экранын көрсететін қолданбаларды таңдаңыз.</string>
+    <string name="perm_shizuku_desc">Карталар қуаттылығын үнемдеу және аппараттық батырманы баптау сияқты озық функцияларды іске асырады.</string>
+    <string name="perm_shizuku_grant_desc">Google Maps навигация кезінде энергия үнемдеуді пайдалану үшін Shizuku қол жеткізуге рұқсат етілсін.</string>
+    <string name="perm_root_title">Тамыр қатынасы</string>
+    <string name="perm_root_desc">Тамыр қатынасын пайдалану кезінде озық мүмкіндіктер үшін қажет.</string>
+    <string name="perm_notif_listener_title">Хабарламаға қол жеткізу</string>
+    <string name="perm_notif_listener_desc">Орал, терезе жаңартулары және ойнау индикаторы хабарламаларды оқуға мүмкіндік береді.</string>
+    <string name="perm_accessibility_desc_common">Орал жестулері мен аппараттық батырманы баптауды рұқсат етеді.</string>
+    <string name="perm_install_packages_title">Беймәлім қолданбаларды орнату</string>
+    <string name="perm_install_packages_desc">Жіберген Nesland жаңартуларды орнату үшін қажет.</string>
+    <string name="perm_accessibility_desc_remap">Жабдықтың батырмасын басып тұрғанын анықтайды.</string>
+    <string name="perm_accessibility_desc_essentials_on_display">Экран күйін сөндіру кезінде аудиоқұжатты оқиғаларды ұстап алу үшін Nesland On Display қаптамасын іске қосу қажет.</string>
+    <string name="perm_write_secure_title">Қорғалған жүйе параметрлерін өзгерту</string>
+    <string name="perm_write_secure_desc_common">Статус жолағының таңбасын өзгертуді және кейбір арал және аппараттық батырма функцияларын рұқсат етеді.</string>
+    <string name="perm_write_settings_desc">Жүйелік параметрлерді өзгертуге мүмкіндік береді.</string>
+    <string name="perm_overlay_title">Басқа қолданбалар арқылы көрсетілсін</string>
+    <string name="perm_overlay_desc">Басқа қолданбаларда ойнау индикаторының пайда болуына мүмкіндік береді.</string>
+    <string name="perm_xiaomi_background_popup_title">Тақтадағы көрініс терезелері</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi құрылғыларында Nesland қос терезелерін аяқ жағында көрсету үшін рұқсат етіңіз, сондықтан қосымшаны ашу кешіктірілуі жұмыс істей алады.</string>
+    <string name="perm_action_grant">Жәрдемақыға қол жеткізу</string>
+    <string name="perm_action_copy_adb">Көшіргіш ADB командасы</string>
+    <string name="perm_action_enable">Параметрлер бойынша рұқсат ету</string>
+    <string name="perm_action_how_to">Қалай қол жеткізуге болады</string>
+    <string name="perm_action_granted">Рұқсат берілді</string>
+    <string name="perm_write_secure_instructions">Төмендегі нұсқауды Shizuku қолданыңыз немесе көшіріп алып, оны компьютереңіздегі ADB шельде орындаңыз.\n\nСізге бұл рұқсатты бір рет ғана беру керек.</string>
+    <string name="perm_battery_optimization_title">Батареяны оңтайландыру</string>
+    <string name="perm_battery_optimization_desc">Батареяны оңтайландыруды тоқтату Nesland аралды аяқ астынан жұмыс істеуге мүмкіндік береді.</string>
+    <string name="whats_new_clear_title">Жаңа ерекшеліктердің айқын ерекшеліктері</string>
+    <string name="whats_new_clear_summary">Барлық жаңа және өзгертілген ерекшеліктерді алып тастаңыз.</string>
+    <string name="whats_new_clear_empty">Барлық өзгерістерді мойындадық.</string>
+    <string name="whats_new_marked">Жаңа немесе өзгертілген ерекшеліктер</string>
+    <string name="welcome_title">Nesland қолданбасына қош келдіңіз!</string>
+    <string name="welcome_developer_attribution">Nes0x</string>
+    <string name="action_lets_begin">Бастау</string>
+    <string name="acknowledgement_desc">Кейбір Nesland функциялар жүйе параметрлерін өзгертеді және телефоныңыздың жұмыс істеуіне әсер етуі мүмкін. Тек сізге қажетті рұқсаттарды ғана беріңіз.\n\nNesland тегін және ашық дереккөз. Ол сізді ізденіп отырмайды. Тек сенімді көзден орнату.</string>
+    <string name="acknowledgement_footer">Жардам керек пе? Бұл туралы жобалаушыдан немесе қоғамнан сұраңыз.</string>
+    <string name="action_i_understand">Түсіндім</string>
+    <string name="feature_intro_desc">Функцияны немесе Жедел параметрлерді басып, ұстап, ′′Бұл не?′′ дегенді таңдаңыз.</string>
+    <string name="action_let_me_in">Қолданбаға өту</string>
+    <string name="welcome_back_title">Қасымда қош келдіңіздер Nesland</string>
+    <string name="action_preview">Алдын ала қарау</string>
+    <string name="about_desc_statusbar_icons">Статус жолына толық бақылау жасау.\n\nЖеке таңбаларды жасыру Wi-Fi, Bluetooth, немесе ұялы деректер, барлық жүйе немесе хабарлама таңбаларын бірден жасыру немесе құрылғы жабылған кезде жүйе таңбаларын ғана жасыру. Ақылды көрініс Wi-Fi қосылған кезде немесе белгілі бір режимдерде мобильді деректерді автоматты түрде жасыра алады.\n\nСондай-ақ, сіз сағаттың секундтарын көрсете аласыз, оның орнын өзгерте аласыз немесе жасыра аласыз, батареяның пайызын көрсете аласыз немесе бүкіл күй жолын жасыра аласыз. Android камера мен микрофон индикаторларын дербес басқарады. Кейбір өрнекті байрақтарға Shizuku немесе Тамыр қажет.\n\nБұл AOSP басқарушы элементтер, сондықтан құрылғыңыздың ОС-ы олардың бәріне де құрмет көрсетпеуі мүмкін.</string>
+    <string name="about_desc_caffeinate">Экранның белгілі бір уақытқа немесе белгісіз уақытқа автоматты түрде өшірілуіне жол бермейді. Рецепті оқығанда немесе оны орындағанда пайдалы.</string>
+    <string name="about_desc_conscious_gate">Әлеуметтік желілер сияқты таңдалған қолданбаларды ашудан бұрын тоқтатыңыз. Бірнеше секундтан кейін жалғастыру батырмасы қол жетімді болады. Сондай-ақ, қосымшаны ұзақ уақыт қолданғаннан кейін тоқтатуды қайта көрсете аласыз.</string>
+    <string name="about_desc_location_reached">Жеткізушіге жақын болсаңыз, тоқтап қалмау үшін хабарласыңыз.\n\nGoogle Maps дегенге өту, баратын жеріңізге жақын орналасқан шынайы шынайы басуды басыңыз және онда ??Доппинг шынайы жазуы бар екенін тексеріңіз (Жас болмаса аралық есептеу дұрыс болмауы мүмкін), содан кейін орналасқан жерді Nesland қосымшаға ортақтастырып, ізденуді бастаңыз.</string>
+    <string name="location_reached_add_title">Жоспарды қосу</string>
+    <string name="location_reached_edit_title">Жоспарды өңдеу</string>
+    <string name="location_reached_saved_destinations">Құрылған бағыттар</string>
+    <string name="location_reached_no_saved_dest">Құтқарылған жерлер жоқ.</string>
+    <string name="location_reached_instructional_desc">Жоспарға бару үшін Google Maps тізбегін тастап, оны Nesland-ге бөліңіз.\n\nҚашықтықты тік сызықпен өлшеуге болады. Уақыт пен қашықтық - бұл шама.</string>
+    <string name="location_reached_to_go">Межеге дейін</string>
+    <string name="location_reached_service_remaining_with_eta">Қалыпты қашықтық: %1$s (%2$d%%) · Қалыпты уақыт: %3$s</string>
+    <string name="location_reached_new_destination">Жаңа бағыт</string>
+    <string name="diy_action_caffeinate_on">Экранды күйде ұстаңыз</string>
+    <string name="diy_action_caffeinate_off">Экранның уақыт үзілісін қалпына келтіру</string>
+    <string name="diy_action_wifi_on">Қозғалт Wi-Fi</string>
+    <string name="diy_action_wifi_off">Алып тастау Wi-Fi</string>
+    <string name="diy_action_wifi_toggle">Таңдау Wi-Fi</string>
+    <string name="action_cancel">Бас тарту</string>
+    <string name="update_channel_name">Қолданба жаңартулары</string>
+    <string name="notification_update_subtext">Жаңалықтары туралы біліңіз Nesland v %1$s</string>
+    <string name="action_update_to_version">Nesland v-ге жаңарту %1$s</string>
+    <string name="action_check_for_updates">Жаңартуларды тексеру</string>
+    <string name="network_type_5g">5G</string>
+    <string name="network_type_4g">4G</string>
+    <string name="network_type_3g">3G</string>
+    <string name="error_loading_apps">Қолданбалар тізімі жүктелмеді. Тағы да сынап көріңіз.</string>
+    <string-array name="keywords_haptic">
+        <item>діріл</item>
+        <item>қолын тигізу</item>
+        <item>сезімін</item>
+    </string-array>
+    <string-array name="keywords_network_visibility">
+        <item>желісі</item>
+        <item>көрініс</item>
+        <item>автокөлік</item>
+        <item>жасырын</item>
+    </string-array>
+    <string-array name="keywords_restore_default">
+        <item>қалпына келтіру</item>
+        <item>дефолт</item>
+        <item>таңбаша</item>
+    </string-array>
+    <string-array name="keywords_keyboard">
+        <item>клавиатура</item>
+        <item>биіктігі</item>
+        <item>қапшығы</item>
+        <item>жағымсыз</item>
+        <item>кіріс</item>
+    </string-array>
+    <string-array name="keywords_flashlight">
+        <item>жарық</item>
+        <item>жаңбыр</item>
+    </string-array>
+    <string-array name="keywords_flashlight_pulse">
+        <item>жарық</item>
+        <item>жаңбыр</item>
+        <item>ұнжыр</item>
+        <item>хабарлама</item>
+    </string-array>
+    <string-array name="keywords_power_camera_flip">
+        <item>қуат</item>
+        <item>камера</item>
+        <item>ауысу</item>
+        <item>селфи</item>
+        <item>қос</item>
+    </string-array>
+    <string-array name="keywords_power_hold">
+        <item>қуат</item>
+        <item>ұстап тұру</item>
+        <item>ұзақ баспа</item>
+        <item>көмекші</item>
+        <item>қуаттылық мәзірі</item>
+    </string-array>
+    <string-array name="keywords_pocket_detection">
+        <item>қалтасы</item>
+        <item>жақынлығы</item>
+        <item>сенсор</item>
+        <item>жаңбыр</item>
+        <item>автокөлік</item>
+    </string-array>
+    <string-array name="keywords_qs_stay_awake">
+        <item>оянды</item>
+        <item>әзірлеуші</item>
+        <item>қуат</item>
+        <item>айыппұл</item>
+    </string-array>
+    <string-array name="keywords_notification_lighting">
+        <item>жарық</item>
+        <item>хабарлама</item>
+        <item>жетекті</item>
+    </string-array>
+    <string-array name="keywords_round_shape">
+        <item>дөңгелек</item>
+        <item>пішіні</item>
+        <item>қашықтық</item>
+    </string-array>
+    <string-array name="keywords_privacy">
+        <item>қауіпсіз</item>
+        <item>жекешелік</item>
+        <item>биометриялық</item>
+        <item>бет</item>
+        <item>саусақтары</item>
+    </string-array>
+    <string-array name="keywords_sound_accessibility">
+        <item>дыбыс</item>
+        <item>қолжетімділік</item>
+        <item>тыңдау</item>
+    </string-array>
+    <string-array name="keywords_timeout">
+        <item>қалу</item>
+        <item>бойынша</item>
+        <item>уақыт</item>
+    </string-array>
+    <string-array name="keywords_wake_display">
+        <item>қолын тигізу</item>
+        <item>оянды</item>
+        <item>көрініс</item>
+    </string-array>
+    <string-array name="keywords_timer">
+        <item>уақыт белгісі</item>
+        <item>күте тұрыңыз</item>
+        <item>уақыт</item>
+    </string-array>
+    <string-array name="keywords_selection">
+        <item>тізім</item>
+        <item>іріктеуші</item>
+        <item>таңдау</item>
+    </string-array>
+    <string-array name="keywords_visual_style">
+        <item>анимация</item>
+        <item>көрініс</item>
+        <item>қара</item>
+    </string-array>
+    <string-array name="keywords_quiet_filter">
+        <item>тыныш</item>
+        <item>назар аудару</item>
+        <item>сүзгі</item>
+    </string-array>
+    <string-array name="keywords_automation_lock">
+        <item>автоматтандыру</item>
+        <item>автокөлік</item>
+        <item>қақпақ</item>
+    </string-array>
+    <string-array name="keywords_adb_debug">
+        <item>а.б</item>
+        <item>USB</item>
+        <item>дебог</item>
+    </string-array>
+    <string-array name="keywords_float_window">
+        <item>ұялы</item>
+        <item>терезе</item>
+        <item>қапталы</item>
+    </string-array>
+    <string-array name="keywords_always_display">
+        <item>әрқашан</item>
+        <item>көрініс</item>
+        <item>сағат</item>
+    </string-array>
+    <string-array name="keywords_audio_mute">
+        <item>аудио</item>
+        <item>тіс</item>
+        <item>көлем</item>
+    </string-array>
+    <string-array name="keywords_blue_filter">
+        <item>көк</item>
+        <item>сүзгі</item>
+        <item>автокөлік</item>
+    </string-array>
+    <string-array name="keywords_app_freezing">
+        <item>тоңазытқысы</item>
+        <item>шизұ</item>
+    </string-array>
+    <string-array name="keywords_manual_now">
+        <item>қолжетімділік</item>
+        <item>қазір</item>
+        <item>шизұ</item>
+    </string-array>
+    <string-array name="keywords_proximity_sensor">
+        <item>жақынлығы</item>
+        <item>сенсор</item>
+        <item>бет</item>
+        <item>төмен</item>
+    </string-array>
+    <string-array name="keywords_switch_master">
+        <item>ауысушы</item>
+        <item>шебер</item>
+    </string-array>
+    <string-array name="keywords_vibration">
+        <item>діріл</item>
+        <item>сезімін</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>батарея</item>
+        <item>айыппұл</item>
+        <item>оңтайландыру</item>
+        <item>пиксель</item>
+    </string-array>
+    <string name="license_emojis_title">emojis.json</string>
+    <string name="license_watch_esim_title">ESIM Helper көріңіз</string>
+    <string name="license_kaomoji_title">генератор-каомоджи</string>
+    <string name="license_mit">MIT License</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_unknown">Лицензия белгіленбеген</string>
+    <string name="action_website">Веб-сайт</string>
+    <string name="app_overcast">Бос жаға</string>
+    <string name="island_provider_pair_refused">Бұл қосымша осы нұсқаға сенім артпайды Nesland</string>
+    <string name="app_airsync">AirSync</string>
+    <string name="app_minus">Алу</string>
+    <string name="app_synced">Қадамдар</string>
+    <string name="feat_location_reached_title">Жеткізу туралы ескерту</string>
+    <string name="perm_location_desc">Бұл Nesland сізге баратын жеріңіздің жақын жері туралы хабар береді.</string>
+    <string name="location_reached_notification_title">Жеткен жері</string>
+    <string name="location_reached_notification_desc">Сен өз мақсатыңды жеттің.</string>
+    <string name="location_reached_service_remaining">Қалыпты қашықтық: %1$s (%2$d%%)</string>
+    <string name="location_reached_channel_desc">Бұл сіздің мақсатыңыздан қаншалықты алыс екеніңізді көрсетеді.</string>
+    <string name="location_reached_alarm_title">Жақын жер</string>
+    <string name="perm_nearby_devices_desc">Қосылған Bluetooth құрылғылардың аралда және тікелей жаңартуларда пайда болуына мүмкіндік береді.</string>
+    <plurals name="relative_years_ago">
+        <item quantity="one">%1$d жыл бұрын</item>
+        <item quantity="other">%1$d жыл бұрын</item>
+    </plurals>
+    <string name="label_battery_grant_stats_desc">Батареяның күйін (%), шығарылған және алғаш қолданылған күнін көру үшін Shizuku немесе ADB арқылы BATTERY_STATS рұқсатын беріңіз.</string>
+    <string name="label_reset_battery_stats_desc">Батареяны пайдалану тарихы, соның ішінде қолданбалардың қуат тұтыну деректері өшіріледі. Есеп ағымдағы заряд деңгейінен қайта басталады. (dumpsys batterystats --reset)</string>
+    <string name="label_auto_reset_battery_stats_desc">Заряд 90 пайыздан асса, зарядтағышты ажыратқанда батарея статистикасын нөлдеу.</string>
+    <string name="label_marquee_speed">Мәтінді жылжыту жылдамдығы</string>
+    <string name="prank_trial_expired_title">Сіздің Nesland сынағыңыз аяқталды</string>
+    <string name="prank_trial_expired_desc">Сіздің тегін сынақ мерзіміңіз аяқталды Nesland. Батырманы қайта құру, қосымшаны тоңазыту және DIY автоматтандыру сияқты озық мүмкіндіктерге қол жеткізу.</string>
+    <string name="prank_reveal_desc">Шатқаным, Nesland әрқашан тегін және ашық дереккөз болып табылады. Қуана көріңіз!</string>
+    <string name="label_none">Ешқайсысы</string>
+    <string-array name="keywords_back_gesture">
+        <item>артына</item>
+        <item>ұяу</item>
+        <item>қашықтық</item>
+        <item>ымдау</item>
+        <item>сезімталдық</item>
+    </string-array>
+    <string name="external_control_token_saved">Кілті сақталған</string>
+    <string name="perm_external_control_label">бақылау Nesland</string>
+    <string name="perm_external_control_desc">оқу, жаңарту және басқару Nesland функциялары мен параметрлері</string>
+    <string name="app_medrop">Көлденің</string>
+    <string name="licenses_credits_title">Лицензиялар мен кредиттер</string>
+    <string name="licenses_credits_subtitle">Nesland-да қолданылатын ашық кодты жобалар</string>
+    <string name="action_license">Лицензия</string>
+    <string name="action_source_code">Бастапқы код</string>
+    <string name="perm_contacts_title">Байланыс қатынасы</string>
+    <string name="perm_contacts_desc">Оралдағы хабарласушылардың аттарын көрсету қажет.</string>
+    <string name="perm_calendar_desc">Күнтіз оқиғаларының аралда және тікелей жаңартуларда пайда болуына мүмкіндік береді.</string>
+    <string name="perm_sensitive_notifications_desc">Android хабарлама тыңдаушыларынан біржолғы кодтарды жасырады. Nesland бұл кіруді аралдағы кодтарды көрсету үшін қажет етеді.</string>
+    <string name="duo_action_long_press_title">Басып тұру</string>
+    <string name="status_glance_section_appearance">Сыртқы көрініс</string>
+    <string name="about_desc_island">Алдыңғы камераңыздың айналасындағы арал хабарламаларды, музыканы, уақыт белгілерін, навигацияны, батареяны және басқа да терезелік ақпаратты көрсетеді. Редакторда өз элементтеріңізді құру немесе үйлесімді қолданбалардан мазмұнды көрсету.\n\nОралға қоңырау шалып, кеңейтіңіз. Үнді, жарықты басқару үшін жесттерді қолданыңыз немесе өз әрекеттеріңізді орындаңыз.\n\nОның көрінісін, орналасуын, көрініс ұзақтығын және көрінісін баптау. Қалқыма экранға сезімтал мазмұнды жасыру немесе аралды Дьюмен біріктіру.</string>
+    <string name="island_section_placement">Орналасу және көлемі</string>
+    <string name="island_bond_scale_title">Қосылған кезде масштаб</string>
+    <string name="island_section_statusbar">Статус жолағы</string>
+    <string name="island_balance_split_unavailable">Екіншілік бауыршақтар бөлінген кезде қолжетімді емес</string>
+    <string name="island_statusbar_aware_width_title">Статус жолағының ұзындығы</string>
+    <string name="island_max_items_title">Көрінетін ең көп элементтер</string>
+    <string name="island_peek_width_title">Сырлау ені</string>
+    <string name="island_section_interactions">Қолын тигізу және ишара</string>
+    <string name="island_section_expanded">Кеңейтілген көрініс</string>
+    <string name="island_section_landscape">Ландшафт және камера кескіштері</string>
+    <string name="island_section_attachments">Қосылған материалдар</string>
+    <string name="island_attachments_title">Қолданбаларға қосатын қосымшаларды рұқсат ету</string>
+    <string name="island_attachments_info">Қосылған қолданбалар кеңейтілген аралдың астына қосылған формада қосымша мазмұнды көрсетеді, мысалы, медиа ойнатушының астындағы синхронланған мәтіндер. Мұны өшіріп, қосымшаларды әрбір қосымшадан жасыру үшін. Сіз оларды арал параметрлері бойынша бір қосымша үшін де өшіре аласыз.</string>
+    <string name="island_timeout_title">Алдын ала қарау ұзақтығы</string>
+    <string name="island_hide_in_owner_app_title">Құс элементтерін бастапқы қосымшасында жасыру</string>
+    <string name="island_hide_media_in_owner_app_title">Бастапқы қолданбасында медианы жасыру</string>
+    <string name="island_battery_percentage_title">Батареяның пайызын көрсету</string>
+    <string name="island_battery_percentage_conditional_title">Батарея түсін өзгерткенде ғана</string>
+    <string name="island_battery_icon_conditional_title">Жалғыз көрсетілсе , бос батарея таңбасын жасыру</string>
+    <string name="island_glow_rim_title">Қабырға жарығы</string>
+    <string name="island_expanded_dark_theme_warning">Жақыпқыр тақырып ашылды. Егер арал мәтіні немесе түстері дұрыс көрінбесе, көрсетілім параметрлерінен Nesland сүзгісін тастаңыз.</string>
+    <string name="island_notif_themed_bubble_title">Бауыршақтар үшін қосымшаның түстерін қолдану</string>
+    <string name="island_expanded_roundness_title">Бұрыштық радиус</string>
+    <string name="island_expanded_timeout_title">Көру ұзақтығы кеңейтілген</string>
+    <string name="island_expanded_timeout_desc">Осы уақыттан кейін кеңейтілген көрініс автоматты түрде құлап түседі. 0 уақыт қалаушыны өшіреді.</string>
+    <string name="island_expanded_padding_title">Ішкі аралық</string>
+    <string name="island_expanded_top_padding_title">Жоғары аралық</string>
+    <string name="island_expanded_bottom_padding_title">Төменгі аралық</string>
+    <string name="island_catch_up_title">Бастапқы көрініс болған соң таңбаларды сақтау</string>
+    <string name="island_catch_up_desc">Ескерту таңбаларын алдын ала қарау аяқталғаннан кейін қолданыңыз.</string>
+    <string name="island_catch_up_timeout_title">Айкондарын көрсету уақыты</string>
+    <string name="island_carousel_scale_title">Карусель масштабы</string>
+    <string name="island_carousel_scale_desc">Кеңейтілген аралдың астындағы жолақтың өлшемін өзгертеді.</string>
+    <string name="island_calendar_priority_minutes">%1$d мин</string>
+    <string name="island_show_when_title">Аралға қай кезде</string>
+    <string name="island_brief_two_line_header_title">2 жолдың басына</string>
+    <string name="island_brief_event_count_title">Күнтізбелік оқиғалар</string>
+    <string name="island_camera_position_left">Сол жақ</string>
+    <string name="island_camera_position_right">Оң жақ</string>
+    <string name="island_status_permissions_title">Рұқсаттарды тексеру</string>
+    <string name="island_status_accessibility_missing">Аралға қолжетімділік қызметісіз пайда бола алмайды Nesland.</string>
+    <string name="island_status_notification_access_missing">Бұл функция жұмыс істеуі үшін хабарламаларды оқуға рұқсат етіңіз Nesland.</string>
+    <string name="island_status_shown">Аралда көрініс</string>
+    <string name="island_status_detected_hidden">Айналада жасырын. Көріністілік пен басымдықты тексеріңіз.</string>
+    <string name="island_progress_notifications_title">Алғаластық туралы хабарлама</string>
+    <string name="island_progress_notifications_desc">Басқа қолданбалардың, мысалы жүктеулердің, прогресін көрсетеді. Android 15 жұмыс істейді.</string>
+    <string name="live_updates_android_version_desc">Жүйе тірі жаңартулары Android 16 немесе одан кейінгі болуы керек. Аралда әлі де стандартты прогресс хабарламалары көрсетілуі мүмкін.</string>
+    <string name="live_updates_permissions_missing">Тікелей жаңартуларды құру үшін хабарламаларды оқу және жіберуді рұқсат ету Nesland.</string>
+    <string name="island_flashlight_device_blocked">Nesland бұл құрылғыда кернеуді қауіпсіз бақылау мүмкін емес, өйткені ол камераға кедергі келтіре алады.</string>
+    <string name="island_flashlight_no_flash">Android осы құрылғыда камера жарқырауы туралы хабарланбады.</string>
+    <string name="island_flashlight_observation_failed">Nesland Android-ден фонарьдың күйін оқи алмады.</string>
+    <string name="island_flashlight_unavailable">Android шамның қолжетімді емес екендігі туралы хабарлайды. Камераны пайдаланатын қолданбаларды жабуды басыңыз.</string>
+    <string name="island_flashlight_waiting">Фонарь күйді. Оның таңбашасы күйгенде пайда болады.</string>
+    <string name="island_flashlight_source_desc">Фонарь күйгенде басқаруды көрсетеді.</string>
+    <string name="island_timers_source_desc">Сағатты және экранды жазу хабарламаларын көрсетуден кейін өткен немесе қалған уақыт.</string>
+    <string name="island_timers_waiting">Таймерді, тоқтау сағатын немесе экранды түсіруді күту. Кейбір хабарламалар форматтары қолдатылмайды.</string>
+    <string name="island_timers_filtered">Қолданбалар тізімі мен экранда жазуды ауыстырып көріңіз. Сіздің сүзгілеріңіз барлық белсенді есептегіштерді жасырады.</string>
+    <string name="island_navigation_source_desc">Қолданылатын навигациялық хабарламадан келесі бұрылыс пен қашықтықты көрсетеді.</string>
+    <string name="island_navigation_waiting">Жолдамаларды күтіп тұр. Карталарда немесе басқа да қолданбада навигациялық хабарламалар жіберу үшін маршрутты бастаңыз.</string>
+    <string name="island_navigation_android_auto_hidden">Құпия, өйткені Android Auto қосылған. Мұны навигация параметрлерінде өзгерте аласыз.</string>
+    <string name="island_calendar_permission_missing">Алдағы оқиғаларды көрсету үшін күн санағыңызды оқып көріңіз Nesland.</string>
+    <string name="island_calendar_no_matching_events">Оралда оқиғалар болмайды. Таңдалған күнтізбелерді, уақыт аралығын және жасырын оқиғаларды тексеріңіз.</string>
+    <string name="island_timer_diagnostic_title">Сағаттың диагностикасын көшіру</string>
+    <string name="island_timer_diagnostic_desc">Көшіру алдында таймерді немесе тоқтау сағатын бастаңыз. Есепке хабарлама метамәдени деректері кіреді және хабарлама мәтінінен тыс қалдырылады.</string>
+    <string name="island_timer_diagnostic_copied">Сағат диагностикасы көшірілді</string>
+    <string name="island_timer_options_title">Уақытшалау, тоқтату және жазу</string>
+    <string name="island_caffeinate_options_title">Экранды опцияларда ұстаңыз</string>
+    <string name="island_timers_show_screen_recorder_title">Экранды түсіруді көрсету</string>
+    <string name="island_timers_filter_apps_title">Тек таңдалған қолданбаларды көрсету</string>
+    <string name="island_brief_title">Күн қорытындысы</string>
+    <string name="island_brief_desc">Күнді, қосылған құрылғыларды және белсенді тапсырмаларды көру үшін аралға қолын тигізіп ұстаңыз.</string>
+    <string name="island_lock_mode_after_lock_screen">@string/island_device_state_unlocked</string>
+    <string name="island_lock_mode_on_lock_screen">@string/island_device_state_locked</string>
+    <string name="island_show_starlink_title">Жұлдызды байланыс</string>
+    <plurals name="island_hotspot_clients">
+        <item quantity="one">%d құрылғы</item>
+        <item quantity="other">%d құрылғы</item>
+    </plurals>
+    <string name="island_secondary_bubbles_count_title">Бауыршақ пен таңбашаның шегі</string>
+    <string name="island_secondary_bubble_side_title">Бауыршақтың орны</string>
+    <string name="island_brief_only_title">Тек жалпыға арналған көрініс</string>
+    <string name="island_progress_open">Ашу</string>
+    <string name="island_brief_show_alarm_title">Келесі ескертуді көрсету</string>
+    <string name="island_brief_options_title">Жалпыға арналған параметрлер</string>
+    <string name="island_launcher_mode_title">Ұшқыш</string>
+    <string name="island_mode_default">Әдепкі</string>
+    <string name="island_launcher_mode_hide">Ұшқышқа жасырыну</string>
+    <string name="island_launcher_mode_only">Тек ланецте</string>
+    <string name="island_rotation_mode_title">Айналма</string>
+    <string name="island_rotation_mode_portrait">Тек портрет кезінде ғана</string>
+    <string name="island_rotation_mode_landscape">Тек жер беті</string>
+    <string name="island_provider_chip_title">Капсулада көрсетілсін</string>
+    <string name="island_provider_attachments_title">Қосылымдарды рұқсат ету</string>
+    <string name="island_alarm_window_hours">%1$d сағ</string>
+    <string name="island_network_wifi">Wi-Fi</string>
+    <string name="island_notif_conversations_title">Топтық әңгімелесу хабарламалары</string>
+    <string name="island_notif_conversations_desc">Бір әңгімеден алған жақындағы хабарларды бірге көрсетіңіз.</string>
+    <string name="island_touch_pause">Қосылған кезде кері санауды тоқтату</string>
+    <string name="island_touch_pause_desc">Аңдауды толық экранды көрініссіз қалдыру үшін ұстаңыз. Ұзақ баспадан қосымша ашылмайды.</string>
+    <string name="island_app_durations">Қолданба бойынша уақыт көрсетілсін</string>
+    <string name="island_app_durations_desc">Пайдаланушыдан пайда болатын бағдарламаның ұзақтығын орнату үшін қолданбаны таңдаңыз. Басқа қолданбалар әдетті түрде қолданылады. Біржолғы кодтар олардың бөлек ұзақтығын сақтайды.</string>
+    <string name="island_reset_duration">%1$s үшін әдетті ұзақтығын қалпына келтіру</string>
+    <string name="island_notif_skip_shown_title">Алдын ала тексеруді қайталамаңыз</string>
+    <string name="island_notif_skip_shown_desc">Бірдей хабарламаны қайтадан көрсетуден аулақ болу. Жаңа хабарлар әлі де пайда болуы мүмкін.</string>
+    <plurals name="screenshot_days">
+        <item quantity="one">%d күн</item>
+        <item quantity="other">%d күн</item>
+    </plurals>
+    <plurals name="screenshot_auto_clean_notification_title">
+        <item quantity="one">Скриншот %d күннен кейін себетке жіберіледі</item>
+        <item quantity="other">Скриншот %d күннен кейін себетке жіберіледі</item>
+    </plurals>
+    <string name="island_notif_peek_style_search_desc">Кең, компакт немесе кеңейтілген хабарламаны қарауды таңдаңыз.</string>
+    <string name="island_notif_hub_desc">Оралда хабарлама таңбаларын Android алып тастағанша белсенді сақтайды. Ескертулерді көрсетуді талап етеді.</string>
+    <string name="island_notif_hub_chat_pictures">Әңгімелесу фотосуреттерін артық көремін</string>
+    <string name="island_notif_hub_overflow_title">Қосымша хабарламалар</string>
+    <string name="island_notif_hub_title">Хабарлама орталығы</string>
+    <string name="island_notif_dismiss_elasticity">Свип кедергісі</string>
+    <string name="island_notif_preview_lines_title">Бастапқы көріністегі сызықтар</string>
+    <string name="island_notif_shade_section">Көлеңке (Essentials)</string>
+    <string name="island_notif_dismissal_undo">Көлеңке жабыла бергенше , оны қайтарып жібер .</string>
+    <string name="island_notif_tap_to_expand">Хабарламаны кеңейту үшін батырманы басыңыз</string>
+    <string name="island_notif_summaries">AI-мен топтарды қорытындылау</string>
+    <string name="island_notif_hub_order_title">Айконда тапсырыс</string>
+    <string name="island_notif_hub_include_silent">Сөйсіз хабарламалар үшін таңбашаларды сақтау</string>
+    <string name="island_notif_hub_panel">Хабарламалар панелі мен ымдары</string>
+    <string name="island_notif_hub_panel_desc">Панельді таңдаңыз және бауыршақта және экранның жоғарғы жағында ишараларды баптау.</string>
+    <string name="island_notif_clear_group">Алып тастау тобы</string>
+    <string name="island_notif_hub_panel_clear">Ашық хабарлама %1$s</string>
+    <string name="island_notif_hub_group_apps">Қолданба бойынша топ</string>
+    <string name="island_notif_force_dismiss_on_open">Ресурстық қолданбаны ашу кезінде өшіру</string>
+    <string name="island_notif_hub_order_recent">Жаңасы бірінші</string>
+    <string name="island_notif_section_heads_up">Аралдағы хабарламаны алдын ала қарау</string>
+    <string name="island_notif_queue_desc">Бір-бірінен алдын ала көрініс беру.</string>
+    <string name="island_media_keep_when_paused_title">Айқын аралда ұстаңыз</string>
+    <string name="shizuku_permission_missing_desc">Shizuku-де Nesland қол жеткізуге рұқсат етілсін.</string>
+    <string name="shizuku_permission_missing_feature_desc">%1$s пайдалану үшін Shizuku-де Nesland қол жеткізуге рұқсат етілсін.</string>
+    <string name="island_media_show_other_actions_title">Басқа</string>
+    <string name="island_media_buttons_title">Батырмалар</string>
+    <string name="island_media_button_shuffle_title">Қалған</string>
+    <string name="island_media_button_repeat_title">Қайталау</string>
+    <string name="island_media_button_dislike_title">Ұнамаймын</string>
+    <string name="island_media_button_playlist_title">Ойын тізіміне қосу</string>
+    <string name="island_media_button_radio_title">Радионы бастаңыз</string>
+    <string name="settings_reset_all_info_title">Қайта орнату Nesland деректері</string>
+    <string name="settings_reset_all_info_desc">Барлық Nesland параметрлер мен деректерді жаңадан бастау үшін қайта орнату. Құрылғыңыздағы жүйелік параметрлер, рұқсаттар және қауіпсіз параметрлер сияқты құрылғыңыздағы кез келген Nesland өзгерістер қайтарылмайды.</string>
+    <string name="feature_reset_info_desc">Бұл функцияның әрбір Nesland параметрін әдетті күйіне қайта орнату. Жүйелік параметрлер мен рұқсаттар өзгертілмейді.</string>
+    <string name="island_media_bubble_title">Бауыршақта көрініс</string>
+    <string name="island_media_bubble_fill_art_title">Бауыршақты тышқанмен толтыр</string>
+    <string name="island_backdrop_blur_incompatible_chip">Құрылғы сәйкес келмейтінін хабарлайды</string>
+    <string name="island_backdrop_blur_unavailable_disabled">Android терезе шашылғысын өшірді. Батареяны сақтау және әзірлеуші параметрлерін тексеріңіз. Қалыптылық бұрмаланған кезде қайтарылады.</string>
+    <string name="island_backdrop_blur_unavailable_api">Бұл құрылғы аралдағы фоновый бұршақты қолдамайды.</string>
+    <string name="license_emojis_desc">Құрылған клавиатурада қолданылатын толық эмоджи деректер жиынтығы және санаты.</string>
+    <string name="license_watch_esim_desc">Pixel Watch eSIM тапсыру және белсендіру кодын талдау, сағат eSIM орнату үшін пайдаланылады.</string>
+    <string name="license_kaomoji_desc">Kaomoji деректер жиынтығы және клавиатуралық kaomojis үшін unicode таңбаларының комбинациясы.</string>
+    <string name="device_android_version">Android %1$s (%2$s)</string>
+    <string name="content_desc_hide_token">Қолдау кілтісін жасыру</string>
+    <string name="content_desc_show_token">Қолданба кілті көрсетілсін</string>
+    <string name="button_remap_root_granted">Тамырға қол жеткізу рұқсат етілді</string>
+    <string name="diy_pin_app_failed">Қолданбаны тіркей алмадым.</string>
+    <string name="island_persistent_order_info">Елементтер аралық айырмашылықтар тең болмаса да, таңдалған тәртіппен сақталады.</string>
+    <string name="island_timeout_after_marquee_title">Мәтін бұруды аяқтағанша күтіңіз</string>
+    <string name="diy_paste_action_empty">Көшіріліп , жабыстыруға болмайды</string>
+    <string name="island_timers_stack_title">Жеке уақыт белгілерін тік</string>
+    <string name="island_brief_live_activities_title">Тірілік іс-шаралар</string>
+    <string name="island_brief_square_hint">Терезенің екіге жуығы екіге тең болса , екіге тең болады .</string>
+    <string name="island_notif_peek_on_landscape_title">Бейнеде бір жолды қолдану</string>
+    <string name="island_timers_stack_info">Кейбір сағаттар қолданбалары барлық жұмыс істеп тұрған таймерлерді бір хабарлама ретінде жібереді.\n\nАшық: әрбір таймер өз тіршілік әрекеті.\n\nАғымдағы уақытта уақыт өткізгіштер бір рет тікелей эфирде болады. Жігіт көрінісіндегі ең төменгі уақыт қалған кері есепті көрсетеді, ал кеңейтілген көрінісінде олардың барлығын көрсетеді.\n\nБатырмалар сағаттың қосымшасынан келеді. Бірнеше таймерлер жұмыс істеп тұрғандықтан, Google Clock олардың бәрін қайта орнату үшін бір ғана ұсынады, сондықтан сіз оны қай жерде тисеңіз де, ол әрбір таймерді әсер етеді.</string>
+    <string name="diy_paste_action_unsupported">Бұл әрекетті мұнда қолдануға болмайды</string>
+    <string name="island_camera_gap_toggle_title">Камералық айырмашылық</string>
+    <string name="island_starlink_status_color_title">Статус түстері</string>
+    <string name="island_starlink_offline">Аудиода</string>
+    <string name="tour_toolbar">Құралдар жолағын ұзақ басып баптау</string>
+    <string name="tour_feature_item">Таңдауыңыз үшін немесе көбірек білу үшін кез келген ерекшелікті немесе санатты ұзақ басып алыңыз</string>
+    <string name="tour_search_fab">Nesland кез келген нәрсені іздеу</string>
+    <string name="tour_bug_report_fab">Негізгі емес пе? Бұл жерден бір құс хабарласын</string>
+    <string name="tour_help_fab">Мұны кез келген уақытта қолданыңыз</string>
+    <string name="tour_design_switch">Материалдық көрініс дизайнын қалайды? Параметрлерді ауыстыру</string>
+    <string name="feat_live_updates_desc">Сіздің мәліметіңіздің жай-күй штрихті</string>
+    <string name="live_updates_enable_title">Тікелей жаңартуларды рұқсат ету</string>
+    <string name="live_updates_promotion_blocked_title">Жүйелік параметрлерде терезе жаңартуларды рұқсат ету</string>
+    <string name="live_updates_battery_always_title">Әрқашан көрсетіңіз</string>
+    <string name="live_updates_battery_until_full">%1$s толыға дейін</string>
+    <string name="live_updates_media_chip_title">Шип мәтін</string>
+    <string name="live_updates_media_chip_song">Ән</string>
+    <string name="live_updates_media_chip_artist">Өнерші</string>
+    <string name="live_updates_media_like_title">Бұрынғыны ұқсасмен ауыстыру</string>
+    <string name="live_updates_temporary_duration_title">Өзгерістерді көрсету</string>
+    <string name="live_updates_seconds">%1$d с</string>
+    <string name="live_updates_calendar_lead_title">Бастамас бұрын көрсетіңіз</string>
+    <string name="live_updates_any_time">Кез келген уақытта</string>
+    <string name="live_updates_sound_mode_keep_title">Белсенді болғанда көрсетіп отыра бер</string>
+    <string name="live_updates_starlink_speed_chip_title">Чипте жылдамдықты көрсету</string>
+    <string name="live_updates_media_chip_liked">Ұнаған</string>
+    <string name="live_updates_starlink_only_offline_title">Тек қосылмаған кезде көрсетілсін</string>
+    <string name="live_updates_marquee_title">Ұзын микросхема мәтінін бұрып тастау</string>
+    <string name="hide_clock_on_launcher_title">Ұшқыштан жасыру уақыты</string>
+    <string name="island_dismissible_title">Қабылдаусыз арал</string>
+    <string name="deep_link_unsupported">Бұл сілтеме осы нұсқада қолдана алмайды Nesland</string>
+    <string name="action_copy_link">Көшірмелі сілтеме</string>
+    <string name="action_set_value">Белгіленген мән</string>
+    <string name="duo_outline_color_auto">Автомобиль</string>
+    <string name="duo_outline_color_dark">Қараңғы</string>
+    <string name="duo_outline_color_light">Ашық</string>
+    <string name="media_output_this_phone">Бұл телефон</string>
+    <string name="media_output_wired">Жүктегі</string>
+    <string name="button_remap_idle_actions_title">Әдебиеттің басқа да түрлері</string>
+    <string name="island_still_hide_media_icon_title">Медиа ойнату таңбасын жасыру</string>
+    <string name="island_navigation_hide_in_app_title">Навигациялық қосымшада бағыттарды жасыру</string>
+    <string name="bubble_mode_title">Android әңгімелесу бауыршақтары</string>
+    <string name="bubble_mode_desc">Орал қалай әрекет етеді Android әңгіме бауыршақтарды таңдаңыз.</string>
+    <string name="bubble_show">Барлығын көрсетіңіз</string>
+    <string name="bubble_open">Ашық әңгімелерді өткізіп тастау</string>
+    <string name="bubble_all">Автоматты алдын ала қарау жоқ</string>
+    <string name="island_settings_categories">Көрініс және бақылау</string>
+    <string name="island_settings_placement_summary">Камераның кескіш, өлшемі мен аралығы</string>
+    <string name="island_settings_visuals_summary">Түстер, эффекттер, мәтін және анимациялар</string>
+    <string name="island_settings_duration_summary">Алдын ала қарау, кеңейтілген қарау және таңбаша ұзақтығы</string>
+    <string name="island_settings_behavior_summary">Қолданбалар, көздер мен жағдайлар үшін ерекшеліктер</string>
+    <string name="island_haptics_title">Тиісу</string>
+    <string name="island_haptics_summary">Әрбір элемент үшін діріл стилі мен қарқындылығы</string>
+    <string name="island_haptics_section_global">Жалпы параметрлері</string>
+    <string name="island_haptics_enabled_title">Арал дірілдері</string>
+    <string name="island_haptics_enabled_desc">Барлық арал дірілдемесін қосу немесе сөндіру.</string>
+    <string name="island_haptics_unavailable_title">Вибрация жоқ</string>
+    <string name="island_haptics_no_vibrator">Бұл құрылғыда діріл қозғалтқышы жоқ, сондықтан аралдың аптикасы жабық.</string>
+    <string name="island_haptics_system_disabled_desc">Тақырып және дірілдің Android параметрлерінде қолмен кері байланыс қосу.</string>
+    <string name="island_haptics_section_default">Әдетті параметрлері</string>
+    <string name="island_haptics_default_desc">Әдетті деп орнатылған элементтер осы параметрлерді қолданады.</string>
+    <string name="island_haptics_intensity">Қаттылық</string>
+    <string name="island_haptics_test">Сынау</string>
+    <string name="island_haptics_section_elements">Элементтер</string>
+    <string name="island_haptics_section_gestures">Жігіттер мен арал</string>
+    <string name="island_haptics_mode_default">Әдепкі</string>
+    <string name="island_haptics_mode_off">Өшірулі</string>
+    <string name="island_haptics_mode_custom">Әдеттегі</string>
+    <string name="island_haptics_inherits">Әдетті параметрлерді қолданады</string>
+    <string name="island_haptics_disabled_hint">Бұл элементтің дірілдері сөндірілген</string>
+    <string name="island_haptics_type_default">Әдепкі</string>
+    <string name="island_haptics_type_subtle">Әдебиет</string>
+    <string name="island_haptics_type_tick">Қысқа ұя</string>
+    <string name="island_haptics_type_click">Басу</string>
+    <string name="island_haptics_type_double">Екі есе</string>
+    <string name="island_haptics_type_strong">Қуатты</string>
+    <string name="island_haptics_type_rumble">Рэмбл</string>
+    <string name="island_haptics_target_pill_title">Жігіт сымдары</string>
+    <string name="island_haptics_target_pill_desc">Жіктес тақталар мен басқа да жиекті элементтерге қол тигізген кезде діріл.</string>
+    <string name="island_haptics_target_line_title">Текст жолы</string>
+    <string name="island_haptics_target_line_desc">Сызықтарды басып, кезекшілерді ауыстырып көріңіз.</string>
+    <string name="island_haptics_target_card_title">Элементтер</string>
+    <string name="island_haptics_target_card_desc">Элементтерді басып, кеңейтілген көріністер мен олардың тылдары.</string>
+    <string name="island_haptics_target_button_title">Батырмалар</string>
+    <string name="island_haptics_target_button_desc">Елементтер, хабарламалар және кеңейтілген көріністер батырмалары.</string>
+    <string name="island_haptics_target_switch_title">Қосқыштар</string>
+    <string name="island_haptics_target_switch_desc">Алып өтушілерді және параметрлерді өзгерту.</string>
+    <string name="island_haptics_target_notification_title">Хабарландырулар</string>
+    <string name="island_haptics_target_notification_desc">Хабарламалар, таңбалар, іс-әрекеттер және көлеңкелік ишаралар</string>
+    <string name="island_haptics_target_gesture_title">Жігіттер</string>
+    <string name="island_haptics_target_gesture_desc">Жиіру, сүйреп және бұру кезінде діріл.</string>
+    <string name="island_haptics_target_hold_title">Қолын тигізіп ұстаңыз</string>
+    <string name="island_haptics_target_hold_desc">Ұзақ басып, ұстағанда кері байланыс.</string>
+    <string name="island_haptics_target_threshold_title">Жесттерді белсендіру</string>
+    <string name="island_haptics_target_threshold_desc">Белгілеудің белсенділік нүктесіне жетуі немесе одан кейін кері өтуі.</string>
+    <string name="island_haptics_target_island_title">Кеңейді және құлады</string>
+    <string name="island_haptics_target_island_desc">Аралды ашу, жабу және өлшемін өзгерту.</string>
+    <string name="island_settings_interactions_summary">Аралда ұстап, сонда ұстап, ұшып</string>
+    <string name="island_settings_notifications_summary">Хаб, панельдер, алдын ала қарау және кодтар OTP</string>
+    <string name="island_settings_daily_summary">@string/island_brief_title</string>
+    <string name="island_settings_group_communication">Ақпарат және ескертулер</string>
+    <string name="island_settings_group_daily">Уақыт және күнделікті іс-шаралар</string>
+    <string name="island_settings_group_media">БАҚ</string>
+    <string name="island_settings_group_device">Телефон және жүйе</string>
+    <string name="island_settings_group_connection">Қосылулар және аксессуарлар</string>
+    <string name="island_settings_group_external">Сыртқы қолданбалар</string>
+    <string name="island_settings_priority_title">Көрініс басымдығы</string>
+    <string name="island_settings_priority_hint">Қай көздер бірінші болып пайда болғанын немесе жасырын көздерді қалпына келтіру үшін ретті өңдеу.</string>
+    <string name="island_settings_priority_edit_hint">Қайта реттеуге сүйреңіз. Құтқару элементтерін шегінен төмен жасырады. Ақырдан коммутаторлар күшіне енеді.</string>
+    <string name="island_settings_cancel_order">Өзімдікті өзгертулерді жою</string>
+    <string name="island_settings_preview_stage">Қысқа алдын ала қарау</string>
+    <string name="island_settings_card_stage">@string/island_section_expanded</string>
+    <string name="island_settings_icon_stage">Бастапқы көріністен кейін бейнелер</string>
+    <string name="island_settings_app_timing">Қолданбаға арналған уақыт</string>
+    <string name="island_settings_preview_duration_desc">Қысқаша жаңарту үшін әдетті уақыт. Қолданбаға арналған хабарламаның ұзақтығы оны өзгерте алады.</string>
+    <string name="island_settings_hub_keeps_icons">Хабтың белгісі Android оларды алып тастағанша белсенді хабарламаларды көрсетеді.</string>
+    <string name="island_settings_dynamic_pin_duration">Жаңа таңбаның басымдық мерзімі</string>
+    <string name="island_settings_dynamic_pin_desc">Динамикалық сұрыптауда соңғы алдын ала қарау осы уақыт үшін бірінші болып қалады. Кейіннен бейне жоғалмайды.</string>
+    <string name="island_settings_icon_duration_desc">Набтың сөндірілгені кезінде қысқаша алдын ала қарау аяқталғаннан кейін таңба қанша уақыт қалады?</string>
+    <string name="island_settings_landscape_desc">Саябатты көрікті жерге жіберіңіз. Жеке көрсетілім ережелері осы әдеттіліктен тыс болуы мүмкін.</string>
+    <string name="island_settings_owner_inherited">Бұл туралы жоғарыда айтылған жалпы ереже қазірдің өзінде жасырып тұр.</string>
+    <string name="island_settings_media_owner_desc">Көшімдік қосымшасы ашық болған кезде тек медиа басқарушыларын жасыру.</string>
+    <string name="island_settings_navigation_owner_desc">Басқа қосымшаға ауысқанда аралдағы бағытты сақтаңыз.</string>
+    <string name="island_settings_preview_behavior">Алдын ала қарау стилі</string>
+    <string name="island_notif_keep_reading_title">Оқыған кезде хабарламаларды ашық ұстаңыз</string>
+    <string name="island_notif_keep_reading_desc">Сіз өзіңіз кеңейткен хабарламаны жапқанша немесе Android алып тастағанша ашық болады. Автоматты алдын ала қарау және біржолғы кодтар қалыпты уақыттарын сақтайды.</string>
+    <string name="island_settings_queue_hub">Хабтың әрқашанда хабарлама кезегін сақтайды.</string>
+    <string name="bubble_show_desc">Ашық болған кезде де алдын ала көріністер көрсетілсін.</string>
+    <string name="bubble_open_desc">Әңгіме бабы ашық болған кезде Android басып тасталатын хабарламаларды жасыру.</string>
+    <string name="bubble_all_desc">Телефон бұғатталған кезде, хабарлама түйіндісінде алдын ала қараусыз жабық бауыршақтар пайда болуы мүмкін. Ашық қысылған бауыршақтар жасырынып тұрады.</string>
+    <string name="island_progressive_blur_light_desc">Қабатты элементті ашу кезінде және импульс кезінде бетінің шеттерін жұмсақтайды. Дәл соққысыз әсер ету мүмкін болмаса, жеңіл әсер етеді.</string>
+    <string name="island_progressive_blur_exact_title">Дұрыс әрі қарайғы бұрғылау</string>
+    <string name="island_progressive_blur_exact_desc">Өрнектегі қабаты шашылып, импульс кезінде жарқырайды. Құрылыс қабілетін төмендете алады.</string>
+    <string name="label_reduced_visual_cost">Жеңіл анимациялар</string>
+    <string name="desc_reduced_visual_cost">Аралдың жарқырауы мен бөлшектер әсерін 30-ға дейін шектеңіз FPS. Навигациялық анимациялар бірдей.</string>
+    <string name="label_visual_diagnostics">Қиындықтың диагностикалық уақыты</string>
+    <string name="desc_visual_diagnostics">Қолданба терезелері кадрларын 10 секундқа түсіру. Орындап, жүгіріп, осында қайта ораңыз. аралдың үстін немесе жүйелік композиторды өлшемейді.</string>
+    <string name="visual_diagnostics_start">Өлшемді бастау</string>
+    <string name="visual_diagnostics_stop">Аяқтау өлшемі</string>
+    <string name="visual_diagnostics_running">Қолданба кадрларын түсіру…</string>
+    <string name="visual_diagnostics_empty">Құжатты кадрлар тіркелмеген.</string>
+    <string name="visual_diagnostics_error">Бұл терезеде кадр уақыты жоқ.</string>
+    <string name="visual_diagnostics_report">%1$d кадрлар · ортасы %2$.1f ms · 95-ші пайыздық %3$.1f ms</string>
+    <string name="visual_diagnostics_deadlines">Ұсталған кадр мерзімдері: %1$d / %2$d</string>
+    <string name="visual_diagnostics_no_deadlines">Мерзімін бекітуге мүмкіндік жоқ.</string>
+    <string name="visual_diagnostics_omitted">Жоғалған үлгілер: %1$d</string>
+    <string name="island_progressive_blur_strength_title">Жай жақ күштілігі</string>
+    <string name="island_progressive_blur_reach_title">Жай шеттің қол жетімділігі</string>
+    <string name="island_progressive_blur_preview">Жарық әсерін алдын ала қарау</string>
+    <string name="island_progressive_blur_preview_desc">Үлгі фондындағы әсерін көру үшін жылтырғыштарды түзету.</string>
+    <string name="island_progressive_blur_replay">Нығмысын ойнаңыз</string>
+    <string name="island_brief_app_search_title">Қолданбаларды іздеу үшін қысқартуды төменге жылдырыңыз</string>
+    <string name="island_available_when_title">Қолжетімді</string>
+    <string name="island_live_updates_count_title">Тікелей жаңартулар есептеледі</string>
+    <string name="island_media_bubble_wide_title">Кең ойыншы бауыршағы</string>
+    <string name="island_section_compact_layout">Жіктемелі орналасу</string>
+    <string name="island_line_peek_title">Қысқа алдын ала қарау</string>
+    <string name="island_line_peek_desc">Комплектті көрініске оралғанға дейін қысқаша жаңартуды көрсету.</string>
+    <string name="island_secondary_bubble_split_title">Камераның екі жағын да қолдану</string>
+    <string name="island_expanded_bubbles_title">Кең бауыршақтар</string>
+    <string name="island_expanded_bubbles_info">БАҚ, тікелей ақпарат және басқа да іс-шаралар кең бұршақта егжей-тегжейлі көрсетіледі.</string>
+    <string name="island_chips_title">Арал капсулалары</string>
+    <string name="diy_action_clear_recents">Жақындағы нақты оқиғалар</string>
+    <string name="island_notif_show_time_title">Көрме уақыты</string>
+    <string name="island_time_ago_now">қазір</string>
+    <string name="island_time_ago_min">%d мин</string>
+    <string name="island_time_ago_hr">%d сағ</string>
+    <string name="island_time_ago_day">%d күн</string>
+    <string name="feat_media_chip_title">Қайта ойнау көрсеткіші</string>
+    <string name="feat_media_chip_desc">Аралдағы жол мен суретшілерді көріңіз. Қолданылса, ауысу үшін басыңыз.</string>
+    <string name="about_desc_media_chip">Көрсеткіш бетті, атауын және суретшісін көрсетеді. Басқа қолданбаларда хабарламаларға қол жеткізуге және көрсетуге рұқсат етілсін. Егер ойыншыңыз оны қолдаса, оны баспау үшін баспаға тигізіңіз немесе индикаторды жасыру үшін жоғары жылтыраңыз. Сондай-ақ, тынығу батырмасын қоса аласыз.</string>
+    <string name="media_chip_next">Келесі жолы</string>
+    <string name="media_chip_pause">Тынығу</string>
+    <string name="media_chip_new_track">Жол өзгерген кезде</string>
+    <string name="media_chip_resume">Ойынды қайта ойнау басталған кезде</string>
+    <string name="media_chip_duration">Көрініс уақыты</string>
+    <string name="media_chip_undo">Пауза батырмасын көрсету</string>
+    <string name="island_brief_app_search_bubbles_title">Бауыршақ қолданбалары</string>
+    <string name="setting_force_mobile_layout_title">Көшімдік мобильді орналасу</string>
+    <string name="island_notif_skip_chat_pictures_title">Әңгімелеу суреттерін өткізіп тастау</string>
+    <string name="island_always_gestures_portrait_only_title">Жасырын аралдың ым-ишаралары портретке ғана</string>
+    <string name="app_sort_recent">Соңғы</string>
+    <string name="island_live_order_title">Тапсырма</string>
+    <string name="island_live_order_recent">Соңғы</string>
+    <string name="island_live_order_priority">Алғашқы орында</string>
+    <string name="diy_action_bluetooth_on">Қозғалт Bluetooth</string>
+    <string name="diy_action_bluetooth_off">Алып тастау Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">Таңдау Bluetooth</string>
+    <string name="island_shadow_title">Аралдың көлеңкесi</string>
+    <string name="island_shadow_blur_title">Өрнегі</string>
+    <string name="island_shadow_spread_title">Тарату</string>
+    <string name="island_shadow_offset_y_title">Тігін орнын толтыру</string>
+    <string name="island_shadow_opacity_title">Ашық орын</string>
+    <string name="island_shadow_dynamic_title">Акцент түсі қолданылсын</string>
+    <string name="island_shadow_when_title">Көлеңке көрсетіңіз</string>
+    <string name="island_shadow_when_always">Әрқашан</string>
+    <string name="island_shadow_when_compact">Жігіт</string>
+    <string name="island_shadow_when_expanded">Кеңейтілген</string>
+    <string name="island_shadow_invert_dark_title">Қараңғы тақырыпқа ауыстырыңыз</string>
+    <string name="island_brief_phone_battery_title">Құрылғылар тізіміне телефон батареясын көрсету</string>
+    <string name="island_brief_wifi_name_title">Көрсетіңіз Wi-Fi желі атауы</string>
+    <string name="island_brief_translucent_cards_title">Өткінші элементтер</string>
+    <string name="island_shade_theme_title">Панел тақырыбы</string>
+    <string name="island_timers_peek_on_start_title">Сақтағыш басталған кезде алдын ала қарау</string>
+    <string name="island_brief_app_search_help">Жазбаларды іздеу және ашу.</string>
+    <string name="island_brief_keep_expanded_help">Қосымшаны қолмен жабғанша ашық ұстаңыз.</string>
+    <string name="island_bubbles_layout_section">Камераның айналасында шаң-шаң</string>
+    <string name="island_other_pulse_description">Кезекті уақыт белгісі немесе навигациялық қызмет басталған немесе өзгерген кезде жалпыға бірдей жарықтайтын болсын. Қайта, хабарлау таңбаларын басып шығару үшін, көрсетілім ережелерін қолданыңыз.</string>
+    <string name="island_inline_peek_title">Арал ішінде алдын ала қарау</string>
+    <string name="island_inline_peek_info">Кейбір ескертулер аралдың ішіне сәйкес келеді, сондықтан жағындағы бауыршақтар көзге көрінеді.</string>
+    <string name="panel_opening_section">Панельдерді ашу</string>
+    <string name="panel_shared_settings">Екі панель</string>
+    <string name="panel_quick_silent_heading">Сөйтіп, хабарлау</string>
+    <string name="panel_quick_show_silent">Ауыссыз хабарламаларды көрсету</string>
+    <string name="panel_quick_show_silent_desc">Тек жылдам панельді өзгертеді. Бұл аралда қандай бейнелер пайда болғанын өзгертпейді.</string>
+    <string name="panel_style">Жеңiлiктi панель</string>
+    <string name="panel_hold">Қолын тигізіп ұстаңыз</string>
+    <string name="panel_default">Стандартты іс-қимыл</string>
+    <string name="panel_selected">Жеңiлiктi панель</string>
+    <string name="panel_quick">Жедел панель</string>
+    <string name="panel_essentials">Көлеңке (Essentials)</string>
+    <string name="panel_android">Android панель</string>
+    <string name="panel_off">Іс-әрекет жоқ</string>
+    <string name="panel_edge_hint">Бейнеде, жай-күй жолағы жасырылған кезде одан әрі сүйреңіз. Ол пайда болған соң, қалыпты слайп панельді ашады. Таңдалған аумақтан тыс жерде Android ымдауды жүргізеді.</string>
+    <string name="panel_reset">Қайта орнату панелі мен ым-қимылдар</string>
+    <string name="panel_open_notification">Ашық хабарлама</string>
+    <string name="panel_empty">Хабарламалар жоқ</string>
+    <string name="panel_left_half">Сол жарым</string>
+    <string name="panel_right_half">Оң жартысы</string>
+    <string name="panel_full">Толық ені</string>
+    <string name="panel_show_edge">Жест аумағын көрсету</string>
+    <string name="panel_edge_start">Слайдтың басталуы</string>
+    <string name="panel_edge_start_auto">Автоматты</string>
+    <string name="panel_edge_start_top">Жоғары шетінде</string>
+    <string name="panel_edge_start_below">Статус жолағының асты</string>
+    <string name="island_screen_recording">Экранды жазу</string>
+    <string name="island_settings_layout">Қалыпты және көрініс</string>
+    <string name="island_settings_visibility">Экран мен құлыптың күйі</string>
+    <string name="island_notification_source_title">Хабарландырулар</string>
+    <string name="island_owner_all_desc">Сондай-ақ, бұқаралық ақпарат құралдары мен бағыттарды жасырады. Дисплей ережелері бойынша ерекшеліктер белгіленсін.</string>
+    <string name="island_duration_seconds">%1$d с</string>
+    <string name="island_duration_minutes">%1$d мин</string>
+    <string name="panel_edge_title">Жоғарғы жағынан төмен қарай жылдырыңыз</string>
+    <string name="panel_edge_width">Жігіт өрісінің ені</string>
+    <string name="panel_android_hint">Төменге түсіру аймағын орнату үшін жылдам панельді немесе көлеңке (Essentials) таңдаңыз.</string>
+    <string name="content_desc_feature_settings">%1$s үшін параметрлері</string>
+    <string name="island_android_system">Android жүйе</string>
+    <string name="island_notification_fallback">Хабарлама</string>
+    <string name="island_recording_stop_hint">Жазуды тоқтату үшін түртіңіз</string>
+    <string name="island_panel_summary">Қалай таңдау керек · %1$s\nҚолын ұстап тұруға және ұстауға %2$s</string>
+    <string name="island_brief_hold_desc">Күнделікті шолуды өшіріп, осы игілікке басқа әрекет тағайындау.</string>
+    <string name="island_discard_title">Өзгерістерді тастау?</string>
+    <string name="island_discard_desc">Құтқарылмайтын өзгерістеріңіз жоғалады.</string>
+    <string name="island_discard_action">Алып тастау</string>
+    <string name="island_discard_stay">Жазуды жалғастырыңыз</string>
+    <string name="card_studio_leave_title">Редакторды тастап кетіпті ме?</string>
+    <string name="card_studio_leave_desc">Сізде сақталмаған өзгерістер бар.</string>
+    <string name="card_studio_leave_exit">Кетіңіздер</string>
+    <string name="card_studio_leave_stay">Останып тұрыңыз</string>
+    <string name="card_studio_host_description">Nesland аралдағы көрініс</string>
+    <string name="card_studio_save_library">Кітапханаға сақтау</string>
+    <string name="card_studio_library_title">Элемент кітапханасы</string>
+    <string name="card_studio_library_empty">Ешқашан сақталмаған элементтер жоқ. Бір элементті құру немесе JSON.ден қолданыстағы элементті импорттау.</string>
+    <string name="card_studio_close">Жабу</string>
+    <string name="card_studio_delete">Жою</string>
+    <string name="card_studio_import_title">Импорт JSON</string>
+    <string name="card_studio_import_hint">Бір немесе бірнеше элемент үшін JSON жапсыңыз.</string>
+    <string name="card_studio_import_action">Импорт</string>
+    <string name="card_studio_import_library">Кітапханаға қосу</string>
+    <string name="card_studio_imported">Елементтер жүгірілді.</string>
+    <string name="card_studio_import_failed">Елементті жүктей алмадым. JSON-ді тексеріңіз.</string>
+    <string name="card_studio_library_added">Кітапханаға сақталған элементтер: %1$d</string>
+    <string name="card_studio_saved">Кітапханаға сақталған элемент.</string>
+    <string name="card_studio_save_failed">Елементті сақтап қалу мүмкін емес.</string>
+    <string name="card_studio_save_title">Сақтау элементі</string>
+    <string name="card_studio_save_hint">Элемент атауы</string>
+    <string name="card_studio_save_action">Сақтау</string>
+    <string name="card_studio_copy_extra">Автоматтандыру үшін көшірме</string>
+    <string name="card_studio_share">Үлес JSON</string>
+    <string name="card_studio_copied">Клипборда көшірілді.</string>
+    <string name="card_studio_export_actions">Сақтау және ортақтандыру</string>
+    <string name="card_studio_preview_event">Соңғы іс-әрекет: %1$s</string>
+    <string name="card_studio_test_sent">Аралға жіберілді.</string>
+    <string name="card_studio_test_staged">Құтқарылды. Елі арал дайын болған кезде элемент пайда болады.</string>
+    <string name="card_studio_test_blocked">Интеграция аралынан ашуға рұқсат беру Nesland.</string>
+    <string name="card_studio_test_missing">Бұл элемент аралда жоқ.</string>
+    <string name="card_studio_test_no_view">Бұл элементтің кеңейтілген көрінісі жоқ.</string>
+    <string name="card_studio_test_rejected">Елементті көрсете алмадым. Редактордың пікірін тексеріңіз.</string>
+    <string name="card_studio_test_attach">Панель сақталды. Оны көру үшін, сәйкес келетін тректі ойнап, ойыншыны кеңейтіңіз.</string>
+    <string name="card_studio_test_failed">Елементті сынап көрдім. Ойындықтарды тексеріп, тағы да сынаңыз.</string>
+    <string name="card_studio_unsupported">Өркіндірілген алқаптар: %1$s</string>
+    <string name="card_diag_title">Диагностика</string>
+    <string name="card_diag_refresh">Жаңалық</string>
+    <string name="card_diag_summary_title">Арал мәртебесі</string>
+    <string name="card_diag_services">Қасиеттілік жағдайы</string>
+    <string name="card_diag_service_island">Арал</string>
+    <string name="card_diag_service_accessibility">Қолжетімділік қызметі</string>
+    <string name="card_diag_service_cards">Элементті көрсету</string>
+    <string name="card_diag_service_brief">Күн қорытындысы</string>
+    <string name="card_diag_status_active">Белсенді</string>
+    <string name="card_diag_status_off">Өшірулі</string>
+    <string name="card_diag_status_waiting">Күту</string>
+    <string name="card_diag_environment">Ескертулер</string>
+    <string name="card_diag_cards">Құрылғылар</string>
+    <string name="card_diag_empty">Сақталған элементтер жоқ</string>
+    <string name="card_diag_empty_desc">Редакторда элемент жасаңыз немесе автоматтандыру қолданбасынан жіберіңіз. Ол осы жерде пайда болады.</string>
+    <string name="card_diag_delete_title">Өшіру элементі?</string>
+    <string name="card_diag_delete_desc">Елі мен сақталған конфигурациясын алып тастайды.</string>
+    <string name="card_diag_deleted">Алып тасталды %1$s.</string>
+    <string name="card_diag_delete_failed">Елементті алып тастай алмадым.</string>
+    <string name="card_diag_card_meta">%1$s · %2$s</string>
+    <string name="card_diag_state_live">Тірі</string>
+    <string name="card_diag_state_staged">Құтқарылған</string>
+    <string name="card_diag_state_hidden">Жасырын</string>
+    <string name="card_diag_state_blocked">Қалпына келтірілді</string>
+    <string name="card_diag_state_expired">Күші жойылды</string>
+    <string name="card_diag_island_off">Арал жабылып тұр.</string>
+    <string name="card_diag_accessibility_off">Қолжетімділік қызметін Nesland Android параметрлерінде қосу.</string>
+    <string name="card_diag_service_off">Арал әзірге дайын емес. Құтқарылған элементтер оның басталуын күтіп тұр.</string>
+    <string name="card_diag_brief_off">Күнделікті шолу бұғатталған, сондықтан оның элементтері жасырын.</string>
+    <string name="card_diag_expired">Елемент мерзімі өтіп, алынып тасталды.</string>
+    <string name="card_diag_no_content">Мазмұнды қосу және компакт-баған, сызық немесе кеңейтілген көріністі қосу.</string>
+    <string name="card_diag_compact_only">Камераға элемент көрінбейді. Автоматтандыру қолданбасынан оның көрінісін аша аласыз.</string>
+    <string name="card_diag_open_blocked">Бұл әрекет іске асырылсын үшін интеграциялар деген бөлімде ашуға рұқсат етіңіз Nesland.</string>
+    <string name="card_diag_attach">Панел сақталған. Қосылған тректер ойнағанда, қосылымдарды қосу және ойыншыны кеңейту.</string>
+    <string name="card_diag_duplicate">Бірнеше элемент түрлері ID-ді пайдаланады %1$s. Автоматтық сүзгілердің бір түрін таңдаңыз.</string>
+    <string name="card_diag_essentials">Тағы бір арал тиесілі қосымша орнатылды. Бір уақытта бір ғана аралдан пайдалан.</string>
+    <string name="card_diag_essentials_accessibility">Тағы бір арал белсенді. Қозғалтпастан бұрын сөндіру Nesland.</string>
+    <string name="card_diag_tasker_integration">Tasker Island Integration орнатылған. Оның элементтері бөлек сақталады.</string>
+    <string name="automation_plugin_allow_open">Nesland ашуға рұқсат етілсін</string>
+    <string name="automation_plugin_templates">Қараудың жолы</string>
+    <string name="automation_plugin_allow_open_desc">Автоматтандыру қолданбаларын Nesland немесе оның арал элементтерін ашуға рұқсат етіңіз.</string>
+    <string name="automation_plugin_hosts_title">Қолданбалар</string>
+    <string name="automation_plugin_status_installed">Құрылғы</string>
+    <string name="automation_plugin_status_missing">Құрылмаған</string>
+    <string name="automation_host_tasker_support">Іс-шара → Плагин профиліне Island оқиғасын немесе App оқиғасын пайдаланыңыз.</string>
+    <string name="automation_host_macrodroid_support">Қосымша Tasker/Locale Plugin қоздырғыш немесе әрекет ретінде және таңдаңыз Nesland.</string>
+    <string name="automation_host_automate_support">Plug-in әрекеті, Plug-ins шешімі немесе Plug-In оқиғасында Nesland таңдаңыз.</string>
+    <string name="automation_plugin_copy_template">Көшірмелеу нұсқаулығы</string>
+    <string name="automation_plugin_copy_event_name">Көшірмелейтін хабар тарату іс-әрекеті</string>
+    <string name="island_tasker_size_reduce">Автоматтандыру қосымшасы үшін конфигурация тым үлкен. Қосылған суреттерді алып тастаңыз.</string>
+    <string name="island_tasker_label_action">@string/plugin_island_action</string>
+    <string name="island_tasker_label_json">Кедендік JSON</string>
+    <string name="island_tasker_label_query">@string/plugin_island_query</string>
+    <string name="island_tasker_label_event">@string/plugin_anyevent</string>
+    <string name="island_tasker_label_installed">@string/plugin_installedstate</string>
+    <string name="island_tasker_label_connected">@string/plugin_connectedstate</string>
+    <string name="island_tasker_label_fork">Nesland басылым</string>
+    <string name="island_tasker_label_active">Арала элементі белсенді</string>
+    <string name="island_tasker_var_delivery">Кодтың күйі</string>
+    <string name="island_tasker_var_feedback">Команда нәтижесі</string>
+    <string name="island_tasker_var_installed">Nesland орнатылғаны</string>
+    <string name="island_tasker_var_connected">Арал дайын ма</string>
+    <string name="island_tasker_var_version">Nesland нұсқасы</string>
+    <string name="island_tasker_var_fork">Бұл Nesland</string>
+    <string name="island_tasker_var_active">Таңдалған ID элементі белсенді ме</string>
+    <string name="island_tasker_var_items">Белсенді арал элементтерінің идентификаторы</string>
+    <string name="island_tasker_var_kind">Арал элементі түрі</string>
+    <string name="island_tasker_var_key">Элемент идентификаторы</string>
+    <string name="island_tasker_var_gesture">Іс-шараның басталуы үшін жасалған әрекет немесе иіс-қимыл</string>
+    <string name="island_tasker_var_id">Батырма, өрістің немесе ауыстырғыш ID</string>
+    <string name="island_tasker_var_value">Батырманың мәні, тапсырылған мәтін, бет нөмірі немесе ауысу күйі</string>
+    <string name="island_tasker_var_data">\"Арал\" элементі қайтарған деректер</string>
+    <string name="island_tasker_err_configuration">Әрекеттер параметрлерін оқи алмадым. Әрекетін ашып, қайта сақтаңыз.</string>
+    <string name="island_tasker_err_token">Nesland қол жеткізу жоқ. Автоматтандыру қолданбаңызда әрекетін ашып, оны қайта сақтау.</string>
+    <string name="island_tasker_err_action">Nesland бұл іс-қимылды қолдамайды.</string>
+    <string name="island_tasker_err_query">Сұраныс түрін таңдаңыз.</string>
+    <string name="island_tasker_err_unknown_var">Белгісіз плагин ауытқушы: %1$s</string>
+    <string name="nesland_tab_island">Арал</string>
+    <string name="nesland_tab_builder">Редактор</string>
+    <string name="nesland_tab_integrations">Интеграциялар</string>
+    <string name="nesland_tab_tools">Құралдар</string>
+    <string name="nesland_tab_settings">Параметрлер</string>
+    <string name="island_tab_section_elements">Арал элементтері</string>
+    <string name="island_tab_elements_hint">Елементтерді таңдаңыз, олардың ретін белгілеп, олардың қай кезде пайда болатынын анықтаңыз.</string>
+    <string name="island_notifications_required">Алушы хабарламаларды көрсету</string>
+    <string name="island_tab_section_behavior">Жүріс-тұрысы</string>
+    <string name="island_media_playback_indicator_title">Қайта ойнау көрсеткіші</string>
+    <string name="island_media_chip_permissions_hint">Басқа қолданбаларда хабарламаларға қол жеткізуге және көрсетуге рұқсат етілсін.</string>
+    <string name="setting_show_tools_title">Құралдарды көрсету</string>
+    <string name="setting_show_tools_desc">Параметрлер алдында Докттағы Құралдар қойындысын көрсету</string>
+    <string name="integrations_external_title">Сыртқы бақылау</string>
+    <string name="integrations_external_desc">Плагинсіз басқару Nesland қолданбаларына бұл кілті қажет. Бұл құпия.</string>
+    <string name="ns_settings_help">Көмек &amp; нұсқаулар</string>
+    <string name="ns_settings_bug_report">Қате туралы хабарлаңыз</string>
+    <string name="ns_settings_updates">Жаңартулар</string>
+    <string name="ns_settings_updates_version">Нұсқасы %1$s</string>
+    <string name="ns_settings_advanced">Жоғары және API</string>
+    <string name="ns_settings_shizuku_token">Shizuku авторлық белгі</string>
+    <string name="ns_settings_shizuku_token_desc">Қажет болған жағдайда қайта қосуға арналған Shizuku</string>
+    <string name="ns_settings_shizuku_token_label">Shizuku авторлық белгі</string>
+    <string name="ns_settings_external_token">Кілті кілті</string>
+    <string name="ns_settings_backup">Жақтық көшірме</string>
+    <string name="ns_settings_reset_info">Қайта орнатылатын</string>
+    <string name="permission_what_for">Неге арналған?</string>
+    <string name="ns_settings_about">Бұл қосымша туралы</string>
+    <string name="ns_settings_privileged_mode">@string/setting_privileged_mode_title</string>
+    <string name="ns_action_generate">Жарату</string>
+    <string name="ns_updates_check_failed">Жаңартуларды тексеру мүмкін емес</string>
+    <string name="ns_shizuku_help_title">Shizuku авторлық белгі</string>
+    <string name="ns_shizuku_help_desc">Shizuku ашық \"Автоматтандыру қолданбаларымен басқару Shizuku\", \"Өнерді қарау\" дегенді батырмаңыз және Auth token-ті Extras-тен көшірмеңіз. Nesland қажет болған жағдайда қайта бастау үшін қолданылады Shizuku.</string>
+    <string name="ns_about_description">Динамикалық арал, элементтер және интеграциялар Android.</string>
+    <string name="ns_about_built_on">Nesland негізін Essentials Самира Сандакелум және оның қатысушылары (MIT лицензиясы) алады.</string>
+    <string name="ns_about_licenses">Лицензиялар</string>
+    <string name="ns_help_title">Көмек &amp; нұсқаулар</string>
+    <string name="ns_help_subtitle">Nesland пайда алу үшін практикалық кеңестер.</string>
+    <string name="ns_help_island_title">Арал</string>
+    <string name="ns_help_island_step_1">Орнатуларда рұқсаттарды ашу және қолжетімділік қызметін қосу. Егер сіз аралдағы хабарламаларды көруді қаласаңыз, хабарламаға қол жеткізуді рұқсат етіңіз.</string>
+    <string name="ns_help_island_step_2">Оралды қосып, алдыңғы камераға сәйкес келтіріңіз.</string>
+    <string name="ns_help_island_step_3">Көздер бөлімінде аралда не және қашан пайда болатынын таңдаңыз. Бір қосымшада элементті жасыру сияқты ерекшеліктер үшін дисплей ережесін қолданыңыз.</string>
+    <string name="ns_help_builder_title">Редактор</string>
+    <string name="ns_help_builder_step_1">Үлгімен бастаңыз немесе элементті нөлден құру. Бөлме температурасын немесе батарея деңгейін көрсетуді ұмтыңыз.</string>
+    <string name="ns_help_builder_step_2">Элементтерді алдын ала қарауды тексеріңіз. Басқа көзқарастар мен әрекеттерді көру үшін оны кеңейтіңіз.</string>
+    <string name="ns_help_builder_step_3">Еліңді кейінірекке сақта. Сіз оны Tasker, MacroDroid немесе Automate-ден де орындай аласыз.</string>
+    <string name="ns_help_api_title">Автоматтандыру</string>
+    <string name="ns_help_api_step_1">Қолданылатын қолданбаларды көру үшін интеграцияларды ашу: Tasker, MacroDroid және Automate.</string>
+    <string name="ns_help_api_step_2">Автоматтандыру қолданбасына Nesland әрекет қосыңыз, элементтің түрін таңдаңыз және сақтаңыз.</string>
+    <string name="ns_help_api_step_3">Елементті басып тұрған кезде автоматтандыруды орындау үшін арал оқиғасын таңдаңыз.</string>
+    <string name="ns_help_perms_title">Рұқсаттар</string>
+    <string name="ns_help_perms_step_1">Қолжетімділік қызметі Nesland аралды көрсетуге және ишаралар мен аппараттық батырмаларды басқаруға мүмкіндік береді.</string>
+    <string name="ns_help_perms_step_2">Хабарламаға қол жеткізу Nesland хабарламаларды көрсетуге және олардың мазмұнын жаңартуға мүмкіндік береді.</string>
+    <string name="ns_help_perms_step_3">Кейбір қосымша элементтер үшін, мысалы, ойнау индикаторы үшін басқа қолданбаларға көрсетілуі қажет.</string>
+    <string name="whats_new_release_notes">Толық босату жазбалары</string>
+    <string name="ns_updates_notes_unavailable">Алу туралы хабарламалар жоқ</string>
+    <string name="card_studio_preview_pill">Шағын жолақ</string>
+    <string name="card_studio_preview_line">Текст жолы</string>
+    <string name="card_studio_preview_card">Элемент</string>
+    <string name="card_studio_preview_expanded">Кеңейтілген көрініс</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">Жалпыға ортақ элемент</string>
+    <string name="builder_brief_options">Жалпыға ортақ элемент</string>
+    <string name="builder_brief_page">Элемент беті</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">Элементтің көрінісі</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">Элементті ашу</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">Келесі тізбектегі батырмалардың ең көп санын таңдаңыз. Демейі элемент бетіне екі және басқа панельдерге төрт.</string>
+    <string name="builder_haptic_card_help">Бұл элементті қоқыспен ұстағанда діріл.</string>
+    <string name="event_card_tap">Жалпыға арналған картаны басып алу</string>
+    <string name="template_group_brief">Жалпыға ортақ элементтер</string>
+    <string name="builder_mode_brief_description">Батырмалармен бет ашылатын жалпыға көрініс элементі.</string>
+    <string name="ns_help_island_step_4">Егер хабарламалар жоқ болса, хабарламаға қол жеткізуді, қосымшаны сүзгілеуді және үнсіз хабарламаларды өткізіп жіберген-келмегенін тексеріңіз.</string>
+    <string name="ns_help_island_step_5">Жест параметрлерінде аралды ұстап, ұстап немесе сүріп, не істеу керектігін таңдаңыз. Күнделікті көзқарас және хабарламалар орталығын зерттеңіз.</string>
+    <string name="ns_help_island_step_6">Тікелей сілтеме көшіру үшін баптау немесе навигациялық штрихтің таңбашасын қолын ұстаңыз.</string>
+    <string name="ns_help_builder_step_4">Әр элементке бірегей ID беріңіз. Жаңарту үшін сол ID-ді қолданыңыз.</string>
+    <string name="ns_help_builder_step_5">Алдын ала қарауда өзгерістердің атауы көрсетілуі мүмкін. Автоматтандыру қолданбаңызда олардың мәндерін көру үшін әрекетін орындаңыз.</string>
+    <string name="ns_help_api_step_4">Деректер өзгерген сайын элементті жаңартып, оған мұқтаж болмаған кезде алып тастаңыз.</string>
+    <string name="ns_help_api_step_5">Егер сіз сыртқы пайдаланушы болсаңыз API, кілтіңіздің құпия болуын сақтаңыз. Құрылғының егжей-тегжейін интеграциялар бөлімінде табу.</string>
+    <string name="ns_help_perms_step_4">√ √ ≈ √ ∆ √ ∈ √ ∂ √ ≠ √ ∫ √ ◊ √ ∞ √ ‰ Тек қажет болғандарыңды ғана бер.</string>
+    <string name="ns_help_perms_step_5">Егер функция жұмыс істемесе, оның рұқсаттарын тексеріңіз. Жаңартудан бұрын, сіз баптауларыңызды қолжетімді жасай аласыз.</string>
+
+    <!-- studio_messages.xml -->
+    <string name="studio_no_line">Алдымен осы компактты жолақты қосу.</string>
+    <string name="studio_wrong_type">Бұл команда тек компактты шұңқырлармен жұмыс істейді.</string>
+    <string name="studio_inactive_page">Элемент беттерін ашып, тағы да тырысыңыз.</string>
+    <string name="studio_name_required">Элементтің атын келтіріңіз.</string>
+    <string name="studio_type_mismatch">Элемент түрі сақталған жобамен сәйкес келмейді.</string>
+    <string name="studio_paste_first">Алдымен элементті JSON орналастыру.</string>
+    <string name="studio_entry_invalid">JSON элементін %1$d тексеріңіз.</string>
+    <string name="studio_empty_list">Тізімде импорттау элементтері жоқ.</string>
+    <string name="studio_command_import">Кітапханаға элементтерді импорттау алдында командаларды алып тастаңыз.</string>
+    <string name="studio_unknown_type">Қолданбалмаған элементтің түрі: %1$s</string>
+    <string name="studio_batch_limit">Бір уақытта 1 және %1$d элементтерін жіберу.</string>
+    <string name="studio_batch_actions">Қолдауларды, жол алдын ала қарау және кеңейту сұрақтарын бөлек жіберіңіз.</string>
+
+    <!-- tasker_migration.xml -->
+    <string name="tasker_migration_source">Tasker Island Integration жылдан бастап</string>
+    <string name="tasker_migration_source_desc">Экспортталған профильдерді, тапсырмаларды немесе жобаларды Nesland.</string>
+    <string name="tasker_migration_title">Tasker Island Integration</string>
+    <string name="tasker_migration_intro">Өзінің Tasker параметрлерін сақтаңыз. Экспорттың көшірмесіне арал плагинін ауыстырыңыз.</string>
+    <string name="tasker_migration_export_help">Tasker-де бейінді, тапсырманы немесе жобаны XML-де экспорттау. Мұнда файлды таңдаңыз. Толық Tasker резервті таңдау.</string>
+    <string name="tasker_migration_pick">Таңдаңыз XML файл</string>
+    <string name="tasker_migration_review">Қозғалуы мүмкін нәрсе</string>
+    <string name="tasker_migration_actions">Іс-шаралар мен сұрау салулар</string>
+    <string name="tasker_migration_events">Оқиғалар</string>
+    <string name="tasker_migration_states">Мемлекеттер</string>
+    <string name="tasker_migration_unsupported">Қолмен өзгертулер қажет</string>
+    <string name="tasker_migration_unsupported_hint">Белгісіз плагин блоктары әлі күнге дейін ескі плагинге сілтеме етеді. Оның кілті көшірмеден алынып тасталады. Бұл блоктарды ауысудан бұрын жаңарту Tasker</string>
+    <string name="tasker_migration_none">Бұл файлда үйлесімді блоктар табылмады.</string>
+    <string name="tasker_migration_preserves">Тапсырма атаулары, сілтемелері, айнымалылары және басқа әрекеттер бірдей болады. Көшірмелерді қосудан бұрын Tasker тексеріңіз.</string>
+    <string name="tasker_migration_key_notice">Жеке көшірмеде ескі кілттің орнына қолданыстағы Nesland кілті бар.</string>
+    <string name="tasker_migration_no_key">Ешқашанда кілті жоқ Nesland. Алдымен Tasker-де арал әрекетіне сақтаңыз және қайтып келуіңіз керек, немесе осы көшірмені қазір сақтаңыз және қайта ашыңыз және әрбір көшірілген блокты Tasker.</string>
+    <string name="tasker_migration_keep_private">Бұл файлды құрылғыңызда сақтаңыз. Ол жеке параметрлерді немесе кіру кілттерін қамти алады. Онымен бөліспе.</string>
+    <string name="tasker_migration_save_copy">Жеке көшірме сақталсын</string>
+    <string name="tasker_migration_done">Дайын</string>
+    <string name="tasker_migration_saved">Көшірмеңіз дайын</string>
+    <string name="tasker_migration_import_next">Көшірмесін сәйкес келетін Профильдер, Тапсырмалар немесе Жобалар парағынан Tasker импорттау. Атау қақтығыстарын тексеріңіз, көшірілген блоктерді тексеріңіз және жаңаны қосудан бұрын ескі профильді өшіріңіз.</string>
+    <string name="tasker_migration_open_tasker">Ашық Tasker</string>
+    <string name="tasker_migration_invalid">Құжатты экспортталған Tasker профилін, тапсырманы немесе жобаны таңдау (XML, 8-ке дейін MB). Толық резервті сақтау қолдауы жоқ.</string>
+    <string name="tasker_migration_failed">Көшірме сақталмады. Тағы да сынап көріңіз.</string>
+    <string name="tasker_migration_private_destination">Жергілікті сақтаудағы басқа файлды таңдаңыз. Бастапқы файл өзгермеуі керек.</string>
+    <string name="tasker_migration_share_target">Nesland</string>
+    <string name="tasker_migration_share_invalid">Ортақ мәтінді оқи алмадым XML. Қайта, файлды таңдаңыз.</string>
+    <string name="tasker_migration_share_help">Сіз сондай-ақ XML файлын тікелей Neslandмен аша аласыз немесе бөлісе аласыз.</string>
+    <string name="tasker_migration_direct_import">Импорт Tasker</string>
+    <string name="tasker_migration_direct_notice">Tasker жеке уақытша көшірме алады. Импорттау профильді немесе тапсырманы сол атаумен немесе идентификаторымен алмастыруы мүмкін. Бастапқы экспортты сақтаңыз.</string>
+    <string name="tasker_migration_direct_opened">Ашық Tasker</string>
+    <string name="tasker_migration_direct_finish">Tasker импортты тексеріңіз, атау қақтығыстарын тексеріңіз және жаңа баптауды қосудан бұрын сынаңыз. Егер файл ашылмаса, көшірмесін сақтап, қолмен импорттау керек.</string>
+    <string name="tasker_migration_direct_unavailable">Тікелей импортқа рұқсат етілмейді. Жеке көшірмені сақтап, импорттау Tasker.</string>
+
+    <!-- tasker_picker_strings.xml -->
+    <string name="tasker_picker_category_intro">Категорияны таңдаңыз немесе барлық параметрлерді атау бойынша іздеңіз.</string>
+    <string name="tasker_picker_search_all">Барлық параметрлерді іздеу</string>
+    <string name="tasker_picker_no_results">Жарыстырмаудың мүмкіндігі жоқ.</string>
+    <string name="tasker_picker_clear_search">Таза іздеу</string>
+    <string name="tasker_picker_categories">Категориялар</string>
+    <string name="tasker_picker_option_count">Таңдалған нұсқалар: %1$d</string>
+    <string name="tasker_picker_choose_option">Бір нұсқаны таңдаңыз</string>
+    <string name="tasker_picker_all_changes_summary">Барлық қолданатын параметрлердегі өзгерістерге реакция жасау.</string>
+    <string name="tasker_picker_elements">Арал элементтері</string>
+    <string name="tasker_picker_elements_summary">Жеке немесе сақталған элементтермен жұмыс істеу.</string>
+    <string name="tasker_picker_commands">Арал командалары</string>
+    <string name="tasker_picker_commands_summary">Аралда бар нәрселерді бақылау.</string>
+    <string name="tasker_picker_visibility">Көрініс және көрініс</string>
+    <string name="tasker_picker_visibility_summary">Көрініс, кеңейту, құлап кету немесе жою.</string>
+    <string name="tasker_picker_manage_elements">Элементтерді басқару</string>
+    <string name="tasker_picker_manage_summary">Өшіру, қайта жариялау, мерзімі өткенді жаңарту немесе бірнеше элементтерді жіберу.</string>
+    <string name="tasker_picker_apps">Қолданбалар</string>
+    <string name="tasker_picker_apps_summary">Орал командасын қолдана отырып қосымшаны ашу.</string>
+    <string name="tasker_picker_island_events">Арал</string>
+    <string name="tasker_picker_island_events_summary">Бүкіл арал өзгерді.</string>
+    <string name="tasker_picker_any_event">Кез келген элемент оқиғасы</string>
+    <string name="tasker_picker_any_event_summary">Тапсырманы әрқашан орындау керек, әдетті элемент оқиғаны жібергенде.</string>
+    <string name="tasker_picker_interactions">Элементтер өзара әрекеттесуі</string>
+    <string name="tasker_picker_interactions_summary">Қосылу, батырма, кіру, бет және ауысу оқиғалары.</string>
+    <string name="tasker_picker_element_lifecycle">Элементтер өмір циклі</string>
+    <string name="tasker_picker_element_lifecycle_summary">Ашылу, көрініс, босату және мерзімі өткен.</string>
+    <string name="tasker_picker_host">Арал мәртебесі</string>
+    <string name="tasker_picker_host_summary">Қосылу және нұсқасы туралы ақпарат.</string>
+    <string name="tasker_picker_other">Басқа</string>
+    <string name="tasker_picker_custom_elements_section">Арнайы элементтер</string>
+    <string name="tasker_picker_builtin_elements_section">Құрылған элементтер</string>
+    <string name="tasker_picker_builtin_sources">Көздер мен іс-шаралар</string>
+    <string name="tasker_picker_builtin_sources_summary">Ақпарат беру және көз қызметі өзгеруі.</string>
+    <string name="tasker_picker_builtin_interactions">Элементтер өзара әрекеттесуі</string>
+    <string name="tasker_picker_builtin_interactions_summary">Таспалар, ұзын баспалар және басқа да ымдар.</string>
+    <string name="tasker_picker_builtin_visibility">Элемент көрінісі</string>
+    <string name="tasker_picker_builtin_visibility_summary">Көріністерді көрсету, жасыру, кеңейту және құлау.</string>
+    <string name="tasker_picker_builtin_any">Кез келген кіріктірілген оқиға</string>
+    <string name="tasker_picker_builtin_any_summary">Кез келген оқиғаға реакция жасаңыз.</string>
+    <string name="tasker_picker_camera_position">Камера және орналасуы</string>
+    <string name="tasker_picker_layout_text">Жасалған және мәтін</string>
+    <string name="tasker_picker_effects">Салдары</string>
+    <string name="tasker_picker_communication">Байланыс</string>
+    <string name="tasker_picker_time_calendar">Уақыт және күнтізбе</string>
+    <string name="tasker_picker_device_connections">Құрылғы және қосылыстар</string>
+    <string name="tasker_picker_notification_groups">Топтама және кезек</string>
+    <string name="tasker_picker_gesture_actions">Іс-шаралар</string>
+
+    <!-- ux_builder_haptics.xml -->
+    <string name="builder_test_vibration">Сынақ дірілдері</string>
+    <string name="builder_vibration_global_off">Орал дірілдері орнатуларда сөндіріледі.</string>
+    <string name="builder_vibration_value_unavailable">Автоматты іске қосылғанға дейін діріл мәні жоқ.</string>
+
+    <!-- ux_crash_reports.xml -->
+    <string name="crash_reports_title">Авария туралы есептер</string>
+    <string name="crash_reports_privacy">Апаттан кейін хабарлар жергілікті түрде сақталады. Оларды ортаға салып жатқанға дейін олардың мазмұнын тексеріңіз.</string>
+    <string name="crash_reports_empty">Әзірге тіркелмеген апаттар жоқ.</string>
+    <string name="crash_reports_clear">Апат туралы нақты мәліметтер</string>
+    <string name="crash_reports_back">Есептерге қайта оралу</string>
+    <string name="crash_reports_reading">Жазуды оқып…</string>
+    <string name="crash_reports_preview_limit">Бұл баяндаманың басталуы алдын ала көрсетілді. Толық есеп алу үшін файлды ортаға салыңыз.</string>
+    <string name="crash_reports_copy">Көшірме</string>
+    <string name="crash_reports_share">Акциялар туралы есеп</string>
+    <string name="crash_reports_error">Жазуды оқи алмадым, көшіріп ала алмадым немесе бөлісе алмадым. Үлкен файл болса, файлды ортақ етуге тырысыңыз.</string>
+    <string name="crash_reports_copied">Есеп көшірілді</string>
+    <string name="crash_reports_clear_confirm">Бұл телефоннан сақталған апат туралы хабарларды өшіру?</string>
+
+    <!-- ux_creator_visibility.xml -->
+    <string name="creator_visibility_description">Бастапқы параметрлерді пайдаланыңыз немесе өзіңізді таңдаңыз. Алдымен Капсулалар мен бауыршақтарды арал параметрлерінде қосу.</string>
+
+    <!-- ux_diagnostics.xml -->
+    <string name="ux_diagnostics_help">Аралда қандай элементтер пайда болғанын, қажетті қызметтердің орындалғанын және элементтің не үшін жасырын немесе тосқауылдағанын тексеріңіз. Қайталап тексеру үшін жаңарту. Елементті алып тастау оның сақталған конфигурациясын да өшіреді.</string>
+
+    <!-- ux_help_permissions.xml -->
+    <string name="ux_help_permissions_required">Рұқсаттар</string>
+    <string name="ux_help_permissions_optional">Қолданылған мүмкіндіктерге байланысты, ерікті</string>
+
+    <!-- ux_integrations.xml -->
+    <string name="ux_integrations_guide_desc">Еліменттерді көрсетіңіз, олардың жай-күйін тексеріңіз және арал оқиғаларына жауап беріңіз.</string>
+    <string name="ux_integrations_advanced_desc">Қай қолданбаларды ашуға болады Nesland және хабардың атауы Android табуды бақылау.</string>
+
+    <!-- ux_island.xml -->
+    <string name="ux_island_look_title">Көрініс және орны</string>
+    <string name="ux_island_rules_section">Ерекшеліктер</string>
+    <string name="ux_island_bulk_hint">Бірден бірнеше элементтер үшін ортақ дисплей параметрлерін орнату.</string>
+    <string name="ux_island_source_settings">Элементтер</string>
+    <string name="ux_island_source_settings_hint">Бұл элементті және оның мінез-құлқын баптау.</string>
+    <string name="ux_island_source_visibility">Көрініс</string>
+    <string name="ux_island_source_visibility_hint">Бұл элемент қай уақытта және қай жерде пайда болады?</string>
+    <string name="island_battery_percentage_shared_help">Телефонға және қосылған құрылғыларға қолданылады.</string>
+    <string name="island_sources_title">Көздер</string>
+    <string name="island_expanded_shape">Бұрыштар мен аралық</string>
+
+    <!-- ux_item_terms.xml -->
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">Барлық сақталған элементтерді, қосымшаларды және параметрлерді алып тастаңыз.</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">Келесі элементтермен не істеу керектігін таңдаңыз, мысалы, компактты барны кеңейту немесе элементті алып тастау.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">Элемент атауы</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">Элемент тізімінде көрсетілген атау.</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">Елімен қосымша мәтін. Оның орналасуы элементтің пішініне байланысты.</string>
+    <string name="inline_card_shape_sdk">Элементтің пішіні</string>
+    <string name="inline_draw_card_content">Қалыпты элементтердің мазмұны</string>
+    <string name="inline_card_tap_action_sdk">Элемент беттерін ашудың орнына</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">Эмоджи элементтің сол жағында, мысалы 📅.</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">Бөлшектің оң жағында көрсетілген мәтін.</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">Элемент атауы бос болған кезде қолданылады.</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">Батырмалар, кіру және басқа да мәліметтер үшін орын бар бетті қосу. Бетті өшіру элементті көрініссіз қалдырады.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">Элемент беті ашылған кезде</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">Элементтердің басына</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">Беттің атауы немесе сипаттамасы жоқ кезде элементтің атауын немесе кіші атауын пайдаланыңыз.</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">Жігіт панелі мен жалпыға арналған карта</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">Элемент беті ашылғаннан кейін қосымша әрекеттер</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">элемент беті ашылған кезде бас қойындысын басып</string>
+    <string name="template_brief_battery">Квадраттық батарея элементі</string>
+    <string name="template_batch_desc">Бір Tasker әрекетпен компактты бар мен жалпыға көрініс картасын жіберіңіз.</string>
+    <string name="builder_haptics_brief">Элементтің дірілдері</string>
+    <string name="builder_haptic_card">Элементті қолжетімділеу</string>
+    <string name="builder_brief_panel_options">Элементті ашу кезінде көрсетілген бет</string>
+    <string name="builder_brief_custom_content">Қалыпты элементтердің мазмұны</string>
+    <string name="ux_clipboard_item">Nesland элемент</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">Элемент бетті қосу</string>
+    <string name="warn_page">Элемент беті рұқсат етілмеген. Батырмаларын, өрістерін және әрекеттерін пайдалануға мүмкіндік беріңіз.</string>
+    <string name="template_laundry_desc">Киімді жуу аяқталған кезде көрсетеді. Жарайды элементті алып тастайды.</string>
+    <string name="builder_haptic_background_help">Көбейтілген көрініс фоны тигізілгенде діріл.</string>
+
+    <!-- ux_preview_interaction.xml -->
+    <string name="preview_send_events">Автоматтарға жіберу</string>
+    <string name="preview_send_events_warning">Сынақ кезінде жіберілген оқиғалар автоматтандыруды іске асырады. Таңдалған сандар алдын ала көрсетілгендей жіберіледі.</string>
+    <string name="preview_events_sent">Автоматтарға жіберіледі: %1$d/%2$d</string>
+    <string name="preview_events_simulated">Сімвариялық оқиғалар · %1$d. Ешнәрсе жіберілмеген.</string>
+    <string name="preview_test_interaction">Сынау</string>
+    <string name="preview_all_views">Көріністер</string>
+    <string name="preview_test_events">Іс-шараны қозғау</string>
+    <string name="preview_restart">Жаңадан бастаңыз</string>
+    <string name="preview_trigger_open">Ашу</string>
+    <string name="preview_trigger_dismiss">Алып тастау</string>
+    <string name="preview_trigger_timeout">Уақыт бітеді</string>
+    <string name="preview_trigger_shown">Көрініс</string>
+    <string name="preview_trigger_hidden">Жасырын</string>
+    <string name="preview_trigger_expire">Елемент мерзімі аяқталады</string>
+    <string name="preview_item_removed">Бастапқы көріністен алынған элемент.</string>
+    <string name="preview_switch_on">Қосулы</string>
+    <string name="preview_switch_off">Өшірулі</string>
+    <string name="preview_events_none">Кездесулер жіберілмеген.</string>
+    <string name="preview_gallery_hint">Сынақтарды бастау үшін көрініске тигізіңіз.</string>
+    <string name="preview_result_title">Соңғы нәтиже</string>
+    <string name="preview_simulation_only">Тек алдын ала қарау өзгерді. Кездесулер жіберілмейді.</string>
+    <string name="preview_test_hint">Әрекетін сынап көргіңіз келсе, элементті басып немесе ұстаңыз.</string>
+
+    <!-- ux_preview_presentation.xml -->
+    <string name="ux_preview_bubble">Бауыршақ</string>
+
+    <!-- ux_search.xml -->
+    <string name="ux_search_title">Іздеу параметрлері</string>
+    <string name="ux_search_hint">Қалыпты немесе ерекшелікті табу</string>
+    <string name="ux_search_intro">Аңдаулар, ымдар немесе рұқсаттар сияқты нәрселерді іздеңіз.</string>
+    <string name="ux_search_clear">Таза іздеу</string>
+    <string name="ux_search_media_visibility">БАҚ-тың көрінісі</string>
+
+    <!-- ux_settings_explanations.xml -->
+    <string name="island_attachments_summary">Кеңейтілген аралдың астындағы қосымша мазмұн көрсетілсін.</string>
+    <string name="island_prefer_still_summary">Батареяны үнемдеу үшін арал анимациясын тоқтату.</string>
+    <string name="island_other_pulse_summary">Іс-әрекет басталғанда немесе өзгерген кезде аралды жарықтандыр.</string>
+    <string name="island_progressive_blur_light_summary">Жарылыс және пульс кезінде аралдың шеттерін жұмсақтандыру.</string>
+    <string name="island_app_durations_summary">Жеке қосымшаларға алдын ала қарау ұзақтығын орнату.</string>
+    <string name="icon_motorola_ims_summary">IMS таңбасын Motorola қолданатын телефондарында көрсету немесе жасыру.</string>
+    <string name="reduced_visual_cost_summary">Дикологиялық арал әсерін 30-ға дейін шектеңіз FPS.</string>
+    <string name="setting_use_usage_access_summary">Қолданбаны қол жеткізуді пайдаланбай-ақ ашуды анықтау.</string>
+    <string name="island_notif_hub_summary">Аралда хабарламалар таңбаларын белсенді сақтаңыз.</string>
+    <string name="island_brief_sections_summary">Жалпыға арналған бөлімдерді таңдаңыз.</string>
+    <string name="location_reached_instructional_summary">Мақсатты қосу үшін Google Maps-ден шынайы белгі бөліңіз.</string>
+
+    <!-- ux_settings_tools.xml -->
+    <string name="ux_settings_interface_title">Қолданба интерфейсі</string>
+    <string name="ux_tools_display_activities">Көрме және іс-шаралар</string>
+    <string name="ux_tools_buttons_apps">Батырмалар мен қолданбалар</string>
+    <string name="ux_tools_travel_navigation">Саяхат және кеме қатынасы</string>
+
+    <!-- ux_source_activation.xml -->
+    <string name="island_source_permission_required">Бұл элементті пайдалану үшін қажетті рұқсаттарды беру.</string>
+    <string name="island_source_no_bluetooth">Бұл құрылғыда Bluetooth қолдау туралы хабарлама жоқ.</string>
+
+    <!-- ux_source_items.xml -->
+    <string name="island_source_custom_items">Арнайы элементтер</string>
+    <string name="island_source_custom_items_desc">Құрылыс құрамында құрылған немесе автоматтандыру қолданбаларынан жіберілген элементтер</string>
+    <string name="island_source_notifications_bubble_hint">Бұл таңдаудың орындалмайтыны анық.</string>
+
+    <!-- ux_tutorial.xml -->
+    <string name="tutorial_title">Тюториал</string>
+    <string name="tutorial_exit">Шығу тәлім-тәрбиесі</string>
+    <string name="tutorial_back">Алдыңғы қадам</string>
+    <string name="tutorial_skip_all">Барлығын өткізіп тастаңыз</string>
+    <string name="tutorial_progress">%1$d/%2$d</string>
+    <string name="tutorial_skip_step">Келесі қадам</string>
+    <string name="tutorial_next">Келесі</string>
+    <string name="tutorial_finish">Аяқтау</string>
+    <string name="tutorial_customize">Өзгерту</string>
+    <string name="tutorial_hide_customization">Жасыру параметрлері</string>
+    <string name="tutorial_preferences_note">Өзгерістер автоматты түрде сақталады.</string>
+    <string name="tutorial_presets_title">Бастауыш орналасуын таңдау</string>
+    <string name="tutorial_presets_desc">Назардағы параметрлеріңізді сақтау үшін алдын ала орнатылғанды таңдаңыз немесе осы қадамды өткізіңіз.</string>
+    <string name="tutorial_dock_title">Тіркелгілерді зерттеңіз</string>
+    <string name="tutorial_dock_desc">Бардағы таңбаға басыңыз.</string>
+    <string name="tutorial_dock_island">Көрініс, элементтер және ишаралар.</string>
+    <string name="tutorial_dock_builder">Өз элементтеріңізді жасаңыз.</string>
+    <string name="tutorial_dock_integrations">Автоматтандыру қолданбаларыңызды қосыңыз.</string>
+    <string name="tutorial_dock_tools">Қосымша телефон функциялары.</string>
+    <string name="tutorial_dock_settings">Рұқсаттар, тақырып және резервті сақтау.</string>
+    <string name="tutorial_dock_tools_toggle">Бұл шотты жасырған кезде құралдар жұмыс істейді.</string>
+    <string name="tutorial_links_hint">Айконы немесе оны көшіру үшін баптауды ұстаңыз.</string>
+    <string name="tutorial_access_title">Панельді бір слайппен ашу</string>
+    <string name="tutorial_access_desc">Белгіленген аумақтан төмен қарай жылтырап көріңіз.</string>
+    <string name="tutorial_panel_choice">Қай панель ашылуы керек?</string>
+    <string name="tutorial_zone_width">Жігіт аймағы: %1$d%%</string>
+    <string name="tutorial_zone_left">Сол жақтан</string>
+    <string name="tutorial_zone_right">Оң жақтан</string>
+    <string name="tutorial_zone_demo_only">Үлгілік жест аумағы</string>
+    <string name="tutorial_zone_real_preview">Жісіңіздің аймағы</string>
+    <string name="tutorial_zone_active_hint">Бұл аймақтың сыртында, ұрып-соғу әдеттегідей жұмыс істейді.</string>
+    <string name="tutorial_zone_a11y">Белгіленген жерге жүгіріп көріңіз</string>
+    <string name="tutorial_zone_retry">Басқа жаққа жүгіріп көріңіз.</string>
+    <string name="tutorial_access_permission">Сыртқы ымдарды пайдалану үшін Nesland, Settings → Permissions-де қолжетімділік қызметін қосу.</string>
+    <string name="tutorial_elements_title">Арал элементтері</string>
+    <string name="tutorial_elements_desc">Камераның айналасында не пайда болғанын таңдаңыз.</string>
+    <string name="tutorial_overview_hint">Күнделікті шолуды ашу үшін аралға қолын тигізіп ұстаңыз.</string>
+    <string name="tutorial_element_rules_hint">Белгілі бір қолданба немесе элементтер үшін ерекшеліктерді жасауға дисплей ережесін қолданыңыз.</string>
+    <string name="tutorial_sample_label">Интерактивті алдын ала қарау</string>
+    <string name="tutorial_sample_island">Арал</string>
+    <string name="tutorial_sample_track">Музыка</string>
+    <string name="tutorial_sample_opened_title">Толығырақ</string>
+    <string name="tutorial_sample_opened_desc">Ақпарат пен жылдам әрекет.</string>
+    <string name="tutorial_sample_tap">Көбейту үшін басыңыз.</string>
+    <string name="tutorial_sample_collapse">Қалқып кету үшін басыңыз.</string>
+    <string name="tutorial_sample_hold">Үлгіге қарап шығуды ашу үшін ұстаңыз</string>
+    <string name="tutorial_sample_gestures">Басу немесе басқан соң ұстаңыз.</string>
+    <string name="tutorial_sample_overview_title">Үлгі күн сайынғы шолу</string>
+    <string name="tutorial_sample_overview_text">Уақыт, батарея және іс-шаралар.</string>
+    <string name="tutorial_notifications_title">Бір көзбен хабарлау</string>
+    <string name="tutorial_notifications_desc">Ағымдағы қолданбаны тастамай-ақ хабарламаларды оқыңыз.</string>
+    <string name="tutorial_sample_notification_count">2 хабарлама</string>
+    <string name="tutorial_sample_notification_title">Жаңа хабарлама</string>
+    <string name="tutorial_sample_notification_text">16:00де кездесеміз бе?</string>
+    <string name="tutorial_sample_notification_second">Ескертпе: 17: 00</string>
+    <string name="tutorial_notifications_permission">Ескертуге қатынауды \"Сетіндер → Рұқсаттар\" дегендікте рұқсат ету.</string>
+    <string name="tutorial_notifications_permission_granted">Хабарламаға қол жеткізу рұқсат етілді.</string>
+    <string name="tutorial_creator_title">Өз элементіңізді құру</string>
+    <string name="tutorial_creator_desc">Оралдағы бөлме температурасын көрсетіңіз.</string>
+    <string name="tutorial_sample_temperature">21°C · бөлме</string>
+    <string name="tutorial_sample_temperature_title">Бөлме температурасы</string>
+    <string name="tutorial_sample_temperature_text">Жаңартылған</string>
+    <string name="tutorial_creator_content_title">Құрылыс және сынау</string>
+    <string name="tutorial_creator_content_desc">Мазмұн · Опциялар · Экспорттау</string>
+    <string name="tutorial_creator_automation_title">Automate элементтеріңіз</string>
+    <string name="tutorial_creator_automation_desc">Tasker · MacroDroid · Automate</string>
+    <string name="tutorial_sample_disabled">Мұнда сынап көріңіз.</string>
+    <string name="tutorial_sample_show_line">Көрсеткіш желісі</string>
+    <string name="tutorial_sample_show_overview">Күнделікті шолу</string>
+    <string name="tutorial_example_local">Тек мысал</string>
+    <string name="tutorial_try_sample">Мысалы көрсетіңіз</string>
+    <string name="tutorial_use_my_settings">Менің параметрлерімнен пайдалан</string>
+    <string name="tutorial_stage_compact">Жіктес көрініс</string>
+    <string name="tutorial_stage_line">Сызық алдын ала қарау</string>
+    <string name="tutorial_stage_expanded">Кеңейтілген көрініс</string>
+    <string name="tutorial_collapse_action">Құлап кетеді</string>
+    <string name="tutorial_expand_action">Үлгісін кеңейту</string>
+    <string name="tutorial_receive_sample">Үлгі хабарламасын алу</string>
+    <string name="tutorial_temperature_value">%1$d°С</string>
+    <string name="tutorial_cue_appearance">Аралдың көрінісі</string>
+    <string name="tutorial_cue_elements">Арал элементтері</string>
+    <string name="tutorial_cue_test">Элементті сынап көріңіз</string>
+    <string name="tutorial_cue_apps">Қосылған қолданбалар</string>
+    <string name="tutorial_cue_actions">Іс-шаралар мен іс-шаралар</string>
+    <string name="tutorial_cue_screen">Экранды күйде ұстаңыз</string>
+    <string name="tutorial_cue_notifications">Хабарландырулар</string>
+    <string name="tutorial_cue_theme">Тақырыбы мен түстері</string>
+    <string name="tutorial_cue_backup">Жақтық көшірме</string>
+    <string name="tutorial_zone_success">Панел ашылды.</string>
+    <string name="tutorial_retry_sample">Тағы да тырысыңыз</string>
+    <string name="tutorial_creator_draft_hint">Бастапқы көріністе температураны өзгертіңіз.</string>
+    <string name="tutorial_notification_demo_hint">Бұл жерде тек үлгілік хабарламалар ғана көрсетіледі.</string>
+    <string name="tutorial_sample_time">12:00</string>
+    <string name="tutorial_sample_time_seconds">12:00:00</string>
+    <string name="tutorial_sample_battery">72%</string>
+
+    <!-- ux_welcome_migration.xml -->
+    <string name="welcome_nesland_title">Nesland қолданбасына қош келдіңіз!</string>
+    <string name="welcome_nesland_subtitle">Аралды өздеріңе айналдырыңдар. Бастағыңыз келетін жолды таңдаңыз.</string>
+    <string name="welcome_migration_title">Essentials-ден ауысу?</string>
+    <string name="welcome_migration_description">Келіспейтін арал параметрлеріңізді келтіріңіз.</string>
+    <string name="welcome_migration_action">Импорттау параметрлері</string>
+    <string name="welcome_fresh_title">Басынан бастау</string>
+    <string name="welcome_fresh_description">Аралды ашып, өз жолыңа қарай дайында.</string>
+    <string name="welcome_start_tutorial">Тюториал</string>
+    <string name="welcome_skip_tutorial">Нұсқаулықты өткізіп жіберу</string>
+    <string name="migration_title">Essentials</string>
+    <string name="migration_conflict_title">Essentials орнатылған</string>
+    <string name="migration_conflict_description">Егер екі қолданба да белсенді болса, олардың аралдары, жестілері мен хабарлама алдын ала қараулары бір-бірімен жабысып кетуі мүмкін.</string>
+    <string name="migration_conflict_active">Essentials қолжетімділік немесе хабарламаға қол жеткізу мүмкіндігі бар. Белсенді аралдар, ымдар мен алдын ала қараулар бір-біріне жабысып кетуі мүмкін.</string>
+    <string name="migration_conflict_manual">Бұл функцияларды өзіңіздің қолданбаңызмен шешеді. Nesland ештеңе автоматты түрде өзгермейді.</string>
+    <string name="migration_instructions">Essentials-де параметрлеріңізді \"Секциялар\" &gt; \"Қалпына келтіру\" дегеннен экспорттау. Бұл жерде JSON файлды таңдаңыз.</string>
+    <string name="migration_privacy">Тек үйлесімді параметрлер ғана импортталады. Рұқсаттар, шоттар, кілттер және басқа да қосымша деректер қол сұқпайды.</string>
+    <string name="migration_select_title">Импорттау үшін параметрлерді таңдау</string>
+    <string name="migration_group_general">Басқа параметрлер</string>
+    <string name="migration_section_count">%1$s (%2$d)</string>
+    <string name="migration_ignored">Қосылмаушы немесе жеке параметрлерді өткізіп тастау: %1$d.</string>
+    <string name="migration_choose_file">Таңдаңыз JSON файл</string>
+    <string name="migration_choose_another">Басқа файл таңдаңыз</string>
+    <string name="migration_apply">Таңдалған параметрлерді импорттау</string>
+    <string name="migration_confirm_title">Бұл параметрлерді импорттау?</string>
+    <string name="migration_confirm_body">Бұл тек Nesland таңдалған үйлесімді параметрлерді алмастырады. Басқа параметрлер өзгермеген.</string>
+    <string name="migration_cancel">Бас тарту</string>
+    <string name="migration_back">Артқа</string>
+    <string name="migration_done">Дайын</string>
+    <string name="migration_success">Импортталған параметрлер: %1$d</string>
+    <string name="migration_success_note">Орал ашылған кезде орналасу мен рұқсаттарды тексеріңіз. Қалыпты түрде рұқсат етілмеген Essentials.</string>
+    <string name="migration_no_changes">Компатибленетін параметрлер импортталмаған.</string>
+    <string name="migration_apply_failed">Таңдалған параметрлерді импорттау мүмкін емес. Файлды тексеріп, тағы да тырысыңыз.</string>
+    <string name="settings_tutorial_replay">Оқушыларды қайта орындау</string>
+    <string name="settings_tutorial_replay_desc">Аралды, ым-ишараларды және Құрылысшыны зерттеңіз.</string>
+    <string name="settings_essentials_import_desc">Essentials резервтік қосалқыдан үйлесімді параметрлерді импорттау.</string>
+
+    <!-- whats_new_summary.xml -->
+    <string name="whats_new_summary_setting_desc">Соңғы жаңартуда не өзгергенін көріңіз.</string>
+    <string name="whats_new_summary_version">Нұсқасы %1$s</string>
+    <string name="update_apk_failed">Жаңартуды жүктей алмадым немесе тексермей қалдым. GitHub-де босатуды тексеріңіз.</string>
+    <string name="audit_trip_title">Келу туралы ескерту</string>
+    <string name="audit_trip_body">Өткен сапардың жетістіктерін қайтадан айтып жүрмей, бағыттарды ауыстыра беру. Компас ашық кезде ғана орналасуды пайдаланады.</string>
+    <string name="audit_controls_title">Хабарламалар және аудармалар</string>
+    <string name="audit_controls_body">Арал қол жеткізу аяқталған кезде хабарламалар тізімін тазартады. Тәрҗемә режиміне кіріп, оның таңбасын өңдеу үшін док әрекетін ұстаңыз.</string>
+    <string name="locale_update_title">Көбірек аудармалар</string>
+    <string name="locale_update_body">Енді көбірек мәзір, параметр мен кеңес қазақ тілінде қолжетімді.</string>
+</resources>
