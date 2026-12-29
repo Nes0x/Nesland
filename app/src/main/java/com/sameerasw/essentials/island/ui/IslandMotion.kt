@@ -53,7 +53,6 @@ object IslandMotion {
     fun <T> float(): FiniteAnimationSpec<T> = motionSpring(DAMPING, STIFFNESS)
     fun <T> collapseFloat(): FiniteAnimationSpec<T> = motionSpring(Spring.DampingRatioNoBouncy, 380f)
     fun collapseProgress(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 300f)
-    fun collapseFollow(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 600f)
     fun collapseCommit(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 130f)
 
     private const val HIDE_BUBBLE_MS_BASE = 460

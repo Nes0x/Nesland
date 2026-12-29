@@ -3250,4 +3250,6 @@
     <string name="audit_controls_body">A Ilha limpa sua lista de notificações quando o acesso termina. Mantenha uma ação dock no modo de tradução para editar seu rótulo.</string>
     <string name="locale_update_title">Mais traduções</string>
     <string name="locale_update_body">Agora há mais menus, definições e sugestões no seu idioma.</string>
+    <string name="motion_update_title">Gestos mais fluidos</string>
+    <string name="motion_update_body">A ilha e o painel rápido acompanham o movimento do dedo.</string>
 </resources>

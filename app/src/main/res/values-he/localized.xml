@@ -3229,4 +3229,6 @@
     <string name="audit_controls_body">האי מנקה את רשימת ההודעות שלו כאשר הגישה מסתיימת. החזק פעולת רציף במצב תרגום כדי לערוך את התווית שלו.</string>
     <string name="locale_update_title">עוד תרגומים</string>
     <string name="locale_update_body">תפריטים, הגדרות וטיפים נוספים זמינים כעת בשפה שלך.</string>
+    <string name="motion_update_title">מחוות חלקות יותר</string>
+    <string name="motion_update_body">האי והפאנל המהיר נעים עם האצבע בזמן ההחלקה.</string>
 </resources>

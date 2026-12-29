@@ -18,7 +18,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -292,7 +291,7 @@ internal fun FeatureHelpBottomSheet(
                                 Modifier
                                     .padding(top = 4.dp)
                                     .size(24.dp)
-                                    .rotate(chevronRotation),
+                                    .graphicsLayer { rotationZ = chevronRotation },
                         )
                     }
                 }

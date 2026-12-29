@@ -3003,4 +3003,6 @@
     <string name="audit_controls_body">Το νησί καθαρίζει τη λίστα ειδοποιήσεων του όταν τελειώνει η πρόσβαση. Κρατήστε μια πράξη σύνδεσης σε λειτουργία μετάφρασης για να επεξεργαστεί την ετικέτα της.</string>
     <string name="locale_update_title">Περισσότερες μεταφράσεις</string>
     <string name="locale_update_body">Περισσότερα μενού, ρυθμίσεις και συμβουλές είναι τώρα διαθέσιμα στη γλώσσα σας.</string>
+    <string name="motion_update_title">Πιο ομαλές χειρονομίες</string>
+    <string name="motion_update_body">Η νησίδα και το γρήγορο πάνελ ακολουθούν το δάχτυλό σας καθώς το σύρετε.</string>
 </resources>

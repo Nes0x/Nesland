@@ -3032,4 +3032,6 @@
     <string name="audit_controls_body">Saari tyhjentää ilmoitusluettelonsa, kun pääsy päättyy. Pidä telakkatoiminto painettuna muokataksesi sen tunnistetta.</string>
     <string name="locale_update_title">Lisää käännöksiä</string>
     <string name="locale_update_body">Lisää valikoita, asetuksia ja vinkkejä on nyt saatavilla omalla kielelläsi.</string>
+    <string name="motion_update_title">Sulavammat eleet</string>
+    <string name="motion_update_body">Saareke ja pikapaneeli seuraavat sormeasi, kun pyyhkäiset.</string>
 </resources>

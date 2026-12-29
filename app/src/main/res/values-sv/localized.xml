@@ -3027,4 +3027,6 @@
     <string name="audit_controls_body">Ön rensar sin anmälningslista när åtkomsten slutar. Håll en docka i översättningsläge för att redigera sin etikett.</string>
     <string name="locale_update_title">Fler översättningar</string>
     <string name="locale_update_body">Fler menyer, inställningar och tips finns nu tillgängliga på ditt språk.</string>
+    <string name="motion_update_title">Mjukare gester</string>
+    <string name="motion_update_body">Ön och snabbpanelen följer fingret när du sveper.</string>
 </resources>

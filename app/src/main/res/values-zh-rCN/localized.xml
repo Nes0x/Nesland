@@ -2713,4 +2713,6 @@
     <string name="audit_controls_body">当访问结束时，Island 会清除其通知列表。在翻译模式下按住停靠操作以编辑其标签。</string>
     <string name="locale_update_title">新增翻译</string>
     <string name="locale_update_body">更多菜单、设置和提示已支持中文。</string>
+    <string name="motion_update_title">手势更流畅</string>
+    <string name="motion_update_body">滑动时，岛和快速面板会跟随手指移动。</string>
 </resources>

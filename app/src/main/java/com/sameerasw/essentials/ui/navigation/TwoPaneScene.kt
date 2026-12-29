@@ -4,6 +4,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.animation.core.animateDpAsState
@@ -213,13 +214,9 @@ private fun DetailPane(
         }
     }
 
-    val gestureT = gesture.value * AppNavTransitions.GESTURE_PHASE
-    val c = commit.value
-    val active = gesture.value > 0f || c > 0f
-    val offset = AppNavTransitions.elasticSlide.transform(gestureT).let { it + (1f - it) * c }
-    val scale = 1f - 0.18f * AppNavTransitions.gestureScale.transform(gestureT)
-    val corner = 32f * cornerEasing.transform(gestureT).coerceAtLeast(c)
-    val underlay = (1f - underlayDimEasing.transform(gestureT)) * (1f - c)
+    val active by remember { derivedStateOf { gesture.value > 0f || commit.value > 0f } }
+    fun gesturePhase() = gesture.value.coerceIn(0f, 1f) * AppNavTransitions.GESTURE_PHASE
+    fun underlayAmount() = (1f - underlayDimEasing.transform(gesturePhase())) * (1f - commit.value)
 
     Box(modifier = Modifier.fillMaxSize()) {
         if (active && parent != null) {
@@ -228,11 +225,12 @@ private fun DetailPane(
                     Modifier
                         .fillMaxSize()
                         .graphicsLayer {
+                            val underlay = underlayAmount()
                             val zoom = 1f - (1f - AppNavTransitions.UNDERLAY_SCALE) * underlay
                             scaleX = zoom
                             scaleY = zoom
                             translationX = -AppNavTransitions.UNDERLAY_SHIFT * underlay * size.width
-                            translationY = vertical.value * AppNavTransitions.VERTICAL_MAX * AppNavTransitions.UNDERLAY_VERTICAL_RATIO * (1f - c) * size.height
+                            translationY = vertical.value * AppNavTransitions.VERTICAL_MAX * AppNavTransitions.UNDERLAY_VERTICAL_RATIO * (1f - commit.value) * size.height
                             if (underlay > 0f) {
                                 shape = RoundedCornerShape((AppNavTransitions.UNDERLAY_CORNER * underlay).dp)
                                 clip = true
@@ -240,7 +238,7 @@ private fun DetailPane(
 
                         }.drawWithContent {
                             drawContent()
-                            drawRect(Color.Black.copy(alpha = 0.25f * underlay))
+                            drawRect(Color.Black, alpha = 0.25f * underlayAmount())
                         },
             ) {
                 parent.Content()
@@ -251,12 +249,17 @@ private fun DetailPane(
                 Modifier
                     .fillMaxSize()
                     .graphicsLayer {
-                        translationX = offset * size.width
+                        val phase = gesturePhase()
+                        val c = commit.value
+                        val slide = AppNavTransitions.elasticSlide.transform(phase)
+                        val scale = 1f - 0.18f * AppNavTransitions.gestureScale.transform(phase)
+                        translationX = (slide + (1f - slide) * c) * size.width
                         translationY = vertical.value * AppNavTransitions.VERTICAL_MAX * size.height
                         scaleX = scale
                         scaleY = scale
                         alpha = 1f - AppNavTransitions.commitFade(c)
                         if (active) {
+                            val corner = 32f * cornerEasing.transform(phase).coerceAtLeast(c)
                             shape = RoundedCornerShape(corner.dp)
                             clip = true
                         }

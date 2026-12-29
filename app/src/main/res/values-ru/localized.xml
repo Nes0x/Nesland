@@ -2699,4 +2699,6 @@
     <string name="audit_controls_body">Остров очищает свой список уведомлений, когда доступ заканчивается. Проведите док-экскурсию в режиме перевода, чтобы отредактировать его ярлык.</string>
     <string name="locale_update_title">Новые переводы</string>
     <string name="locale_update_body">На русском языке доступно больше меню, настроек и подсказок.</string>
+    <string name="motion_update_title">Более плавные жесты</string>
+    <string name="motion_update_body">Островок и быстрая панель двигаются вслед за пальцем.</string>
 </resources>

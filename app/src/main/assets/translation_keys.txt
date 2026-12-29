@@ -2624,6 +2624,8 @@ migration_success|app/src/main/res/values/ux_welcome_migration.xml
 migration_success_note|app/src/main/res/values/ux_welcome_migration.xml
 migration_title|app/src/main/res/values/ux_welcome_migration.xml
 more_for|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
+motion_update_body|app/src/main/res/values/whats_new_summary.xml
+motion_update_title|app/src/main/res/values/whats_new_summary.xml
 msg_backup_app_list_failed|app/src/main/res/values/strings.xml
 msg_backup_app_list_success|app/src/main/res/values/strings.xml
 msg_device_admin_required_lockdown|app/src/main/res/values/strings.xml

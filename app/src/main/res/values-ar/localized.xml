@@ -2267,4 +2267,6 @@
     <string name="audit_controls_body">تقوم الجزيرة بمسح قائمة الإشعارات الخاصة بها عند انتهاء الوصول. استمر في الضغط على إجراء الإرساء في وضع الترجمة لتحرير التسمية الخاصة به.</string>
     <string name="locale_update_title">ترجمات إضافية</string>
     <string name="locale_update_body">تتوفر الآن قوائم وإعدادات ونصائح إضافية باللغة العربية.</string>
+    <string name="motion_update_title">إيماءات أكثر سلاسة</string>
+    <string name="motion_update_body">تتحرك الجزيرة واللوحة السريعة مع إصبعك عند السحب.</string>
 </resources>

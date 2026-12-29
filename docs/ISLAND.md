@@ -61,6 +61,7 @@ island/
 │   ├── IslandLayoutSpec.kt    Sizes derived from camera geometry and settings
 │   ├── IslandMotion.kt        Every spring, curve and duration
 │   ├── IslandHaptics.kt       Every haptic used by the island
+│   ├── IslandDrag.kt          Immediate gesture position and interruptible release motion
 │   ├── CompactInteraction.kt  Compact press scale, jelly stretch and the compact drag detector
 │   ├── IslandModifiers.kt     animatePlacement()
 │   └── components/            Shared building blocks (see below)
@@ -302,7 +303,9 @@ While a horizontal slide is in progress the pill previews it: volume and brightn
 
 ## Animation and haptics
 
-- All motion values live in `IslandMotion`. Expand uses a soft spring; collapse uses an eased in/out curve; swipe releases use a critically damped spring seeded with the finger velocity.
+- `IslandDrag` writes pointer positions directly. Grabbing a settling surface cancels the previous release. The Island and quick panel use the same cubic collapse curve with bounded release velocity and the spring settings from `IslandMotion`.
+- The quick panel accepts an upward pull outside the list or when the list cannot scroll forward at touch down. A drag that starts on a scrollable list stays with it. Horizontal swipes, active replies and child actions keep priority. Reversing below the threshold or cancelling Back restores the panel. On commit the window stays mounted through the last frame. With Android animations off the quick panel closes immediately.
+- During row dismissal the outgoing row owns its exit animation, so its completion cannot reset the next swipe. Android remains authoritative for notification removal.
 - The surface only ever grows past the camera and never shrinks below it. The only scaling is the compact press and jelly stretch, which never go below 1, so the cutout stays covered.
 - Content transitions (scale around the top edge, outgoing layer) are shared by every stage and plugin; plugins do not declare them.
 - All haptics go through `IslandHaptics`, which uses service-context vibration because View haptics do not fire from an accessibility overlay window. Each call is a logical `IslandHapticCue` with a default target and style, routed through `IslandHapticRouter` to the settings-aware `IslandHapticEngine`.

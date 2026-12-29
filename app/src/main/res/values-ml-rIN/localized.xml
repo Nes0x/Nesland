@@ -3244,4 +3244,6 @@
     <string name="audit_controls_body">പ്രവേശനം അവസാനിക്കുമ്പോൾ ദ്വീപ് അതിന്റെ അറിയിപ്പ് പട്ടിക മായ്ക്കുന്നു. അതിന്റെ ലേബൽ എഡിറ്റുചെയ്യുന്നതിന് വിവർത്തന മോഡിൽ ഒരു ഡോക്ക് പ്രവർത്തനം നടത്തുക.</string>
     <string name="locale_update_title">കൂടുതൽ പരിഭാഷകൾ</string>
     <string name="locale_update_body">കൂടുതൽ മെനുകളും ക്രമീകരണങ്ങളും നുറുങ്ങുകളും ഇപ്പോൾ നിങ്ങളുടെ ഭാഷയിൽ ലഭ്യമാണ്.</string>
+    <string name="motion_update_title">കൂടുതൽ സുഗമമായ ആംഗ്യങ്ങൾ</string>
+    <string name="motion_update_body">സ്വൈപ്പ് ചെയ്യുമ്പോൾ ഐലൻഡും ദ്രുത പാനലും വിരലിനൊപ്പം നീങ്ങും.</string>
 </resources>

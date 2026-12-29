@@ -36,7 +36,7 @@ internal fun Modifier.animateIslandSurfaceSize(
         finishedListener = finishedListener,
     )
 
-internal suspend fun animateIslandCollapse(progress: Animatable<Float, AnimationVector1D>) {
+internal suspend fun animateIslandCollapse(progress: IslandDrag) {
     progress.animateTo(1f, IslandMotion.collapseProgress())
 }
 
@@ -53,6 +53,12 @@ internal fun islandCollapsedSurfaceSize(
     )
 }
 
+/** Keep text, icons and buttons together as the clipping surface closes around them. */
+internal fun islandContentFit(full: IntSize, visible: IntSize): Float {
+    if (full.width <= 0 || full.height <= 0) return 1f
+    return minOf(visible.width.toFloat() / full.width, visible.height.toFloat() / full.height).coerceIn(0f, 1f)
+}
+
 internal fun islandSurfaceGrowth(from: IntSize, target: IntSize, current: IntSize): Float {
     fun axis(start: Int, end: Int, live: Int): Float {
         val delta = end - start
@@ -64,11 +70,13 @@ internal fun islandSurfaceGrowth(from: IntSize, target: IntSize, current: IntSiz
 internal fun islandContentGrowGate(progress: Float, start: Float, span: Float): Float =
     ((progress - start) / span).coerceIn(0f, 1f)
 
+private fun smoothAlpha(t: Float) = t * t * (3f - 2f * t)
+
 internal fun islandExpandedContentGrowGate(progress: Float): Float =
-    islandContentGrowGate(progress, 0.3f, 0.5f)
+    smoothAlpha(islandContentGrowGate(progress, 0.3f, 0.5f))
 
 internal fun islandExpandedContentCollapseAlpha(progress: Float): Float =
-    (1f - progress * 1.6f).coerceIn(0f, 1f)
+    smoothAlpha((1f - progress * 1.6f).coerceIn(0f, 1f))
 
 internal suspend fun animateIslandContentEntrance(
     alpha: Animatable<Float, AnimationVector1D>,

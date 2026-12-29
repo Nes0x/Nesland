@@ -3027,4 +3027,6 @@
     <string name="audit_controls_body">Die eiland maak sy kennisgewingslys skoon wanneer toegang eindig. Hou \'n dokaksie in vertaalmodus om sy etiket te wysig.</string>
     <string name="locale_update_title">Meer vertalings</string>
     <string name="locale_update_body">Meer spyskaarte, instellings en wenke is nou in jou taal beskikbaar.</string>
+    <string name="motion_update_title">Gladder gebare</string>
+    <string name="motion_update_body">Die eiland en die vinnige paneel volg jou vinger wanneer jy vee.</string>
 </resources>

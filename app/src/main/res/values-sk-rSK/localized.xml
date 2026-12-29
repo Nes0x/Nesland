@@ -3252,4 +3252,6 @@
     <string name="audit_controls_body">Ostrov vymaže svoj zoznam oznámení, keď sa prístup skončí. Držte akciu doku v režime prekladu a upravte jeho štítok.</string>
     <string name="locale_update_title">Ďalšie preklady</string>
     <string name="locale_update_body">Ďalšie ponuky, nastavenia a tipy sú teraz k dispozícii vo vašom jazyku.</string>
+    <string name="motion_update_title">Plynulejšie gestá</string>
+    <string name="motion_update_body">Ostrovček aj rýchly panel pri potiahnutí sledujú pohyb prsta.</string>
 </resources>

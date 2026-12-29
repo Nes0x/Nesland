@@ -3243,4 +3243,6 @@
     <string name="audit_controls_body">पहुंच समाप्त होने पर द्वीप अपनी अधिसूचना सूची को साफ करता है। इसके लेबल को संपादित करने के लिए अनुवाद मोड में एक डॉक कार्रवाई पकड़ो।</string>
     <string name="locale_update_title">अधिक अनुवाद</string>
     <string name="locale_update_body">अधिक मेनू, सेटिंग्स और टिप्स अब आपकी भाषा में उपलब्ध हैं।</string>
+    <string name="motion_update_title">ज़्यादा सहज जेस्चर</string>
+    <string name="motion_update_body">स्वाइप करने पर आइलैंड और त्वरित पैनल आपकी उंगली के साथ चलते हैं।</string>
 </resources>

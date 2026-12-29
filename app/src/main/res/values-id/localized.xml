@@ -2953,4 +2953,6 @@
     <string name="audit_controls_body">Pulau ini membersihkan daftar pemberitahuannya saat akses berakhir. Pegang tindakan dock dalam mode terjemahan untuk mengedit labelnya.</string>
     <string name="locale_update_title">Lebih banyak terjemahan</string>
     <string name="locale_update_body">Lebih banyak menu, pengaturan, dan tips sekarang tersedia dalam bahasa Anda.</string>
+    <string name="motion_update_title">Gestur lebih mulus</string>
+    <string name="motion_update_body">Pulau dan panel cepat mengikuti gerakan jari saat Anda menggeser layar.</string>
 </resources>

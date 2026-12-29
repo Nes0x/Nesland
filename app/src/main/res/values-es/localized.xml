@@ -2690,4 +2690,6 @@
     <string name="audit_controls_body">La Isla borra su lista de notificaciones cuando finaliza el acceso. Mantenga una acción de acoplamiento en modo de traducción para editar su etiqueta.</string>
     <string name="locale_update_title">Más traducciones</string>
     <string name="locale_update_body">Ahora hay más menús, ajustes y consejos en tu idioma.</string>
+    <string name="motion_update_title">Gestos más fluidos</string>
+    <string name="motion_update_body">La isla y el panel rápido se mueven con el dedo al deslizarlo.</string>
 </resources>

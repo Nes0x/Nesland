@@ -3235,4 +3235,6 @@
     <string name="audit_controls_body">Nililimas ng Isla ang listahan ng abiso nito kapag natapos ang pag-access. Magdaos ng isang aksyon ng pantalan sa mode ng pagsasalin upang mai-edit ang label nito.</string>
     <string name="locale_update_title">Higit pang mga pagsasalin</string>
     <string name="locale_update_body">Higit pang mga menu, mga setting at mga tip ay magagamit na ngayon sa iyong wika.</string>
+    <string name="motion_update_title">Mas suwabeng mga galaw</string>
+    <string name="motion_update_body">Sumusunod ang isla at ang mabilis na panel sa daliri mo kapag nag-swipe ka.</string>
 </resources>

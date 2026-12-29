@@ -3237,4 +3237,6 @@
     <string name="audit_controls_body">অ্যাক্সেস শেষ হলে দ্বীপটি তার বিজ্ঞপ্তি তালিকা সাফ করে। তার লেবেল সম্পাদনা করতে অনুবাদ মোডে একটি ডক অ্যাকশন ধরে রাখুন।</string>
     <string name="locale_update_title">আরো অনুবাদ</string>
     <string name="locale_update_body">আরও মেনু, সেটিংস এবং টিপস এখন আপনার ভাষায় উপলব্ধ।</string>
+    <string name="motion_update_title">আরও মসৃণ জেসচার</string>
+    <string name="motion_update_body">সোয়াইপ করলে আইল্যান্ড ও দ্রুত প্যানেল আপনার আঙুলের সঙ্গে সরে।</string>
 </resources>

@@ -2884,4 +2884,6 @@
     <string name="audit_controls_body">Het eiland ruimt zijn meldingslijst op wanneer de toegang eindigt. Houd een dock-actie in de vertaalmodus om het label te bewerken.</string>
     <string name="locale_update_title">Meer vertalingen</string>
     <string name="locale_update_body">Meer menu\'s, instellingen en tips zijn nu beschikbaar in uw taal.</string>
+    <string name="motion_update_title">Vloeiendere gebaren</string>
+    <string name="motion_update_body">Het eiland en het snelle paneel volgen je vinger als je veegt.</string>
 </resources>

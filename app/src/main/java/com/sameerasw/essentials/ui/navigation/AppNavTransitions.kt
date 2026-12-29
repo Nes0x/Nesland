@@ -27,6 +27,7 @@ import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.navigationevent.NavigationEvent
@@ -83,13 +84,16 @@ object AppNavTransitions {
 
     private const val GESTURE_SLIDE = 0.12f
     private const val THRESHOLD_BOOST = 0.14f
+    // Spread the extra travel over the first quarter of the pull so crossing
+    // the dock threshold cannot move the whole page in just a few samples.
+    private const val BOOST_SPAN = 0.25f
 
     val elasticSlide =
         Easing { t ->
             if (t < GESTURE_PHASE) {
                 val x = t / GESTURE_PHASE
                 val elastic = GESTURE_SLIDE * (1f - (1f - x) * (1f - x) * (1f - x))
-                val b = ((x - BACK_THRESHOLD) / 0.05f).coerceIn(0f, 1f)
+                val b = ((x - BACK_THRESHOLD) / BOOST_SPAN).coerceIn(0f, 1f)
                 elastic + THRESHOLD_BOOST * b * b * (3f - 2f * b)
             } else {
                 val start = GESTURE_SLIDE + THRESHOLD_BOOST
@@ -189,6 +193,7 @@ object AppNavTransitions {
         val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher ?: return
         val height = LocalWindowInfo.current.containerSize.height.toFloat().coerceAtLeast(1f)
         LaunchedEffect(dispatcher, height) {
+            var resetPull: Job? = null
             var lastProgress = 0f
             var inGesture = false
             var startY = 0f
@@ -196,6 +201,7 @@ object AppNavTransitions {
                 if (state is NavigationEventTransitionState.InProgress) {
                     val y = state.latestEvent.touchY
                     if (!inGesture) {
+                        resetPull?.cancel()
                         releasedAt = -1f
                         startY = y
                     }
@@ -205,7 +211,7 @@ object AppNavTransitions {
                 } else if (inGesture) {
                     inGesture = false
                     releasedAt = lastProgress
-                    launch {
+                    resetPull = launch {
                         delay(600)
                         if (!inGesture) verticalPull = 0f
                     }
