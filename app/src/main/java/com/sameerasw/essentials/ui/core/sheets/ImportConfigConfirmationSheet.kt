@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 sameerasw.com
+ * License: MIT License
+ * Modified for Nesland.
+ */
+
 package com.sameerasw.essentials.ui.core.sheets
 
 import pl.nes0x.nesland.ui.design.resourceSelectionOption

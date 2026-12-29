@@ -2803,7 +2803,7 @@
     <string name="ns_shizuku_help_title">Shizuku אסימון הדוד</string>
     <string name="ns_shizuku_help_desc">בשנת Shizuku פתח את \"השליטה Shizuku עם אפליקציות אוטומציה\", הקש על \"View Contons\" והעתק את סמל ה- station from Extras. Nesland משתמש בו כדי להפעיל מחדש Shizuku בעת הצורך.</string>
     <string name="ns_about_description">אי דינמי, אלמנטים ואינטגרציות עבור Android.</string>
-    <string name="ns_about_built_on">Nesland מבוסס על Essentials על ידי סמירה סנדקלום ותורמים (רישיון MIT).</string>
+    <string name="ns_about_built_on">Nesland מבוסס על Essentials v23.2 על ידי סמירה סנדקלום ותורמים (רישיון MIT). Nesland הוא פרויקט עצמאי שאינו קשור לצוות Essentials.</string>
     <string name="ns_about_licenses">רישיונות</string>
     <string name="ns_help_title">עזרה ומדריכים</string>
     <string name="ns_help_subtitle">טיפים מעשיים כדי לקבל יותר מתוך Nesland.</string>

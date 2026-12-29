@@ -2586,7 +2586,7 @@
     <string name="ns_shizuku_help_title">Shizuku аутх токен</string>
     <string name="ns_shizuku_help_desc">У Shizuku отворите \"Контрола Shizuku са апликацијама за аутоматизацију\", додирните \"Погледајте намере\" и копирајте токен за аутх из Ектрас-а. Nesland користи га за поновно покретање Shizuku када је то потребно.</string>
     <string name="ns_about_description">Динамично острво, елементи и интеграције за Android.</string>
-    <string name="ns_about_built_on">Nesland је заснован на Essentials од стране Самеера Сандакелум и сарадника (МИТ Лиценца).</string>
+    <string name="ns_about_built_on">Nesland је заснован на Essentials v23.2 од стране Самеера Сандакелум и сарадника (МИТ Лиценца). Nesland је независан пројекат и није повезан са тимом Essentials.</string>
     <string name="ns_about_licenses">Лиценце</string>
     <string name="ns_help_title">Помоћ и водичи</string>
     <string name="ns_help_subtitle">Практични савети за добијање више од Nesland.</string>

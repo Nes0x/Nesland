@@ -2618,7 +2618,7 @@
     <string name="ns_shizuku_help_title">Godkendelsestoken til Shizuku</string>
     <string name="ns_shizuku_help_desc">I Shizuku åben \"Kontrol Shizuku med automatiseringsapps\", tryk på \"Vis hensigter\" og kopier auth token fra Extras. Nesland benytter den til at genstarte Shizuku, når det er nødvendigt.</string>
     <string name="ns_about_description">Dynamisk ø, elementer og integrationer for Android.</string>
-    <string name="ns_about_built_on">Nesland er baseret på Essentials af Sameera Sandakelum og bidragydere (MIT License).</string>
+    <string name="ns_about_built_on">Nesland er baseret på Essentials v23.2 af Sameera Sandakelum og bidragydere (MIT License). Nesland er et uafhængigt projekt og er ikke tilknyttet Essentials-teamet.</string>
     <string name="ns_about_licenses">Licenser</string>
     <string name="ns_help_title">Hjælp og vejledning</string>
     <string name="ns_help_subtitle">Praktiske tips til at få mere ud af Nesland.</string>

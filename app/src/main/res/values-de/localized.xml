@@ -2308,7 +2308,7 @@
     <string name="ns_shizuku_help_title">Shizuku Authentifizierungstoken</string>
     <string name="ns_shizuku_help_desc">Öffnen Sie in Shizuku „Steuerung Shizuku mit Automatisierungs-Apps“, tippen Sie auf „Absichten anzeigen“ und kopieren Sie das Authentifizierungstoken aus „Extras“. Nesland verwendet es, um Shizuku bei Bedarf neu zu starten.</string>
     <string name="ns_about_description">Dynamische Insel, Elemente und Integrationen für Android.</string>
-    <string name="ns_about_built_on">Nesland basiert auf Essentials von Sameera Sandakelum und Mitwirkenden (MIT-Lizenz).</string>
+    <string name="ns_about_built_on">Nesland basiert auf Essentials v23.2 von Sameera Sandakelum und Mitwirkenden (MIT-Lizenz). Nesland ist ein unabhängiges Projekt und gehört nicht zum Essentials-Team.</string>
     <string name="ns_about_licenses">Lizenzen</string>
     <string name="ns_help_title">Hilfe und Anleitungen</string>
     <string name="ns_help_subtitle">Praktische Tipps, um mehr aus Nesland herauszuholen.</string>

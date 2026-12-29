@@ -97,6 +97,16 @@ fun LicensesBottomSheet(onDismissRequest: () -> Unit) {
     val customSections = remember(context) {
         listOf(
             LicenseSection(
+                title = "Essentials",
+                description = context.getString(R.string.ns_about_built_on),
+                licenseType = context.getString(R.string.license_mit),
+                licenseColor = getLicenseColor("MIT"),
+                links = listOf(
+                    context.getString(R.string.action_source_code) to "https://github.com/sameerasw/essentials/tree/v23.2",
+                    context.getString(R.string.action_license) to "https://github.com/sameerasw/essentials/blob/v23.2/LICENSE",
+                ),
+            ),
+            LicenseSection(
                 title = context.getString(R.string.license_emojis_title),
                 iconRes = R.drawable.rounded_emoji_language_24,
                 description = context.getString(R.string.license_emojis_desc),

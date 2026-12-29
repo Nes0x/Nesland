@@ -2619,7 +2619,7 @@
     <string name="ns_shizuku_help_title">Shizuku token de mană</string>
     <string name="ns_shizuku_help_desc">În Shizuku deschis \"Controlul Shizuku cu aplicații de automatizare\", atingeți \"Intenții de vizualizare\" și copiați tokenul de la Extras. Nesland îl utilizează pentru a reporni Shizuku atunci când este necesar.</string>
     <string name="ns_about_description">Insula dinamică, elemente și integrări pentru Android.</string>
-    <string name="ns_about_built_on">Nesland se bazează pe Essentials de Sameera Sandakelum și contribuitori (Licența MIT).</string>
+    <string name="ns_about_built_on">Nesland se bazează pe Essentials v23.2 de Sameera Sandakelum și contribuitori (Licența MIT). Nesland este un proiect independent și nu este afiliat echipei Essentials.</string>
     <string name="ns_about_licenses">Licențe</string>
     <string name="ns_help_title">Ajutor și ghiduri</string>
     <string name="ns_help_subtitle">Sfaturi practice pentru a obține mai mult de la Nesland.</string>

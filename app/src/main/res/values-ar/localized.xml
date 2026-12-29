@@ -1841,7 +1841,7 @@
     <string name="ns_shizuku_help_title">Shizuku رمز المصادقة</string>
     <string name="ns_shizuku_help_desc">في Shizuku افتح \"التحكم Shizuku باستخدام تطبيقات التشغيل الآلي\"، وانقر على \"عرض المقاصد\" وانسخ رمز المصادقة من الإضافات. Nesland يستخدمه لإعادة التشغيل Shizuku عند الحاجة.</string>
     <string name="ns_about_description">الجزيرة الديناميكية والعناصر والتكاملات لـ Android.</string>
-    <string name="ns_about_built_on">Nesland يعتمد على Essentials بقلم سميرة سانداكيلوم والمساهمين (ترخيص معهد ماساتشوستس للتكنولوجيا).</string>
+    <string name="ns_about_built_on">Nesland يعتمد على Essentials v23.2 بقلم سميرة سانداكيلوم والمساهمين (ترخيص معهد ماساتشوستس للتكنولوجيا). Nesland مشروع مستقل وغير تابع لفريق Essentials.</string>
     <string name="ns_about_licenses">التراخيص</string>
     <string name="ns_help_title">مساعدة وأدلة</string>
     <string name="ns_help_subtitle">نصائح عملية لتحقيق أقصى استفادة من Nesland.</string>

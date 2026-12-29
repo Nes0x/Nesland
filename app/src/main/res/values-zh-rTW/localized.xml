@@ -2522,7 +2522,7 @@
     <string name="ns_shizuku_help_title">Shizuku 真實代幣</string>
     <string name="ns_shizuku_help_desc">在 Shizuku 中,開啟「使用自動化應用程式控制 Shizuku,點選「檢視意圖」並從 Extras 複製 auth 代幣。 Nesland 在需要時使用它來重新啟動 Shizuku。</string>
     <string name="ns_about_description">動態島,元素與整合Android。</string>
-    <string name="ns_about_built_on">Nesland 由 Sameera Sandakelum 及貢獻者(MIT 授權)根據 Essentials 制定。</string>
+    <string name="ns_about_built_on">Nesland 由 Sameera Sandakelum 及貢獻者(MIT 授權)根據 Essentials v23.2 制定。 Nesland 是獨立專案，與 Essentials 團隊無關。</string>
     <string name="ns_about_licenses">授權條款</string>
     <string name="ns_help_title">協助與指導</string>
     <string name="ns_help_subtitle">獲取更多內容的實用技巧 Nesland。</string>

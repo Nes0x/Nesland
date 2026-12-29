@@ -30,7 +30,7 @@ bash gradlew :app:assembleRelease
 bash gradlew :app:dependencies --configuration releaseRuntimeClasspath
 ```
 
-For Nesland also compile the instrumented tests with `bash gradlew :app:assembleDebugAndroidTest`. Run connectedDebugAndroidTest on a dedicated test device, then use [the device checklist](RELEASE_AUDIT.md). Regenerate both translation catalogs and inspect the diff. The read-only Nesland workflow has no publishing or signing stage. Require green checks for the exact candidate revisions.
+For Nesland also compile the instrumented tests with `bash gradlew :app:assembleDebugAndroidTest`. Run connectedDebugAndroidTest on a dedicated test device, then use [the device checklist](RELEASE_AUDIT.md). Regenerate both translation catalogs and inspect the diff. Require green checks for the exact candidate revisions.
 
 ## Owner-controlled release
 
@@ -47,3 +47,12 @@ sha256sum "$PRIVATE_DIR/Nesland-1.0.1.apk"
 Check package pl.nes0x.nesland, name 1.0.1, code 4, absence of the debuggable flag and the expected certificate fingerprint. Test the exact signed file and a signed upgrade on a separate device before approval. Retain the R8 mapping privately for crash analysis. Keep published APKs immutable.
 
 Use GitHub Releases only after explicit approval. Use stable tags v1.0.1 and v1.7.1 in their respective projects, exact filenames above, checksums, [English release notes](../RELEASE_NOTES.md) and the complete corresponding sources. Validate a fresh install and the stable update check against the actual release. If a candidate fails, hold publication and issue a new version with a higher code after correction.
+
+
+## Manual GitHub CI and release
+
+[Android CI](../.github/workflows/android.yml) runs static and unit tests on PRs, without APK assembly, automatic merges or Builds on main. [Android Release](../.github/workflows/android-release.yml) only runs when manually dispatched on main. Its modes are build (unsigned artifact), signed-test (signed artifact without publishing), draft, prerelease and stable. The workflow tests the exact commit, bundles corresponding sources and checks package, version, certificate and asset hashes. Keep notes in RELEASE_NOTES.md and update versions before publishing.
+
+Store the existing Nesland production keystore and password as ANDROID_RELEASE_KEYSTORE_BASE64 and ANDROID_RELEASE_KEYSTORE_PASSWORD only in the protected main-only android-release environment after explicit owner authorization. The workflow pins the published certificate SHA-256 5631f98eed098be73c4cca5cdf2bcdd022ec07a38888ea74f050832f6cf6399f. Retain the protected offline backup. Never replace the key or expose it to PR code.
+
+The reviewed [TaskerPluginLibrary corresponding source](third-party/TaskerPluginLibrary-0.4.10-corresponding-source.zip) is included in each source bundle. Keep the GitHub auto-merge setting disabled; merge manually after the required CI check.

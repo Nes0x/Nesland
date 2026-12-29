@@ -72,4 +72,4 @@ Already using Tasker Island Integration? Export your existing Tasker profile, ta
 - [Build from source](docs/RELEASING.md) and [licenses](THIRD_PARTY_NOTICES.md)
 - [Report an issue](https://github.com/Nes0x/Nesland/issues)
 
-Nesland is based on [Essentials by Sameera Sandakelum](https://github.com/sameerasw/essentials) and uses the shared [Island Kit](https://github.com/Nes0x/nesland-island-kit). If you use original Essentials instead, install [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration) for its automation support.
+Nesland is an independent project based on [Essentials v23.2 by Sameera Sandakelum](https://github.com/sameerasw/essentials/tree/v23.2) and its [contributors](https://github.com/sameerasw/essentials/graphs/contributors). It is not affiliated with Essentials; please report Nesland issues in this repository. Nesland uses the shared [Island Kit](https://github.com/Nes0x/nesland-island-kit). If you use original Essentials instead, install [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration) for its automation support.

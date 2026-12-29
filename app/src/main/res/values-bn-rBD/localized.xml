@@ -2811,7 +2811,7 @@
     <string name="ns_shizuku_help_title">Shizuku অথ টোকেন</string>
     <string name="ns_shizuku_help_desc">Shizuku সালে \"অটোমেশন অ্যাপ্লিকেশনগুলির সাথে Shizuku নিয়ন্ত্রণ করুন\", \"উদ্দেশ্যগুলি দেখুন\" আলতো চাপুন এবং অতিরিক্ত থেকে অথ টোকেন অনুলিপি করুন। Nesland যখন প্রয়োজন হয় তখন Shizuku পুনরায় চালু করতে এটি ব্যবহার করে।</string>
     <string name="ns_about_description">গতিশীল দ্বীপ, Android জন্য উপাদান এবং ইন্টিগ্রেশন।</string>
-    <string name="ns_about_built_on">Nesland সমীরা স্যান্ডেকলাম এবং অবদানকারী (এমআইটি লাইসেন্স) দ্বারা Essentials এর উপর ভিত্তি করে।</string>
+    <string name="ns_about_built_on">Nesland সমীরা স্যান্ডেকলাম এবং অবদানকারী (এমআইটি লাইসেন্স) দ্বারা Essentials v23.2 এর উপর ভিত্তি করে। Nesland একটি স্বাধীন প্রকল্প এবং Essentials দলের সঙ্গে অনুমোদিত কোনো সম্পর্ক নেই।</string>
     <string name="ns_about_licenses">লাইসেন্স</string>
     <string name="ns_help_title">সাহায্য এবং গাইড</string>
     <string name="ns_help_subtitle">Nesland থেকে আরও বেশি পাওয়ার জন্য ব্যবহারিক টিপস।</string>

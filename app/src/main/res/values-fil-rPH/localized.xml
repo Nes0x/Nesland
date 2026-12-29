@@ -2809,7 +2809,7 @@
     <string name="ns_shizuku_help_title">Shizuku token ng auth</string>
     <string name="ns_shizuku_help_desc">Sa Shizuku bukas na \"Control Shizuku na may automation apps\", i-tap ang \"Tingnan ang mga hangarin\" at kopyahin ang token ng autoh mula sa Extras. Nesland ay gumagamit ng ito upang i-restart Shizuku kapag kinakailangan.</string>
     <string name="ns_about_description">Dynamic na isla, mga elemento at pagsasama para sa Android.</string>
-    <string name="ns_about_built_on">Nesland ay batay sa Essentials sa pamamagitan ng Sameera Sandakelum at mga kontribyutor (MIT License).</string>
+    <string name="ns_about_built_on">Nesland ay batay sa Essentials v23.2 sa pamamagitan ng Sameera Sandakelum at mga kontribyutor (MIT License). Ang Nesland ay isang independiyenteng proyekto at hindi kaakibat ng koponan ng Essentials.</string>
     <string name="ns_about_licenses">Mga Lisensya</string>
     <string name="ns_help_title">Tulong at mga gabay</string>
     <string name="ns_help_subtitle">Mga praktikal na tip para sa pagkuha ng higit pa sa Nesland.</string>

@@ -2607,7 +2607,7 @@
     <string name="ns_shizuku_help_title">Ověřovací token pro Shizuku</string>
     <string name="ns_shizuku_help_desc">V Shizuku otevřete \"Řízení Shizuku pomocí automatizačních aplikací\", klepněte na \"Zobrazit záměry\" a zkopírujte token auth z Extras. Nesland používá jej k restartu Shizuku v případě potřeby.</string>
     <string name="ns_about_description">Dynamický ostrov, prvky a integrace pro Android.</string>
-    <string name="ns_about_built_on">Nesland vychází z Essentials od Sameera Sandakelum a přispěvatelů (MIT License).</string>
+    <string name="ns_about_built_on">Nesland vychází z Essentials v23.2 od Sameera Sandakelum a přispěvatelů (MIT License). Nesland je nezávislý projekt a není spojen s týmem Essentials.</string>
     <string name="ns_about_licenses">Licence</string>
     <string name="ns_help_title">Nápověda a průvodci</string>
     <string name="ns_help_subtitle">Praktické tipy, jak získat více z Nesland.</string>

@@ -9,6 +9,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,8 +42,10 @@ fun IslandSeekBar(
     var lastStep by remember { mutableIntStateOf(-1) }
     var lastInteraction by remember { mutableStateOf(0L) }
     val dragging = dragValue != null
+    val sliderState = remember(valueRange) { SliderState(value, 0, valueRange) }
+    sliderState.value = dragValue ?: value
     Slider(
-        value = dragValue ?: value,
+        state = sliderState,
         onValueChange = { v ->
             val now = android.os.SystemClock.uptimeMillis()
             if (now - lastInteraction >= 500L) {
@@ -69,7 +72,6 @@ fun IslandSeekBar(
             dragValue = null
         },
         enabled = enabled,
-        valueRange = valueRange,
         modifier = modifier.fillMaxWidth(),
         thumb = {
             Box(

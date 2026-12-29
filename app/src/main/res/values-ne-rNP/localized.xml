@@ -2810,7 +2810,7 @@
     <string name="ns_shizuku_help_title">Shizuku लेखक टोकन</string>
     <string name="ns_shizuku_help_desc">Shizuku खोल्नुहोस् \"अटोमेसन अनुप्रयोगहरूको साथ नियन्त्रण Shizuku\", \"दृष्टि अभिप्राय\" मा ट्याप गर्नुहोस् र एक्स्ट्राबाट लेखक टोकन प्रतिलिपि गर्नुहोस्। Nesland आवश्यक भएमा यसलाई पुनः सुरु गर्न प्रयोग गर्दछ Shizuku।</string>
     <string name="ns_about_description">गतिशील द्वीप, तत्व र एकीकरणहरू Android को लागि</string>
-    <string name="ns_about_built_on">Nesland समीरा सन्डाकेलुम र योगदानकर्ताहरू (एमआईटी इजाजतपत्र) द्वारा Essentials मा आधारित छ।</string>
+    <string name="ns_about_built_on">Nesland समीरा सन्डाकेलुम र योगदानकर्ताहरू (एमआईटी इजाजतपत्र) द्वारा Essentials v23.2 मा आधारित छ। Nesland एक स्वतन्त्र परियोजना हो र Essentials टोलीसँग आबद्ध छैन।</string>
     <string name="ns_about_licenses">इजाजतपत्र</string>
     <string name="ns_help_title">सहायता &amp; गाइडहरू</string>
     <string name="ns_help_subtitle">Nesland बाट अधिक लाभ लिनको लागि व्यावहारिक सुझावहरू</string>
