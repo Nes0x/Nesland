@@ -12,6 +12,7 @@ package com.sameerasw.essentials.ui.state
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.setValue
 import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
@@ -22,10 +23,13 @@ object WhatsNewState {
     private const val PREFS_NAME = "nesland_whats_new"
     private const val ACKNOWLEDGED_REVISION = "acknowledged_revision"
     private const val SUMMARY_READ_REVISION = "summary_read_revision"
+    private const val SHOW_HIGHLIGHTS = "show_highlights"
 
     private var acknowledgedThrough by mutableIntStateOf(Int.MAX_VALUE)
     private val highlights by derivedStateOf { WhatsNewRegistry.highlightsAfter(acknowledgedThrough) }
-    val enabled: Boolean get() = highlights.hasChanges
+    var showHighlights by mutableStateOf(true)
+        private set
+    val enabled: Boolean get() = showHighlights && highlights.hasChanges
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -37,6 +41,13 @@ object WhatsNewState {
             stored.edit().putInt(ACKNOWLEDGED_REVISION, WhatsNewRegistry.latestRevision).apply()
         }
         acknowledgedThrough = stored.getInt(ACKNOWLEDGED_REVISION, 0)
+        showHighlights = stored.getBoolean(SHOW_HIGHLIGHTS, true)
+    }
+
+    /** Turning off highlights hides every mark, not the unread revision history or summary. */
+    fun setShowHighlights(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(SHOW_HIGHLIGHTS, enabled).apply()
+        showHighlights = enabled
     }
 
     fun clearAll(context: Context) {
@@ -49,9 +60,13 @@ object WhatsNewState {
     fun pendingSummary(context: Context): List<WhatsNewNote> {
         val stored = prefs(context)
         val readThrough = stored.getInt(SUMMARY_READ_REVISION, 0)
-        if (readThrough == 0) return WhatsNewRegistry.latestSummary
-        return WhatsNewRegistry.summaryForUpdate(readThrough)
+        if (readThrough == 0) return WhatsNewRegistry.launchSummary
+        return WhatsNewRegistry.releaseSummaryForUpdate(readThrough)
     }
+
+    /** The Settings replay also retains older unread notes when skipping a release. */
+    fun replaySummary(context: Context): List<WhatsNewNote> =
+        (pendingSummary(context) + WhatsNewRegistry.latestSummary).distinctBy { it.title }
 
     /** Reading release notes does not acknowledge the independent feature highlights. */
     fun markSummaryRead(context: Context) {
@@ -61,8 +76,7 @@ object WhatsNewState {
             .apply()
     }
 
-    fun isNewFeature(featureId: String?): Boolean = featureId != null && featureId in highlights.features
-
+    fun isNewFeature(featureId: String?): Boolean = showHighlights && featureId != null && featureId in highlights.features
     fun isNewSetting(featureId: String?, key: String): Boolean =
-        featureId != null && (featureId to key) in highlights.settings
+        showHighlights && featureId != null && WhatsNewRegistry.matchesSetting(highlights, featureId, key)
 }

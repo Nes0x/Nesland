@@ -28,6 +28,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.island.model.IslandStage
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -60,6 +62,8 @@ internal fun QuickPanelMotion(
     val contentAlpha = remember { Animatable(0f) }
     val contentMotion = remember { Animatable(-1f) }
     val collapse = remember { IslandDrag() }
+    val expandStyle = IslandMotion.styleFor(IslandAnimationPhase.Expand)
+    val collapseStyle = IslandMotion.styleFor(IslandAnimationPhase.Collapse)
     val scrimAlpha = remember { Animatable(0f) }
     val exit by rememberUpdatedState(onExited)
     PanelBackGesture(open, collapse)
@@ -70,15 +74,15 @@ internal fun QuickPanelMotion(
             entranceComplete = expanded
             exitSize = null
             expanded = true
-            launch { collapse.animateTo(0f, IslandMotion.collapseProgress()) }
+            launch { collapse.animateTo(0f, IslandMotion.phaseTween(expandStyle, 480)) }
             launch {
                 // The reveal gate belongs only to the initial entrance. A later list resize
                 // must not replay the entrance fade or make already visible rows disappear.
                 snapshotFlow { targetSize != compactMeasured && islandSurfaceGrowth(compactMeasured, targetSize, liveSize) >= 0.8f }.first { it }
                 entranceComplete = true
             }
-            launch { scrimAlpha.animateTo(1f, IslandMotion.contentIn()) }
-            animateIslandContentEntrance(contentAlpha, contentMotion, growing = true, handOver = true)
+            launch { scrimAlpha.animateTo(1f, IslandMotion.phaseTween(expandStyle, 220, 40)) }
+            animateIslandContentEntrance(contentAlpha, contentMotion, growing = true, handOver = true, style = expandStyle)
         } else {
             if (expanded) {
                 exitSize = liveSize.takeIf { it != IntSize.Zero }
@@ -98,7 +102,7 @@ internal fun QuickPanelMotion(
                 .layout { measurable, constraints ->
                     val child = measurable.measure(constraints)
                     val dimensions = islandCollapsedSurfaceSize(
-                        exitSize ?: IntSize(child.width, child.height), compact, collapse.value.coerceIn(0f, 1f), minimum,
+                        exitSize ?: IntSize(child.width, child.height), compact, collapse.value.coerceIn(0f, 1f), minimum, style = collapse.surfaceCollapseStyle,
                     )
                     val width = dimensions.width.coerceIn(constraints.minWidth, constraints.maxWidth)
                     val height = dimensions.height.coerceIn(constraints.minHeight, constraints.maxHeight)
@@ -108,6 +112,8 @@ internal fun QuickPanelMotion(
                 .animateIslandSurfaceSize(
                     stage = if (expanded) IslandStage.Expanded else IslandStage.Compact,
                     alignment = Alignment.TopCenter,
+                    opening = expanded && !entranceComplete && expandStyle != IslandAnimationStyle.Smooth,
+                    transitionStyle = expandStyle,
                 )
                 .onSizeChanged { targetSize = it },
         ) {
@@ -116,19 +122,29 @@ internal fun QuickPanelMotion(
                     Modifier.graphicsLayer {
                         val t = collapse.value.coerceIn(0f, 1f)
                         val growth = islandSurfaceGrowth(compactMeasured, targetSize, liveSize)
-                        val reveal = if (entranceComplete) 1f else islandExpandedContentGrowGate(growth)
-                        alpha = contentAlpha.value * reveal * islandExpandedContentCollapseAlpha(t)
-                        val motion = contentMotion.value - t
-                        val entryScale = 1f + contentScaleFor(IslandStage.Expanded, spec.bondFlatExpanded) * motion.coerceAtMost(0f)
+                        val entranceAlpha = if (expandStyle == IslandAnimationStyle.Smooth) {
+                            val reveal = if (entranceComplete) 1f else islandExpandedContentGrowGate(growth)
+                            contentAlpha.value * reveal
+                        } else islandOpeningContentAlpha(contentAlpha.value, if (entranceComplete) 1f else growth, expandStyle)
+                        alpha = entranceAlpha * islandExpandedContentCollapseAlpha(t, collapseStyle)
+                        val motionStyle = if (t > 0f) collapseStyle else expandStyle
+                        val motion = islandVisibleContentMotion(contentMotion.value, if (entranceComplete) 1f else growth, motionStyle) - t
+                        val entryScale = islandContentScaleForMotion(IslandStage.Expanded, spec.bondFlatExpanded, motion,
+                            shrinkOnly = true, elastic = t == 0f && open, style = motionStyle)
                         val scale = if (t > 0f && !spec.bondFlatExpanded) {
                             val full = exitSize ?: liveSize
-                            val visible = islandCollapsedSurfaceSize(full, compact, t, minimum)
+                            val visible = islandCollapsedSurfaceSize(full, compact, t, minimum, style = collapse.surfaceCollapseStyle)
                             minOf(entryScale, islandContentFit(full, visible))
                         } else entryScale
                         scaleX = scale
                         scaleY = scale
-                        translationY = ISLAND_CONTENT_SHIFT_DP.dp.toPx() * motion
+                        translationY = islandContentTranslation(ISLAND_CONTENT_SHIFT_DP.dp.toPx(), motion, motionStyle)
                         transformOrigin = TransformOrigin(0.5f, 0f)
+                    }.islandRevealMask(style = { if (collapse.value > 0f) collapseStyle else expandStyle }) {
+                        islandVisibleContentMotion(contentMotion.value,
+                            if (entranceComplete) 1f else islandSurfaceGrowth(compactMeasured, targetSize, liveSize),
+                            if (collapse.value > 0f) collapseStyle else expandStyle) -
+                            collapse.value.coerceIn(0f, 1f)
                     },
                 ) {
                     CompositionLocalProvider(LocalQuickPanelPull provides if (open) collapse else null) { content() }

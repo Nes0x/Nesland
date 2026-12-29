@@ -425,20 +425,26 @@ class IslandControllerTest {
     }
 
     @Test fun oldCollapseAnimationCannotCloseNewlyExpandedNotification() {
-        val commits = mutableListOf<() -> Unit>()
-        controller.collapseAnimator = { commits += it }
+        val commits = mutableListOf<(Boolean) -> Unit>()
+        var cancelled = 0
+        controller.collapseAnimator = {
+            commits += it
+            Cancellable { cancelled++ }
+        }
         controller.setItems("notif", listOf(item("notif")))
         controller.expand("notif")
         controller.collapse()
 
         controller.expand("notif")
-        commits.single().invoke()
+        assertEquals(1, cancelled)
+        commits.single().invoke(true)
 
         assertEquals(IslandStage.Expanded, stage)
         assertEquals("notif", controller.state.value.focusedKey)
         controller.collapse()
-        commits.last().invoke()
+        commits.last().invoke(true)
         assertEquals(IslandStage.Compact, stage)
+        assertEquals(1, cancelled)
     }
 
     @Test fun focusedItemRemovedFallsBack() {
@@ -525,13 +531,13 @@ class IslandControllerTest {
     }
 
     @Test fun collapseWaitsForAnimator() {
-        var pendingCommit: (() -> Unit)? = null
-        controller.collapseAnimator = { pendingCommit = it }
+        var pendingCommit: ((Boolean) -> Unit)? = null
+        controller.collapseAnimator = { pendingCommit = it; Cancellable {} }
         controller.setItems("media", listOf(item("media")))
         controller.expand("media")
         controller.collapse()
         assertEquals(IslandStage.Expanded, stage)
-        pendingCommit!!.invoke()
+        pendingCommit!!.invoke(true)
         assertEquals(IslandStage.Compact, stage)
     }
 

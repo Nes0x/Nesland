@@ -25,7 +25,7 @@ private sealed interface NewnessTarget {
     fun isActive(scope: String?): Boolean
 
     data object Active : NewnessTarget {
-        override fun isActive(scope: String?) = true
+        override fun isActive(scope: String?) = WhatsNewState.showHighlights
     }
 
     data class Setting(val key: String, val featureId: String?) : NewnessTarget {
@@ -78,10 +78,11 @@ private fun newnessOverlay(): Modifier {
         // is the mask. Only marked controls allocate a layer; unmarked controls remain unchanged.
         .renderedSurfaceOverlay {
             val glow = Brush.horizontalGradient(
-                0f to color.copy(alpha = 0.17f),
+                0f to color.copy(alpha = 0.30f),
+                0.45f to color.copy(alpha = 0.15f),
                 1f to color.copy(alpha = 0f),
                 startX = 0f,
-                endX = (size.width * 0.33f).coerceAtLeast(1f),
+                endX = (size.width * 0.85f).coerceAtLeast(1f),
             )
             onDrawWithContent {
                 drawContent()

@@ -44,8 +44,12 @@ fun RollingText(text: String, modifier: Modifier = Modifier, style: TextStyle = 
                         transitionSpec = {
                             val slide = com.sameerasw.essentials.island.ui.motionSpring<IntOffset>(dampingRatio = 0.8f, stiffness = 500f)
                             val sign = if (rollDown) -1 else 1
-                            (slideInVertically(slide) { sign * it } + fadeIn())
-                                .togetherWith(slideOutVertically(slide) { -sign * it } + fadeOut())
+                            val profile = com.sameerasw.essentials.island.ui.IslandMotion.style
+                            val movement = profile.contentMovement
+                            val fadeEnter = if (profile == com.sameerasw.essentials.island.model.IslandAnimationStyle.Smooth) fadeIn() else fadeIn(com.sameerasw.essentials.island.ui.IslandMotion.contentIn())
+                            val fadeExit = if (profile == com.sameerasw.essentials.island.model.IslandAnimationStyle.Smooth) fadeOut() else fadeOut(com.sameerasw.essentials.island.ui.IslandMotion.contentOut())
+                            (slideInVertically(slide) { (sign * it * movement).toInt() } + fadeEnter)
+                                .togetherWith(slideOutVertically(slide) { (-sign * it * movement).toInt() } + fadeExit)
                                 .using(SizeTransform(clip = true))
                         },
                         label = "roll",

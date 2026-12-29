@@ -24,7 +24,7 @@ internal fun IslandAttachmentSurface(
     corner: Dp,
     topCorner: () -> Float,
     spec: IslandLayoutSpec,
-    active: Boolean,
+    glowSource: MovingGlowSource?,
     lights: Boolean,
     beat: IslandBeat?,
     positionMs: (() -> Long)?,
@@ -34,10 +34,7 @@ internal fun IslandAttachmentSurface(
     val beatState = rememberUpdatedState(beat)
     val positionState = rememberUpdatedState(positionMs)
     val lightsState = rememberUpdatedState(lights)
-    val powerSave = rememberPowerSaveMode()
-    val animate = active && !powerSave && spec.glowIntensity > 0f && (lights || beat != null)
-    val animateState = rememberUpdatedState(animate)
-    val clock = rememberMovingGlowClock(animate)
+    val currentSource = rememberUpdatedState(glowSource)
     val rimPaint = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE } }
     val rimPath = remember { android.graphics.Path() }
     val hsv = remember { FloatArray(3) }
@@ -68,7 +65,8 @@ internal fun IslandAttachmentSurface(
                     val tame = if (color.luminance() > 0.8f) 0.4f else 1f
                     val strength = (spec.glowIntensity * tame).coerceIn(0f, 1.5f)
                     if (strength <= 0f) return@onDrawBehind
-                    val frame = movingGlowFrame(clock.value, beatState.value, positionState.value, animateState.value)
+                    val frame = currentSource.value?.frame?.value
+                        ?: movingGlowFrame(0L, beatState.value, positionState.value, animate = false)
                     drawMovingGlow(
                         area = Rect(0f, 0f, w, h),
                         color = color,

@@ -55,11 +55,12 @@ fun rememberCompactJellyState() = remember { CompactJellyState() }
 private fun rubber(distance: Float, range: Float, max: Float) = max * (1f - exp(-abs(distance) / range))
 
 fun Modifier.compactJelly(state: CompactJellyState, rangePx: Float): Modifier = graphicsLayer {
-    val press = 1f + CompactJellyState.PRESS_SCALE * state.press.value
+    val movement = IslandMotion.style.contentMovement
+    val press = 1f + CompactJellyState.PRESS_SCALE * state.press.value * movement
     val sx = state.stretchX.value
     val sy = state.stretchY.value.coerceAtLeast(0f)
-    scaleX = press * (1f + rubber(sx, rangePx, CompactJellyState.MAX_STRETCH_X))
-    scaleY = press * (1f + rubber(sy, rangePx, CompactJellyState.MAX_STRETCH_Y))
+    scaleX = press * (1f + rubber(sx, rangePx, CompactJellyState.MAX_STRETCH_X) * movement)
+    scaleY = press * (1f + rubber(sy, rangePx, CompactJellyState.MAX_STRETCH_Y) * movement)
     val pull = (abs(sx) / rangePx).coerceIn(0f, 1f)
     transformOrigin = TransformOrigin(0.5f - 0.5f * sign(sx) * pull, 0f)
 }

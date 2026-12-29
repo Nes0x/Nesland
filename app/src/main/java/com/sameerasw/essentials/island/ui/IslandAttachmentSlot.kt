@@ -1,12 +1,12 @@
 package com.sameerasw.essentials.island.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -15,7 +15,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
@@ -26,14 +25,13 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import com.sameerasw.essentials.island.model.IslandAttachment
-import com.sameerasw.island.sdk.IslandAnchor
 import kotlin.math.roundToInt
 
 /** Native attachments can request keyboard focus without changing the remote surface contract. */
 internal val LocalAttachmentTextInput = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
 
 @Composable
-fun IslandAttachmentSlot(
+internal fun IslandAttachmentSlot(
     attachment: IslandAttachment?,
     shown: Boolean,
     presence: () -> Float,
@@ -41,12 +39,12 @@ fun IslandAttachmentSlot(
     centerX: () -> Float,
     top: () -> Float,
     collapse: () -> Float,
-    outlineColor: Color?,
+    outlineColor: () -> Color?,
     outlineThickness: Dp,
     onSizeChanged: (IntSize) -> Unit,
-    glow: Color,
+    glow: @Composable () -> Color,
     spec: IslandLayoutSpec,
-    active: Boolean,
+    glowSource: MovingGlowSource?,
     positionMs: (() -> Long)?,
     onTextInput: ((Boolean) -> Unit)? = null,
 ) {
@@ -56,18 +54,11 @@ fun IslandAttachmentSlot(
     val latestPresence by rememberUpdatedState(presence)
     val latestCollapse by rememberUpdatedState(collapse)
     val gone by remember { derivedStateOf { latestPresence() <= 0.001f } }
-    if (gone && !shown) return
-    val playerSource = remember(shown, active, current, positionMs) {
-        if (shown && active && current.anchor == IslandAnchor.MEDIA) {
-            MovingGlowSource(current.beat?.takeIf { positionMs != null }, positionMs, current.movingLights)
-        } else {
-            null
-        }
+    if (gone && !shown) {
+        last[0] = null
+        return
     }
-    DisposableEffect(playerSource) {
-        MovingGlowLink.player = playerSource
-        onDispose { if (MovingGlowLink.player === playerSource) MovingGlowLink.player = null }
-    }
+    val attachmentGlow by animateColorAsState(glow(), label = "attachmentGlow")
     fun seam(): Float = latestPresence().coerceIn(0f, 1f)
     fun visible(): Float = (seam() * 1.6f).coerceIn(0f, 1f) * (1f - latestCollapse() * 2f).coerceIn(0f, 1f)
     var heightPx by remember { mutableIntStateOf(0) }
@@ -100,9 +91,6 @@ fun IslandAttachmentSlot(
                         bounds = Rect(cx - w / 2f, y, cx + w / 2f, y + h),
                         cornerRadius = topCornerPx(),
                         alpha = if (heightPx > 0) v else 0f,
-                        pulse = 0f,
-                        cameraCenter = Offset.Zero,
-                        cameraRadius = 0f,
                         bottomCornerRadius = cornerPx,
                     )
                 },
@@ -131,14 +119,14 @@ fun IslandAttachmentSlot(
                     heightPx = it.height
                     onSizeChanged(it)
                 }
-                .islandOutline(outlineColor, outlineThickness, outlineShape),
+                .islandOutline(outlineColor(), outlineThickness, outlineShape),
         ) {
             IslandAttachmentSurface(
-                accent = glow,
+                accent = attachmentGlow,
                 corner = corner,
                 topCorner = { topCornerPx() },
                 spec = spec,
-                active = active,
+                glowSource = glowSource,
                 lights = current.movingLights,
                 beat = current.beat?.takeIf { positionMs != null },
                 positionMs = positionMs,

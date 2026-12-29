@@ -12,6 +12,8 @@ Use the same signed APK, device, refresh rate, brightness, battery saver, temper
 6. Start a short upward pull on the quick panel, reverse it, then repeat above the threshold. Cancel and commit system Back. Check the scrim, surface, content and final window removal. Repeat during entrance and a list resize, with Android animations disabled and with a reply open. Scroll a long list to the end in one gesture and verify that closing requires a new gesture.
 7. Re-grab the compact Island, a bubble, an expanded element and a notification during return motion. Switch rows during dismissal. Check that the new gesture keeps control and the original action fires at most once. Repeat in the isolated preview, at minimum and maximum animation speeds, and on a high refresh rate display.
 8. Check repeated Back gestures in single and split layouts, including a direction reversal near the dock threshold. Compare glow and particle cadence with lightweight effects enabled on displays whose refresh rate is not a multiple of 30 Hz.
+9. Select Unfold for expansion and Reveal for collapse. Check that width leads height on opening. Interrupt an automatic close by dragging, then expand the same item again during another close. Confirm the item remains usable and a subsequent close completes once.
+10. Let a layered item finish opening while its pulse continues. Compare traces with blur and particles on and off, including a static playback attachment with no beat or moving lights. After collapse, keep the player in the compact Island and check for background drawing.
 
 ## Quick panel reference frames
 
@@ -20,6 +22,20 @@ These Compose captures use synthetic notifications on an API 34 Robolectric wind
 | Open | Short pull | Longer pull |
 | --- | --- | --- |
 | ![Open panel](images/quick-panel-open.png) | ![Panel follows the finger](images/quick-panel-pull.png) | ![Content fades inside the closing panel](images/quick-panel-collapse.png) |
+
+## Motion styles
+
+The Smooth family includes Classic (the established default), Spring (bounded elastic rebound), Quick (short zoom pop), Glide (a gentle content slide) and Minimal (size and opacity). Unfold, Bloom, Fusion and Reveal are separate geometry/content presentations. Switching families preserves the most recently selected Smooth variant. Expansion, collapse, appearance and disappearance may independently override the main style; inherited phases continue to follow it. All are independent of the existing speed setting; shared animation deadlines, spring characteristics and gesture settle durations follow the same profile. Finger tracking, gesture thresholds and non-animation timeouts do not change. Check each style with the quick panel, bubble splitting, provider content, previews and reduced system animation scales.
+
+## Island animation hot path
+
+The opening style is resolved before measurement. A drag interrupts the close request without committing it, and renewed focus cancels the previous transition even if the item key stays the same. Media geometry, camera clearance and pulse intensity have separate draw dependencies. The background layer is released once the compact surface covers it. Static playback glows and styles with zero stretch skip their decoration clocks.
+
+The media surface and its attachment share one frame clock and playback sample per Island. An isolated preview has no live playback source. Check this by opening the preview during playback and then pausing and resuming playback.
+
+The renderer test uses a controlled Compose clock and a synthetic layered item. In `IslandRenderWorkTest`, moving a separated bubble 144 times requested 144 bridge frames before the scheduling change and zero afterwards. The updated loop also skipped all presence callbacks until edge contact. Moving a connected bubble away still animates the tear, while moving an unrelated bubble leaves a settled connection idle. These tests do not measure display FPS.
+
+Initial opening observes the measured growth even before its first sample and shares one effective opacity limit across the geometry and entrance fade. It uses a bounded size transition; ordinary later content changes remain spring-driven. The surface outline reads its animated values in its modifier rather than the root model. The expanded content uses the layer's measured size for collapse fit. Geometry is transformed directly without temporary corner lists, and the liquid bridge clock wakes only for actual pairs and invalidates on strength changes. These changes do not establish frame-rate improvement until the device scenarios below are measured.
 
 ## Measurements
 

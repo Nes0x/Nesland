@@ -6,6 +6,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.filter
 import androidx.compose.runtime.collectAsState
 import com.sameerasw.essentials.data.repository.ForkNotificationSettings
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
+import com.sameerasw.essentials.island.model.settingKey
+import com.sameerasw.essentials.island.model.titleRes
+import pl.nes0x.nesland.ui.design.SelectionSection
 import com.sameerasw.essentials.ui.features.display.sheets.IslandMediaButtonsBottomSheet
 import com.sameerasw.essentials.island.plugins.media.MediaButtonKind
 import android.content.Intent
@@ -875,6 +881,113 @@ fun IslandVisualsSettingsUI(
         }
 
         IslandSettingsSection(R.string.settings_section_animations) {
+            var styleSheet by rememberSaveable { mutableStateOf(false) }
+            var variantSheet by rememberSaveable { mutableStateOf(false) }
+            val animationStyle = viewModel.islandAnimationStyle.value
+            val family = if (animationStyle.isSmoothVariant) IslandAnimationStyle.Smooth else animationStyle
+            val variantTitleRes = if (animationStyle == IslandAnimationStyle.Smooth) R.string.island_animation_classic else animationStyle.titleRes
+            LaunchedEffect(family) { if (family != IslandAnimationStyle.Smooth) variantSheet = false }
+            IconToggleItem(
+                iconRes = R.drawable.rounded_motion_play_24,
+                title = stringResource(R.string.island_animation_style_title),
+                titleRes = R.string.island_animation_style_title,
+                description = stringResource(family.titleRes),
+                descriptionRes = family.titleRes,
+                helpText = stringResource(R.string.island_animation_style_help),
+                helpTextRes = R.string.island_animation_style_help,
+                showToggle = false,
+                onClick = { styleSheet = true },
+                trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
+                modifier = Modifier.highlight("island_animation_style", highlightSetting),
+            )
+            if (styleSheet) NeslandChoiceSheet(
+                title = stringResource(R.string.island_animation_style_title),
+                options = IslandAnimationStyle.entries.filter { !it.isSmoothVariant || it == IslandAnimationStyle.Smooth }.map { style ->
+                    resourceSelectionOption(style, style.titleRes,
+                        if (style == IslandAnimationStyle.Smooth) R.string.island_animation_family_smooth_desc else style.descriptionRes,
+                        iconRes = style.iconRes)
+                },
+                selected = setOf(family),
+                style = SelectionStyle.SINGLE,
+                onDismissRequest = { styleSheet = false },
+                onChoose = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    viewModel.selectIslandAnimationFamily(it)
+                    styleSheet = false
+                },
+            )
+            if (family == IslandAnimationStyle.Smooth) {
+                IconToggleItem(
+                    iconRes = animationStyle.iconRes,
+                    title = stringResource(R.string.island_animation_variant_title),
+                    titleRes = R.string.island_animation_variant_title,
+                    description = stringResource(variantTitleRes),
+                    descriptionRes = variantTitleRes,
+                    helpText = stringResource(R.string.island_animation_variant_help),
+                    helpTextRes = R.string.island_animation_variant_help,
+                    showToggle = false,
+                    onClick = { variantSheet = true },
+                    trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
+                    modifier = Modifier.highlight("island_animation_smooth_variant", highlightSetting),
+                )
+                if (variantSheet) NeslandChoiceSheet(
+                    title = stringResource(R.string.island_animation_variant_title),
+                    options = IslandAnimationStyle.smoothVariants.map { style ->
+                        resourceSelectionOption(style,
+                            if (style == IslandAnimationStyle.Smooth) R.string.island_animation_classic else style.titleRes,
+                            style.descriptionRes, iconRes = style.iconRes)
+                    },
+                    selected = setOf(animationStyle),
+                    style = SelectionStyle.SINGLE,
+                    onDismissRequest = { variantSheet = false },
+                    onChoose = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandAnimationStyle(it)
+                        variantSheet = false
+                    },
+                )
+            }
+            IslandAnimationPhase.entries.forEach { phase ->
+                val selected = viewModel.islandAnimationPhaseStyles.value[phase]
+                var open by rememberSaveable(phase.name) { mutableStateOf(false) }
+                val descriptionRes = when (selected) {
+                    null -> R.string.island_animation_inherit
+                    IslandAnimationStyle.Smooth -> R.string.island_animation_classic
+                    else -> selected.titleRes
+                }
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_motion_play_24,
+                    title = stringResource(phase.titleRes),
+                    titleRes = phase.titleRes,
+                    description = stringResource(descriptionRes),
+                    descriptionRes = descriptionRes,
+                    helpText = stringResource(R.string.island_animation_phase_help),
+                    helpTextRes = R.string.island_animation_phase_help,
+                    showToggle = false,
+                    onClick = { open = true },
+                    trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
+                    modifier = Modifier.highlight(phase.settingKey, highlightSetting),
+                )
+                if (open) NeslandChoiceSheet(
+                    title = stringResource(phase.titleRes),
+                    options = listOf(resourceSelectionOption(INHERIT_ANIMATION_STYLE, R.string.island_animation_inherit)) +
+                        IslandAnimationStyle.entries.map { style ->
+                            resourceSelectionOption(style.key,
+                                if (style == IslandAnimationStyle.Smooth) R.string.island_animation_classic else style.titleRes,
+                                style.descriptionRes, iconRes = style.iconRes,
+                                section = SelectionSection(if (style.isSmoothVariant) R.string.island_animation_smooth else R.string.island_animation_other_families),
+                            )
+                        },
+                    selected = setOf(selected?.key ?: INHERIT_ANIMATION_STYLE),
+                    style = SelectionStyle.SINGLE,
+                    onDismissRequest = { open = false },
+                    onChoose = {
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        viewModel.setIslandAnimationPhaseStyle(phase, it)
+                        open = false
+                    },
+                )
+            }
             ConfigSliderItem(
                 titleRes = R.string.island_animation_speed_title,
                 value = viewModel.islandAnimationSpeed.floatValue,

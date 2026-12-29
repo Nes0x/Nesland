@@ -65,6 +65,7 @@ object WhatsNewRegistry {
 
     private val pseudoParents = mapOf(
         SETTINGS to tabId(DIYTabs.SETTINGS),
+        AppSettingsRegistry.FEATURE_KEY to SETTINGS,
         "Statusbar icons" to ISLAND,
         "Location reached" to TOOLS,
         "Caffeinate" to TOOLS,
@@ -135,13 +136,83 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_swipe_right_alt_24, R.string.motion_update_title, R.string.motion_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 57,
+            items = listOf(WhatsNewItem(ISLAND, "island_animation_style")),
+            notes = listOf(WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_animation_style_title, R.string.island_animation_style_help)),
+        ),
+        WhatsNewBatch(
+            revision = 58,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_style"),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.SHOW_WHATS_NEW_HIGHLIGHTS),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_animation_style_title, R.string.island_animation_style_help),
+                WhatsNewNote(R.drawable.rounded_auto_awesome_24, R.string.whats_new_highlights_title, R.string.whats_new_highlights_desc),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 59,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_style"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_smooth_variant"),
+            ),
+            notes = listOf(WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_animation_style_title, R.string.island_animation_style_help)),
+        ),
+        WhatsNewBatch(
+            revision = 60,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_expand"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_collapse"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_appear"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_disappear"),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.SHOW_WHATS_NEW_HIGHLIGHTS),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_animation_phases_title, R.string.island_animation_phases_note),
+                WhatsNewNote(R.drawable.rounded_auto_awesome_24, R.string.whats_new_history_title, R.string.whats_new_history_note),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 61,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_expand"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_collapse"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_progressive_blur"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_motion_update_title, R.string.island_motion_update_note),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 62,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID, "island_secondary_bubble"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID, "island_attachments"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_bubble_24, R.string.island_effects_update_title, R.string.island_effects_update_note),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
 
-    // Keep the guided launch comparison available throughout the first public version.
+    // New installations always show the independent app's Essentials comparison.
+    val launchSummary: List<WhatsNewNote> get() = batches.first().notes
+
+    // A public release can contain several append-only development batches.
+    // Move this boundary when starting the next public release cycle, never on a test rebuild.
+    private const val PREVIOUS_PUBLIC_REVISION = 56
+
+    // Reopening the current update shows all its changes, not just the most recent batch.
     val latestSummary: List<WhatsNewNote> get() =
-        if (latestRevision <= 56) batches.first().notes else latestNotes(batches)
+        summaryForUpdate(PREVIOUS_PUBLIC_REVISION).ifEmpty { launchSummary }
+
+    internal fun releaseSummaryForUpdate(readThrough: Int): List<WhatsNewNote> =
+        if (readThrough >= latestRevision) emptyList()
+        else summaryForUpdate(minOf(readThrough, PREVIOUS_PUBLIC_REVISION))
 
     internal fun latestNotes(batches: List<WhatsNewBatch>): List<WhatsNewNote> =
         batches.filter { it.notes.isNotEmpty() }.maxByOrNull { it.revision }?.notes.orEmpty()
@@ -154,27 +225,60 @@ object WhatsNewRegistry {
         .filter { it.revision > readThrough }
         .flatMap { it.notes }
         .distinctBy { it.title }
-        .take(8)
 
     private val featureParents by lazy {
         FeatureRegistry.ALL_FEATURES.associate { it.id to it.parentFeatureId } + pseudoParents
+    }
+
+    // Legacy batches registered some settings at the Island/Settings parent. Resolve the real
+    // owning page using the same index as search, without altering acknowledged revision history.
+    private val settingOwners: Map<String, Set<String>> by lazy {
+        val entries = FeatureRegistry.ALL_FEATURES.flatMap { feature ->
+            feature.searchableSettings.map { setting -> setting.targetSettingHighlightKey to feature.id }
+        } + AppSettingsRegistry.ALL.map { it.key to SETTINGS }
+        entries.groupBy({ it.first }, { it.second }).mapValues { (_, owners) -> owners.toSet() }
+    }
+
+    private fun lineage(feature: String, hierarchy: Map<String, String?>): Set<String> = buildSet {
+        var current: String? = feature
+        while (current != null && add(current)) current = hierarchy[current]
     }
 
     internal fun highlightsAfter(
         acknowledgedThrough: Int,
         batches: List<WhatsNewBatch> = this.batches,
         parents: Map<String, String?>? = null,
+        owners: Map<String, Set<String>>? = null,
     ): WhatsNewHighlights {
         val items = batches.filter { it.revision > acknowledgedThrough }.flatMap { it.items }
         if (items.isEmpty()) return WhatsNewHighlights()
         val hierarchy = parents ?: featureParents
-        val features = buildSet {
-            items.forEach { item ->
-                var id: String? = item.featureId
-                while (id != null && add(id)) id = hierarchy[id]
+        val indexed = owners ?: if (parents == null) settingOwners else emptyMap()
+        val resolved = items.flatMap { item ->
+            val key = item.settingKey
+            val relatedOwners = if (key == null) emptySet() else indexed[key].orEmpty().filterTo(linkedSetOf()) { owner ->
+                item.featureId in lineage(owner, hierarchy) || owner in lineage(item.featureId, hierarchy)
             }
+            // Prefer the deepest known owning page instead of marking every sibling via a broad ancestor.
+            if (relatedOwners.isEmpty()) listOf(item) else relatedOwners.filter { owner ->
+                relatedOwners.none { other -> other != owner && owner in lineage(other, hierarchy) }
+            }.map { owner -> WhatsNewItem(owner, key) }
         }
-        val settings = items.mapNotNull { item -> item.settingKey?.let { item.featureId to it } }.toSet()
+        val features = resolved.flatMap { lineage(it.featureId, hierarchy) }.toSet()
+        val settings = resolved.mapNotNull { item -> item.settingKey?.let { item.featureId to it } }.toSet()
         return WhatsNewHighlights(features, settings)
+    }
+
+    // A detail sheet can inherit the exact key from its parent, and a parent page can show
+    // the same control inline. An unrelated sibling with a similarly named field must not glow.
+    internal fun matchesSetting(
+        highlights: WhatsNewHighlights, featureId: String, key: String,
+        parents: Map<String, String?>? = null,
+    ): Boolean {
+        val hierarchy = parents ?: featureParents
+        val scopeLineage = lineage(featureId, hierarchy)
+        return highlights.settings.any { (registered, setting) ->
+            key == setting && (registered in scopeLineage || featureId in lineage(registered, hierarchy))
+        }
     }
 }

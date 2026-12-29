@@ -46,6 +46,27 @@ class PublicLaunchTest {
         assertFalse(WhatsNewState.enabled)
     }
 
+    @Test fun showHighlightsPreferenceHidesDockAndRowsWithoutAcknowledgingChanges() {
+        val app = RuntimeEnvironment.getApplication()
+        val prefs = app.getSharedPreferences("nesland_whats_new", Context.MODE_PRIVATE)
+        prefs.edit().clear().putInt("acknowledged_revision", 57).putInt("summary_read_revision", 57).commit()
+        WhatsNewState.init(app)
+        val unread = WhatsNewState.pendingSummary(app)
+        assertTrue(WhatsNewState.isNewFeature("Island"))
+        assertTrue(WhatsNewState.isNewSetting("Island visuals", "island_animation_style"))
+        WhatsNewState.setShowHighlights(app, false)
+        assertFalse(WhatsNewState.enabled)
+        assertFalse(WhatsNewState.isNewFeature("Island"))
+        assertFalse(WhatsNewState.isNewSetting("Island visuals", "island_animation_style"))
+        assertEquals(unread, WhatsNewState.pendingSummary(app))
+        WhatsNewState.init(app)
+        assertFalse(WhatsNewState.showHighlights)
+        WhatsNewState.setShowHighlights(app, true)
+        assertTrue(WhatsNewState.isNewFeature("Island"))
+        WhatsNewState.clearAll(app)
+        assertFalse(WhatsNewState.enabled)
+    }
+
     @Test fun retiredPreferencesStayOutOfBackupsWhileIslandVisualsRemain() {
         listOf("use_blur", "app_blur_scale", "app_light_edge_effect", "whats_new_defaulted_release").forEach {
             assertFalse(SettingsRepository.isBackupKey(it))

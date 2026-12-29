@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import com.sameerasw.essentials.island.state.CameraGeometry
+import com.sameerasw.essentials.island.state.IslandCollapseAnimator
 import com.sameerasw.essentials.island.state.IslandUiState
 import com.sameerasw.essentials.island.ui.IslandActions
 import com.sameerasw.essentials.island.ui.IslandLayoutSpec
@@ -27,7 +28,7 @@ internal data class IslandPreviewViewportFrame(
 internal fun IsolatedIslandPreviewViewport(
     frame: IslandPreviewViewportFrame,
     actions: IslandActions,
-    registerCollapseAnimator: (((() -> Unit) -> Unit)?) -> Unit,
+    registerCollapseAnimator: (IslandCollapseAnimator?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     require(actions.isolatedPreview)

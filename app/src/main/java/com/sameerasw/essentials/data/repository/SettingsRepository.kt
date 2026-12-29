@@ -9,6 +9,11 @@
 
 package com.sameerasw.essentials.data.repository
 
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
+import com.sameerasw.essentials.island.model.settingKey
+
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
@@ -740,6 +745,8 @@ class SettingsRepository(
         const val KEY_ISLAND_CALENDAR_MAX_HEIGHT = "island_calendar_max_height"
         const val KEY_ISLAND_FONT_SCALE = "island_font_scale"
         const val KEY_ISLAND_ANIMATION_SPEED = "island_animation_speed"
+        const val KEY_ISLAND_ANIMATION_STYLE = "island_animation_style"
+        const val KEY_ISLAND_ANIMATION_SMOOTH_VARIANT = "island_animation_smooth_variant"
         const val KEY_ISLAND_HIDE_IN_OWNER_APP = "island_hide_in_owner_app"
         const val KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP = "island_hide_media_in_owner_app"
         const val KEY_ISLAND_HIDE_ON_SHADE = "island_hide_on_shade"
@@ -4524,6 +4531,39 @@ class SettingsRepository(
     fun isIslandHideOnShadeEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_ON_SHADE, false)
 
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
+
+    fun getIslandAnimationStyle(): String = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_STYLE)).key
+
+    /** Keep the user's last Smooth-family variant even while another motion family is active. */
+    fun getIslandAnimationSmoothVariant(): String {
+        val current = IslandAnimationStyle.fromKey(getIslandAnimationStyle())
+        if (current.isSmoothVariant) return current.key
+        val remembered = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_SMOOTH_VARIANT))
+        return if (remembered.isSmoothVariant) remembered.key else IslandAnimationStyle.Smooth.key
+    }
+
+    fun setIslandAnimationStyle(value: String) {
+        val chosen = IslandAnimationStyle.fromKey(value)
+        val remembered = if (chosen.isSmoothVariant) chosen.key else getIslandAnimationSmoothVariant()
+        prefs.edit()
+            .putString(KEY_ISLAND_ANIMATION_STYLE, chosen.key)
+            .putString(KEY_ISLAND_ANIMATION_SMOOTH_VARIANT, remembered)
+            .apply()
+    }
+
+    fun getIslandAnimationPhaseStyle(phase: IslandAnimationPhase): String =
+        IslandAnimationStyle.entries.firstOrNull { it.key == getString(phase.settingKey) }?.key ?: INHERIT_ANIMATION_STYLE
+
+    fun setIslandAnimationPhaseStyle(phase: IslandAnimationPhase, key: String) {
+        val style = IslandAnimationStyle.entries.firstOrNull { it.key == key }
+        putString(phase.settingKey, style?.key ?: INHERIT_ANIMATION_STYLE)
+    }
+
+    fun getIslandAnimationPhaseStyles(): Map<IslandAnimationPhase, IslandAnimationStyle> =
+        IslandAnimationPhase.entries.mapNotNull { phase ->
+            IslandAnimationStyle.entries.firstOrNull { it.key == getIslandAnimationPhaseStyle(phase) }
+                ?.let { phase to it }
+        }.toMap()
 
     fun getIslandAnimationSpeed(): Float = getFloat(KEY_ISLAND_ANIMATION_SPEED, 1f)
     fun setIslandAnimationSpeed(value: Float) = putFloat(KEY_ISLAND_ANIMATION_SPEED, value)

@@ -47,7 +47,9 @@ val LocalLiquidField = staticCompositionLocalOf<LiquidField?> { null }
 class LiquidField {
     var reach = 0f
 
-    private class Node(val bounds: Rect, val bond: LiquidBond)
+    private class Node(bounds: Rect, val bond: LiquidBond) {
+        var bounds by mutableStateOf(bounds)
+    }
     private class Link(val first: String, val second: String) {
         var strength = 0f
         var velocity = 0f
@@ -59,42 +61,73 @@ class LiquidField {
     private var links by mutableStateOf(emptyList<Link>())
     private var tick by mutableIntStateOf(0)
     private val wake = Channel<Unit>(Channel.CONFLATED)
+    private var running = false
 
     fun report(bounds: Rect, bond: LiquidBond) {
         val known = Snapshot.withoutReadObservation { nodes[bond.id] }
-        if (known != null && known.bond === bond && known.bounds == bounds) return
-        // Layout changes bounds every frame. Pair membership changes only on attach/detach.
-        if (known == null) Snapshot.withoutReadObservation {
-            val added = nodes.keys.map { id ->
-                if (id < bond.id) Link(id, bond.id) else Link(bond.id, id)
+        if (known != null && known.bond === bond) {
+            if (Snapshot.withoutReadObservation { known.bounds == bounds }) return
+            known.bounds = bounds
+        } else {
+            // Layout changes bounds every frame. Pair membership changes only on attach/detach.
+            if (known == null) Snapshot.withoutReadObservation {
+                val added = nodes.keys.map { id ->
+                    if (id < bond.id) Link(id, bond.id) else Link(bond.id, id)
+                }
+                links = (links + added).sortedWith(compareBy(Link::first, Link::second))
             }
-            links = (links + added).sortedWith(compareBy(Link::first, Link::second))
+            nodes[bond.id] = Node(bounds, bond)
         }
-        nodes[bond.id] = Node(bounds, bond)
-        wake.trySend(Unit)
+        // The active loop already samples the latest bounds on its next frame.
+        if (!running && Snapshot.withoutReadObservation { needsFrame(bond.id, bounds) }) wake.trySend(Unit)
     }
 
-    fun remove(id: String) {
-        if (nodes.remove(id) == null) return
+    private fun needsFrame(id: String, bounds: Rect): Boolean {
+        val pairs = links
+        for (index in pairs.indices) {
+            val link = pairs[index]
+            val other = when (id) {
+                link.first -> link.second
+                link.second -> link.first
+                else -> continue
+            }
+            // A settled bridge must still tear on separation. A broken one waits for contact.
+            if (!link.broken || gapBetween(bounds, nodes.getValue(other).bounds) <= 0f) return true
+        }
+        return false
+    }
+
+    fun remove(bond: LiquidBond) {
+        val id = bond.id
+        // An outgoing layer can detach after its replacement has claimed the same slot.
+        if (nodes[id]?.bond !== bond) return
+        nodes.remove(id)
         links = links.filterNot { it.first == id || it.second == id }
-        wake.trySend(Unit)
     }
 
     suspend fun run() {
         for (signal in wake) {
-            var last = 0L
-            do {
-                val frame = withFrameNanos { it }
-                val dt = if (last == 0L) FALLBACK_DT else ((frame - last) / NANOS).coerceAtMost(MAX_DT)
-                last = frame
-            } while (step(dt * IslandMotion.liquidSpeed))
+            running = true
+            try {
+                var last = 0L
+                do {
+                    val frame = withFrameNanos { it }
+                    val dt = if (last == 0L) FALLBACK_DT else ((frame - last) / NANOS).coerceAtMost(MAX_DT)
+                    last = frame
+                } while (step(dt * IslandMotion.liquidSpeed))
+            } finally {
+                running = false
+            }
         }
     }
 
     private fun step(dt: Float): Boolean {
         var moving = false
+        var strengthChanged = false
         forEachPair { a, b, link ->
+            val previousStrength = link.strength
             val gap = gapBetween(a.bounds, b.bounds)
+            if (gap > 0f && link.broken && link.strength == 0f && link.velocity == 0f) return@forEachPair
             if (min(a.bond.presence(), b.bond.presence()) <= 0f) {
                 link.broken = true
                 link.strength = 0f
@@ -119,9 +152,16 @@ class LiquidField {
                 link.strength += link.velocity * h
                 remaining -= h
             }
-            if (abs(link.strength - target) > EPSILON || abs(link.velocity) > EPSILON || (gap > 0f && !link.broken)) moving = true
+            if (abs(link.strength - target) > EPSILON || abs(link.velocity) > EPSILON || (gap > 0f && !link.broken)) {
+                moving = true
+            } else {
+                link.strength = target
+                link.velocity = 0f
+            }
+            if (previousStrength != link.strength) strengthChanged = true
         }
-        tick++
+        // Bounds and presence already invalidate draw readers. Only changed neck strength needs an extra tick.
+        if (strengthChanged) tick++
         return moving
     }
 
@@ -155,6 +195,7 @@ class LiquidField {
     fun draw(scope: DrawScope, origin: Offset, color: Color, cutOut: Boolean = false) {
         tick
         forEachPair { a, b, link ->
+            if (link.strength < MIN_DRAW) return@forEachPair
             val presence = min(a.bond.presence(), b.bond.presence())
             val strength = link.strength.coerceIn(0f, 1.1f) * presence
             if (!strength.isFinite() || strength < MIN_DRAW) return@forEachPair

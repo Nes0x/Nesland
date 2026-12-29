@@ -8,7 +8,8 @@ import android.content.IntentFilter
 import android.os.PowerManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
+import com.sameerasw.essentials.island.ui.IslandMotion
+import com.sameerasw.essentials.island.ui.profileSpring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -228,13 +229,13 @@ private fun LockIcon(locked: Boolean) {
         launch {
             open.animateTo(
                 if (locked) 0f else 1f,
-                spring(dampingRatio = if (locked) 0.55f else 0.45f, stiffness = if (locked) 700f else 380f),
+                profileSpring(dampingRatio = if (locked) 0.55f else 0.45f, stiffness = if (locked) 700f else 380f),
             )
         }
         launch {
             pop.snapTo(1f)
-            pop.animateTo(if (locked) 0.88f else 1.08f, spring(stiffness = 2200f))
-            pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = 500f))
+            pop.animateTo(1f + (if (locked) -0.12f else 0.08f) * IslandMotion.style.contentMovement, profileSpring(stiffness = 2200f))
+            pop.animateTo(1f, profileSpring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = 500f))
         }
     }
     val tint = islandAccent()

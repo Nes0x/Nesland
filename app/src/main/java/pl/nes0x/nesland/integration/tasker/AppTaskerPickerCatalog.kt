@@ -74,7 +74,11 @@ private val visualGroups = mapOf(
     R.string.settings_section_animations to setOf(
         R.string.island_neural_expressive_title, R.string.island_neural_expressive_always_title,
         R.string.island_prefer_still_title, R.string.island_still_hide_media_icon_title,
-        R.string.island_animation_speed_title,
+        R.string.island_animation_style_title, R.string.island_animation_speed_title,
+        R.string.island_animation_expand_title,
+        R.string.island_animation_collapse_title,
+        R.string.island_animation_appear_title,
+        R.string.island_animation_disappear_title,
     ),
 )
 

@@ -118,6 +118,10 @@ fun Modifier.morphTag(tag: String): Modifier = composed {
     this
         .onGloballyPositioned { info.morph.report(info.layerKey, tag, it.boundsInRoot()) }
         .drawWithContent {
+            if (!info.morph.running) {
+                drawContent()
+                return@drawWithContent
+            }
             layer.record { this@drawWithContent.drawContent() }
             if (!info.morph.hides(info.layerKey, tag)) drawLayer(layer)
         }

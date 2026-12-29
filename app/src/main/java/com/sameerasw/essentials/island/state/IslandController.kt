@@ -47,6 +47,9 @@ fun interface Cancellable {
     fun cancel()
 }
 
+/** A gesture can interrupt the animation without committing a pending close. */
+typealias IslandCollapseAnimator = (finish: (completed: Boolean) -> Unit) -> Cancellable
+
 fun interface DelayScheduler {
     fun schedule(delayMs: Long, action: () -> Unit): Cancellable
 }
@@ -122,8 +125,21 @@ class IslandController(
     var isDismissed = false
         private set
 
-    var collapseAnimator: ((commit: () -> Unit) -> Unit)? = null
-    private var pendingCollapse: Any? = null
+    var collapseAnimator: IslandCollapseAnimator? = null
+        set(value) {
+            if (field !== value) cancelPendingCollapse()
+            field = value
+        }
+    private class PendingCollapse {
+        var animation: Cancellable? = null
+    }
+    private var pendingCollapse: PendingCollapse? = null
+
+    private fun cancelPendingCollapse() {
+        val previous = pendingCollapse ?: return
+        pendingCollapse = null
+        previous.animation?.cancel()
+    }
 
     private val itemsBySource = LinkedHashMap<String, List<IslandItem>>()
 
@@ -435,9 +451,14 @@ class IslandController(
             return
         }
         if (pendingCollapse != null) return
-        val collapse = Any()
+        val collapse = PendingCollapse()
         pendingCollapse = collapse
-        animator { if (pendingCollapse === collapse) collapseNow() }
+        collapse.animation = animator { completed ->
+            if (pendingCollapse === collapse) {
+                pendingCollapse = null
+                if (completed) collapseNow()
+            }
+        }
     }
 
     fun collapseImmediately() = collapseNow()
@@ -455,7 +476,7 @@ class IslandController(
         val item = allItems(includeBriefOnly = true)[itemKey] ?: return
         if (item.expanded == null || suppressed) return
         if (manual) onManualExpand?.invoke(itemKey)
-        pendingCollapse = null
+        cancelPendingCollapse()
         cancelPeek()
         expandedKey = itemKey
         automaticFocus = automatic
@@ -474,7 +495,7 @@ class IslandController(
 
     private fun startPeek(item: IslandItem, durationMs: Long, sticky: Boolean, automatic: Boolean) {
         val itemKey = item.key
-        pendingCollapse = null
+        cancelPendingCollapse()
         cancelPeek()
         if (item.inlinePeek && inlinePeekEnabled) {
             inlineKey = itemKey
@@ -556,7 +577,7 @@ class IslandController(
 
     private fun clearFocus() {
         automaticFocus = false
-        pendingCollapse = null
+        cancelPendingCollapse()
         cancelPeek()
         expandedTimer?.cancel()
         expandedTimer = null
@@ -642,12 +663,12 @@ class IslandController(
     private fun recompute() {
         val items = if (suppressed) emptyMap() else allItems()
         if (expandedKey != null && items[expandedKey]?.expanded == null) {
-            pendingCollapse = null
+            cancelPendingCollapse()
             expandedTimer?.cancel()
             expandedKey = null
         }
         if (peekKey != null && items[peekKey]?.line == null) {
-            pendingCollapse = null
+            cancelPendingCollapse()
             cancelPeek()
         }
         val inline = inlineKey?.let { items[it] }?.takeIf { it.line != null && it.inlinePeek }

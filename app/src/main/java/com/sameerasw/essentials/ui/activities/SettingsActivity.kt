@@ -64,6 +64,7 @@ import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.ForceMobileLayoutToggleItem
 import com.sameerasw.essentials.ui.components.ClearWhatsNewItem
+import com.sameerasw.essentials.ui.state.WhatsNewState
 import com.sameerasw.essentials.ui.components.dialogs.AboutSection
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
@@ -231,7 +232,7 @@ fun SettingsContent(
     }
     if (showWhatsNewSheet) {
         NeslandWhatsNewSheet(
-            notes = WhatsNewRegistry.latestSummary,
+            notes = remember(showWhatsNewSheet) { WhatsNewState.replaySummary(context) },
             onDismiss = {
                 viewModel.completeWhatsNew(context)
                 showWhatsNewSheet = false
@@ -535,6 +536,17 @@ fun SettingsContent(
                     modifier = Modifier.settingRow(AppSettingsRegistry.WHATS_NEW_SUMMARY, highlightSetting),
                     showToggle = false,
                     onClick = { showWhatsNewSheet = true },
+                )
+                IconToggleItem(
+                    pastelIcon = true,
+                    iconRes = R.drawable.rounded_auto_awesome_24,
+                    title = stringResource(R.string.whats_new_highlights_title),
+                    titleRes = R.string.whats_new_highlights_title,
+                    description = stringResource(R.string.whats_new_highlights_desc),
+                    descriptionRes = R.string.whats_new_highlights_desc,
+                    modifier = Modifier.settingRow(AppSettingsRegistry.SHOW_WHATS_NEW_HIGHLIGHTS, highlightSetting),
+                    isChecked = WhatsNewState.showHighlights,
+                    onCheckedChange = { WhatsNewState.setShowHighlights(context, it) },
                 )
                 ClearWhatsNewItem(
                     pastelIcon = true,

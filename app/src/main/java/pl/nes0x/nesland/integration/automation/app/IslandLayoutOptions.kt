@@ -1,6 +1,11 @@
 package pl.nes0x.nesland.integration.automation.app
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
+import com.sameerasw.essentials.island.model.settingKey
+import com.sameerasw.essentials.island.model.titleRes
 import com.sameerasw.essentials.utils.PermissionUtils
 import pl.nes0x.nesland.R
 
@@ -53,6 +58,13 @@ internal fun islandLayoutOptions(): List<AppAutomationSetting> = buildList {
         add(toggle(SettingsRepository.KEY_ISLAND_STILL_HIDE_MEDIA_ICON, R.string.island_still_hide_media_icon_title, SettingsRepository::isIslandStillHideMediaIconEnabled, SettingsRepository::setIslandStillHideMediaIconEnabled))
         add(float(SettingsRepository.KEY_ISLAND_FONT_SCALE, R.string.island_font_scale_title, SettingsRepository::getIslandFontScale, SettingsRepository::setIslandFontScale))
         add(float(SettingsRepository.KEY_ISLAND_TRANSPARENCY_INTENSITY, R.string.island_transparency_intensity_title, SettingsRepository::getIslandTransparencyIntensity, SettingsRepository::setIslandTransparencyIntensity))
+        add(choice(SettingsRepository.KEY_ISLAND_ANIMATION_STYLE, R.string.island_animation_style_title, SettingsRepository::getIslandAnimationStyle, SettingsRepository::setIslandAnimationStyle, IslandAnimationStyle.entries.map { AppAutomationChoice(it.key, it.titleRes) }))
+        IslandAnimationPhase.entries.forEach { phase ->
+            add(choice(phase.settingKey, phase.titleRes,
+                { it.getIslandAnimationPhaseStyle(phase) }, { repository, value -> repository.setIslandAnimationPhaseStyle(phase, value) },
+                listOf(AppAutomationChoice(INHERIT_ANIMATION_STYLE, R.string.island_animation_inherit)) +
+                    IslandAnimationStyle.entries.map { AppAutomationChoice(it.key, it.titleRes) }))
+        }
         add(float(SettingsRepository.KEY_ISLAND_ANIMATION_SPEED, R.string.island_animation_speed_title, SettingsRepository::getIslandAnimationSpeed, SettingsRepository::setIslandAnimationSpeed))
         add(float(SettingsRepository.KEY_ISLAND_PROGRESSIVE_BLUR_STRENGTH, R.string.island_progressive_blur_strength_title, SettingsRepository::getIslandProgressiveBlurStrength, SettingsRepository::setIslandProgressiveBlurStrength))
         add(float(SettingsRepository.KEY_ISLAND_PROGRESSIVE_BLUR_REACH, R.string.island_progressive_blur_reach_title, SettingsRepository::getIslandProgressiveBlurReach, SettingsRepository::setIslandProgressiveBlurReach))

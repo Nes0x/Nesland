@@ -37,10 +37,12 @@ A customizable Island for Android. See notifications, music, device status and y
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
+- Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
-- Customize what appears, when it appears and how it looks.
+- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance.
+- See which settings changed after an update, or switch off the highlights in Settings.
 - See a daily overview, media controls, timers and device information.
-- Create your own Island elements without writing code, then preview and test them.
+- Create Island elements without writing code. Test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.

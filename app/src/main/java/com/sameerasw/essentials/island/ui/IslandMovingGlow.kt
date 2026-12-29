@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import com.sameerasw.essentials.island.model.IslandAttachment
 import com.sameerasw.essentials.island.model.IslandBeat
 import com.sameerasw.essentials.ui.theme.VisualFrameGate
 import kotlin.math.PI
@@ -33,10 +35,26 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.sin
 
-internal class MovingGlowSource(val beat: IslandBeat?, val positionMs: (() -> Long)?, val lights: Boolean)
+internal class MovingGlowSource(val lights: Boolean, val frame: State<MovingGlowFrame>)
 
-internal object MovingGlowLink {
-    var player by mutableStateOf<MovingGlowSource?>(null)
+internal fun needsMovingGlowFrames(beat: IslandBeat?, positionMs: (() -> Long)?, lights: Boolean) =
+    lights || (beat != null && positionMs != null)
+
+/** The attachment and its host share a single sample, scoped to this Island. */
+@Composable
+internal fun rememberMovingGlowSource(
+    attachment: IslandAttachment?,
+    positionMs: (() -> Long)?,
+    active: Boolean,
+    spec: IslandLayoutSpec,
+): MovingGlowSource? {
+    if (attachment == null || !active || spec.glowIntensity <= 0f || rememberPowerSaveMode()) return null
+    val beat = attachment.beat
+    val lights = attachment.movingLights
+    val clock = rememberMovingGlowClock(needsMovingGlowFrames(beat, positionMs, lights), if (spec.reducedVisualCost) 30 else 0)
+    return remember(beat, positionMs, lights, clock) {
+        MovingGlowSource(lights, derivedStateOf { movingGlowFrame(clock.value, beat, positionMs, true) })
+    }
 }
 
 internal class MovingGlowFrame(val drift: Float, val pulse: Float, val beatIndex: Long, val onBeat: Boolean)
@@ -55,7 +73,7 @@ internal fun movingGlowFrame(frameNanos: Long, beat: IslandBeat?, positionMs: ((
 }
 
 @Composable
-internal fun rememberMovingGlowClock(animate: Boolean, maxFps: Int = 0): State<Long> {
+private fun rememberMovingGlowClock(animate: Boolean, maxFps: Int): State<Long> {
     val clock = remember { mutableLongStateOf(0L) }
     LaunchedEffect(animate, maxFps) {
         if (!animate) return@LaunchedEffect

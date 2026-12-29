@@ -57,7 +57,7 @@ object ConfigShareRegistry {
 
     private val islandVisuals =
         setOf(
-            "notif_themed_bubble", "font_scale", "animation_speed", "prefer_still", "chips",
+            "notif_themed_bubble", "font_scale", "animation_speed", "animation_style", "animation_smooth_variant", "animation_expand", "animation_collapse", "animation_appear", "animation_disappear", "prefer_still", "chips",
             "time_chip", "line_stage_enabled", "preview_ring", "preview_stage",
         )
 

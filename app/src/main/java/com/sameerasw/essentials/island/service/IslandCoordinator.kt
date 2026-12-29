@@ -1555,6 +1555,8 @@ class IslandCoordinator(
         val geo = CameraGeometryResolver.resolve(service, wm, settings)
         geometry = geo
         val density = service.resources.displayMetrics.density
+        IslandMotion.style = com.sameerasw.essentials.island.model.IslandAnimationStyle.fromKey(settings.getIslandAnimationStyle())
+        IslandMotion.phaseStyles = settings.getIslandAnimationPhaseStyles()
         IslandMotion.speed = settings.getIslandAnimationSpeed().coerceIn(0.5f, 1.5f)
         syncSystemAnimationScale()
         val layout = settings.islandLayoutSpec(IslandLayoutEnvironment(geo, density, isLandscape, powerSaving, thermalReduction))
@@ -1913,6 +1915,11 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_EXPANDED_SCALE,
             SettingsRepository.KEY_ISLAND_CAROUSEL_SCALE,
             SettingsRepository.KEY_ISLAND_FONT_SCALE,
+            SettingsRepository.KEY_ISLAND_ANIMATION_STYLE,
+            "island_animation_expand",
+            "island_animation_collapse",
+            "island_animation_appear",
+            "island_animation_disappear",
             SettingsRepository.KEY_ISLAND_ANIMATION_SPEED,
             SettingsRepository.KEY_ISLAND_CAMERA_POSITION,
             SettingsRepository.KEY_ISLAND_ORIENTATION_PROFILES,

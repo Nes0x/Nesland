@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Share the playback glow between the player and its attachment, isolate previews, and skip animation frames for disconnected bubbles.
+- Apply the selected opening style from the first frame and let a new drag or renewed focus interrupt automatic collapse.
+- Keep media backgrounds and camera masks cached during pulses. Stop idle glow and stretch animations and preserve bubble connections when replacing content.
+- Reduce unnecessary Island recomposition, geometry allocations and idle liquid-bridge animation work while preserving existing gestures and visual effects.
+- Smooth the automatic Island collapse using a coordinated full-duration size transition and compact/expanded crossfade.
+- Synchronize Island opening with measured geometry, avoid stacked opacity ramps and use a bounded opening transition.
+- Choose one of five motion families: Smooth (with Classic, Spring, Quick, Glide and Minimal variants), Unfold, Bloom, Fusion and Reveal. Each uses distinct geometry or content choreography, independently of animation speed.
+- Restore visible highlights on the exact updated settings and their navigation pages. Turn them off independently of release notes and hide the Dock badges.
+- Set independent animation styles for opening, collapsing, appearing and disappearing, with the main style as the fallback.
+- Keep the entire current release summary across consecutive test updates rather than replacing it with the latest batch.
+
 ## 1.0.1
 
 - Remove inherited developer registration and unused branding assets, restore original MIT headers, and clarify independent ownership and attribution.

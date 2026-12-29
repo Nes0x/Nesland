@@ -53,6 +53,7 @@ object AppSettingsRegistry {
     const val HELP_GUIDE = "help_guide"
     const val TUTORIAL_REPLAY = "tutorial_replay"
     const val CLEAR_WHATS_NEW = "clear_whats_new"
+    const val SHOW_WHATS_NEW_HIGHLIGHTS = "show_whats_new_highlights"
     const val WHATS_NEW_SUMMARY = "whats_new_summary"
     const val ESSENTIALS_IMPORT = "essentials_import"
     const val BUG_REPORT = "bug_report"
@@ -85,6 +86,7 @@ object AppSettingsRegistry {
             AppSetting(AUTO_CHECK_UPDATES, R.string.label_auto_check_updates, R.drawable.rounded_mobile_check_24, R.string.desc_auto_check_updates),
             AppSetting(UPDATE_NOTIFICATIONS, R.string.label_notify_new_updates, R.drawable.rounded_notifications_unread_24),
             AppSetting(WHATS_NEW_SUMMARY, R.string.whats_new_summary_title, R.drawable.rounded_auto_awesome_24, R.string.whats_new_summary_setting_desc),
+            AppSetting(SHOW_WHATS_NEW_HIGHLIGHTS, R.string.whats_new_highlights_title, R.drawable.rounded_auto_awesome_24, R.string.whats_new_highlights_desc),
             AppSetting(CLEAR_WHATS_NEW, R.string.whats_new_clear_title, R.drawable.rounded_celebration_24, R.string.whats_new_clear_summary),
             AppSetting(CHECK_FOR_UPDATES, R.string.action_check_for_updates, R.drawable.rounded_mobile_arrow_down_24),
             AppSetting(COMPATIBILITY, R.string.compatibility_title, R.drawable.rounded_shield_lock_24, R.string.compatibility_summary),

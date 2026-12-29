@@ -43,11 +43,8 @@ import com.sameerasw.essentials.island.plugins.media.particles.MediaCameraGeomet
 import com.sameerasw.essentials.island.plugins.media.particles.MediaVisualGeometry
 import kotlin.math.max
 import kotlin.math.min
-import com.sameerasw.essentials.island.ui.MovingGlowLink
+import com.sameerasw.essentials.island.ui.MovingGlowSource
 import com.sameerasw.essentials.island.ui.drawMovingGlow
-import com.sameerasw.essentials.island.ui.movingGlowFrame
-import com.sameerasw.essentials.island.ui.rememberMovingGlowClock
-import com.sameerasw.essentials.island.ui.rememberPowerSaveMode
 
 private class SurfaceGradient(val center: Offset, val radiusX: Float, val radiusY: Float, val stops: FloatArray)
 
@@ -56,10 +53,12 @@ private fun surfaceGradient(rect: Rect, camera: MediaCameraGeometry?, clearance:
     val radiusX = max(rect.width * 1.525f, blackRadius * 1.05f).coerceAtLeast(1f)
     val radiusY = max(rect.height * 1.525f, blackRadius * 1.05f).coerceAtLeast(1f)
     val first = max(0.05f, blackRadius / min(radiusX, radiusY)).coerceAtMost(0.96f)
-    val stops = floatArrayOf(0.05f, 0.25f, 0.45f, 0.65f, 0.85f, 1f)
-        .map { first + (it - 0.05f) / 0.95f * (1f - first) }.toFloatArray()
+    val stops = FloatArray(GRADIENT_STOPS.size) { first + (GRADIENT_STOPS[it] - 0.05f) / 0.95f * (1f - first) }
     return SurfaceGradient(camera?.center ?: Offset(rect.center.x, rect.top + rect.height * 0.175f), radiusX, radiusY, stops)
 }
+
+private val GRADIENT_STOPS = floatArrayOf(0.05f, 0.25f, 0.45f, 0.65f, 0.85f, 1f)
+private val GRADIENT_ALPHA = intArrayOf(0xFF, 0xF2, 0xE6, 0xCC, 0x8C, 0x80)
 
 private class GlowLayer {
     val path = android.graphics.Path().apply { fillType = android.graphics.Path.FillType.EVEN_ODD }
@@ -90,7 +89,7 @@ private fun shadowClearUntil(rect: Rect, corner: Float, camera: MediaCameraGeome
     max(rect.top + corner, camera?.takeIf { it.radius > 0f }?.let { it.center.y + it.radius + clearance } ?: rect.top)
 
 @Composable
-fun MediaSurface(
+internal fun MediaSurface(
     accent: Color,
     corner: Dp,
     pulse: () -> Float,
@@ -104,20 +103,21 @@ fun MediaSurface(
     glowSize: Float = 1f,
     glowRim: Boolean = true,
     exactProgressiveBlur: Boolean = false,
-    reducedVisualCost: Boolean = false,
-    surfaceVisible: () -> Boolean = { true },
+    glowSource: MovingGlowSource? = null,
     featherStrength: Float = ProgressiveFeather.DEFAULT_STRENGTH,
     featherReachDp: Float = ProgressiveFeather.DEFAULT_REACH_DP,
 ) {
     val accentState = rememberUpdatedState(accent)
     var viewportHeight by remember { mutableIntStateOf(1) }
-    val glowSource = MovingGlowLink.player
-    val powerSave = rememberPowerSaveMode()
-    val currentVisibility = rememberUpdatedState(surfaceVisible)
-    val surfaceShown by remember { derivedStateOf { currentVisibility.value() } }
-    val moving = glowSource != null && !powerSave && glowIntensity > 0f && surfaceShown
-    val glowSourceState = rememberUpdatedState(glowSource.takeIf { moving })
-    val glowClock = rememberMovingGlowClock(moving, if (reducedVisualCost) 30 else 0)
+    val glowSourceState = rememberUpdatedState(glowSource)
+    val fillColors = remember(transparent, transparencyIntensity) {
+        IntArray(GRADIENT_ALPHA.size) { index ->
+            val base = GRADIENT_ALPHA[index]
+            val alpha = if (!transparent || index == 0) 255
+            else (255 - (255 - base) * transparencyIntensity).toInt().coerceIn(0, 255)
+            alpha shl 24
+        }
+    }
     val hsv = remember { FloatArray(3) }
     val softGlow = remember { GlowLayer() }
     val rimGlow = remember { GlowLayer() }
@@ -160,14 +160,7 @@ fun MediaSurface(
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     shader = RadialGradient(
                         0f, 0f, 1f,
-                        if (transparent) {
-                            intArrayOf(0xFF, 0xF2, 0xE6, 0xCC, 0x8C, 0x80).mapIndexed { index, base ->
-                                val alpha = if (index == 0) base else (255 - (255 - base) * transparencyIntensity).toInt().coerceIn(0, 255)
-                                alpha shl 24
-                            }.toIntArray()
-                        } else {
-                            IntArray(6) { 0xFF000000.toInt() }
-                        },
+                        fillColors,
                         gradient.stops,
                         Shader.TileMode.CLAMP,
                     ).apply {
@@ -278,7 +271,7 @@ fun MediaSurface(
                                     color = accentColor,
                                     strength = (glowIntensity * tame).coerceIn(0f, 1.5f),
                                     glowSize = glowSize,
-                                    frame = movingGlowFrame(glowClock.value, source.beat, source.positionMs, true),
+                                    frame = source.frame.value,
                                     lights = source.lights,
                                     fromBottom = true,
                                     hsv = hsv,

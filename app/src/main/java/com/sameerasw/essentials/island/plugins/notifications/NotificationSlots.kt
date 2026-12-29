@@ -2,7 +2,8 @@ package com.sameerasw.essentials.island.plugins.notifications
 
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import com.sameerasw.essentials.island.ui.IslandMotion
+import com.sameerasw.essentials.island.ui.profileTween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -110,8 +111,8 @@ internal fun ArrivalIndicator(arrival: Long?, content: @Composable () -> Unit) {
     LaunchedEffect(arrival) {
         scale.snapTo(1f)
         if (SystemClock.uptimeMillis() - arrival < PULSE_WINDOW_MS) {
-            scale.animateTo(0.65f, tween(125))
-            scale.animateTo(1f, tween(235))
+            scale.animateTo(1f - 0.35f * IslandMotion.style.contentMovement, profileTween(125))
+            scale.animateTo(1f, profileTween(235))
         }
     }
     Box(Modifier.graphicsLayer {

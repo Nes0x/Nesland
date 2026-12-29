@@ -52,6 +52,9 @@ import pl.nes0x.nesland.R
 import com.sameerasw.essentials.island.service.CameraGeometryResolver
 import com.sameerasw.essentials.data.repository.CalendarRepository
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.domain.model.UpdateInfo
 import com.sameerasw.essentials.data.repository.UpdateRepository
 import com.sameerasw.essentials.utils.LogManager
@@ -224,6 +227,8 @@ class MainViewModel : ViewModel() {
     val islandExpandedWidth = mutableFloatStateOf(360f)
     val islandExpandedRoundness = mutableFloatStateOf(24f)
     val islandFontScale = mutableFloatStateOf(1f)
+    val islandAnimationStyle = mutableStateOf(IslandAnimationStyle.Smooth)
+    val islandAnimationPhaseStyles = mutableStateOf<Map<IslandAnimationPhase, IslandAnimationStyle>>(emptyMap())
     val islandAnimationSpeed = mutableFloatStateOf(1f)
     val isIslandHideInOwnerApp = mutableStateOf(false)
     val isIslandHideMediaInOwnerApp = mutableStateOf(false)
@@ -2262,6 +2267,10 @@ class MainViewModel : ViewModel() {
         islandExpandedWidth.floatValue = settingsRepository.getIslandExpandedWidth()
         islandExpandedRoundness.floatValue = settingsRepository.getIslandExpandedRoundness()
         islandFontScale.floatValue = settingsRepository.getIslandFontScale()
+        islandAnimationStyle.value = IslandAnimationStyle.fromKey(settingsRepository.getIslandAnimationStyle())
+        IslandMotion.style = islandAnimationStyle.value
+        islandAnimationPhaseStyles.value = settingsRepository.getIslandAnimationPhaseStyles()
+        IslandMotion.phaseStyles = islandAnimationPhaseStyles.value
         islandAnimationSpeed.floatValue = settingsRepository.getIslandAnimationSpeed()
         isIslandHideInOwnerApp.value = settingsRepository.isIslandHideInOwnerAppEnabled()
         isIslandHideMediaInOwnerApp.value = settingsRepository.isIslandHideMediaInOwnerAppEnabled()
@@ -5395,6 +5404,24 @@ class MainViewModel : ViewModel() {
     fun setIslandHideOnShade(enabled: Boolean) {
         isIslandHideOnShade.value = enabled
         settingsRepository.setIslandHideOnShadeEnabled(enabled)
+    }
+
+    fun selectIslandAnimationFamily(value: IslandAnimationStyle) {
+        setIslandAnimationStyle(if (value == IslandAnimationStyle.Smooth) {
+            IslandAnimationStyle.fromKey(settingsRepository.getIslandAnimationSmoothVariant())
+        } else value)
+    }
+
+    fun setIslandAnimationStyle(value: IslandAnimationStyle) {
+        islandAnimationStyle.value = value
+        IslandMotion.style = value
+        settingsRepository.setIslandAnimationStyle(value.key)
+    }
+
+    fun setIslandAnimationPhaseStyle(phase: IslandAnimationPhase, key: String) {
+        settingsRepository.setIslandAnimationPhaseStyle(phase, key)
+        islandAnimationPhaseStyles.value = settingsRepository.getIslandAnimationPhaseStyles()
+        IslandMotion.phaseStyles = islandAnimationPhaseStyles.value
     }
 
     fun setIslandAnimationSpeed(value: Float) {
