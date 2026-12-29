@@ -2978,4 +2978,6 @@
     <string name="audit_controls_body">A sziget törli az értesítési listáját, amikor a hozzáférés véget ér. Tartsa lenyomva a dokkolóműveletet fordítási módban a címke szerkesztéséhez.</string>
     <string name="locale_update_title">További fordítások</string>
     <string name="locale_update_body">Több menü, beállítás és tipp már elérhető az Ön nyelvén.</string>
+    <string name="motion_update_title">Gördülékenyebb kézmozdulatok</string>
+    <string name="motion_update_body">Húzáskor a sziget és a gyorspanel követi az ujjad mozgását.</string>
 </resources>

@@ -37,6 +37,7 @@ A customizable Island for Android. See notifications, music, device status and y
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
+- Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
 - Customize what appears, when it appears and how it looks.
 - See a daily overview, media controls, timers and device information.
 - Create your own Island elements without writing code, then preview and test them.

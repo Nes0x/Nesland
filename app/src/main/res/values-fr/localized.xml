@@ -2915,4 +2915,6 @@
     <string name="audit_controls_body">L\'île efface sa liste de notifications lorsque l\'accès se termine. Maintenez une action d\'ancrage en mode traduction pour modifier son étiquette.</string>
     <string name="locale_update_title">Plus de traductions</string>
     <string name="locale_update_body">Plus de menus, de réglages et de conseils sont disponibles dans votre langue.</string>
+    <string name="motion_update_title">Gestes plus fluides</string>
+    <string name="motion_update_body">L’îlot et le panneau rapide suivent le mouvement de votre doigt.</string>
 </resources>

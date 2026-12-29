@@ -9,6 +9,17 @@ Use the same signed APK, device, refresh rate, brightness, battery saver, temper
 3. On the Island, compare backdrop blur alone, exact progressive blur and feathered pulse. Keep radius fixed; check compact/expanded, camera clearance, notification pulses, rotation, tapping and gestures.
 4. Compare glow enabled/disabled, music paused/playing, particles at full and reduced quality. Verify colors, masks and controls.
 5. Apply each preset, manually adjust an option, restart, and verify persisted settings. Verify existing master switches and backdrop radius are unchanged.
+6. Start a short upward pull on the quick panel, reverse it, then repeat above the threshold. Cancel and commit system Back. Check the scrim, surface, content and final window removal. Repeat during entrance and a list resize, with Android animations disabled and with a reply open. Scroll a long list to the end in one gesture and verify that closing requires a new gesture.
+7. Re-grab the compact Island, a bubble, an expanded element and a notification during return motion. Switch rows during dismissal. Check that the new gesture keeps control and the original action fires at most once. Repeat in the isolated preview, at minimum and maximum animation speeds, and on a high refresh rate display.
+8. Check repeated Back gestures in single and split layouts, including a direction reversal near the dock threshold. Compare glow and particle cadence with lightweight effects enabled on displays whose refresh rate is not a multiple of 30 Hz.
+
+## Quick panel reference frames
+
+These Compose captures use synthetic notifications on an API 34 Robolectric window. During an upward swipe, the panel and its contents should shrink together. Reversing the gesture before release should restore the first frame. The figures show geometry and opacity only.
+
+| Open | Short pull | Longer pull |
+| --- | --- | --- |
+| ![Open panel](images/quick-panel-open.png) | ![Panel follows the finger](images/quick-panel-pull.png) | ![Content fades inside the closing panel](images/quick-panel-collapse.png) |
 
 ## Measurements
 

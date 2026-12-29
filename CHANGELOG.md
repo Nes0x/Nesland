@@ -2,6 +2,8 @@
 
 ## 1.0.0 (unreleased)
 
+- The Island and quick panel follow your swipe. Reverse the gesture to keep the panel open, or preview closing it with Android’s Back gesture.
+- Refine the return motion of bubbles and notification rows, including consecutive swipes. Ease into Back transitions on regular and split screens.
 - Export edited strings to one contribution file and submit them through the shared Island Kit translation inbox.
 - Translate missing settings, setup steps, display rules and editor controls across the 41 supported languages. Simplify permission and setup instructions.
 - Keep arrival and stop actions with their original trip. Suspend compass requests while the activity is paused.

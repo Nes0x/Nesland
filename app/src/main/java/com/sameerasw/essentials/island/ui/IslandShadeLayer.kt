@@ -61,7 +61,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.sameerasw.essentials.island.model.IslandShade
-import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
 private val SIDE_PADDING = 14.dp
@@ -86,20 +86,31 @@ private const val BLUR_BANDS = 6
 private val BLUR_FEATHER = 56.dp
 private val WINDOW_CORNER = 32.dp
 
+/** Both notification windows follow Back directly and keep the last preview frame on commit. */
+@Composable
+internal fun PanelBackGesture(open: Boolean, progress: IslandDrag) {
+    LaunchedEffect(open, progress) {
+        if (!open) return@LaunchedEffect
+        var previewing = false
+        snapshotFlow { IslandShade.backGesture }.collect { gesture ->
+            if (gesture != null) {
+                val remaining = 1f - gesture.coerceIn(0f, 1f)
+                progress.snapTo(BACK_ABSORB * (1f - remaining * remaining))
+            } else if (previewing && IslandShade.isOpen) {
+                launch(start = CoroutineStart.UNDISPATCHED) { progress.animateTo(0f, IslandMotion.release()) }
+            }
+            previewing = gesture != null
+        }
+    }
+}
+
 @Composable
 fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, onExited: () -> Unit) {
     val open = IslandShade.isOpen
     val context = LocalContext.current
     val progress = remember { Animatable(0f) }
-    val absorb = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        snapshotFlow { IslandShade.backGesture }.collectLatest { gesture ->
-            when {
-                gesture != null -> absorb.snapTo(BACK_ABSORB * (1f - (1f - gesture) * (1f - gesture)))
-                IslandShade.isOpen -> absorb.animateTo(0f, IslandMotion.release())
-            }
-        }
-    }
+    val absorb = remember { IslandDrag() }
+    PanelBackGesture(open, absorb)
     LaunchedEffect(Unit) {
         snapshotFlow { IslandShade.backGesture != null }.collect { previewing ->
             if (previewing) IslandHaptics.swipeDetach(context)

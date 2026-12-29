@@ -2624,6 +2624,8 @@ ach|migration_success
 ach|migration_success_note
 ach|migration_title
 ach|more_for
+ach|motion_update_body
+ach|motion_update_title
 ach|msg_backup_app_list_failed
 ach|msg_backup_app_list_success
 ach|msg_device_admin_required_lockdown
@@ -6131,6 +6133,8 @@ af|migration_success
 af|migration_success_note
 af|migration_title
 af|more_for
+af|motion_update_body
+af|motion_update_title
 af|msg_backup_app_list_failed
 af|msg_backup_app_list_success
 af|msg_device_admin_required_lockdown
@@ -9638,6 +9642,8 @@ ar|migration_success
 ar|migration_success_note
 ar|migration_title
 ar|more_for
+ar|motion_update_body
+ar|motion_update_title
 ar|msg_backup_app_list_failed
 ar|msg_backup_app_list_success
 ar|msg_device_admin_required_lockdown
@@ -13145,6 +13151,8 @@ bn-BD|migration_success
 bn-BD|migration_success_note
 bn-BD|migration_title
 bn-BD|more_for
+bn-BD|motion_update_body
+bn-BD|motion_update_title
 bn-BD|msg_backup_app_list_failed
 bn-BD|msg_backup_app_list_success
 bn-BD|msg_device_admin_required_lockdown
@@ -16652,6 +16660,8 @@ ca|migration_success
 ca|migration_success_note
 ca|migration_title
 ca|more_for
+ca|motion_update_body
+ca|motion_update_title
 ca|msg_backup_app_list_failed
 ca|msg_backup_app_list_success
 ca|msg_device_admin_required_lockdown
@@ -20159,6 +20169,8 @@ cs|migration_success
 cs|migration_success_note
 cs|migration_title
 cs|more_for
+cs|motion_update_body
+cs|motion_update_title
 cs|msg_backup_app_list_failed
 cs|msg_backup_app_list_success
 cs|msg_device_admin_required_lockdown
@@ -23666,6 +23678,8 @@ da|migration_success
 da|migration_success_note
 da|migration_title
 da|more_for
+da|motion_update_body
+da|motion_update_title
 da|msg_backup_app_list_failed
 da|msg_backup_app_list_success
 da|msg_device_admin_required_lockdown
@@ -27173,6 +27187,8 @@ de|migration_success
 de|migration_success_note
 de|migration_title
 de|more_for
+de|motion_update_body
+de|motion_update_title
 de|msg_backup_app_list_failed
 de|msg_backup_app_list_success
 de|msg_device_admin_required_lockdown
@@ -30680,6 +30696,8 @@ el|migration_success
 el|migration_success_note
 el|migration_title
 el|more_for
+el|motion_update_body
+el|motion_update_title
 el|msg_backup_app_list_failed
 el|msg_backup_app_list_success
 el|msg_device_admin_required_lockdown
@@ -34187,6 +34205,8 @@ es|migration_success
 es|migration_success_note
 es|migration_title
 es|more_for
+es|motion_update_body
+es|motion_update_title
 es|msg_backup_app_list_failed
 es|msg_backup_app_list_success
 es|msg_device_admin_required_lockdown
@@ -37694,6 +37714,8 @@ fil-PH|migration_success
 fil-PH|migration_success_note
 fil-PH|migration_title
 fil-PH|more_for
+fil-PH|motion_update_body
+fil-PH|motion_update_title
 fil-PH|msg_backup_app_list_failed
 fil-PH|msg_backup_app_list_success
 fil-PH|msg_device_admin_required_lockdown
@@ -41201,6 +41223,8 @@ fi|migration_success
 fi|migration_success_note
 fi|migration_title
 fi|more_for
+fi|motion_update_body
+fi|motion_update_title
 fi|msg_backup_app_list_failed
 fi|msg_backup_app_list_success
 fi|msg_device_admin_required_lockdown
@@ -44708,6 +44732,8 @@ fr|migration_success
 fr|migration_success_note
 fr|migration_title
 fr|more_for
+fr|motion_update_body
+fr|motion_update_title
 fr|msg_backup_app_list_failed
 fr|msg_backup_app_list_success
 fr|msg_device_admin_required_lockdown
@@ -48215,6 +48241,8 @@ he|migration_success
 he|migration_success_note
 he|migration_title
 he|more_for
+he|motion_update_body
+he|motion_update_title
 he|msg_backup_app_list_failed
 he|msg_backup_app_list_success
 he|msg_device_admin_required_lockdown
@@ -51722,6 +51750,8 @@ hi-IN|migration_success
 hi-IN|migration_success_note
 hi-IN|migration_title
 hi-IN|more_for
+hi-IN|motion_update_body
+hi-IN|motion_update_title
 hi-IN|msg_backup_app_list_failed
 hi-IN|msg_backup_app_list_success
 hi-IN|msg_device_admin_required_lockdown
@@ -55229,6 +55259,8 @@ hu|migration_success
 hu|migration_success_note
 hu|migration_title
 hu|more_for
+hu|motion_update_body
+hu|motion_update_title
 hu|msg_backup_app_list_failed
 hu|msg_backup_app_list_success
 hu|msg_device_admin_required_lockdown
@@ -58736,6 +58768,8 @@ id|migration_success
 id|migration_success_note
 id|migration_title
 id|more_for
+id|motion_update_body
+id|motion_update_title
 id|msg_backup_app_list_failed
 id|msg_backup_app_list_success
 id|msg_device_admin_required_lockdown
@@ -62243,6 +62277,8 @@ it|migration_success
 it|migration_success_note
 it|migration_title
 it|more_for
+it|motion_update_body
+it|motion_update_title
 it|msg_backup_app_list_failed
 it|msg_backup_app_list_success
 it|msg_device_admin_required_lockdown
@@ -65750,6 +65786,8 @@ ja|migration_success
 ja|migration_success_note
 ja|migration_title
 ja|more_for
+ja|motion_update_body
+ja|motion_update_title
 ja|msg_backup_app_list_failed
 ja|msg_backup_app_list_success
 ja|msg_device_admin_required_lockdown
@@ -69257,6 +69295,8 @@ kk|migration_success
 kk|migration_success_note
 kk|migration_title
 kk|more_for
+kk|motion_update_body
+kk|motion_update_title
 kk|msg_backup_app_list_failed
 kk|msg_backup_app_list_success
 kk|msg_device_admin_required_lockdown
@@ -72764,6 +72804,8 @@ ko|migration_success
 ko|migration_success_note
 ko|migration_title
 ko|more_for
+ko|motion_update_body
+ko|motion_update_title
 ko|msg_backup_app_list_failed
 ko|msg_backup_app_list_success
 ko|msg_device_admin_required_lockdown
@@ -76271,6 +76313,8 @@ ml-IN|migration_success
 ml-IN|migration_success_note
 ml-IN|migration_title
 ml-IN|more_for
+ml-IN|motion_update_body
+ml-IN|motion_update_title
 ml-IN|msg_backup_app_list_failed
 ml-IN|msg_backup_app_list_success
 ml-IN|msg_device_admin_required_lockdown
@@ -79778,6 +79822,8 @@ ne-NP|migration_success
 ne-NP|migration_success_note
 ne-NP|migration_title
 ne-NP|more_for
+ne-NP|motion_update_body
+ne-NP|motion_update_title
 ne-NP|msg_backup_app_list_failed
 ne-NP|msg_backup_app_list_success
 ne-NP|msg_device_admin_required_lockdown
@@ -83285,6 +83331,8 @@ nl|migration_success
 nl|migration_success_note
 nl|migration_title
 nl|more_for
+nl|motion_update_body
+nl|motion_update_title
 nl|msg_backup_app_list_failed
 nl|msg_backup_app_list_success
 nl|msg_device_admin_required_lockdown
@@ -86792,6 +86840,8 @@ no|migration_success
 no|migration_success_note
 no|migration_title
 no|more_for
+no|motion_update_body
+no|motion_update_title
 no|msg_backup_app_list_failed
 no|msg_backup_app_list_success
 no|msg_device_admin_required_lockdown
@@ -90299,6 +90349,8 @@ pl|migration_success
 pl|migration_success_note
 pl|migration_title
 pl|more_for
+pl|motion_update_body
+pl|motion_update_title
 pl|msg_backup_app_list_failed
 pl|msg_backup_app_list_success
 pl|msg_device_admin_required_lockdown
@@ -93806,6 +93858,8 @@ pt-BR|migration_success
 pt-BR|migration_success_note
 pt-BR|migration_title
 pt-BR|more_for
+pt-BR|motion_update_body
+pt-BR|motion_update_title
 pt-BR|msg_backup_app_list_failed
 pt-BR|msg_backup_app_list_success
 pt-BR|msg_device_admin_required_lockdown
@@ -97313,6 +97367,8 @@ pt-PT|migration_success
 pt-PT|migration_success_note
 pt-PT|migration_title
 pt-PT|more_for
+pt-PT|motion_update_body
+pt-PT|motion_update_title
 pt-PT|msg_backup_app_list_failed
 pt-PT|msg_backup_app_list_success
 pt-PT|msg_device_admin_required_lockdown
@@ -100820,6 +100876,8 @@ ro|migration_success
 ro|migration_success_note
 ro|migration_title
 ro|more_for
+ro|motion_update_body
+ro|motion_update_title
 ro|msg_backup_app_list_failed
 ro|msg_backup_app_list_success
 ro|msg_device_admin_required_lockdown
@@ -104327,6 +104385,8 @@ ru|migration_success
 ru|migration_success_note
 ru|migration_title
 ru|more_for
+ru|motion_update_body
+ru|motion_update_title
 ru|msg_backup_app_list_failed
 ru|msg_backup_app_list_success
 ru|msg_device_admin_required_lockdown
@@ -107834,6 +107894,8 @@ si|migration_success
 si|migration_success_note
 si|migration_title
 si|more_for
+si|motion_update_body
+si|motion_update_title
 si|msg_backup_app_list_failed
 si|msg_backup_app_list_success
 si|msg_device_admin_required_lockdown
@@ -111341,6 +111403,8 @@ sk-SK|migration_success
 sk-SK|migration_success_note
 sk-SK|migration_title
 sk-SK|more_for
+sk-SK|motion_update_body
+sk-SK|motion_update_title
 sk-SK|msg_backup_app_list_failed
 sk-SK|msg_backup_app_list_success
 sk-SK|msg_device_admin_required_lockdown
@@ -114848,6 +114912,8 @@ sr|migration_success
 sr|migration_success_note
 sr|migration_title
 sr|more_for
+sr|motion_update_body
+sr|motion_update_title
 sr|msg_backup_app_list_failed
 sr|msg_backup_app_list_success
 sr|msg_device_admin_required_lockdown
@@ -118355,6 +118421,8 @@ sv|migration_success
 sv|migration_success_note
 sv|migration_title
 sv|more_for
+sv|motion_update_body
+sv|motion_update_title
 sv|msg_backup_app_list_failed
 sv|msg_backup_app_list_success
 sv|msg_device_admin_required_lockdown
@@ -121862,6 +121930,8 @@ ta-IN|migration_success
 ta-IN|migration_success_note
 ta-IN|migration_title
 ta-IN|more_for
+ta-IN|motion_update_body
+ta-IN|motion_update_title
 ta-IN|msg_backup_app_list_failed
 ta-IN|msg_backup_app_list_success
 ta-IN|msg_device_admin_required_lockdown
@@ -125369,6 +125439,8 @@ tr|migration_success
 tr|migration_success_note
 tr|migration_title
 tr|more_for
+tr|motion_update_body
+tr|motion_update_title
 tr|msg_backup_app_list_failed
 tr|msg_backup_app_list_success
 tr|msg_device_admin_required_lockdown
@@ -128876,6 +128948,8 @@ uk|migration_success
 uk|migration_success_note
 uk|migration_title
 uk|more_for
+uk|motion_update_body
+uk|motion_update_title
 uk|msg_backup_app_list_failed
 uk|msg_backup_app_list_success
 uk|msg_device_admin_required_lockdown
@@ -132383,6 +132457,8 @@ vi|migration_success
 vi|migration_success_note
 vi|migration_title
 vi|more_for
+vi|motion_update_body
+vi|motion_update_title
 vi|msg_backup_app_list_failed
 vi|msg_backup_app_list_success
 vi|msg_device_admin_required_lockdown
@@ -135890,6 +135966,8 @@ zh-CN|migration_success
 zh-CN|migration_success_note
 zh-CN|migration_title
 zh-CN|more_for
+zh-CN|motion_update_body
+zh-CN|motion_update_title
 zh-CN|msg_backup_app_list_failed
 zh-CN|msg_backup_app_list_success
 zh-CN|msg_device_admin_required_lockdown
@@ -139397,6 +139475,8 @@ zh-TW|migration_success
 zh-TW|migration_success_note
 zh-TW|migration_title
 zh-TW|more_for
+zh-TW|motion_update_body
+zh-TW|motion_update_title
 zh-TW|msg_backup_app_list_failed
 zh-TW|msg_backup_app_list_success
 zh-TW|msg_device_admin_required_lockdown

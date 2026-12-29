@@ -2988,4 +2988,6 @@
     <string name="audit_controls_body">L\'illa esborra la seva llista de notificacions quan acaba l\'accés. Mantingueu una acció de moll en mode de traducció per editar la seva etiqueta.</string>
     <string name="locale_update_title">Més traduccions</string>
     <string name="locale_update_body">Ja hi ha més menús, configuracions i consells disponibles en el vostre idioma.</string>
+    <string name="motion_update_title">Gestos més fluids</string>
+    <string name="motion_update_body">L’illa i el panell ràpid segueixen el dit quan el fas lliscar.</string>
 </resources>

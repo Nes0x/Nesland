@@ -2990,4 +2990,6 @@
     <string name="audit_controls_body">Øya rydder varslingslisten når tilgangen avsluttes. Hold en dock handling i oversettelsesmodus for å redigere etiketten.</string>
     <string name="locale_update_title">Flere oversettelser</string>
     <string name="locale_update_body">Flere menyer, innstillinger og tips er nå tilgjengelig på ditt språk.</string>
+    <string name="motion_update_title">Jevnere bevegelser</string>
+    <string name="motion_update_body">Øya og hurtigpanelet følger fingeren når du sveiper.</string>
 </resources>

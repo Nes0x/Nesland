@@ -2764,4 +2764,6 @@
     <string name="audit_controls_body">Hòn đảo xóa danh sách thông báo của mình khi truy cập kết thúc. Giữ một hành động dock trong chế độ dịch để chỉnh sửa nhãn của nó.</string>
     <string name="locale_update_title">Thêm bản dịch</string>
     <string name="locale_update_body">Nhiều menu, cài đặt và mẹo hiện có sẵn bằng ngôn ngữ của bạn.</string>
+    <string name="motion_update_title">Cử chỉ mượt mà hơn</string>
+    <string name="motion_update_body">Đảo và bảng điều khiển nhanh di chuyển theo ngón tay khi bạn vuốt.</string>
 </resources>

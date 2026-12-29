@@ -3236,4 +3236,6 @@
     <string name="audit_controls_body">द्वीपले पहुँच समाप्त भएपछि आफ्नो सूचना सूची खाली गर्दछ। लेबल सम्पादन गर्न अनुवाद मोडमा डक कार्य सम्पादन गर्नुहोस्।</string>
     <string name="locale_update_title">थप अनुवादहरू</string>
     <string name="locale_update_body">अब तपाईंको भाषामा थप मेनुहरू, सेटिङहरू र सुझावहरू उपलब्ध छन्।</string>
+    <string name="motion_update_title">अझ सहज इसारा</string>
+    <string name="motion_update_body">स्वाइप गर्दा आइल्यान्ड र द्रुत प्यानल तपाईंको औँलासँगै सर्छन्।</string>
 </resources>

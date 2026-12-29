@@ -3044,4 +3044,6 @@
     <string name="audit_controls_body">Øen rydder sin meddelelsesliste, når adgangen ophører. Hold en dock handling i oversættelse tilstand til at redigere sin etiket.</string>
     <string name="locale_update_title">Flere oversættelser</string>
     <string name="locale_update_body">Flere menuer, indstillinger og tips er nu tilgængelige på dit sprog.</string>
+    <string name="motion_update_title">Mere flydende bevægelser</string>
+    <string name="motion_update_body">Øen og hurtigpanelet følger din finger, når du stryger.</string>
 </resources>

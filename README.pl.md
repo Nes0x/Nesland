@@ -37,6 +37,7 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
+- Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.
 - Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
 - Twórz własne elementy bez pisania kodu, a potem testuj je w podglądzie.

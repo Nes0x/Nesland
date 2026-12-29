@@ -3033,4 +3033,6 @@
     <string name="audit_controls_body">Ostrov vymaže svůj seznam oznámení, když přístup skončí. Podržte akci doku v režimu překladu a upravte jeho štítek.</string>
     <string name="locale_update_title">Více překladů</string>
     <string name="locale_update_body">Další nabídky, nastavení a tipy jsou nyní k dispozici ve vašem jazyce.</string>
+    <string name="motion_update_title">Plynulejší gesta</string>
+    <string name="motion_update_body">Ostrůvek i rychlý panel při tažení kopírují pohyb prstu.</string>
 </resources>

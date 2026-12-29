@@ -2972,4 +2972,6 @@
     <string name="audit_controls_body">섬은 액세스가 종료될 때 알림 목록을 삭제합니다. 레이블을 편집하기 위해 번역 모드에서 도크 작업을 유지합니다.</string>
     <string name="locale_update_title">더 많은 번역</string>
     <string name="locale_update_body">더 많은 메뉴, 설정 및 팁은 이제 귀하의 언어로 제공됩니다.</string>
+    <string name="motion_update_title">더 부드러운 제스처</string>
+    <string name="motion_update_body">화면을 쓸어 넘기면 아일랜드와 빠른 패널이 손가락을 따라 움직입니다.</string>
 </resources>

@@ -2869,4 +2869,6 @@
     <string name="audit_controls_body">L\'isola cancella la sua lista di notifica quando l\'accesso termina. Tenere un\'azione dock in modalità di traduzione per modificare la sua etichetta.</string>
     <string name="locale_update_title">Altre traduzioni</string>
     <string name="locale_update_body">Altri menu, impostazioni e suggerimenti sono ora disponibili nella tua lingua.</string>
+    <string name="motion_update_title">Gesti più fluidi</string>
+    <string name="motion_update_body">L’isola e il pannello veloce seguono il movimento del dito.</string>
 </resources>

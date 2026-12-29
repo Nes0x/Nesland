@@ -3045,4 +3045,6 @@
     <string name="audit_controls_body">Insula își curăță lista de notificări atunci când se termină accesul. Dețineți o acțiune de andocat în modul de traducere pentru a edita eticheta sa.</string>
     <string name="locale_update_title">Mai multe traduceri</string>
     <string name="locale_update_body">Mai multe meniuri, setări și sfaturi sunt acum disponibile în limba dvs.</string>
+    <string name="motion_update_title">Gesturi mai fluide</string>
+    <string name="motion_update_body">Insula și panoul rapid urmăresc mișcarea degetului când glisezi.</string>
 </resources>

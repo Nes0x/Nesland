@@ -2569,4 +2569,6 @@
     <string name="audit_controls_body">アイランドは、アクセスが終了すると通知リストをクリアします。ラベルを編集するには、翻訳モードでドック アクションを押し続けます。</string>
     <string name="locale_update_title">翻訳の追加</string>
     <string name="locale_update_body">より多くのメニューや設定、ヒントが日本語で表示されます。</string>
+    <string name="motion_update_title">より滑らかなジェスチャー</string>
+    <string name="motion_update_body">スワイプすると、指の動きに合わせてアイランドとクイックパネルが動きます。</string>
 </resources>

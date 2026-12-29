@@ -3013,4 +3013,6 @@
     <string name="audit_controls_body">දූපතට ඇතුල්වීම අවසන් වූ විට දැනුම්දීමේ ලැයිස්තුව ඉවත් කරයි. එහි ලේබලය සංස්කරණය කිරීම සඳහා පරිවර්තන මාදිලියේ දොක් ක් රියාවලියක් තබා ගන්න</string>
     <string name="locale_update_title">තවත් පරිවර්තන</string>
     <string name="locale_update_body">තවත් මෙනු, සැකසුම් සහ උපදෙස් දැන් ඔබගේ භාෂාවෙන් ලබා ගත හැකිය.</string>
+    <string name="motion_update_title">වඩාත් සුමට ඉඟි</string>
+    <string name="motion_update_body">ඔබ ඇඟිල්ලෙන් ස්වයිප් කරන විට දූපත සහ ඉක්මන් පැනලය ඇඟිල්ල සමඟම ගමන් කරයි.</string>
 </resources>

@@ -167,7 +167,6 @@ import com.sameerasw.essentials.island.state.IslandUiState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import kotlin.math.pow
 import kotlin.math.sign
 import kotlinx.coroutines.coroutineScope
 import androidx.compose.ui.draw.drawWithContent
@@ -201,8 +200,6 @@ private val LocalLineLeading = compositionLocalOf<LineLeading?> { null }
 
 private data class ContentKey(val stage: IslandStage, val itemKey: String?)
 
-private const val COLLAPSE_COMMIT = 0.2f
-
 private enum class SwipeIntent { Hide, Dismiss }
 
 // The window never moves; the surface is always horizontally centred in it (= on the camera).
@@ -233,9 +230,9 @@ private class IslandRootRenderer(
     val attachment: IslandAttachment?,
     val attachmentShown: Boolean,
     val attachmentPresence: Animatable<Float, AnimationVector1D>,
-    val collapse: Animatable<Float, AnimationVector1D>,
+    val collapse: IslandDrag,
     val squash: Animatable<Float, AnimationVector1D>,
-    val dismissPull: Animatable<Float, AnimationVector1D>,
+    val dismissPull: IslandDrag,
     val cameraSlotPx: Int,
     val shiftHold: FloatArray,
     val lineShift: Animatable<Float, AnimationVector1D>,
@@ -291,8 +288,8 @@ private class IslandRootRenderer(
     val context: Context,
     val wiggle: Animatable<Float, AnimationVector1D>,
     val view: View,
-    val dismissOffset: Animatable<Float, AnimationVector1D>,
-    val dropOffset: Animatable<Float, AnimationVector1D>,
+    val dismissOffset: IslandDrag,
+    val dropOffset: IslandDrag,
     val carouselProgress: Animatable<Float, AnimationVector1D>,
     val showCameraRing: Boolean,
     val lastItems: HashMap<String, IslandItem>,
@@ -597,10 +594,10 @@ private class IslandRootRenderer(
         return frame.translation()
     }
 
-    fun dragDismiss(pulled: Float, range: Float): Boolean {
+    fun dragDismiss(pulled: Float, range: Float, base: Float): Boolean {
         val progress = (pulled / range).coerceIn(0f, 1f)
         if (jelly.press.targetValue != 0f) scope.launch { jelly.press.animateTo(0f, IslandMotion.release()) }
-        scope.launch { dismissPull.animateTo(collapseEased(progress), IslandMotion.collapseFollow()) }
+        dismissPull.snapTo(collapseEased(base + progress))
         return progress > COLLAPSE_COMMIT
     }
     fun releaseDismiss(crossed: Boolean, velocity: Float, range: Float) {
@@ -609,10 +606,10 @@ private class IslandRootRenderer(
         scope.launch {
             if (commit) {
                 IslandHaptics.collapse(context)
-                dismissPull.animateTo(1f, IslandMotion.collapseCommit())
+                dismissPull.settleCollapse(true, pullVelocity)
                 actions.onDismissIsland()
             } else {
-                dismissPull.animateTo(0f, IslandMotion.release(), initialVelocity = pullVelocity)
+                dismissPull.settleCollapse(false, pullVelocity)
             }
         }
     }
@@ -757,7 +754,7 @@ private fun IslandRootContent(
         }
     }
 
-    val collapse = remember { Animatable(0f) }
+    val collapse = remember { IslandDrag() }
     val collapsingStage = stage == IslandStage.Expanded || stage == IslandStage.Line
     // Stepped, and only read where a colour depends on it, so a collapse does not recompose the island every frame
     val collapseStepState = rememberStepped { collapse.value }
@@ -992,12 +989,12 @@ private fun IslandRootContent(
     val contentShiftPx = with(density) { ISLAND_CONTENT_SHIFT_DP.dp.toPx() }
     // Hidden: the width shrinks to a circle first, then the circle shrinks to nothing, so it never turns oval.
     val squash = remember { Animatable(0f) }
-    val dismissPull = remember { Animatable(0f) }
+    val dismissPull = remember { IslandDrag() }
     val vanish = remember { Animatable(0f) }
     val holdSize = remember { IntArray(2) }
     val previewCompactSize = remember { IntArray(2) }
-    val dismissOffset = remember { Animatable(0f) }
-    val dropOffset = remember { Animatable(0f) }
+    val dismissOffset = remember { IslandDrag() }
+    val dropOffset = remember { IslandDrag() }
     val carouselSnapshot = rememberGraphicsLayer()
     val carouselProgress = remember { Animatable(0f) }
     val carouselDragState = remember { mutableStateOf(false) }
@@ -1165,9 +1162,14 @@ private fun IslandRootContent(
 
     val bubbleSizePx = with(density) { spec.compactHeight.roundToPx() }
     val compactSlack = remember { mutableIntStateOf(0) }
-    val slideFeedback = if (actions.isolatedPreview) null else IslandSlideFeedback.state.collectAsState().value
-    val feedbackTakeover = slideFeedback.let {
-        it is SlideFeedback.Level || it is SlideFeedback.Sound || (it != null && state.arrangement.visibleItems.isEmpty())
+    // Only the feedback content needs every volume or brightness step.
+    val slideFeedback = if (actions.isolatedPreview) null else IslandSlideFeedback.state.collectAsState()
+    val noVisibleItems = state.arrangement.visibleItems.isEmpty()
+    val feedbackTakeover by remember(slideFeedback, noVisibleItems) {
+        derivedStateOf {
+            val feedback = slideFeedback?.value
+            feedback is SlideFeedback.Level || feedback is SlideFeedback.Sound || (feedback != null && noVisibleItems)
+        }
     }
     val suppressShift = feedbackTakeover && stage == IslandStage.Compact
     val slackTarget = if (suppressShift) 0 else compactSlack.intValue
@@ -2086,7 +2088,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
             if (frame != null && slot.present) {
                 val bubbleData = frame.bubble
                 val interactive = slot.shown && !slot.tucking
-                val dragX = remember { Animatable(0f) }
+                val dragX = remember { IslandDrag() }
                 val shadowIn = remember { Animatable(0f) }
                 val settled by remember(slot) { derivedStateOf { slot.catchUp.value > 0.99f } }
                 LaunchedEffect(settled) {
@@ -2245,6 +2247,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 val collapseRange = 120.dp.toPx()
                                 val tracker = VelocityTracker()
                                 val itemDirection = if (spec.swipeDismiss) -towardCamera else towardCamera
+                                var dismissBase = 0f
                                 var islandSwipe: Boolean? = null
                                 var travelled = 0f
                                 var crossed = false
@@ -2261,6 +2264,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         onLive = liveBubble.onCycle != null && fromCamera <= liveWidth * size.height
                                         cycling = null
                                         tracker.resetTracking()
+                                        dismissBase = collapseUneased(dismissPull.value)
                                         islandSwipe = null
                                         travelled = 0f
                                         crossed = false
@@ -2276,7 +2280,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                                 if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
                                             }
                                             val give = (travelled * 0.3f).coerceIn(-10.dp.toPx(), 10.dp.toPx())
-                                            scope.launch { dragX.snapTo(-towardCamera * give) }
+                                            dragX.snapTo(-towardCamera * give)
                                             return@detectHorizontalDragGestures
                                         }
                                         val toIsland = islandSwipe ?: (!onWide && spec.swipeDismiss && stage == IslandStage.Compact && amount * towardCamera > 0f)
@@ -2285,7 +2289,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                             change.consume()
                                             travelled += amount * towardCamera
                                             tracker.addPosition(change.uptimeMillis, Offset(travelled, 0f))
-                                            val now = dragDismiss(travelled.coerceAtLeast(0f), collapseRange)
+                                            val now = dragDismiss(travelled.coerceAtLeast(0f), collapseRange, dismissBase)
                                             if (now != crossed) {
                                                 crossed = now
                                                 if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
@@ -2297,7 +2301,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         val next = dragX.value + amount
                                         val lo = if (itemDirection > 0f) -with(density) { 8.dp.toPx() } else -maxDrag
                                         val hi = if (itemDirection > 0f) maxDrag else with(density) { 8.dp.toPx() }
-                                        scope.launch { dragX.snapTo(next.coerceIn(lo, hi)) }
+                                        dragX.snapTo(next.coerceIn(lo, hi))
                                     },
                                     onDragEnd = {
                                         if (cycling == true) {
@@ -2634,6 +2638,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                 .pointerInput(stage, spec.swipeDismiss, spec.growDirection, cameraSlotPx) {
                     if (stage != IslandStage.Compact) return@pointerInput
                     val collapseRange = 120.dp.toPx()
+                    var dismissBase = 0f
                     detectCompactGestures(
                         gestures = { actions.compactGestures },
                         isolatedPreview = actions.isolatedPreview,
@@ -2642,6 +2647,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         context = context,
                         isBlocked = { compactLongPressed },
                         cameraDirection = { startX ->
+                            dismissBase = collapseUneased(dismissPull.value)
                             val toCamera = windowWidth / 2f - surfaceLeft(size.width) - startX
                             when {
                                 !spec.swipeDismiss || abs(toCamera) <= cameraSlotPx / 2f -> 0f
@@ -2649,7 +2655,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 else -> -1f
                             }
                         },
-                        onDismissDrag = { pulled -> dragDismiss(pulled, collapseRange) },
+                        onDismissDrag = { pulled -> dragDismiss(pulled, collapseRange, dismissBase) },
                         onDismissRelease = { crossed, velocity -> releaseDismiss(crossed, velocity, collapseRange) },
                     )
                 }
@@ -2692,6 +2698,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                     var progress = 0f
                     var collapseBase = 0f
                     var dismissBase = 0f
+                    var dropBase = 0f
                     var lastStep = 0f
                     val stepPx = 16.dp.toPx()
                     fun inwardSign(): Float {
@@ -2714,9 +2721,10 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             dy = 0f
                             collapseBase = collapseUneased(collapse.value)
                             dismissBase = dismissOffset.value
-                            scope.launch { collapse.stop() }
-                            scope.launch { dismissOffset.stop() }
-                            scope.launch { dropOffset.stop() }
+                            dropBase = dropOffset.value
+                            collapse.stop()
+                            dismissOffset.stop()
+                            dropOffset.stop()
                             dropping = false
                             axisLocked = false
                             switchMode = downMode || (!peek && currentState.focused?.dismissible != true)
@@ -2726,9 +2734,9 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         },
                         onDrag = { change, amount ->
                             change.consume()
-                            tracker.addPosition(change.uptimeMillis, change.position)
                             dx += amount.x
                             dy += amount.y
+                            tracker.addPosition(change.uptimeMillis, Offset(dx, dy))
                             val inward = dx * inwardSign()
                             if (!axisLocked) {
                                 axisLocked = true
@@ -2739,24 +2747,24 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             val canSwitch = dx != 0f && switchTarget(dx) != null
                             sliding = if (peek) horizontal && inward <= 0f else horizontal
                             carouselDrag = sliding && switchMode && !carouselActive
-                            dropping = downMode && !horizontal && dy > 0f
+                            dropping = downMode && !horizontal && dropBase + dy > 0f
                             val slideFree = if (switchMode) canSwitch else dismissible
                             val slide = dismissBase + if (slideFree) dx else dx * 0.25f
-                            val drop = if (dismissible) dy else dy * 0.25f
+                            val drop = dropBase + if (dismissible) dy else dy * 0.25f
                             if (sliding) {
                                 progress = 0f
                                 if (collapse.targetValue != 0f) scope.launch { collapse.animateTo(0f, IslandMotion.release()) }
                                 if (dropOffset.targetValue != 0f) scope.launch { dropOffset.animateTo(0f, IslandMotion.fling()) }
-                                scope.launch { dismissOffset.snapTo(slide) }
+                                dismissOffset.snapTo(slide)
                             } else if (dropping) {
                                 progress = 0f
                                 if (collapse.targetValue != 0f) scope.launch { collapse.animateTo(0f, IslandMotion.release()) }
                                 if (dismissOffset.targetValue != 0f) scope.launch { dismissOffset.animateTo(0f, IslandMotion.fling()) }
-                                scope.launch { dropOffset.snapTo(drop) }
+                                dropOffset.snapTo(drop)
                             } else {
                                 val pull = if (peek) maxOf(inward, -dy) else -dy
                                 progress = (collapseBase + pull / collapseRange).coerceIn(0f, 1f)
-                                scope.launch { collapse.animateTo(collapseEased(progress), IslandMotion.collapseFollow()) }
+                                collapse.snapTo(collapseEased(progress))
                                 if (dismissOffset.targetValue != 0f) scope.launch { dismissOffset.animateTo(0f, IslandMotion.fling()) }
                                 if (dropOffset.targetValue != 0f) scope.launch { dropOffset.animateTo(0f, IslandMotion.fling()) }
                             }
@@ -2913,11 +2921,11 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 scope.launch {
                                     if (commit) {
                                         IslandHaptics.collapse(context)
-                                        collapse.animateTo(1f, IslandMotion.collapseCommit())
+                                        collapse.settleCollapse(true, pullVelocity)
                                         dragCommitted = true
                                         actions.onCollapse()
                                     } else {
-                                        collapse.animateTo(0f, IslandMotion.release(), initialVelocity = pullVelocity)
+                                        collapse.settleCollapse(false, pullVelocity)
                                     }
                                 }
                             }
@@ -3026,7 +3034,11 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             }
                             val m = contentMotion.value - if (previewing) collapse.value.coerceIn(0f, 1f) else 0f
                             // Only shrink (growing entry, drag preview); rising in from below keeps its size.
-                            val scale = 1f + contentScaleFor(key.stage, spec.bondFlatExpanded) * m.coerceAtMost(0f)
+                            val entryScale = 1f + contentScaleFor(key.stage, spec.bondFlatExpanded) * m.coerceAtMost(0f)
+                            val scale = if (key.stage == IslandStage.Expanded && collapse.value > 0f && !spec.bondFlatExpanded) {
+                                val visible = IntSize(liveSurfaceWidth.intValue, liveSurfaceHeight.intValue)
+                                minOf(entryScale, islandContentFit(surfaceSize, visible))
+                            } else entryScale
                             scaleX = scale
                             scaleY = scale
                             translationY = contentShiftPx * m + edgeCorrection(key.stage) + dropOffset.value
@@ -3388,9 +3400,3 @@ private fun SwipeIntentChip(intent: SwipeIntent?, modifier: Modifier) {
         }
     }
 }
-
-private const val COLLAPSE_EASE_POWER = 3f
-
-private fun collapseEased(p: Float): Float = 1f - (1f - p.coerceIn(0f, 1f)).pow(COLLAPSE_EASE_POWER)
-
-private fun collapseUneased(s: Float): Float = 1f - (1f - s.coerceIn(0f, 1f)).pow(1f / COLLAPSE_EASE_POWER)

@@ -22,4 +22,6 @@
     <string name="audit_controls_body">The Island clears its notification list when access ends. Hold a dock action in translation mode to edit its label.</string>
     <string name="locale_update_title">More translations</string>
     <string name="locale_update_body">More menus, settings and tips are now available in your language.</string>
+    <string name="motion_update_title">Smoother gestures</string>
+    <string name="motion_update_body">The Island and quick panel follow your finger as you swipe.</string>
 </resources>

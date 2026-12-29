@@ -2948,4 +2948,6 @@
     <string name="audit_controls_body">島在存取結束時會清除其通知清單。 以翻譯模式按住 Dock 動作來編輯其標籤。</string>
     <string name="locale_update_title">新增翻譯</string>
     <string name="locale_update_body">更多選單、設定和提示已支援繁體中文。</string>
+    <string name="motion_update_title">更流暢的手勢</string>
+    <string name="motion_update_body">滑動時，島和快速面板會跟著手指移動。</string>
 </resources>

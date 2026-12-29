@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,6 +31,8 @@ import com.sameerasw.essentials.island.model.IslandStage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+internal val LocalQuickPanelPull = staticCompositionLocalOf<IslandDrag?> { null }
+
 /** Use the Island's measured surface and collapse scrub without a second controller or camera window. */
 @Composable
 internal fun QuickPanelMotion(
@@ -36,7 +40,7 @@ internal fun QuickPanelMotion(
     spec: IslandLayoutSpec,
     compactWidthPx: Int,
     onExited: () -> Unit,
-    scrim: @Composable (Float) -> Unit,
+    scrim: @Composable (() -> Float) -> Unit,
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -55,9 +59,10 @@ internal fun QuickPanelMotion(
     var exitSize by remember { mutableStateOf<IntSize?>(null) }
     val contentAlpha = remember { Animatable(0f) }
     val contentMotion = remember { Animatable(-1f) }
-    val collapse = remember { Animatable(0f) }
+    val collapse = remember { IslandDrag() }
     val scrimAlpha = remember { Animatable(0f) }
     val exit by rememberUpdatedState(onExited)
+    PanelBackGesture(open, collapse)
     LaunchedEffect(open) {
         if (open) {
             snapshotFlow { liveSize }.first { it != IntSize.Zero }
@@ -75,7 +80,6 @@ internal fun QuickPanelMotion(
             launch { scrimAlpha.animateTo(1f, IslandMotion.contentIn()) }
             animateIslandContentEntrance(contentAlpha, contentMotion, growing = true, handOver = true)
         } else {
-            launch { scrimAlpha.animateTo(0f, IslandMotion.contentOut()) }
             if (expanded) {
                 exitSize = liveSize.takeIf { it != IntSize.Zero }
                 animateIslandCollapse(collapse)
@@ -86,7 +90,7 @@ internal fun QuickPanelMotion(
     }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        scrim(scrimAlpha.value)
+        scrim { scrimAlpha.value * (1f - collapse.value.coerceIn(0f, 1f)) }
         Box(
             Modifier.padding(horizontal = 8.dp)
                 .graphicsLayer { shape = surface; clip = true }
@@ -115,13 +119,20 @@ internal fun QuickPanelMotion(
                         val reveal = if (entranceComplete) 1f else islandExpandedContentGrowGate(growth)
                         alpha = contentAlpha.value * reveal * islandExpandedContentCollapseAlpha(t)
                         val motion = contentMotion.value - t
-                        val scale = 1f + contentScaleFor(IslandStage.Expanded, spec.bondFlatExpanded) * motion.coerceAtMost(0f)
+                        val entryScale = 1f + contentScaleFor(IslandStage.Expanded, spec.bondFlatExpanded) * motion.coerceAtMost(0f)
+                        val scale = if (t > 0f && !spec.bondFlatExpanded) {
+                            val full = exitSize ?: liveSize
+                            val visible = islandCollapsedSurfaceSize(full, compact, t, minimum)
+                            minOf(entryScale, islandContentFit(full, visible))
+                        } else entryScale
                         scaleX = scale
                         scaleY = scale
                         translationY = ISLAND_CONTENT_SHIFT_DP.dp.toPx() * motion
                         transformOrigin = TransformOrigin(0.5f, 0f)
                     },
-                ) { content() }
+                ) {
+                    CompositionLocalProvider(LocalQuickPanelPull provides if (open) collapse else null) { content() }
+                }
             } else {
                 Spacer(Modifier.size(compactWidth, spec.compactHeight))
             }

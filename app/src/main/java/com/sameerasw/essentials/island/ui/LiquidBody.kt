@@ -75,7 +75,7 @@ class LiquidBody(private val spec: LiquidSpec, private val field: LiquidField? =
         targetX = soft(spec.sizeGain * growX + spec.travelGain * travelX)
         targetY = soft(spec.sizeGain * growY + spec.travelGain * travelY)
         store(w, h, position, now)
-        wake.trySend(Unit)
+        if (targetX != 0f || targetY != 0f) wake.trySend(Unit)
     }
 
     private fun soft(raw: Float, max: Float = spec.maxStretch) = max * tanh(raw / max)
@@ -111,23 +111,28 @@ class LiquidBody(private val spec: LiquidSpec, private val field: LiquidField? =
         }
         val damping = 2f * spec.damping * sqrt(spec.stiffness)
         val limit = spec.maxStretch * OVERSHOOT
+        // Integrate substeps locally so drawing observes just the final sample.
+        var x = stretchX
+        var y = stretchY
         var remaining = dt
         while (remaining > 0f) {
             val h = minOf(remaining, SUBSTEP)
-            velocityX += (spec.stiffness * (targetX - stretchX) - damping * velocityX) * h
-            velocityY += (spec.stiffness * (targetY - stretchY) - damping * velocityY) * h
-            stretchX = soft(stretchX + velocityX * h, limit)
-            stretchY = soft(stretchY + velocityY * h, limit)
+            velocityX += (spec.stiffness * (targetX - x) - damping * velocityX) * h
+            velocityY += (spec.stiffness * (targetY - y) - damping * velocityY) * h
+            x = soft(x + velocityX * h, limit)
+            y = soft(y + velocityY * h, limit)
             remaining -= h
         }
-        val settled = abs(stretchX) < EPSILON && abs(stretchY) < EPSILON &&
+        val settled = abs(x) < EPSILON && abs(y) < EPSILON &&
             abs(velocityX) < EPSILON && abs(velocityY) < EPSILON
         if (idle && settled) {
-            stretchX = 0f
-            stretchY = 0f
+            x = 0f
+            y = 0f
             velocityX = 0f
             velocityY = 0f
         }
+        stretchX = x
+        stretchY = y
         return !(idle && settled)
     }
 

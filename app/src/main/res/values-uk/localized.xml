@@ -3008,4 +3008,6 @@
     <string name="audit_controls_body">Острів очищає свій список повідомлень, коли доступ закінчується. Проведіть дію док-станції в режимі перекладу, щоб відредагувати його мітку.</string>
     <string name="locale_update_title">Нові переклади</string>
     <string name="locale_update_body">Більше меню, налаштувань і підказок тепер доступні українською.</string>
+    <string name="motion_update_title">Плавніші жести</string>
+    <string name="motion_update_body">Острівець і швидка панель рухаються за пальцем.</string>
 </resources>

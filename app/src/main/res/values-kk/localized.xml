@@ -2232,4 +2232,6 @@
     <string name="audit_controls_body">Арал қол жеткізу аяқталған кезде хабарламалар тізімін тазартады. Тәрҗемә режиміне кіріп, оның таңбасын өңдеу үшін док әрекетін ұстаңыз.</string>
     <string name="locale_update_title">Көбірек аудармалар</string>
     <string name="locale_update_body">Енді көбірек мәзір, параметр мен кеңес қазақ тілінде қолжетімді.</string>
+    <string name="motion_update_title">Бірқалыпты қимылдар</string>
+    <string name="motion_update_body">Сырғытқанда арал мен жедел панель саусағыңызбен бірге қозғалады.</string>
 </resources>

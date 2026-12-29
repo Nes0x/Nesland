@@ -2734,4 +2734,6 @@
     <string name="audit_controls_body">Das Island löscht seine Benachrichtigungsliste, wenn der Zugriff endet. Halten Sie eine Dock-Aktion im Übersetzungsmodus gedrückt, um ihre Beschriftung zu bearbeiten.</string>
     <string name="locale_update_title">Mehr Übersetzungen</string>
     <string name="locale_update_body">Weitere Menüs, Einstellungen und Tipps sind jetzt in deiner Sprache verfügbar.</string>
+    <string name="motion_update_title">Flüssigere Gesten</string>
+    <string name="motion_update_body">Beim Wischen folgen die Insel und das Schnellpanel deinem Finger.</string>
 </resources>

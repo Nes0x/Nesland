@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
@@ -1493,9 +1494,9 @@ class IslandCoordinator(
             val compactWidth = shadeAnchor().width.roundToInt()
             shadeWindow.show(topPx, quick = true) {
                 IslandThemed {
-                    val scrim: @Composable (Float) -> Unit = { opacity ->
+                    val scrim: @Composable (() -> Float) -> Unit = { opacity ->
                         Box(
-                            Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.32f * opacity))
+                            Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.32f * opacity()) }
                                 .clickable(
                                     interactionSource = null,
                                     indication = null,
@@ -1517,7 +1518,7 @@ class IslandCoordinator(
                         QuickPanelMotion(IslandShade.isOpen, panelSpec, compactWidth, shadeWindow::dismissWhenClosed, scrim, panel)
                     } else {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                            scrim(1f)
+                            scrim { 1f }
                             Box(
                                 Modifier.padding(horizontal = 8.dp)
                                     .clip(RoundedCornerShape(panelSpec.expandedCorner)).background(Color.Black),

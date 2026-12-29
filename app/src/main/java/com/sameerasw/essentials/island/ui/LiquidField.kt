@@ -48,22 +48,35 @@ class LiquidField {
     var reach = 0f
 
     private class Node(val bounds: Rect, val bond: LiquidBond)
-    private class Link(var strength: Float = 0f, var velocity: Float = 0f, var apart: Float = 0f, var broken: Boolean = true)
+    private class Link(val first: String, val second: String) {
+        var strength = 0f
+        var velocity = 0f
+        var apart = 0f
+        var broken = true
+    }
 
     private val nodes = mutableStateMapOf<String, Node>()
-    private val links = HashMap<String, Link>()
+    private var links by mutableStateOf(emptyList<Link>())
     private var tick by mutableIntStateOf(0)
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
     fun report(bounds: Rect, bond: LiquidBond) {
         val known = Snapshot.withoutReadObservation { nodes[bond.id] }
         if (known != null && known.bond === bond && known.bounds == bounds) return
+        // Layout changes bounds every frame. Pair membership changes only on attach/detach.
+        if (known == null) Snapshot.withoutReadObservation {
+            val added = nodes.keys.map { id ->
+                if (id < bond.id) Link(id, bond.id) else Link(bond.id, id)
+            }
+            links = (links + added).sortedWith(compareBy(Link::first, Link::second))
+        }
         nodes[bond.id] = Node(bounds, bond)
         wake.trySend(Unit)
     }
 
     fun remove(id: String) {
-        nodes.remove(id)
+        if (nodes.remove(id) == null) return
+        links = links.filterNot { it.first == id || it.second == id }
         wake.trySend(Unit)
     }
 
@@ -80,11 +93,7 @@ class LiquidField {
 
     private fun step(dt: Float): Boolean {
         var moving = false
-        val live = HashSet<String>()
-        forEachPair { a, b ->
-            val key = a.bond.id + "|" + b.bond.id
-            live += key
-            val link = links.getOrPut(key) { Link() }
+        forEachPair { a, b, link ->
             val gap = gapBetween(a.bounds, b.bounds)
             if (min(a.bond.presence(), b.bond.presence()) <= 0f) {
                 link.broken = true
@@ -112,7 +121,6 @@ class LiquidField {
             }
             if (abs(link.strength - target) > EPSILON || abs(link.velocity) > EPSILON || (gap > 0f && !link.broken)) moving = true
         }
-        links.keys.retainAll(live)
         tick++
         return moving
     }
@@ -136,15 +144,17 @@ class LiquidField {
         return max(dx, dy)
     }
 
-    private inline fun forEachPair(block: (Node, Node) -> Unit) {
-        val ordered = nodes.values.sortedBy { it.bond.id }
-        for (i in ordered.indices) for (j in i + 1 until ordered.size) block(ordered[i], ordered[j])
+    private inline fun forEachPair(block: (Node, Node, Link) -> Unit) {
+        val pairs = links
+        for (index in pairs.indices) {
+            val link = pairs[index]
+            block(nodes.getValue(link.first), nodes.getValue(link.second), link)
+        }
     }
 
     fun draw(scope: DrawScope, origin: Offset, color: Color, cutOut: Boolean = false) {
         tick
-        forEachPair { a, b ->
-            val link = links[a.bond.id + "|" + b.bond.id] ?: return@forEachPair
+        forEachPair { a, b, link ->
             val presence = min(a.bond.presence(), b.bond.presence())
             val strength = link.strength.coerceIn(0f, 1.1f) * presence
             if (!strength.isFinite() || strength < MIN_DRAW) return@forEachPair
@@ -167,9 +177,8 @@ class LiquidField {
         return if (cut.op(this, shape, PathOperation.Difference)) cut else this
     }
 
-    private fun horizontalNeck(a: Rect, ra: Float, b: Rect, rb: Float, strength: Float): Path? {
-        val (left, right) = if (a.center.x <= b.center.x) a to b else b to a
-        val (rl, rr) = if (a.center.x <= b.center.x) ra to rb else rb to ra
+    private fun horizontalNeck(left: Rect, rl: Float, right: Rect, rr: Float, strength: Float): Path? {
+        if (left.center.x > right.center.x) return horizontalNeck(right, rr, left, rl, strength)
         val top = max(left.top, right.top)
         val bottom = min(left.bottom, right.bottom)
         val overlap = bottom - top
