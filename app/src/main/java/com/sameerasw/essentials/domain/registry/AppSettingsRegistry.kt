@@ -38,6 +38,7 @@ object AppSettingsRegistry {
     const val ADAPTIVE_VISUAL_QUALITY = "adaptive_visual_quality"
     const val MARQUEE_SPEED = "marquee_speed"
     const val LANGUAGE = "language"
+    const val TEMPERATURE_UNIT = com.sameerasw.essentials.utils.TemperatureUnit.KEY
     const val TRANSLATION = "translation"
     const val PERMISSIONS = "permissions"
     const val COMPATIBILITY = "compatibility_mode"
@@ -75,6 +76,7 @@ object AppSettingsRegistry {
             AppSetting(CRASH_REPORTS, R.string.crash_reports_title, R.drawable.rounded_description_24),
             AppSetting(APP_COLOR, R.string.setting_app_color_title, R.drawable.rounded_palette_24),
             AppSetting(LANGUAGE, R.string.label_app_language, KitR.drawable.rounded_language_24),
+            AppSetting(TEMPERATURE_UNIT, R.string.temperature_unit_title, R.drawable.rounded_device_thermostat_24, R.string.temperature_unit_note),
             AppSetting(TRANSLATION, KitR.string.local_translation_title, KitR.drawable.rounded_translate_24, KitR.string.local_translation_summary),
             AppSetting(SYSTEM_FONT, R.string.setting_use_system_font_title, R.drawable.rounded_format_size_24),
             AppSetting(PITCH_BLACK_THEME, R.string.setting_pitch_black_theme_title, R.drawable.rounded_invert_colors_24),

@@ -195,6 +195,13 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_bubble_24, R.string.island_effects_update_title, R.string.island_effects_update_note),
             ),
         ),
+        WhatsNewBatch(
+            revision = 63,
+            items = listOf(WhatsNewItem(SETTINGS, AppSettingsRegistry.TEMPERATURE_UNIT)),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_device_thermostat_24, R.string.temperature_unit_title, R.string.temperature_unit_note),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

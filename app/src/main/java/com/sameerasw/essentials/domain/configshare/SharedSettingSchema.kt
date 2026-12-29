@@ -2,6 +2,7 @@ package com.sameerasw.essentials.domain.configshare
 
 import com.google.gson.JsonElement
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.utils.TemperatureUnit
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.Bool
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.Choice
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.CsvList
@@ -244,7 +245,8 @@ object SharedSettingSchema {
         )
 
     internal val specs: Map<String, SharedSettingSpec> =
-        island.mapKeys { "island_${it.key}" } + duo.mapKeys { "duo_${it.key}" } + statusBar
+        island.mapKeys { "island_${it.key}" } + duo.mapKeys { "duo_${it.key}" } + statusBar +
+            (TemperatureUnit.KEY to Choice(TemperatureUnit.entries.map { it.wire }.toSet()))
 
     fun specOf(key: String): SharedSettingSpec? {
         val base = key.substringBefore('@')

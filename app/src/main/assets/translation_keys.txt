@@ -3296,6 +3296,11 @@ tasker_picker_search_all|app/src/main/res/values/tasker_picker_strings.xml
 tasker_picker_time_calendar|app/src/main/res/values/tasker_picker_strings.xml
 tasker_picker_visibility|app/src/main/res/values/tasker_picker_strings.xml
 tasker_picker_visibility_summary|app/src/main/res/values/tasker_picker_strings.xml
+temperature_unit_celsius|app/src/main/res/values/temperature.xml
+temperature_unit_fahrenheit|app/src/main/res/values/temperature.xml
+temperature_unit_note|app/src/main/res/values/temperature.xml
+temperature_unit_system|app/src/main/res/values/temperature.xml
+temperature_unit_title|app/src/main/res/values/temperature.xml
 template_batch_desc|app/src/main/res/values/ux_item_terms.xml
 template_brief_battery|app/src/main/res/values/ux_item_terms.xml
 template_brief_battery_desc|app/src/main/res/values/nesland_host_strings.xml

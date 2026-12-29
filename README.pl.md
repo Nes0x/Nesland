@@ -45,6 +45,7 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 - Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
 - Twórz własne elementy bez pisania kodu i testuj je w podglądzie niezależnym od odtwarzanej muzyki.
 - Steruj wyspą i ustawieniami przez Taskera, MacroDroid, Automate lub [zewnętrzne API](docs/EXTERNAL_CONTROL.md).
+- Wybierz jednostkę temperatury: systemową, Celsjusza lub Fahrenheita.
 - Wybierz jeden z 41 języków. W trybie tłumaczenia przytrzymaj element, aby zmienić jego nazwę na telefonie. Zmiany możesz zgłosić w [jednym PR](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Przenieś zgodne ustawienia z Essentials.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.

@@ -95,6 +95,7 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.ShizukuUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import pl.nes0x.nesland.ui.design.TemperatureUnitPicker
 import pl.nes0x.nesland.ui.design.NeslandRootContent
 import pl.nes0x.nesland.ui.design.NeslandWhatsNewSheet
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
@@ -411,6 +412,7 @@ fun SettingsContent(
                     onLanguageSelected = { viewModel.setAppLanguage(it) },
                     modifier = Modifier.settingRow(AppSettingsRegistry.LANGUAGE, highlightSetting),
                 )
+                TemperatureUnitPicker(Modifier.settingRow(AppSettingsRegistry.TEMPERATURE_UNIT, highlightSetting))
                 NeslandNavRow(
                     title = stringResource(KitR.string.local_translation_title),
                     titleRes = KitR.string.local_translation_title,

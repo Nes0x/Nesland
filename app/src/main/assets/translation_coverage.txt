@@ -91021,6 +91021,11 @@ pl|tasker_picker_search_all
 pl|tasker_picker_time_calendar
 pl|tasker_picker_visibility
 pl|tasker_picker_visibility_summary
+pl|temperature_unit_celsius
+pl|temperature_unit_fahrenheit
+pl|temperature_unit_note
+pl|temperature_unit_system
+pl|temperature_unit_title
 pl|template_batch_desc
 pl|template_brief_battery
 pl|template_brief_battery_desc

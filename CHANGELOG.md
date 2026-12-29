@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Choose Celsius, Fahrenheit or the system temperature unit in Settings. Battery and device temperatures use the same setting.
+
 - Share the playback glow between the player and its attachment, isolate previews, and skip animation frames for disconnected bubbles.
 - Apply the selected opening style from the first frame and let a new drag or renewed focus interrupt automatic collapse.
 - Keep media backgrounds and camera masks cached during pulses. Stop idle glow and stretch animations and preserve bubble connections when replacing content.

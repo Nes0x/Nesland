@@ -9,6 +9,7 @@
 
 package com.sameerasw.essentials.data.repository
 
+import com.sameerasw.essentials.utils.TemperatureUnit
 import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
@@ -4299,6 +4300,12 @@ class SettingsRepository(
 
     fun isShowToolsEnabled(): Boolean = getBoolean(KEY_SHOW_TOOLS, false)
     fun setShowToolsEnabled(enabled: Boolean) = putBoolean(KEY_SHOW_TOOLS, enabled)
+
+    internal fun getTemperatureUnit(): TemperatureUnit =
+        TemperatureUnit.fromWire(getString(TemperatureUnit.KEY))
+
+    internal fun setTemperatureUnit(unit: TemperatureUnit) =
+        putString(TemperatureUnit.KEY, unit.wire)
 
     fun isAppNavigationSwipeEnabled(): Boolean = getBoolean(KEY_SWIPE_TABS, true)
     fun setAppNavigationSwipeEnabled(enabled: Boolean) = putBoolean(KEY_SWIPE_TABS, enabled)
