@@ -52,8 +52,8 @@ android {
         applicationId = "pl.nes0x.nesland"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.0.0"
+        versionCode = 4
+        versionName = "1.0.1"
 
 
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")

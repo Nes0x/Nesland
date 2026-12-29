@@ -2,7 +2,7 @@
 
 ## Scope and identity
 
-- Standalone Android app named Nesland. App ID, Android namespace and generated R/BuildConfig: `pl.nes0x.nesland`. Deep links: `nesland://open`. Min SDK 26. English and Polish are complete primary locales; all 39 additional original Essentials selector languages use best-effort community translations and English fallback for missing keys. Current app version 1.0.0 (unreleased).
+- Standalone Android app named Nesland. App ID, Android namespace and generated R/BuildConfig: `pl.nes0x.nesland`. Deep links: `nesland://open`. Min SDK 26. English and Polish are complete primary locales; all 39 additional original Essentials selector languages use best-effort community translations and English fallback for missing keys. Current app version 1.0.1.
 - Work in this checkout only. Keep the separate Essentials fork and TaskerIslandIntegration app untouched. Shared Island Kit changes must be necessary, additive or host-gated so TaskerIslandIntegration remains compatible. Preserve existing SDK/AIDL namespace, authority, payload and provider contract (`com.sameerasw.island.sdk`, `com.sameerasw.island.PROVIDER`).
 - Nesland-specific internal and public APIs may be cleaned up when needed. Use `pl.nes0x`; do not reintroduce the retired package prefix or Nesland aliases. Original MIT attribution and licenses remain; user-visible Essentials attribution belongs only in About, except explicit first-run migration, backup import and coexistence warnings.
 - Do not add telemetry, Sentry, BetterStack, online help, beta update channels, or upstream synchronization. Updates check stable Nesland GitHub releases only.
