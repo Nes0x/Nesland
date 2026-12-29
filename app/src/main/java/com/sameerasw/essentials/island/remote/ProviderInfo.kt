@@ -38,13 +38,22 @@ object ProviderDiscovery {
 
     fun find(context: Context, packageName: String): ProviderInfo? = query(context).firstOrNull { it.packageName == packageName }
 
+    private fun settingsIntent(context: Context, info: ProviderInfo): Intent? {
+        val pm = context.packageManager
+        val explicit = info.settingsActivity?.let { Intent().setComponent(ComponentName(info.packageName, it)) }
+        val candidates = listOfNotNull(explicit, runCatching { pm.getLaunchIntentForPackage(info.packageName) }.getOrNull())
+        return candidates.firstOrNull { candidate ->
+            val activity = runCatching { pm.resolveActivity(candidate, 0)?.activityInfo }.getOrNull()
+            val permission = activity?.permission
+            activity != null && activity.enabled && activity.exported && activity.packageName == info.packageName &&
+                (permission.isNullOrEmpty() || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED)
+        }
+    }
+
+    fun canOpenSettings(context: Context, info: ProviderInfo): Boolean = settingsIntent(context, info) != null
+
     fun openSettings(context: Context, info: ProviderInfo) {
-        val activity = info.settingsActivity
-        val intent = if (activity != null) {
-            Intent().setComponent(ComponentName(info.packageName, activity))
-        } else {
-            context.packageManager.getLaunchIntentForPackage(info.packageName)
-        } ?: return
+        val intent = settingsIntent(context, info) ?: return
         try {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {

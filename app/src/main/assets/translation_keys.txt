@@ -1399,6 +1399,7 @@ island_animation_bloom|app/src/main/res/values/strings.xml
 island_animation_bloom_desc|app/src/main/res/values/strings.xml
 island_animation_classic|app/src/main/res/values/strings.xml
 island_animation_collapse_title|app/src/main/res/values/strings.xml
+island_animation_default_title|app/src/main/res/values/source_animation_settings.xml
 island_animation_disappear_title|app/src/main/res/values/strings.xml
 island_animation_expand_title|app/src/main/res/values/strings.xml
 island_animation_family_smooth_desc|app/src/main/res/values/strings.xml
@@ -1410,6 +1411,7 @@ island_animation_inherit|app/src/main/res/values/strings.xml
 island_animation_minimal|app/src/main/res/values/strings.xml
 island_animation_minimal_desc|app/src/main/res/values/strings.xml
 island_animation_other_families|app/src/main/res/values/strings.xml
+island_animation_per_phase_title|app/src/main/res/values/source_animation_settings.xml
 island_animation_phase_help|app/src/main/res/values/strings.xml
 island_animation_phases_note|app/src/main/res/values/strings.xml
 island_animation_phases_title|app/src/main/res/values/strings.xml
@@ -1424,9 +1426,12 @@ island_animation_spring|app/src/main/res/values/strings.xml
 island_animation_spring_desc|app/src/main/res/values/strings.xml
 island_animation_style_help|app/src/main/res/values/strings.xml
 island_animation_style_title|app/src/main/res/values/strings.xml
+island_animation_styles_note|app/src/main/res/values/source_animation_settings.xml
+island_animation_styles_title|app/src/main/res/values/source_animation_settings.xml
 island_animation_unfold|app/src/main/res/values/strings.xml
 island_animation_unfold_desc|app/src/main/res/values/strings.xml
 island_animation_variant_help|app/src/main/res/values/strings.xml
+island_animation_variant_select_smooth|app/src/main/res/values/source_animation_settings.xml
 island_animation_variant_title|app/src/main/res/values/strings.xml
 island_app_durations|app/src/main/res/values/strings.xml
 island_app_durations_desc|app/src/main/res/values/strings.xml
@@ -2282,6 +2287,8 @@ island_source_bulk_description|app/src/main/res/values/island_rules.xml
 island_source_bulk_no_change|app/src/main/res/values/island_rules.xml
 island_source_bulk_scope|app/src/main/res/values/island_rules.xml
 island_source_bulk_title|app/src/main/res/values/island_rules.xml
+island_source_configure_inactive_note|app/src/main/res/values/source_animation_settings.xml
+island_source_configure_inactive_title|app/src/main/res/values/source_animation_settings.xml
 island_source_custom_items|app/src/main/res/values/ux_source_items.xml
 island_source_custom_items_desc|app/src/main/res/values/ux_source_items.xml
 island_source_no_bluetooth|app/src/main/res/values/ux_source_activation.xml

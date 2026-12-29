@@ -89124,6 +89124,7 @@ pl|island_animation_bloom
 pl|island_animation_bloom_desc
 pl|island_animation_classic
 pl|island_animation_collapse_title
+pl|island_animation_default_title
 pl|island_animation_disappear_title
 pl|island_animation_expand_title
 pl|island_animation_family_smooth_desc
@@ -89135,6 +89136,7 @@ pl|island_animation_inherit
 pl|island_animation_minimal
 pl|island_animation_minimal_desc
 pl|island_animation_other_families
+pl|island_animation_per_phase_title
 pl|island_animation_phase_help
 pl|island_animation_phases_note
 pl|island_animation_phases_title
@@ -89149,9 +89151,12 @@ pl|island_animation_spring
 pl|island_animation_spring_desc
 pl|island_animation_style_help
 pl|island_animation_style_title
+pl|island_animation_styles_note
+pl|island_animation_styles_title
 pl|island_animation_unfold
 pl|island_animation_unfold_desc
 pl|island_animation_variant_help
+pl|island_animation_variant_select_smooth
 pl|island_animation_variant_title
 pl|island_app_durations
 pl|island_app_durations_desc
@@ -90007,6 +90012,8 @@ pl|island_source_bulk_description
 pl|island_source_bulk_no_change
 pl|island_source_bulk_scope
 pl|island_source_bulk_title
+pl|island_source_configure_inactive_note
+pl|island_source_configure_inactive_title
 pl|island_source_custom_items
 pl|island_source_custom_items_desc
 pl|island_source_no_bluetooth

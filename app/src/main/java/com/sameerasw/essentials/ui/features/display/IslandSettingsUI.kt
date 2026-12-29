@@ -367,7 +367,7 @@ fun IslandSettingsUI(
                 }
             }
             if (!reorderMode) {
-                IslandSourceGroups.visible(savedOrder, savedHidden, isEntryAvailable).forEach { (group, entries) ->
+                IslandSourceGroups.visible(savedOrder, savedHidden).forEach { (group, entries) ->
                     val titleRes = when (group) {
                         IslandSourceGroup.COMMUNICATION -> R.string.island_settings_group_communication
                         IslandSourceGroup.DAILY -> R.string.island_settings_group_daily

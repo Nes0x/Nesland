@@ -209,6 +209,17 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_alarm_24, R.string.island_clock_app_title, R.string.island_clock_app_note),
             ),
         ),
+        WhatsNewBatch(
+            revision = 65,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_styles"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_settings_24, R.string.island_source_configure_inactive_title, R.string.island_source_configure_inactive_note),
+                WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_animation_styles_title, R.string.island_animation_styles_note),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

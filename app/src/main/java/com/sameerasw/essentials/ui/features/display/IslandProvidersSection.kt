@@ -122,7 +122,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                             refresh++
                             onChanged()
                         },
-                        onSettingsClick = { ProviderDiscovery.openSettings(context, provider) },
+                        onSettingsClick = if (ProviderDiscovery.canOpenSettings(context, provider)) ({ ProviderDiscovery.openSettings(context, provider) }) else null,
                         modifier = Modifier.whatsNewSetting("island_app_${provider.packageName}", "Island"),
                     )
                 }

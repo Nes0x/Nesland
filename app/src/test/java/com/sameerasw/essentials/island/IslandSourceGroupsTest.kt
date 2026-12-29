@@ -24,6 +24,16 @@ class IslandSourceGroupsTest {
         assertEquals(IslandSourceGroup.EXTERNAL, grouped.last().first)
     }
 
+    @Test fun configurationIncludesInactiveToolSourcesWithoutChangingRuntimePriority() {
+        val order = listOf("time", "caffeinate", "conscious_gate", "battery")
+        val configuration = IslandSourceGroups.visible(order, emptySet()).flatMap { it.second }
+        val availableOrder = IslandSourceGroups.visible(order, emptySet()) { it != "caffeinate" && it != "conscious_gate" }
+            .flatMap { it.second }
+        assertEquals((order + "calls").toSet(), configuration.toSet())
+        assertEquals(setOf("calls", "time", "battery"), availableOrder.toSet())
+        assertEquals(listOf("time", "caffeinate", "conscious_gate", "battery"), order)
+    }
+
     @Test fun visualGroupingDoesNotModifySavedPriorityOrder() {
         val order = listOf("battery", "timer", "time", "media", "notifications")
         val original = order.toList()

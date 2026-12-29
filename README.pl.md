@@ -6,7 +6,7 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 [Pobierz](https://github.com/Nes0x/Nesland/releases) · [Historia zmian](CHANGELOG.md)
 
-Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje. Możesz również ustawić osobne animacje rozwijania, zwijania, pojawiania i znikania. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
+Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje → Style animacji. W tym samym panelu ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
 
 ## Zrzuty ekranu
 

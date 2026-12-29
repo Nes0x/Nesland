@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Configure inactive sources and other configurable switches without enabling them first; retain unavailable hardware warnings. Organize the default and individual Island animation styles in a single swipe-to-dismiss bottom sheet.
+
 - Choose an installed clock app or the Android default for the Island time, overview and clock Live Update. Stop preferring Samsung unconditionally. Actual alarm items still open their originating app.
 
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings. Battery and device temperatures use the same setting.

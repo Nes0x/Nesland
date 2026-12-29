@@ -39,7 +39,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - Read, reply to and group notifications straight from the Island.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
-- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance.
+- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when they are switched off.
 - See which settings changed after an update, or switch off the highlights in Settings.
 - See a daily overview, media controls, timers and device information.
 - Create Island elements without writing code. Test them in a preview that runs independently of live playback.
