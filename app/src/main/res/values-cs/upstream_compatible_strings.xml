@@ -4,10 +4,8 @@
   <string name="about_desc_button_remap">Přemapujte svá hardwarová tlačítka tak, aby prováděla různé akce a zkratky.\n\nPřizpůsobte si, co se stane, když dlouze stisknete tlačítka hlasitosti za určitých podmínek. \n\nNěkteré chování, jako je spoušť vypnutí obrazovky nebo ovládání baterky, může být závislé na všech zařízeních, jak se očekávalo, a nemusí fungovat. Některé scénáře by bylo možné obejít pomocí oprávnění Shizuku, ale kvůli implementacím nemusí poskytovat stejné zkušenosti.</string>
   <string name="about_desc_maps_power_saving">Získejte exkluzivní režim úspory energie Map Google pro řadu Pixel 10 s minimálním černým pozadím, který se zobrazí na zamykací obrazovce na jakémkoli zařízení Android. Spusťte navigační relaci, vypněte a znovu zapněte obrazovku.</string>
   <string name="action_add">Přidat</string>
-  <string name="action_back">Zadní</string>
   <string name="action_cancel">Zrušit</string>
   <string name="action_collapse">Kolaps</string>
-  <string name="action_delete">Vymazat</string>
   <string name="action_done">Hotovo</string>
   <string name="action_download">Stáhnout</string>
   <string name="action_expand">Rozšířit</string>
@@ -20,7 +18,6 @@
   <string name="action_reset_all_icons">Obnovit všechny ikony</string>
   <string name="action_retry">Zkuste to znovu</string>
   <string name="action_save">Uložit</string>
-  <string name="action_search">Vyhledávání</string>
   <string name="action_select_app">Vyberte aplikaci</string>
   <string name="action_select_apps">Vyberte aplikace</string>
   <string name="action_sign_in_github">Přihlaste se pomocí GitHubu</string>
@@ -59,7 +56,6 @@
   <string name="cat_protection">Ochrana</string>
   <string name="cat_system">Systém</string>
   <string name="cat_tools">Nástroje</string>
-  <string name="content_desc_back">Zadní</string>
   <string name="content_desc_drag_reorder">Přetažením změníte pořadí</string>
   <string name="content_desc_settings">Nastavení</string>
   <string name="diy_action_flashlight_off">Vypnout svítilnu</string>
@@ -157,8 +153,6 @@
   <string name="label_enabled">Povoleno</string>
   <string name="label_help_guide">Nápověda a průvodce</string>
   <string name="label_notify_new_updates">Upozorňovat na nové aktualizace</string>
-  <string name="label_search">Vyhledávání</string>
-  <string name="label_search_content_description">Vyhledávání</string>
   <string name="label_settings">Nastavení</string>
   <string name="label_sort">Seřadit</string>
   <string name="label_toolbar">Přizpůsobit panel nástrojů</string>
@@ -174,7 +168,6 @@
   <string name="network_type_other">Ostatní</string>
   <string name="notification_update_available">Aktualizace k dispozici</string>
   <string name="off">Vypnuto</string>
-  <string name="on">Na</string>
   <string name="perm_accessibility_desc_lighting">Vyžadováno ke spuštění osvětlení upozornění na nová upozornění</string>
   <string name="perm_accessibility_desc_night_light">Potřebné pro sledování aplikací v popředí.</string>
   <string name="perm_accessibility_title">Služba usnadnění</string>
@@ -236,7 +229,6 @@
   <string name="status_bar_category_oem_specific">Specifické pro OEM</string>
   <string name="status_bar_category_phone_network">Telefon a síť</string>
   <string name="status_bar_category_system_status">Stav systému</string>
-  <string name="status_bar_icons_disclaimer">Upozorňujeme, že implementace těchto možností může záviset na OEM a některé nemusí být funkční vůbec.</string>
   <string name="status_bar_section_advanced">Další nastavení</string>
   <string name="status_up_to_date">Jste aktuální</string>
   <string name="stb_battery_percentage">Procento baterie</string>

@@ -2,11 +2,11 @@
 <resources>
     <string name="welcome_nesland_title">Witaj w Nesland</string>
     <string name="welcome_nesland_subtitle">Dopasuj wyspę do siebie. Wybierz, jak chcesz zacząć.</string>
-    <string name="welcome_migration_title">Migrujesz z Essentials?</string>
-    <string name="welcome_migration_description">Przenieś kompatybilne ustawienia wyspy.</string>
+    <string name="welcome_migration_title">Korzystasz z Essentials?</string>
+    <string name="welcome_migration_description">Przenieś ustawienia wyspy, które obsługuje Nesland.</string>
     <string name="welcome_migration_action">Wczytaj ustawienia</string>
     <string name="welcome_fresh_title">Zacznij od zera</string>
-    <string name="welcome_fresh_description">Poznaj wyspę i dostosuj ją po swojemu.</string>
+    <string name="welcome_fresh_description">Poznaj wyspę i ustaw ją po swojemu.</string>
     <string name="welcome_start_tutorial">Samouczek</string>
     <string name="welcome_skip_tutorial">Pomiń samouczek</string>
     <string name="migration_title">Import z Essentials</string>

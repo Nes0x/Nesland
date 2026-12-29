@@ -1,0 +1,2572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_automation_catalog.xml -->
+    <string name="app_automation_catalog_invalid">設定値が不正です</string>
+    <string name="app_automation_catalog_read_only">この設定は読み取り専用です</string>
+    <string name="app_automation_catalog_unavailable">この設定は現在の構成では使用できません</string>
+    <string name="app_automation_catalog_inherit">デフォルトを使用する</string>
+    <string name="app_automation_catalog_pattern">振動パターン</string>
+    <string name="app_automation_catalog_intensity">強度</string>
+    <string name="app_automation_catalog_off">オフ</string>
+
+    <!-- app_automation_integration.xml -->
+    <string name="app_automation_access_change_failed">アプリ自動化アクセスを変更できませんでした。</string>
+
+    <!-- app_picker_strings.xml -->
+    <string name="app_picker_empty">アプリが見つかりませんでした。</string>
+
+    <!-- app_tasker_strings.xml -->
+    <string name="app_tasker_label_action">アプリのアクション</string>
+    <string name="app_tasker_label_state">アプリの状態</string>
+    <string name="app_tasker_label_event">アプリイベント</string>
+    <string name="app_tasker_access_title">アプリ自動化アクセス</string>
+    <string name="app_tasker_access_summary">信頼できる自動化アプリが設定を読み取り、変更し、更新に応答できるようにします。</string>
+    <string name="app_tasker_access_revoke_summary">これをオフにするとアクセスが取り消されます。オンに戻すと、アプリのブロックが再度保存されます。</string>
+    <string name="app_tasker_access_consent">信頼できる自動化アプリを通じてサポートされている Nesland 設定を構成および読み取るためのアクセスを許可しますか?アプリの自動化はアイランドのアクションとは別のものです。この方法では、権限やプライベート資格情報を変更することはできません。統合でアクセスを取り消すことができます。</string>
+    <string name="app_tasker_access_denied">アプリの自動化を許可し、このブロックを再度保存します。</string>
+    <string name="app_tasker_allow">許可して保存する</string>
+    <string name="app_tasker_grant_on_save">保存する前にアプリの自動化を許可するかどうかを尋ねられます。</string>
+    <string name="app_tasker_action_summary">設定を読み取り、変更、または切り替えます。</string>
+    <string name="app_tasker_state_summary">設定を値と比較して確認します。</string>
+    <string name="app_tasker_event_summary">Nesland または自動化によって設定が変更されたときにタスクを実行します。</string>
+    <string name="app_tasker_all_settings">サポートされているすべての設定</string>
+    <string name="app_tasker_group">カテゴリ</string>
+    <string name="app_tasker_setting">設定</string>
+    <string name="app_tasker_choose_setting">設定を選択してください</string>
+    <string name="app_tasker_operation">アクション</string>
+    <string name="app_tasker_value">値</string>
+    <string name="app_tasker_set">設定値</string>
+    <string name="app_tasker_toggle">トグル</string>
+    <string name="app_tasker_read">読み取り値</string>
+    <string name="app_tasker_equals">等しい</string>
+    <string name="app_tasker_not_equals">等しくありません</string>
+    <string name="app_tasker_any">あらゆる変更</string>
+    <string name="app_tasker_outputs">結果変数</string>
+    <string name="app_tasker_output_help" formatted="false">%nesland_app_setting は設定を示します。 %nesland_app_value には現在の値が含まれます。</string>
+    <string name="app_tasker_event_output_help" formatted="false">%nesland_app_setting は設定を示します。 %nesland_app_value が新しい値、%nesland_app_previous が以前の値です。</string>
+    <string name="app_tasker_var_setting">設定ID</string>
+    <string name="app_tasker_var_value">現在の値または新しい値</string>
+    <string name="app_tasker_var_previous">前回の値</string>
+    <string name="app_tasker_unknown_setting">この設定は使用できません。</string>
+    <string name="app_tasker_invalid_operation">この設定に対して別のアクションを選択してください。</string>
+    <string name="app_tasker_not_writable">この設定は読み取りのみ可能です。</string>
+    <string name="app_tasker_invalid_value">値とその範囲を確認してください。変数を使用した場合は、それが存在することを確認してください。</string>
+    <string name="app_tasker_change_failed">この設定を変更できませんでした。値とデバイスのサポートを確認してください。</string>
+    <string name="app_tasker_variable">変数を使用する</string>
+    <string name="app_tasker_variable_hint">変数名を入力します。 Nesland アクションの実行時に値をチェックします。</string>
+    <string name="app_tasker_on">オン</string>
+    <string name="app_tasker_off">オフ</string>
+    <string name="app_tasker_choose_value">値を選択してください</string>
+    <string name="app_tasker_range_hint">%1$s～%2$sの値を入力します。</string>
+    <string name="app_tasker_text_hint">文字数制限: %1$d。</string>
+    <string name="app_tasker_search_setting">検索設定</string>
+    <string name="app_tasker_no_settings">一致する設定がありません。</string>
+    <string name="app_tasker_variable_example" formatted="false">%my_value</string>
+
+    <!-- automation_guide.xml -->
+    <string name="guide_title">はじめに</string>
+    <string name="guide_summary">オートメーション アプリを使用してアイランドを制御し、Nesland 設定を変更します。</string>
+    <string name="guide_connect">Taskerでは、Plugin→Neslandにアクションを追加します。 MacroDroidではTasker/Locale Pluginを選択します。 Automate では、プラグイン アクション ブロックを使用します。</string>
+    <string name="guide_show">アイランドアクションを選択し、コンパクトなバーやスイッチなどの要素を設定します。 保存をタップしてから、要素を表示するアクションを実行してください。</string>
+    <string name="guide_query">[情報を取得] を選択して、アイランドまたは特定の要素を確認します。</string>
+    <string name="guide_event">Taskerではイベント→プラグインを使用します。 MacroDroidにTasker/Locale Pluginトリガーを追加します。 Automateではプラグインイベントを使用します。 Nesland → アイランドイベントを選択すると、タップまたはボタンを押したときに反応します。</string>
+    <string name="guide_activity">[アイランド アクティビティ] で、アイランドが拡張されるときやタイマーが開始されるときなど、タスクを実行するタイミングを選択します。</string>
+    <string name="guide_broadcast">カスタム要素は、次のフィールドを含む Android ブロードキャストも送信します: %1$s。</string>
+    <string name="guide_variables" formatted="false">Tasker 変数は %nesland_ で始まります。たとえば、%nesland_value は要素によって送信された値を保持します。</string>
+    <string name="guide_app">Nesland 設定を変更するには、統合でアプリの自動化を有効にします。 [アプリ アクション] を選択し、設定と値を選択して保存します。</string>
+    <string name="guide_access">アプリの状態を使用して設定を確認し、アプリのイベントを使用して変更に対応します。統合の設定へのアクセスを取り消して、アイランドへのアクセスを維持することができます。</string>
+    <string name="guide_key">プラグインはアクセス キーを自動的に保存します。キーを含む構成は非公開にしておきます。</string>
+
+    <!-- backup_workflow.xml -->
+    <string name="backup_save_title">設定の保存</string>
+    <string name="backup_save_summary">完全なバックアップまたは選択した設定を保存します。</string>
+    <string name="backup_load_title">負荷設定</string>
+    <string name="backup_load_summary">NeslandまたはEssentialsで保存した設定を読み込みます。</string>
+    <string name="backup_all_title">完全バックアップ</string>
+    <string name="backup_all_desc">サポートされているすべてのアプリ設定を保存します。</string>
+    <string name="backup_selected_title">選択した設定</string>
+    <string name="backup_selected_desc">セクションを選択し、独自の構成に名前を付けます。</string>
+    <string name="backup_source_nesland">Neslandから</string>
+    <string name="backup_source_nesland_desc">完全な個人構成、または機能構成をロードします。</string>
+    <string name="backup_choose_essentials_notice">このファイルはEssentialsからのものです。 Essentialsからインポートを選択します。</string>
+    <string name="backup_full_detected">これは完全バックアップです。 Essentials からのものである場合は、戻って Essentials からインポートを選択します。</string>
+    <string name="backup_restore_merge_desc">バックアップ内にある設定を更新します。他の値はすべてそのままにしておきます。</string>
+    <string name="backup_restore_replace_desc">このバックアップの対象となる設定を保存された値に置き換えます。</string>
+    <string name="backup_restore_replace_warning">バックアップに含まれていない設定は削除されます。まず現在の設定をバックアップしてください。</string>
+    <string name="backup_apply_title">適用</string>
+
+    <!-- bluetooth_icons.xml -->
+    <string name="bt_icon_group_audio">オーディオ</string>
+    <string name="bt_icon_headphones">ヘッドフォン</string>
+    <string name="bt_icon_earbuds_2">イヤホン</string>
+    <string name="bt_icon_earbud_left">左のイヤホン</string>
+    <string name="bt_icon_earbud_right">右のイヤホン</string>
+    <string name="bt_icon_earbud_case">イヤホンケース</string>
+    <string name="bt_icon_earbuds">つぼみ</string>
+    <string name="bt_icon_headset_mic">ヘッドセット</string>
+    <string name="bt_icon_speaker">スピーカー</string>
+    <string name="bt_icon_speaker_group">講演者グループ</string>
+    <string name="bt_icon_soundbar">サウンドバー</string>
+    <string name="bt_icon_home_speaker">ホームスピーカー</string>
+    <string name="bt_icon_nest_audio">スマートスピーカー</string>
+    <string name="bt_icon_hearing_aid">補聴器</string>
+    <string name="bt_icon_hearing">聴覚</string>
+    <string name="bt_icon_music_note">音楽</string>
+    <string name="bt_icon_radio">ラジオ</string>
+    <string name="bt_icon_piano">ピアノ</string>
+    <string name="bt_icon_mic">マイク</string>
+    <string name="bt_icon_group_wearables">ウェアラブル</string>
+    <string name="bt_icon_watch">見る</string>
+    <string name="bt_icon_watch_wake">スマートウォッチ</string>
+    <string name="bt_icon_fitness_center">フィットネス</string>
+    <string name="bt_icon_monitor_heart">心臓モニター</string>
+    <string name="bt_icon_ecg_heart">ECG</string>
+    <string name="bt_icon_directions_run">ランニング</string>
+    <string name="bt_icon_eyeglasses">メガネ</string>
+    <string name="bt_icon_view_in_ar">VR / AR</string>
+    <string name="bt_icon_scale">スケール</string>
+    <string name="bt_icon_group_input">入力</string>
+    <string name="bt_icon_keyboard">キーボード</string>
+    <string name="bt_icon_keyboard_alt">キーボード代替</string>
+    <string name="bt_icon_mouse">マウス</string>
+    <string name="bt_icon_trackpad_input">トラックパッド</string>
+    <string name="bt_icon_stylus_note">スタイラス</string>
+    <string name="bt_icon_stylus">ペン</string>
+    <string name="bt_icon_joystick">ジョイスティック</string>
+    <string name="bt_icon_gamepad">ゲームパッド</string>
+    <string name="bt_icon_stadia_controller">コントローラー</string>
+    <string name="bt_icon_sports_esports">ゲーム</string>
+    <string name="bt_icon_videogame_asset">コンソール</string>
+    <string name="bt_icon_settings_remote">リモート</string>
+    <string name="bt_icon_remote_gen">スマートリモコン</string>
+    <string name="bt_icon_group_computers">コンピュータと電話</string>
+    <string name="bt_icon_laptop_mac">ラップトップ</string>
+    <string name="bt_icon_laptop_windows">Windows ラップトップ</string>
+    <string name="bt_icon_laptop_chromebook">Chromebook</string>
+    <string name="bt_icon_computer">コンピュータ</string>
+    <string name="bt_icon_desktop_windows">デスクトップ</string>
+    <string name="bt_icon_desktop_mac">iMac</string>
+    <string name="bt_icon_monitor">モニター</string>
+    <string name="bt_icon_tv">TV</string>
+    <string name="bt_icon_tv_gen">スマートテレビ</string>
+    <string name="bt_icon_smart_display">スマートディスプレイ</string>
+    <string name="bt_icon_tablet">タブレット</string>
+    <string name="bt_icon_tablet_android">Androidタブレット</string>
+    <string name="bt_icon_tablet_mac">iPad</string>
+    <string name="bt_icon_smartphone">電話</string>
+    <string name="bt_icon_phone_android">Android電話</string>
+    <string name="bt_icon_phone_iphone">iPhone</string>
+    <string name="bt_icon_group_cameras">カメラとプリンター</string>
+    <string name="bt_icon_photo_camera">カメラ</string>
+    <string name="bt_icon_camera">レンズ</string>
+    <string name="bt_icon_videocam">ビデオカメラ</string>
+    <string name="bt_icon_print">プリンター</string>
+    <string name="bt_icon_group_vehicles">乗り物</string>
+    <string name="bt_icon_directions_car">車</string>
+    <string name="bt_icon_electric_car">電気自動車</string>
+    <string name="bt_icon_two_wheeler">バイク</string>
+    <string name="bt_icon_pedal_bike">バイク</string>
+    <string name="bt_icon_electric_bike">電動自転車</string>
+    <string name="bt_icon_electric_scooter">スクーター</string>
+    <string name="bt_icon_local_shipping">トラック</string>
+    <string name="bt_icon_directions_bus">バス</string>
+    <string name="bt_icon_train">電車</string>
+    <string name="bt_icon_flight">飛行機</string>
+    <string name="bt_icon_directions_boat">ボート</string>
+    <string name="bt_icon_sports_motorsports">ヘルメット</string>
+    <string name="bt_icon_ev_station">EV充電器</string>
+    <string name="bt_icon_group_trackers">トラッカーとその他</string>
+    <string name="bt_icon_key">キー</string>
+    <string name="bt_icon_nfc">NFC</string>
+    <string name="bt_icon_sell">タグ</string>
+    <string name="bt_icon_luggage">荷物</string>
+    <string name="bt_icon_backpack">バックパック</string>
+    <string name="bt_icon_pets">ペット</string>
+    <string name="bt_icon_lock">ロック</string>
+    <string name="bt_icon_usb">USB</string>
+    <string name="bt_icon_memory">チップ</string>
+    <string name="bt_icon_sensors">センサー</string>
+    <string name="bt_icon_thermostat">サーモスタット</string>
+    <string name="bt_icon_lightbulb">照明</string>
+    <string name="bt_icon_power">パワー</string>
+    <string name="bt_icon_router">ルーター</string>
+    <string name="bt_icon_hub">ハブ</string>
+    <string name="bt_icon_cast">キャスト</string>
+    <string name="bt_icon_robot_2">ロボット</string>
+    <string name="bt_icon_vacuum">真空</string>
+    <string name="bt_icon_mop">モップ</string>
+    <string name="bt_icon_cleaning_services">クリーニング</string>
+    <string name="bt_icon_microwave">アプライアンス</string>
+    <string name="bt_icon_smart_toy">おもちゃ</string>
+    <string name="bt_icon_toys">おもちゃ</string>
+    <string name="bt_icon_health_and_safety">健康</string>
+    <string name="bt_icon_sports_soccer">サッカー</string>
+    <string name="bt_icon_sports_tennis">テニス</string>
+    <string name="bt_icon_sports_basketball">バスケットボール</string>
+    <string name="bt_icon_sports_baseball">野球</string>
+    <string name="bt_icon_bluetooth">Bluetooth</string>
+    <string name="bt_icon_bluetooth_connected">Bluetooth接続されました</string>
+    <string name="bt_icon_devices_other">他のデバイス</string>
+    <string name="bt_icon_bed">ベッド</string>
+    <string name="bt_icon_bedtime">睡眠</string>
+    <string name="bt_icon_restaurant">キッチン</string>
+    <string name="bt_icon_dock">ドック</string>
+    <string name="bt_icon_cable">ケーブル</string>
+    <string name="bt_icon_light_mode">ランプ</string>
+
+    <!-- brief_fixes.xml -->
+    <string name="island_brief_show_below_title">概要の下のリスト</string>
+    <string name="island_brief_show_below_last">最後に開いたリスト</string>
+    <string name="island_brief_show_below_hidden">隠されたアイランドの要素</string>
+    <string name="island_brief_carousel_prefers_help">概要の下にあるリストを選択します。空の場合は、他のリストが表示されます。</string>
+    <string name="island_brief_alarm_help">後日のアラームを含む、次の時計アラームを表示します。</string>
+    <string name="island_brief_alarm_masked">Taskerは次のアラームをマスクします。 Shizuku は時刻を確認できませんでした。 Shizuku が実行中であり、Nesland にアクセスがあることを確認します。</string>
+    <string name="island_brief_devices_section_title">デバイスのバッテリー</string>
+    <string name="island_brief_section_devices_help">バッテリーデータを含む接続されたデバイス。電話機を含めるには、上記の電話機のバッテリー オプションを有効にします。</string>
+    <string name="island_brief_section_live_help">アクティブなタイマー、ナビゲーション、その他のライブ アクティビティを表示します。空のセクションは非表示になります。</string>
+    <string name="island_brief_section_provider_help">このアプリの概要要素を示します。</string>
+    <string name="island_brief_section_calendar_help">カレンダーをオンにして、カレンダーへのアクセスを許可します。</string>
+    <string name="island_brief_header_section_title">ヘッダー</string>
+    <string name="island_brief_header_clock">時計</string>
+    <string name="island_brief_header_date">日付</string>
+    <string name="island_brief_header_battery">携帯電話のバッテリー</string>
+    <string name="island_brief_header_battery_help">電話機がデバイスリストにあるときにバッテリーが 2 回表示されるのを防ぎます。</string>
+    <string name="island_brief_header_signal">モバイル信号と Wi-Fi</string>
+    <string name="island_brief_header_sound">サウンドモード</string>
+    <string name="island_brief_sections_personalization_help">必要なセクションのみを有効にします。画面に収まらない場合は、概要をスクロールしてください。</string>
+    <string name="island_brief_section_options_title">セクション設定</string>
+    <string name="island_brief_section_media_title">メディアプレーヤー</string>
+    <string name="island_brief_section_media_help">アートワークのあるメディアの再生中に表示されます。</string>
+    <string name="island_brief_below_section_title">概要の下に</string>
+    <string name="island_brief_live_sources_title">ライブアクティビティの種類</string>
+    <string name="island_brief_live_sources_help">概要に表示するアクティビティを選択します。</string>
+    <string name="island_brief_empty_content">何も見せられない。日次概要設定でコンテンツを選択します。</string>
+
+    <!-- builder_dependencies.xml -->
+    <string name="builder_dependency_open_settings">設定を開く</string>
+    <string name="builder_dependency_line_disabled">アイランド設定でライン表示がオフになっています。</string>
+    <string name="builder_dependency_hold_brief">コンパクトなバーを開くことで、毎日の概要が広がります。 この操作を使うために、それをオフにしてください。</string>
+    <string name="builder_dependency_hold_action">コンパクトなバーを握っていると、あなたのグローバルなジェスチャーが用いられます。 そのジェスチャーをクリアして、この操作を使用してください。</string>
+
+    <!-- compatibility_strings.xml -->
+    <string name="compatibility_title">互換モード</string>
+    <string name="compatibility_summary">選択したアプリのアクセシビリティ Nesland のみをオフにします。</string>
+    <string name="compatibility_intro">Nesland は、選択したアプリで独自のアクセシビリティ サービスをオフにし、確認された終了後に復元します。通知はリセットされません。</string>
+    <string name="compatibility_manual_pause">手動で一時停止する</string>
+    <string name="compatibility_manual_pause_summary">これをオフにするまで、Nesland を一時停止したままにしてください。</string>
+    <string name="compatibility_apps_title">保護されたアプリ</string>
+    <string name="compatibility_apps_summary">Nesland アクセシビリティをオフにしたいアプリを有効にします。これには認可が必要です Shizuku。</string>
+    <string name="compatibility_choose_apps">アプリの選択</string>
+    <string name="compatibility_no_apps">アプリが選択されていません。</string>
+    <string name="compatibility_resume_delay">アプリを終了した後に再開する</string>
+    <string name="compatibility_delay_immediate">すぐに</string>
+    <string name="compatibility_delay_seconds">%1$d 秒</string>
+    <string name="compatibility_accessibility_title">Nesland アクセシビリティサービス</string>
+    <string name="compatibility_accessibility_summary">一部のアプリでは依然としてアクセスが制限されている場合があります。互換モードでは、セキュリティ チェックが変更されたり、アクセスが保証されたりすることはありません。</string>
+    <string name="compatibility_disable_accessibility">Nesland のアクセシビリティをオフにする</string>
+    <string name="compatibility_open_accessibility">Android アクセシビリティ設定を開きます</string>
+    <string name="compatibility_disable_confirm">Nesland アクセシビリティ サービスのみがオフになります。準備ができたら、Android アクセシビリティ設定で手動でオンにします。</string>
+    <string name="compatibility_disable_confirm_button">オフにする</string>
+    <string name="compatibility_disable_requested">電源オフ要求が送信されました。準備ができたら、Android アクセシビリティ設定で Nesland を手動でオンにします。</string>
+    <string name="compatibility_disable_failed">変更をリクエストできませんでした。 Android アクセシビリティ設定を使用します。</string>
+    <string name="compatibility_open_accessibility_failed">Android設定からアクセシビリティ設定を開きます。</string>
+    <string name="compatibility_manual_paused_status">手動一時停止がオンになっています。</string>
+    <string name="compatibility_not_connected">サービスが接続されていません。アイランドを再度利用するには、Androidアクセシビリティ設定を確認してください。</string>
+    <string name="compatibility_suspend_accessibility">Shizuku でアクセシビリティをオフにする</string>
+    <string name="compatibility_suspend_accessibility_summary">Neslandのみをオフにし、このアプリを終了した後に元に戻してください。</string>
+    <string name="compatibility_suspend_accessibility_help">Android 12 以降と承認済み Shizuku が必要です。他のサービスが有効になっている場合、回復には以下の個別のオプトインが必要です。安全に復元できない場合は、AndroidでNeslandを手動でオンにしてください。このアプリは他のアプリのセキュリティ チェックを変更しません。</string>
+    <string name="compatibility_automatic_recovery_status">Nesland アクセシビリティは一時停止されています。自動的に再開しない場合は、Androidアクセシビリティ設定を開きます。</string>
+    <string name="compatibility_recovery_notification">Nesland アクセシビリティがオフになっています。タップして Android アクセシビリティ設定を開きます。</string>
+    <string name="compatibility_cancel_restore">回復のキャンセル</string>
+    <string name="compatibility_preserve_other_services">他のサービスをアクティブにして復元する</string>
+    <string name="compatibility_preserve_other_services_summary">他のサービスはそのままにして、Nesland を追加し直します。同時に変更すると競合する可能性があります。</string>
+    <string name="compatibility_preserve_other_services_help">Android は、すべてのアクティブなアクセシビリティ サービスを 1 つのリストに保存します。 Nesland は現在のリストに自分自身だけを追加し、変更をチェックしますが、同時のシステム変更を完全に除外することはできません。変化があった場合は、NeslandのAndroidの設定を元に戻してください。他のサービスやグローバル フラグは意図的に変更されません。</string>
+    <string name="compatibility_recovery_requested">Android が復元リクエストを受け取りました。 Nesland がまだオフになっている場合は、アクセシビリティ設定で有効にします。</string>
+    <string name="compatibility_recovery_permission_unavailable">Shizukuは使用できません。 Androidアクセシビリティ設定とShizukuを確認してください。</string>
+    <string name="compatibility_recovery_conflict">サービスリストが変更されたか、確認できませんでした。アクセシビリティ設定で Nesland を有効にします。</string>
+    <string name="compatibility_recovery_write_failed">復元リクエストを完了できませんでした。アクセシビリティ設定で Nesland を有効にします。</string>
+    <string name="compatibility_recovery_unconfirmed">復元リクエストを確認できませんでした。アクセシビリティ設定を確認してください。</string>
+    <string name="compatibility_recovery_stopped">自動回復が復元前に停止しました。アクセシビリティ設定で Nesland を有効にします。</string>
+
+    <!-- compatibility_tile_strings.xml -->
+    <string name="compatibility_tile_label">Nesland一時停止</string>
+    <string name="compatibility_tile_paused">手動で一時停止しました</string>
+    <string name="compatibility_tile_running">手動一時停止オフ</string>
+    <string name="compatibility_tile_resume">履歴書 Nesland</string>
+    <string name="compatibility_tile_pause">一時停止 Nesland</string>
+
+    <!-- island_icon_threshold.xml -->
+    <string name="island_rule_app_icon_threshold">アプリアイコンを使用する場合</string>
+    <string name="island_rule_app_icon_count">最小限の通知</string>
+    <string name="island_rule_app_icon_count_help">個別の通知は 1 件としてカウントされます。グループ内で、そのグループに表示される通知の数をカウントします。</string>
+    <string name="island_rule_app_icon_count_error">1以上の整数を入力してください。</string>
+    <plurals name="island_rule_app_icon_from">
+        <item quantity="other">%1$d件の通知のアプリアイコン</item>
+    </plurals>
+
+    <!-- island_lifecycle_strings.xml -->
+    <string name="island_lifecycle_expanded">アイランドが拡張されました</string>
+    <string name="island_lifecycle_collapsed">崩壊したアイランド</string>
+    <string name="island_lifecycle_stage_description">アイランドがプレビューの外で拡大または縮小されました。</string>
+    <string name="island_lifecycle_notification">新しいアイランドのお知らせ</string>
+    <string name="island_lifecycle_notification_description">画面のロックが解除されている間に通知がアイランドに届きました。その ID とコンテンツは非公開のままです。</string>
+    <string name="island_lifecycle_source_started">アクティビティが登場</string>
+    <string name="island_lifecycle_source_stopped">アクティビティが消えた</string>
+    <string name="island_lifecycle_source_description">ソースの最初の要素が表示されたか、最後の要素が消えました。ソース設定を変更すると、この問題が発生する可能性があります。</string>
+    <string name="island_lifecycle_source_filter">ソース</string>
+    <string name="island_builtin_any">任意の組み込みイベント</string>
+    <string name="island_builtin_any_description">ソースを選択して、タスクを開始する組み込みイベントを制限します。</string>
+    <string name="island_builtin_tap">タップされた要素</string>
+    <string name="island_builtin_long_press">エレメント保持</string>
+    <string name="island_builtin_interaction_description">組み込み要素へのタッチは、そのソース タイプのみを共有します。</string>
+    <string name="island_builtin_open">アプリのオープンリクエスト</string>
+    <string name="island_builtin_open_description">要素がアプリを開こうとしました。アプリはまだ閉じている可能性があります。</string>
+    <string name="island_builtin_dismiss">ジェスチャを閉じる</string>
+    <string name="island_builtin_dismiss_description">アイランドはそのジェスチャーを受け入れた。 Android 通知またはアクティビティを保持する場合があります。</string>
+    <string name="island_builtin_shown">ソースを表示</string>
+    <string name="island_builtin_hidden">ソース非表示</string>
+    <string name="island_builtin_visibility_description">このソースの最初の要素が表示されたか、最後の要素が消えました。アクティビティはまだ実行中の可能性があります。</string>
+    <string name="island_builtin_expanded">ソースを展開しました</string>
+    <string name="island_builtin_collapsed">ソースが折りたたまれています</string>
+    <string name="island_builtin_expanded_description">アイランド ビューを開いたり閉じたり切り替えたりすると、展開されたソースが変化します。</string>
+    <string name="island_lifecycle_clear_filters">互換性のないフィルターをクリアする</string>
+    <string name="island_lifecycle_call">電話</string>
+    <string name="island_lifecycle_timer">タイマーとストップウォッチ</string>
+    <string name="island_lifecycle_progress">ライブ活動</string>
+    <string name="island_lifecycle_media">メディア</string>
+    <string name="island_lifecycle_navigation">ナビゲーション</string>
+    <string name="island_lifecycle_travel">目的地までの距離</string>
+    <string name="island_lifecycle_caffeinate">画面をオンにしたままにする</string>
+    <string name="island_lifecycle_flashlight">懐中電灯</string>
+    <string name="island_lifecycle_hotspot">ホットスポット</string>
+    <string name="island_lifecycle_custom_any">任意のカスタム要素イベント</string>
+    <string name="island_lifecycle_custom_any_description">カスタム要素に対してのみ実行されます。他の要素の組み込みイベントを選択します。</string>
+    <string name="island_lifecycle_group">アイランドのアクティビティ</string>
+    <string name="island_lifecycle_shown">アイランドが表示されています</string>
+    <string name="island_lifecycle_hidden">隠されたアイランド</string>
+    <string name="island_lifecycle_visibility_description">アイランドが現れたり消えたり。プレビューと画面ロックは無視されます。</string>
+    <string name="island_builtin_advance">キューを進めました</string>
+    <string name="island_builtin_advance_description">アイランドは次の要素を示すジェスチャーを受け入れました。</string>
+
+    <!-- island_news_232.xml -->
+    <string name="news_232_defaults_title">設定を 1 か所で表示する</string>
+    <string name="news_232_defaults_summary">すべてのソースのカテゴリと一括設定をクリアします</string>
+    <string name="news_232_defaults_body">[アイランド] タブで、要素が表示されるタイミングを選択し、ソース、通知、バブル、アドオン、および毎日の概要を調整します。選択した設定を複数のソースに一度に適用できます。</string>
+    <string name="news_232_rules_title">表示と通知のルール</string>
+    <string name="news_232_rules_summary">何を、いつ、どのように表示するかを選択する</string>
+    <string name="news_232_rules_body">アプリ、通知タイトル、メッセージ、または要素 ID と一致します。通知をグループ化する方法、アイコンを変更するタイミング、リストの表示方法を選択します。他の設定はデフォルトのままです。</string>
+    <string name="news_232_panel_summary">ビューを失わずにジェスチャーとパネルを構成</string>
+    <string name="news_232_panel_body">下にスワイプするか長押ししたときに開くパネルを選択します。ジェスチャー領域を調整します。詳細については通知をタップするか、そのアイコンをタップしてアプリを開きます。クイック パネルでサイレント通知を個別にグループ化できます。</string>
+    <string name="news_232_notifications_title">完全な通知リスト</string>
+    <string name="news_232_notifications_summary">グループを参照し、独立したアラートを区別しておく</string>
+    <string name="news_232_notifications_body">グループ数をタップすると、その通知が表示されます。アクティブな通知は、プレビュー終了後も引き続き利用できます。編集されたメッセージは、重複を追加せずに会話履歴を更新します。</string>
+    <string name="news_232_brief_title">今日のまとめ</string>
+    <string name="news_232_brief_summary">表示されるものを正確に選択してください</string>
+    <string name="news_232_brief_body">「アイランド」タブで「毎日の概要」を開きます。表示するセクションとアクティビティを選択し、ドラッグして順序を変更します。 Tasker が次のアラームを非表示にした場合、Nesland はあなたの許可を得て Shizuku を通じて時刻を確認できます。</string>
+    <string name="news_232_music_title">再生インジケーター</string>
+    <string name="news_232_music_summary">アートワーク、アーティスト、次のアクションを追跡する</string>
+    <string name="news_232_music_body">インジケーターにはトラック、アーティスト、カバーまたはアプリのアイコンが表示されます。プレーヤーがサポートしている場合は、タップしてスキップします。通知へのアクセスと他のアプリの上に表示することを許可します。 Shizukuはオプションです。</string>
+    <string name="news_232_motion_title">アイランドのアニメーション</string>
+    <string name="news_232_motion_summary">Android アニメーション速度を尊重する</string>
+    <string name="news_232_motion_body">アイランドのトランジションは Android システム アニメーション スケールに従います。</string>
+    <string name="news_232_layout_title">アイランドとデュオの改良</string>
+    <string name="news_232_layout_summary">コンパクトなプレビューと横向きの配置の改善</string>
+    <string name="news_232_layout_body">コンパクトなプレビューがより適切にフィットするようになりました。風景では、アイランドはカメラと一致します。アイランドが端に触れても、余分な泡は隠れたままになります。デュオ ジェスチャは以前と同様に機能します。</string>
+
+    <!-- island_rule_redesign.xml -->
+    <string name="island_rule_step_content_tab">何？</string>
+    <string name="island_rule_step_when_tab">いつ？</string>
+    <string name="island_rule_step_how_tab">どうやって？</string>
+    <string name="island_rule_step_content_hint">このルールが適用されるものを選択してください。</string>
+    <string name="island_rule_step_when_hint">ルールがいつ有効になるかを選択します。</string>
+    <string name="island_rule_step_how_hint">アイランドで何が変わるかを選択してください。</string>
+    <string name="island_rule_step_progress">ステップ%1$d/%2$d</string>
+    <string name="island_rule_step_next">次へ</string>
+    <string name="island_rule_advanced_filters">特定のフィルター</string>
+    <string name="island_rule_owner_section">ソースアプリ内</string>
+    <string name="island_rule_foreground_summary">使用中%1$s</string>
+    <string name="island_rule_list_intro">ルールはアイランド設定の例外です。</string>
+    <string name="island_rule_list_count">ルール: %1$d</string>
+    <string name="island_rule_unnamed">ルール%1$d</string>
+    <string name="island_rule_check_intro">状況を試して、アイランドがどのように動作するかを確認してください。何も保存されません。</string>
+    <string name="island_rule_more_info">どのように機能するのでしょうか?</string>
+    <string name="rule_effect_pulse">パルス: %1$s</string>
+    <string name="rule_effect_panel">クイックパネル: %1$s</string>
+    <string name="rule_effect_list">リスト: %1$s</string>
+    <string name="rule_effect_both_lists">パネルとリスト: %1$s</string>
+    <string name="rule_effect_keep_visible">常に表示されたままにする: %1$s</string>
+
+    <!-- island_rules.xml -->
+    <string name="island_rule_sources_title">ソース設定</string>
+    <string name="island_rule_sources_summary">各要素がいつ、どこに表示されるかを選択します。</string>
+    <string name="island_rule_title">表示ルール</string>
+    <string name="island_rule_defaults_title">デフォルト</string>
+    <string name="island_rule_defaults_summary">アイランドまたは単一のソースのデフォルトを選択します。</string>
+    <string name="island_rule_defaults">デフォルトの可視性</string>
+    <string name="island_rule_override">一般設定で要素が非表示になっている場合でも、要素を表示するタイミングを選択します。その他の制限は引き続き適用されます。</string>
+    <string name="island_rule_check">テストルール</string>
+    <string name="island_rule_unknown">不特定</string>
+    <string name="island_rule_portrait">ポートレート指向</string>
+    <string name="island_rule_full_portrait">縦向きで全画面表示</string>
+    <string name="island_rule_scope">プレビューは要素がオンであることを前提としています。ロック画面、通知パネル、折りたたみ可能な画面の設定、または要素自体の設定によって、非表示にすることもできます。</string>
+    <string name="island_rule_add">ルールの追加</string>
+    <string name="island_rule_remove">削除</string>
+    <string name="island_rule_mode">画面モード</string>
+    <string name="island_rule_group">アイランド要素</string>
+    <string name="island_rule_source">要素を提供するアプリ</string>
+    <string name="island_rule_foreground">使用しているアプリ</string>
+    <string name="island_rule_when_owner">ソースアプリの使用</string>
+    <string name="island_rule_when_owner_inside">ソースアプリの内部</string>
+    <string name="island_rule_when_owner_outside">ソースアプリの外部</string>
+    <string name="island_rule_when_owner_help">選択したすべてのオプションは、選択した状況にのみ適用されます。</string>
+    <string name="island_rule_test_open_source">ソースアプリをプレビューで開きます</string>
+    <string name="island_rule_all">すべてのアプリ</string>
+    <string name="island_rule_whole">アイランド全体</string>
+    <string name="island_rule_search">アプリを検索する</string>
+    <string name="island_rule_always">任意のモード</string>
+    <string name="island_rule_landscape">ランドスケープ・オリエンテーション</string>
+    <string name="island_rule_fullscreen">全画面表示</string>
+    <string name="island_rule_both">横向きの全画面表示</string>
+    <string name="island_rule_normal">標準ビュー</string>
+    <string name="island_rule_expanded">展開</string>
+    <string name="island_rule_line">一行</string>
+    <string name="island_rule_compact">アイコンのみ</string>
+    <string name="island_rule_hidden">非表示</string>
+    <string name="island_rule_replace">ルールはすでにこれらの条件に一致しています。保存すると置き換えられます。</string>
+    <string name="island_rule_hint">アイコンは引き続き手動で開くことができます。要求されたビューのない要素はコンパクトなままになります。</string>
+    <string name="island_rule_remote">アドオンや他のアプリの要素</string>
+    <string name="island_other_pulse_title">アクティビティのグロー (通知ではありません)</string>
+    <string name="island_rule_icon_location">通知アイコンの配置</string>
+    <string name="island_rule_auto_bubble">バブルが有効になっている場合</string>
+    <string name="island_rule_inline">いつもアイランドにいる</string>
+    <string name="island_notif_section_messages">会話と繰り返し</string>
+    <string name="island_notif_section_queue">キュー</string>
+    <string name="island_rule_empty">カスタム ルールはまだありません。一般設定が適用されます。</string>
+    <string name="island_rule_exception_short">可視性の例外</string>
+    <string name="island_rule_enabled">ルールを有効にする</string>
+    <string name="island_rule_edit">ルールの編集</string>
+    <string name="island_rule_editor_presentation">見せ方</string>
+    <string name="island_rule_editor_no_exceptions">例外はありません</string>
+    <string name="island_rule_step_content">何</string>
+    <string name="island_rule_step_when">いつ</string>
+    <string name="island_rule_step_how">どうやって</string>
+    <string name="island_rule_normal_desc">標準のアイランド動作を使用します。</string>
+    <string name="island_rule_expanded_desc">要素全体を自動的に表示します。</string>
+    <string name="island_rule_line_desc">短いプレビューを 1 行に表示します。</string>
+    <string name="island_rule_compact_desc">プレビューを開かずにアイコンを表示します。</string>
+    <string name="island_rule_hidden_desc">一致する要素を表示しません。</string>
+    <string name="island_rule_windowed">全画面表示ではありません</string>
+    <string name="island_rule_windowed_portrait">フルスクリーンではなくポートレート</string>
+    <string name="island_rule_windowed_landscape">全画面ではなく横向き</string>
+    <string name="island_rule_save">ルールの保存</string>
+    <string name="island_rule_exception_landscape">ランドスケープ・オリエンテーション</string>
+    <string name="island_rule_exception_fullscreen">全画面表示</string>
+    <string name="island_rule_exception_owner">ソースアプリでの可視性</string>
+    <string name="island_rule_owner_show">通常のビューを表示する</string>
+    <string name="island_rule_owner_hide">非表示</string>
+    <string name="island_rule_owner_summary">ソースアプリ内 · %1$s</string>
+    <string name="island_rule_outer_presentation">いつもの景色</string>
+    <string name="island_rule_owner_presentation_help">ここで選択したビューでは、通常はアプリ内で要素を非表示にしても、要素を表示したままにすることができます。</string>
+    <string name="island_rule_owner_notification_options">このアプリの通知</string>
+    <string name="island_rule_owner_options_help">「変更なし」では、このルールの値が維持されます。何も設定されていない場合、Nesland は他の一致ルールをチェックし、次にデフォルトをチェックします。</string>
+    <string name="island_rule_owner_visibility_help">アプリを開いたときに要素を表示したままにするには、「通常のビューを表示」を選択します。</string>
+    <string name="island_rule_inherit_view_desc">別の一致ルールがビューを設定しない限り、通常のビューを維持します。</string>
+    <string name="island_rule_exception_all">すべて選択</string>
+    <string name="island_rule_exception_clear">すべてクリア</string>
+    <string name="island_rule_multi_help">フィールドごとに複数のオプションを選択します。このルールでは、入力済みフィールドごとに 1 つの一致が必要です。空のフィールドは何でも一致します。</string>
+    <string name="island_rule_more_selected">%1$s + %2$d もっと見る</string>
+    <string name="island_rule_selected_count">選択済み: %1$d</string>
+    <string name="island_rule_selection_done">完了</string>
+    <string name="island_rule_text_title">タイトル</string>
+    <string name="island_rule_text_body">メッセージ</string>
+    <string name="island_rule_text_either">タイトルまたはメッセージ</string>
+    <string name="island_rule_text_contains">含まれています</string>
+    <string name="island_rule_text_exact">完全一致</string>
+    <string name="island_rule_text_summary">%1$s · %2$s: %3$s</string>
+    <string name="island_rule_test_title">タイトルの例</string>
+    <string name="island_rule_test_body">メッセージの例</string>
+    <string name="island_rule_text_query">通知内のテキストを検索する</string>
+    <string name="island_rule_text_help">オプション。テキストを無視するには空白のままにします。入力した場合、このルールは通知にのみ適用され、大文字と小文字は無視されます。</string>
+    <string name="island_rule_text_field">どこを見るべきか</string>
+    <string name="island_rule_text_match">マッチング方法</string>
+    <string name="island_rule_grouping">通知のグループ化</string>
+    <string name="island_rule_grouping_merge">グループ</string>
+    <string name="island_rule_grouping_separate">個別に表示</string>
+    <string name="island_rule_grouping_help">これにより、Android 通知パネルではなく、アイランドのグループ化が変更されます。無関係なチャットからの通知は区別されたままになります。</string>
+    <string name="island_rule_options_default">変化なし</string>
+    <string name="island_rule_group_icon">通知アイコン</string>
+    <string name="island_rule_group_app">アプリアイコン</string>
+    <string name="island_rule_group_original">通知画像がある場合は</string>
+    <string name="island_rule_pulse">到着時の脈拍</string>
+    <string name="island_rule_pulse_off">オフ</string>
+    <string name="island_rule_pulse_all">すべてのアラート</string>
+    <string name="island_rule_pulse_group">団体のみ</string>
+    <string name="island_rule_pulse_single">単一のアラートのみ</string>
+    <string name="island_rule_panel_layout">クイックパネルレイアウト</string>
+    <string name="island_rule_carousel_layout">アイランドの下のリスト</string>
+    <string name="island_rule_layout_all">個別のアラート</string>
+    <string name="island_rule_layout_group">グループと単一のアラート</string>
+    <string name="island_rule_layout_groups_only">グループのみ（2人以上）</string>
+    <string name="island_rule_layout_help">同じリストを表示するには、グループをタップするかグループに切り替えます。行をスワイプして通知を閉じます。アイランドを解除するジェスチャーにより、最初のアイテムが削除されます。クイックパネルでは、グループをタップしてグループを開くこともできます。個別に表示すると、一致するアラートをグループ化できなくなります。</string>
+    <string name="island_rule_open_group">全て見る(%1$d)</string>
+    <string name="island_rule_group_count">%1$s · %2$d</string>
+    <string name="island_rule_name">ルール名 (オプション)</string>
+    <string name="island_rule_more_apps">および %1$d 詳細</string>
+    <string name="island_rule_priority_title">優先度とデフォルト</string>
+    <string name="island_rule_notification_help_title">グループ化の仕組み</string>
+    <string name="island_rule_view_help_title">利用可能なビューについて</string>
+    <string name="island_rule_review_inherited">設定を変更しない場合: %1$s</string>
+    <string name="island_rule_details_shown">詳細を表示</string>
+    <string name="island_rule_details_hidden">詳細は非表示</string>
+    <string name="island_rule_priority_help">最も具体的なルールが優先されます。 2 つのルールが同じように具体的である場合、リストの上位にあるルールが最初に表示されます。設定が不足している場合は、Nesland で次の一致ルールがチェックされ、次にデフォルトがチェックされます。</string>
+    <string name="island_rule_options_inheritance">「変更なし」の場合、Nesland は最初に他の一致ルールをチェックしてから、デフォルトを使用します。</string>
+    <string name="island_rule_conversation_help">個別の通知はメッセージ履歴ではなくリストに影響します。 1 つの会話のメッセージをまとめて保存するには、アイランドの設定でグループ会話メッセージをオンにします。</string>
+    <string name="island_rule_conversation_on">の上。同じチャットからのメッセージは一緒に残ります。</string>
+    <string name="island_rule_conversation_off">オフ。同じチャットからのメッセージをまとめて保存するには、アイランドの設定でオンにします。</string>
+    <string name="island_rule_provider_surface">利用可能なビュー</string>
+    <string name="island_rule_provider_any_surface">任意のビュー</string>
+    <string name="island_rule_provider_pill">コンパクトバー</string>
+    <string name="island_rule_provider_expanded">拡大図</string>
+    <string name="island_rule_provider_surface_help">このビューを提供する要素と一致します。次のステップで何を表示するかを選択します。</string>
+    <string name="island_rule_provider_id">要素ID (オプション)</string>
+    <string name="island_rule_provider_id_help">アドオンの正確な ID を大文字も含めて入力します。すべての ID を空白のままにします。</string>
+    <string name="island_rule_provider_id_summary">ID: %1$s</string>
+    <string name="island_rule_provider_one_app_help">要素 ID でフィルターするアプリを 1 つ選択します。</string>
+    <string name="island_rule_provider_action_help">アドオンは、選択されたビューを提供する必要があります。新しい要素を自動的に開くには、その ID またはビュー タイプを一致させます。どちらのフィルターも使用しないと、要素を表示または非表示にすることしかできません。</string>
+    <string name="island_rule_provider_tester_help">実際のアドオンを使用して ID と表示フィルターをテストします。プレビューではこれらのフィルターがスキップされます。</string>
+    <string name="island_rule_provider_view_help">アドオンが提供する場合は、このビューを表示します。</string>
+    <string name="island_rule_provider_compact_help">アドオンが1つ用意されている場合は、コンパクトなバーを表示します。</string>
+    <string name="island_rule_manage">表示例外の追加とテスト</string>
+    <string name="island_rule_result">結果</string>
+    <string name="island_source_bulk_title">すべてのソースを編集する</string>
+    <string name="island_source_bulk_description">互換性のあるすべてのソースに適用する設定を選択します。</string>
+    <string name="island_source_bulk_no_change">変更しないでください</string>
+    <string name="island_source_bulk_apply">変更を適用する</string>
+    <string name="island_source_bulk_confirm">サポートされているすべてのソースに適用しますか?</string>
+    <string name="island_source_bulk_scope">少なくとも 1 つの変更の影響を受けるソース: %1$d/%2$d。表示ルールは変わりません。</string>
+    <string name="island_rule_delete_confirm">このルールを削除しますか?</string>
+    <string name="island_defaults_visibility_title">可視性</string>
+    <string name="island_defaults_visibility_desc">画面、ロック状態、要素制限、ステータスバー。</string>
+    <string name="island_defaults_bubbles_title">バブルとアドオン</string>
+    <string name="island_defaults_bubbles_desc">バブルの位置、数、内容。</string>
+    <string name="island_defaults_brief_desc">日次概要に表示される内容を選択します。</string>
+    <string name="island_help_rules">アプリ、ソース、または通知コンテンツの例外を追加します。通常の設定は [アイランド] タブにあります。 1 つのルールでは、ソース アプリの内部と外部で異なるビューを使用できます。結果を実際に使用する前にテストしてください。</string>
+    <string name="island_help_defaults">アイランドの通常の動作を設定します。オープンソースで 1 つの要素をカスタマイズします。一致ルールはこれらの設定をオーバーライドできます。</string>
+    <string name="island_help_visibility">アイランドが表示されるタイミングと場所を選択します: ロック解除後、画面オン中、横向きまたは全画面アプリで。要素の数を制限し、ステータス バーをカスタマイズします。ルールはこれらの設定をオーバーライドできます。</string>
+    <string name="island_help_bubbles">追加のバブルには、通知やメディアなどの要素がカメラの横に表示されます。面、番号、外観を選択します。接続されたアプリのアドオンからのコンテンツを許可することもできます。</string>
+    <string name="island_help_brief">日次概要に表示されるセクションとその順序を選択します。一部のセクションは、データが利用可能な場合にのみ表示されます。</string>
+    <string name="island_help_timing">アイランドにプレビュー、展開ビュー、アイコンを表示する時間を選択します。継続時間が短いと、すぐにコンパクト ビューに戻ります。</string>
+    <string name="island_help_sources">要素を使用してソースをオンまたはオフにし、オプションを調整し、順序を変更します。 [表示] で、1 つ以上のソースが表示されるタイミングを選択します。非アクティブなソースは設定を保持します。</string>
+    <string name="island_help_source_detail">このソースがいつ表示されるかを選択します。バブルおよび毎日の概要オプションは、有効にした機能によって異なります。一致する表示ルールにより、これらの設定がオーバーライドされる場合があります。</string>
+    <string name="island_help_bulk">該当するソース間で変更したいオプションのみを選択してください。選択しないままにしたオプションは変更されません。適用する前に、影響を受けるソースの数を確認してください。</string>
+    <string name="island_help_check">状況例、ソース、アプリを選択して、どのルールが適用されるかを確認してください。通知のタイトルまたは本文を入力することもできます。テストでは設定は変更されません。</string>
+    <string name="island_help_editor">ルールが対象とする要素、いつ適用されるか、どのように表示されるかを選択します。例外を追加することもできます。保存して変更を適用します。</string>
+    <string name="island_rule_test_other_app">ソースアプリの外部でテストする</string>
+
+    <!-- island_source_state.xml -->
+    <string name="island_sources_active">アクティブなソース</string>
+    <string name="island_sources_inactive">非アクティブなソース</string>
+
+    <!-- localized_status.xml -->
+    <string name="travel_paused">一時停止中</string>
+    <string name="travel_arrived">到着しました</string>
+    <string name="travel_remaining">残り時間: %1$s</string>
+    <string name="duration_hours_short">%1$d 時間</string>
+    <string name="duration_days_short">%1$d 日</string>
+    <string name="duration_days_hours_short">%1$d 日 %2$d 時間</string>
+    <string name="flashlight_dimmer">薄暗い</string>
+    <string name="flashlight_brighter">明るくする</string>
+    <string name="github_name">GitHub</string>
+    <string name="welcome_version">Nesland 対 %1$s</string>
+    <string name="studio_copy_failed">要素をコピーできませんでした。もう一度やり直してください。</string>
+    <string name="studio_share_failed">共有メニューを開けませんでした。</string>
+    <string name="duration_less_than_minute">1分未満</string>
+    <plurals name="relative_weeks_ago">
+        <item quantity="other">%1$d 週間前</item>
+    </plurals>
+    <plurals name="relative_months_ago">
+        <item quantity="other">%1$d か月前</item>
+    </plurals>
+
+    <!-- native_brief_capacity.xml -->
+    <string name="studio_brief_capacity">最大 %1$d 個のアクティブな概要要素を保持できます。もう 1 つを追加する前に、1 つを削除してください。</string>
+
+    <!-- native_island_actions.xml -->
+    <string name="island_native_action_title">アイランドの操作</string>
+    <string name="island_native_action_intro">独自の要素を作成して管理したり、アイランドに表示される組み込み要素を制御したりできます。</string>
+    <string name="island_native_choose_action">アクションを選択してください</string>
+    <string name="island_native_custom_builder">作成者とコマンド</string>
+    <string name="island_native_custom_hint">独自の要素を作成、編集、削除します。</string>
+    <string name="island_native_hide_all">すべての要素を非表示にする</string>
+    <string name="island_native_restore_all">すべての要素を復元する</string>
+    <string name="island_native_hide">現在の要素を非表示にする</string>
+    <string name="island_native_restore">隠し要素を復元する</string>
+    <string name="island_native_expand">要素を展開する</string>
+    <string name="island_native_collapse">要素を折りたたむ</string>
+    <string name="island_native_peek">プレビューを表示</string>
+    <string name="island_native_target">に適用されます</string>
+    <string name="island_native_choose_source">要素の選択</string>
+    <string name="island_native_all_builtin">すべての組み込み要素</string>
+    <string name="island_native_all_elements">組み込み要素と独自要素</string>
+    <string name="island_native_hide_hint">現在の要素をアイランドから一時的に非表示にします。 Android 通知の無視、再生の停止、タイマーの終了、保存された要素の削除は行いません。新しい要素が正常に表示される可能性があります。</string>
+    <string name="island_native_restore_hint">表示設定に従って、このコマンドによって非表示になった要素を再度表示します。</string>
+    <string name="island_native_collapse_hint">選択内容と一致する場合、現在の展開ビューまたはプレビューを閉じます。要素は引き続き使用可能です。</string>
+    <string name="island_native_active_hint">アイランドの電源を入れて画面のロックを解除します。要素はアクティブであり、選択されたビューを提供する必要があります。</string>
+    <string name="island_native_all_hint">組み込み要素とカスタム要素が含まれます。他のアプリからのビューは変更されません。</string>
+    <string name="island_native_duration">ms のプレビュー時間 (1000 ～ 10000)</string>
+
+    <!-- navigation_swipe_strings.xml -->
+    <string name="setting_app_navigation_swipe_title">アプリ内のスワイプナビゲーション</string>
+    <string name="setting_app_navigation_swipe_desc">チュートリアルや表示ルールを含む、タブ画面とステップ画面の任意の場所で左または右にスワイプします。コントロールは独自のジェスチャを保持します。</string>
+    <string name="setting_builder_step_swipe_title">[クリエイター] タブ間をスワイプします</string>
+    <string name="setting_builder_step_swipe_desc">要素の編集中に、左または右にスワイプしてコンテンツ、オプション、エクスポートを切り替えます。</string>
+
+    <!-- nesland_host_strings.xml -->
+    <string name="plugin_event_support">タスクを開始するものを選択します。すべてのカスタム要素のフィルターを空白のままにしておきます。</string>
+    <string name="plugin_event_open_description">Nesland 要素を開くように要求しました。その景色はまだ隠されているかもしれない。</string>
+    <string name="variable_priority_hint" formatted="false">Neslandは11～100の整数を使用します。たとえば、%priorityを30に設定します。</string>
+    <string name="form_color_host">Nesland背景</string>
+    <string name="builder_mode_option_description">状態が変化したときにアイランド イベントを送信するスイッチ。</string>
+    <string name="builder_action_default">Nesland動作</string>
+    <string name="query_installed">Neslandはインストールされていますか?</string>
+    <string name="query_connected">Neslandへの接続</string>
+    <string name="query_version">Neslandバージョン</string>
+    <string name="query_fork">レガシー エディションのチェック</string>
+    <string name="event_open">Nesland からのオープンリクエスト</string>
+    <string name="plugin_island_action">アイランドの操作</string>
+    <string name="event_tap">タップされた要素</string>
+    <string name="plugin_installedstate">Neslandがインストールされています</string>
+    <string name="plugin_connectedstate">Neslandに接続されています</string>
+    <string name="plugin_forkstate">レガシー エディションのチェック</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">アクションを実行しないでください。スキップ自体は、デフォルトの Nesland アクションを使用しません。</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">Nesland で展開ビューまたは概要ページを開きます。</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">この要素を削除して Nesland を更新します。</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">設定で許可されている場合は Nesland を開きます。それ以外の場合は、Island イベントを送信します。</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">1000～8000ms（1～8秒）を入力します。 Nesland 設定を使用するには、5 秒間空白のままにするか、0 を入力します。</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">互換性のある Nesland バージョンの場合。現在のバージョンではテーマのテキストの色が使用されているため、この設定は外観に影響しない可能性があります。</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">カメラでコンパクトなバーを隠します。 ラインおよび拡張ビューのご滞在が利用可能です。</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">ピン留めされたコンパクトなバーはカメラの近くに置いています。 ダイナミックコンパクトバーは利用可能なスペースを使用します。</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Nesland は 11 ～ 100 の値を使用します。小さい数字が最初になります。デフォルトは30です。Neslandのご注文が優先されます。</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">Nesland の順序を上書きするには、11 ～ 100 の優先順位を入力します。小さい数字が最初に来ます。</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">Nesland に、送信後にその行を少しだけ表示するように依頼します。次の試行までは 10 秒待ってください。送信後にパネルが開いた場合は、それが優先されます。</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">Nesland 送信後にコンパクトなバーを拡張するよう依頼してください。 まず、拡張ビューを有効にします。 リクエストの間隔を30秒間待ってください。</string>
+    <string name="inline_card_shape_help_sdk">概要でこの要素の形状を選択します。すべての要素に一意の ID を与えます。 Neslandでアドオン全体に設定した形状が優先されます。</string>
+    <string name="inline_draw_card_content_help">ページがオフの場合でも、要素のカスタム タイトル、説明、画像、または進行状況を表示します。カスタム形状のサポートが必要です。</string>
+    <string name="inline_card_tap_action_help_sdk">ページを開く代わりに要素をタップしたときに何が起こるかを選択します。 Island イベントを送信するか、複数のアクションを組み合わせます。</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">要素の左側のアイコンの色合いを変更します。テキストは引き続き Nesland のテーマに従っています。</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">右のアイコンの色合い。テキストには Nesland 色が使用されています。</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">80～640dpを入力してください。ページはカスタム コンテンツがある場合は 240 dp、カスタム コンテンツがない場合は 96 dp から始まります。 Neslandはサイズ変更する場合があります。</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">トラックの完全なタイトルを入力します。 Nesland 大文字と小文字と末尾のスペースは無視されます。一致する添付ファイルがない場合にこのパネルを表示するには、空白のままにします。</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">グローがパルスするとシフトします。最初にパルス周期を設定します。 Nesland は、トラック内の現在位置を知る必要もあります。</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">Nesland タイマーの場合は 1 ～ 86400 秒を入力し、空白のままにするか、オフにするには 0 を入力します。別のアクションを設定しない限り、時間が経過するとパネルが閉じます。</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">色を選択するか、#101820 などのコードを入力します。 Nesland背景はアイランドカラーを使用しています。</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">アイランド全体に設定した長押しが優先されます。</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">Nesland が要素を開くように要求したときの動作を選択します。これは表示されるビューとは別のものです。</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">Nesland がパネルをロードするたびに (再度開くときも含めて) 実行されます。</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">Nesland の機能を含める</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">長押し: Nesland がジェスチャを処理する場合、オートメーション アプリはこのイベントを受信しません。</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">Nesland にアイランドからアプリを開くように要求します。</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">アイランドのアクセントは Nesland に続きます。自動カラーを有効にすると、アルバムアートに追従できます。</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">警告には、Nesland の警告色が使用されます。</string>
+    <string name="command_expand">Nesland にコンパクトなバーの拡張ビューを開くように依頼します。 30秒待ってからもう一度試してください。</string>
+    <string name="compatibility">Nesland の他のバージョン</string>
+    <string name="portable_explanation">エクスポートにはタイマーとスワイプ アクションを含めます。これらは互換性のある Nesland バージョンでのみ動作します。</string>
+    <string name="after_send_variable_conflict">Tasker が両方のオプションをオンにすると、アドオンは Nesland に線を表示せずにビューを展開するように要求します。</string>
+    <string name="line_hint_host_controls">線を表示するには、Neslandの「線のぞき見」をオンにします。</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">要素を削除せずに、展開されたビューまたは要素ページを折りたたみます。</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">この要素を開きます。 expand:keyを使用して異なる要素を開きます。 コンパクトなバーから、expand:briefが毎日の概要を開く。</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">線は、カメラの横にある短く幅広のプレビューです。有効にしても、自動的には表示されません。</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">初期ビューの高さ: 80 ～ 640 dp、またはオーディオ アドオンの場合は 40 ～ 240 dp。別の要素のページの高さが優先されます。</string>
+    <string name="inline_on_open_f551468d" formatted="false">オープンリクエストに応じて</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">保存されている要素をすべて送信し、再度Neslandに切り替えます。</string>
+    <string name="template_brief_battery_desc">概要に電話機のバッテリーを表示します。別の正方形要素と組み合わせると、並べて表示されます。</string>
+    <string name="template_light_desc">Tasker で要素ページをタップしてライトを切り替えます。</string>
+    <string name="builder_action_callback">アイランドイベントを送る</string>
+    <string name="event_any">アイランドのイベントならどれでも</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">スイッチをオンにして起動するかどうかを選択します。変更するとアイランド イベントが送信されます。</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">ページが変更されたときに何が起こるかを選択します。 Send Island イベントは、%nesland_value のページ番号 (1 から始まる) を返します。</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">テキストが送信されたときに何が起こるかを選択します。 Send Island イベントは、%nesland_value で送信されたテキストを返します。</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">アクションを + で結合します。 %actionsを入力し、Taskerにcallbackを設定することでアイランドイベントを送信することもできます。</string>
+    <string name="plugin_event_any_description">フィルターに一致するすべてのアイランド イベントに対してタスクを実行します。</string>
+    <string name="plugin_identifier">ボタン、フィールド、またはスイッチ ID</string>
+    <string name="plugin_task_variables">アプリに返されるデータ</string>
+    <string name="plugin_active_entry_description">要素は保存されている間はアクティブであり、期限切れになっていません。見える必要はありません。</string>
+    <string name="builder_haptic_pill_help">デフォルトではアイランド振動設定が使用されます。オフにすると振動が無効になります。カスタムでは、独自のものを選択できます。</string>
+    <string name="builder_haptic_button_help">この要素のすべてのボタンに振動を設定するか、個々のボタンに異なるフィードバックを選択します。</string>
+    <string name="builder_haptic_switch_help">スイッチの状態が変化するときの振動。</string>
+    <string name="builder_haptic_type_tick">短いティック</string>
+    <string name="builder_haptics_option">スイッチの振動</string>
+    <string name="builder_hint_tasker_value">オートメーション アプリは、タスクの実行時にこの値を入力します。プレビューではサンプルデータを使用しています。</string>
+    <string name="warn_timer">表示時間がオフになっています。フィールドをクリアしてアイランド設定を使用するか、1 ～ 86400 秒を入力します。</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">Island イベントを送信した後、テキストは %nesland_value で利用可能になります。</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">展開ビューの画像を選択します: Base64 の画像データを含むファイル、リンク、または変数。</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">コンパクトなバーアイコンを置き換えるには、自分専用の画像を選択してください。</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">要素の左側のアイコンを置き換える独自の画像を選択します。</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">ライン用に自分の画像を選択してください。 1つなしで、ラインまたはコンパクトなバーアイコンが使用されます。</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">要素の右側にあるアイコンに独自の画像を選択します。</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">Island イベントとともに渡されるテキスト。 Taskerでは%nesland_dataから読んでください。</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">「メモを追加する」などのヒントを入力します。 Islandイベントを送信すると、%nesland_valueに入力されたテキストをTaskerが受信します。</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">展開されたビューにボタンを追加します。 Send Island イベントでは、Tasker が %nesland_id と %nesland_value を受け取ります。</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">オプション - %nesland_id = スイッチ ID、%nesland_value = true/false</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">ページ - %nesland_value = ページ番号</string>
+
+    <!-- notification_group_badges.xml -->
+    <string name="island_notif_group_badge_style">グループ数バッジ</string>
+    <string name="island_notif_group_badge_position">バッジの位置</string>
+    <string name="island_notif_group_badge_off">オフ</string>
+    <string name="island_notif_group_badge_contrast">ハイコントラスト</string>
+    <string name="island_notif_group_badge_accent">アクセントカラー</string>
+    <string name="island_notif_group_badge_top">右上</string>
+    <string name="island_notif_group_badge_bottom">右下</string>
+    <string name="island_notif_group_badge_preview">3 つの通知があるグループの例。</string>
+    <plurals name="island_notif_group_badge_count">
+        <item quantity="other">通知%d件</item>
+    </plurals>
+
+    <!-- notification_rule_conditions.xml -->
+    <string name="island_rule_notification_category">通知カテゴリ</string>
+    <string name="island_rule_notification_channel">通知チャネル</string>
+    <string name="island_rule_category_any">任意のカテゴリ</string>
+    <string name="island_rule_channel_any">どのチャンネルでも</string>
+    <string name="island_rule_category_unknown">その他のカテゴリー</string>
+    <string name="island_rule_channel_unavailable">チャンネル: %1$s</string>
+    <string name="island_rule_channel_wait">このアプリから通知を投稿して、利用可能なチャンネルを見つけます。</string>
+    <string name="island_rule_category_message">メッセージ</string>
+    <string name="island_rule_category_email">電子メール</string>
+    <string name="island_rule_category_call">電話</string>
+    <string name="island_rule_category_missed_call">不在着信あり</string>
+    <string name="island_rule_category_alarm">アラーム</string>
+    <string name="island_rule_category_event">イベント</string>
+    <string name="island_rule_category_reminder">リマインダー</string>
+    <string name="island_rule_category_progress">進捗状況</string>
+    <string name="island_rule_category_navigation">ナビゲーション</string>
+    <string name="island_rule_category_social">ソーシャル</string>
+    <string name="island_rule_category_promo">プロモーション</string>
+    <string name="island_rule_category_service">サービス</string>
+    <string name="island_rule_category_status">ステータス</string>
+    <string name="island_rule_category_system">システム</string>
+    <string name="island_rule_category_error">エラー</string>
+    <string name="island_rule_category_transport">輸送</string>
+    <string name="island_rule_category_recommendation">推奨事項</string>
+    <string name="island_rule_category_location">場所</string>
+    <string name="island_rule_category_workout">トレーニング</string>
+    <string name="island_rule_category_stopwatch">ストップウォッチ</string>
+    <string name="island_rule_channel_refresh">チャンネルを更新する</string>
+
+    <!-- personal_configs.xml -->
+    <string name="preset_catalog_title">既製の構成</string>
+    <string name="preset_catalog_summary">あなたのアイランドに表示されるものを選択してください。</string>
+    <string name="preset_minimal_title">最小限</string>
+    <string name="preset_minimal_summary">時計、バッテリー、通知という基本的なものだけです。</string>
+    <string name="preset_daily_title">毎日</string>
+    <string name="preset_daily_summary">日々の活動と日々の概要。</string>
+    <string name="preset_active_title">アクティブ</string>
+    <string name="preset_active_summary">より多くのライブアクティビティと接続性。</string>
+    <string name="preset_confirm_notice">ルール、カスタム要素、その他の設定を保持します。</string>
+    <string name="preset_status_bar_notice">携帯電話と権限によっては、一部のシステム アイコンが表示されたままになる場合があります。</string>
+    <string name="preset_apply">構成を適用する</string>
+    <string name="personal_config_export_title">独自の構成を作成する</string>
+    <string name="personal_config_export_summary">選択した設定に名前を付けて、再利用可能なファイルに保存します。</string>
+    <string name="personal_config_import_title">個人設定をロードする</string>
+    <string name="personal_config_import_summary">ファイルから選択した設定を確認して適用します。</string>
+    <string name="personal_config_export_notice">どの保存済み設定を含めるかを選択します。アクセスキー、アカウント、権限、プライベートルール、アプリリストは除外されます。</string>
+    <string name="personal_config_import_notice">選択したグループのみが更新されます。その他の設定はそのまま残ります。</string>
+    <string name="personal_config_name">構成名</string>
+    <string name="personal_config_empty">互換性のある保存済み設定は使用できません。</string>
+    <string name="personal_config_invalid">このファイルは有効な個人構成ではないか、互換性のある設定が含まれていません。</string>
+    <string name="personal_config_group_island">アイランド</string>
+    <string name="personal_config_group_duo">アクセスバー</string>
+    <string name="personal_config_group_status">ステータスバー</string>
+    <string name="personal_config_section_count">%1$s (%2$d)</string>
+    <string name="personal_config_save">設定の保存</string>
+    <string name="preset_preview_label">アイランドの例</string>
+    <string name="preset_preview_notice">アイランドをタップまたはホールドして試してください。サンプルデータのみ。</string>
+    <string name="preset_includes">得られるもの</string>
+    <string name="preset_feature_base">時計、バッテリー、通知</string>
+    <string name="preset_feature_daily">メディア、通話、タイマー、アラーム、ナビゲーション</string>
+    <string name="preset_feature_overview">今日のまとめ</string>
+    <string name="preset_feature_active">カレンダー、接続、ライブアップデート、旅行</string>
+    <string name="preset_feature_max_items">最大%1$d要素</string>
+    <string name="preset_feature_clean_status">サポートされているシステム アイコンを非表示にする</string>
+    <string name="preset_feature_normal_status">標準 Android ステータスバー</string>
+    <string name="preset_permissions_notice">アイランドとその許可が必要です。</string>
+    <string name="preset_sample_navigation">右折</string>
+    <string name="preset_sample_distance">300メートル</string>
+    <string name="preset_sample_calendar">会議</string>
+    <string name="preset_sample_track_next">次のトラック</string>
+    <string name="preset_sample_artist">サンプルアーティスト</string>
+
+    <!-- quick_notification_previews.xml -->
+    <string name="panel_quick_group_preview_count">グループ化された通知のプレビュー</string>
+    <string name="panel_quick_group_preview_count_desc">折りたたまれたグループの下に表示するプレビューの数。 0 はカウントのみを示します。</string>
+
+    <!-- sample_notifications.xml -->
+    <string name="sample_whatsapp">ワッツアップ</string>
+    <string name="sample_whatsapp_1_sender">アリス</string>
+    <string name="sample_whatsapp_1_body">12時半にランチ？</string>
+    <string name="sample_whatsapp_2_sender">家族</string>
+    <string name="sample_whatsapp_2_body">私たちは向かっています。\n10分後に会いましょう！</string>
+    <string name="sample_whatsapp_3_sender">チーム</string>
+    <string name="sample_whatsapp_3_body">会議は10:00に始まります。メモを持ってきてもらえますか？</string>
+    <string name="sample_telegram">電報</string>
+    <string name="sample_telegram_1_sender">アレックス</string>
+    <string name="sample_telegram_1_body">仕事帰りに散歩はいかがですか？</string>
+    <string name="sample_telegram_2_sender">読書クラブ</string>
+    <string name="sample_telegram_2_body">5月の本を選びました。\nお時間があればご覧ください。</string>
+    <string name="sample_gmail">Gメール</string>
+    <string name="sample_gmail_1_sender">カレンダー</string>
+    <string name="sample_gmail_1_title">会議のリマインダー</string>
+    <string name="sample_gmail_1_body">チームミーティングは 15 分後に始まります。</string>
+    <string name="sample_gmail_2_sender">本屋</string>
+    <string name="sample_gmail_2_title">注文準備完了</string>
+    <string name="sample_gmail_2_body">あなたの本を集める準備ができています。\n18:00まで営業しております。</string>
+    <string name="sample_github">GitHub</string>
+    <string name="sample_github_1_title">レビューが要求されました</string>
+    <string name="sample_github_1_body">新しい通知レイアウトを確認できますか?</string>
+    <string name="sample_github_2_title">新しいコメント</string>
+    <string name="sample_github_2_body">ボタンが読みやすくなりました。ありがとう！</string>
+    <string name="sample_messages">メッセージ</string>
+    <string name="sample_messages_1_sender">デビッド</string>
+    <string name="sample_messages_1_body">帰りに牛乳を買ってきてもらえますか？</string>
+    <string name="sample_messages_2_sender">検証</string>
+    <string name="sample_messages_2_body">サンプル検証コード: 849201。5 分間有効です。</string>
+    <string name="sample_slack">たるみ</string>
+    <string name="sample_slack_1_body">旅行の写真が完成しました。</string>
+    <string name="sample_slack_2_sender">デザイン</string>
+    <string name="sample_slack_2_body">新色はダークモードでご確認ください。</string>
+    <string name="sample_reply">返信</string>
+    <string name="sample_mark_read">既読としてマークする</string>
+    <string name="sample_mute">ミュート</string>
+    <string name="sample_archive">アーカイブ</string>
+    <string name="sample_changes">PRを見る</string>
+    <string name="sample_approve">承認する</string>
+    <string name="sample_channel">オープンチャネル</string>
+
+    <!-- strings.xml -->
+    <string name="app_name">Nesland</string>
+    <string name="action_dismiss">閉じる</string>
+    <string name="message_information_title">情報</string>
+    <string name="message_warning_title">警告</string>
+    <string name="message_error_title">エラー</string>
+    <string name="message_show_information">番組情報</string>
+    <string name="message_show_warning">警告を表示する</string>
+    <string name="message_show_error">エラーを表示</string>
+    <string name="label_app_info">アプリ情報</string>
+    <string name="label_unsupported">サポートされていません</string>
+    <string name="label_legacy">レガシー</string>
+    <string name="accessibility_service_description"><b>Nesland アクセシビリティサービス</b>\n\nこのサービスは、次の高度な機能に必要です。\n\n<b>• 物理ボタンの再マッピング:</b>\n画面がオフの場合でも音量ボタンの押下を検出し、懐中電灯などのアクションをトリガーします。\n\n<b>• アプリごとの設定:</b>\n現在アクティブなアプリを監視して、動的夜間照明、通知照明の色、およびアプリのロックに特定のプロファイルを適用します。\n\n<b>• 画面制御:</b>\nアプリが画面をロックし (ダブルタップやウィジェットなどを介して)、画面状態の変化を検出できるようにします。\n\n<b>• セキュリティ:</b>\nデバイスがロックされているときにウィンドウの内容を検出することで、不正な変更を防止します。\n\n<small>入力テキストや機密性の高いユーザー データは収集または送信されません。</small></string>
+    <string name="toolbar_hidden_hint">ツールバーから項目を削除するには、項目をここにドラッグします。 Neslandタブに表示されます。</string>
+    <string name="toolbar_show_tab_names_unavailable">タブ名はツールバーの項目数が%1$dまでの場合のみ表示されます。いくつかのタブを非表示にして、名前を表示できるスペースを確保します。</string>
+    <string name="action_customize">カスタマイズ</string>
+    <string name="header_greeting_name">こんにちは%1$s!</string>
+    <string name="about_desc_tab_your_android">デバイスの仕様を一目で確認し、フォローしているアプリの更新を追跡します GitHub。</string>
+    <string name="toolbar_tab_your_android_desc">仕様とアプリのアップデートの追跡</string>
+    <string name="label_open_with">開く</string>
+    <string name="preview_web_title">プレビューウェブ</string>
+    <string name="preview_web_desc">プライベート フローティング Web プレビューでリンクを開く</string>
+    <string name="setting_hidden_debugging_title">隠されたデバッグ設定を検出する</string>
+    <string name="setting_hidden_debugging_help_1">Android 17 QPR1 以降、アプリでは開発者向けオプションと USB デバッグがオンになっている場合でもオフとして表示される場合があります。</string>
+    <string name="setting_hidden_debugging_help_2">これは、サインインを許可する前にこれらの設定を確認するアプリにも影響します。</string>
+    <string name="setting_hidden_debugging_help_3">Nesland が Shizuku でこれらの設定を確認できるようにするには、このオプションを有効にします。 Android には、引き続きワイヤレス デバッグのステータスが表示されます。</string>
+    <string name="setting_hidden_debugging_auto_help">開発者向けオプションと USB デバッグをオンにします。</string>
+    <string name="setting_hidden_debugging_shizuku_required">Shizuku必須</string>
+    <string name="setting_hidden_debugging_detected">隠しステータスを検出しました。サポートが有効になりました。</string>
+    <string name="setting_hidden_debugging_not_hidden">このデバイスではステータスは非表示になりません。</string>
+    <string name="setting_hidden_debugging_inconclusive">わかりませんでした。開発者向けオプションまたは USB デバッグをオンにして、再試行してください。</string>
+    <string name="setting_hidden_debugging_needs_shizuku">Shizuku を開始して、最初に許可を与えます。</string>
+    <string name="setting_use_usage_access_desc">たとえば、アプリの起動を遅らせる場合など、アクセシビリティではなく使用状況アクセスを使用して現在のアプリを検出します。</string>
+    <string name="conscious_gate_enable_title">アプリを開く遅延を有効にする</string>
+    <string name="conscious_gate_select_apps_desc">開く前に短い一時停止が必要なアプリを選択します。</string>
+    <string name="conscious_gate_delay_seconds_value">%1$d 秒</string>
+    <string name="conscious_gate_reappear_desc">一定時間連続使用すると、再度一時停止画面を表示します。</string>
+    <string name="conscious_gate_reappear_5min">5分</string>
+    <string name="conscious_gate_reappear_10min">10分</string>
+    <string name="conscious_gate_reappear_15min">15分</string>
+    <string name="conscious_gate_delay_custom_label">カスタム秒</string>
+    <string name="conscious_gate_reappear_custom_label">カスタム分 (0 = オフ)</string>
+    <string name="conscious_gate_reappear_minutes_value">%1$d 分</string>
+    <string name="conscious_gate_selected_apps_more_suffix">+%1$d もっと見る</string>
+    <string name="conscious_gate_preview_button">プレビュー一時停止画面</string>
+    <string name="conscious_gate_preview_placeholder_app">ゲート付きアプリ</string>
+    <string name="conscious_gate_custom_option_label">カスタム</string>
+    <string name="conscious_gate_appearance_title">画面の表示を一時停止する</string>
+    <string name="conscious_gate_title_label">タイトル</string>
+    <string name="conscious_gate_message_label">メッセージ</string>
+    <string name="conscious_gate_default_title">意識的に一時停止してください</string>
+    <string name="conscious_gate_default_message">このアプリを今すぐ開いてもよろしいですか?</string>
+    <string name="conscious_gate_please_wait">お待ちください…</string>
+    <string name="conscious_gate_hold_to_continue">とにかく続行するには押し続けてください</string>
+    <string name="conscious_gate_close_button">閉じる</string>
+    <string name="button_remap_enable_title">ハードウェアボタンをカスタマイズする</string>
+    <string name="button_remap_pause_on_volume_dialog_title">音量パネルが開いたまま一時停止する</string>
+    <string name="feat_essentials_on_display_title">Nesland 展示中</string>
+    <string name="button_remap_screen_off_hint">画面がオフの状態で、選択したボタンを押したままにしてアクションを実行します。 Pixel スマートフォンには常時表示ディスプレイが必要です。</string>
+    <string name="button_remap_screen_on_hint">画面がオンの状態で、選択したボタンを押したままにすると、そのアクションが実行されます。</string>
+    <string name="button_remap_no_actions">アクションはありません。ボタンは正常に動作します。</string>
+    <string name="button_remap_sequence_hint">アクションは上から下の順に実行されます。ドラッグして並べ替えます。</string>
+    <string name="button_remap_default_suffix">%1$s (デフォルト)</string>
+    <string name="button_remap_power_assistant">デジタルアシスタント</string>
+    <string name="button_remap_power_menu">電源メニュー</string>
+    <string name="button_remap_power_no_actions">アクションはありません。このジェスチャーは何もしません。</string>
+    <string name="button_remap_power_hint">ダブルプレスでは常にAndroidのカメラジェスチャーが使用されます。デジタル アシスタントは Android の独自のジェスチャを使用しますが、両方の画面状態はそれを維持します。</string>
+    <string name="button_remap_power_hold_handled_hint">Neslandはこのジェスチャを実行するので、「%1$s」をオンにします。選択しない限り、長押ししても電源メニューが開かなくなりました。</string>
+    <string name="activity_icon_source_activity">アクティビティ</string>
+    <string name="activity_icon_source_custom">画像</string>
+    <string name="diy_category_pixel_shortcuts">ピクセルショートカット</string>
+    <string name="permission_post_notifications_desc">ライブアップデート、画面オンのままの通知、位置アラームを許可します。</string>
+    <string name="caffeinate_notification_title">画面が点灯したままになる</string>
+    <string name="caffeinate_skip_countdown_desc">カウントダウンせずに、すぐに画面をオンにしたままにします。</string>
+    <string name="perm_notif_policy_desc">アイランドからサウンド、バイブ、サイレントモードを切り替えるために必要です。</string>
+    <string name="caffeinate_live_channel_desc">画面がオンになっている間の永続的な通知</string>
+    <string name="perm_usage_stats_title">利用アクセス</string>
+    <string name="perm_usage_stats_desc">アプリを開く遅延とホットスポット インジケーターについて、現在画面に表示されているアプリを検出します。</string>
+    <string name="perm_usage_stats_desc_app_lock">アクセシビリティが使用されていない場合、アプリ ロック機能のフォアグラウンド アプリを検出するために必要です。</string>
+    <string name="island_dynamic_hide_status_bar_title">展開時にステータス バーのアイコンを非表示にする</string>
+    <string name="island_hide_icons_title">アイランドが表示されている間はステータス バーのアイコンを非表示にします</string>
+    <string name="island_hide_icon_system">システムアイコン</string>
+    <string name="island_hide_icon_notifications">通知アイコン</string>
+    <string name="island_hide_icon_clock">時計</string>
+    <string name="usb_debugging_title">USB デバッグ</string>
+    <string name="usb_debugging_desc">USBよりAndroid Debug Bridge(ADB)を有効にする</string>
+    <string name="wireless_debugging_title">ワイヤレスデバッグ</string>
+    <string name="wireless_debugging_desc">Wi-FiよりAndroid Debug Bridge(ADB)を有効にする</string>
+    <string name="debugging_default_tap_action_title">デフォルトのタップアクション</string>
+    <string name="debugging_tap_action_both">両方</string>
+    <string name="debugging_tap_action_usb">USB</string>
+    <string name="debugging_tap_action_wireless">ワイヤレス</string>
+    <string name="auto_backup_never">決してしない</string>
+    <string name="auto_backup_updating">更新中</string>
+    <string name="auto_backup_daily">毎日</string>
+    <string name="auto_backup_weekly">毎週</string>
+    <string name="import_backup_picker_title">自動バックアップ</string>
+    <string name="import_backup_none">自動バックアップが検出されませんでした</string>
+    <string name="import_backup_pick_custom">古いものまたはカスタムのものを選択してください</string>
+    <string name="dns_preset_adguard">AdGuard DNS</string>
+    <string name="dns_preset_google">Google Public DNS</string>
+    <string name="dns_preset_cloudflare">Cloudflare DNS</string>
+    <string name="dns_preset_quad9">Quad9 DNS</string>
+    <string name="dns_preset_cleanbrowsing">クリーンブラウジング</string>
+    <string name="label_charging_mode_off">オフ</string>
+    <string name="sound_mode_use_shizuku_title">Shizukuを使用します</string>
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="icon_bluetooth">Bluetooth</string>
+    <string name="icon_nfc">NFC / Felica</string>
+    <string name="icon_vpn">VPN</string>
+    <string name="icon_volte">VoLTE / VoNR</string>
+    <string name="icon_motorola_ims">モトローラ IMS アイコン</string>
+    <string name="icon_motorola_ims_desc">サポートされている場合は、IMS ステータス アイコンを表示します。これをオフにすると、VoLTE サービスや IMS サービスを無効にせずにアイコンが非表示になります。</string>
+    <string name="icon_wifi_calling">Wi-Fi 通話/VoWiFi</string>
+    <string name="icon_tty">TTY</string>
+    <string name="icon_dmb">DMB</string>
+    <string name="icon_samsung_smart">Samsung のスマート機能</string>
+    <string name="stb_clock_position_left">左</string>
+    <string name="stb_clock_position_center">センター</string>
+    <string name="stb_clock_position_right">右</string>
+    <string name="stb_privacy_chip">カメラとマイクのインジケーター</string>
+    <string name="stb_privacy_chip_summary">管理者 Android</string>
+    <string name="stb_privacy_chip_info">Android 12 以降では、アプリがこれらのセンサーにアクセスすると、カメラまたはマイクのインジケーターが表示されます。 Nesland はこのシステム インジケーターを確実に制御できません。アイランドのものではありません。</string>
+    <string name="permission_read_phone_state_desc">アイランドでの通話ステータスと SIM の詳細を表示するために必要です。</string>
+    <string name="smart_wifi_title">スマート Wi-Fi</string>
+    <string name="smart_wifi_desc">Wi-Fi 接続時にモバイルデータを非表示にする</string>
+    <string name="stb_info_broken_android_17_qpr1">Android 17 QPR1 以降は動作しなくなる可能性があります</string>
+    <string name="stb_info_broken_android_16_qpr1">Android 16 QPR1 以降は動作しない可能性があります</string>
+    <string name="stb_info_not_effective">効果がないことが知られている</string>
+    <string name="status_bar_icons_disclaimer">一部のオプションはお使いの携帯電話では利用できない場合があります。</string>
+    <string name="search_privacy_chip_desc">カメラとマイクへのアクセスを示すシステム インジケーター</string>
+    <string name="action_reorder">再注文</string>
+    <string name="search_placeholder">検索 Nesland</string>
+    <string name="feature_device_unsupported_title">このデバイスではサポートされていません</string>
+    <string name="feature_device_unsupported_desc">この電話機または Android バージョンは、この機能をサポートしていません。</string>
+    <string name="status_bar_settings_title">ステータスバー</string>
+    <string name="feat_statusbar_icons_title">ステータスバーのアイコン</string>
+    <string name="feat_statusbar_icons_desc">ステータスバーのアイコン、時計、アイランドの動作</string>
+    <string name="status_bar_section_island">アイランドのステータスバー</string>
+    <string name="feat_caffeinate_title">画面をオンにしたままにする</string>
+    <string name="island_battery_charge_limited">充電制限</string>
+    <string name="feat_button_remap_title">ハードウェアボタンのアクション</string>
+    <string name="feat_conscious_gate_title">アプリを開く遅延</string>
+    <string name="action_ok">OK</string>
+    <string name="search_smart_wifi_title">スマート Wi-Fi</string>
+    <string name="search_smart_wifi_desc">Wi-Fi 接続時にモバイルデータを非表示にする</string>
+    <string name="search_caffeinate_abort_screen_off_title">画面が消えたら停止</string>
+    <string name="search_caffeinate_abort_screen_off_desc">携帯電話を手動でロックするときに画面をオンにしたままにするのはやめてください。</string>
+    <string name="search_remap_enable_title">ハードウェアボタンをカスタマイズする</string>
+    <string name="search_remap_power_camera_flip_title">ダブルプレスでカメラを反転</string>
+    <string name="search_remap_power_camera_flip_desc">電源ボタンを 2 回押して、前面カメラと背面カメラを切り替えます。</string>
+    <string name="search_remap_power_hold_title">電源ボタンを長押しします</string>
+    <string name="search_remap_power_hold_desc">デジタル アシスタント、電源メニュー、またはカスタム アクション</string>
+    <string name="search_conscious_gate_enable_title">アプリを開く遅延を有効にする</string>
+    <string name="search_conscious_gate_enable_desc">選択したアプリの一時停止画面をオンまたはオフにします。</string>
+    <string name="search_conscious_gate_pick_title">ゲート付きアプリを選択する</string>
+    <string name="search_conscious_gate_pick_desc">一時停止画面を表示するアプリを選択します。</string>
+    <string name="search_conscious_gate_delay_title">一時停止の遅延</string>
+    <string name="search_conscious_gate_delay_desc">Continue が無効になっている期間</string>
+    <string name="perm_shizuku_title">Shizuku</string>
+    <string name="perm_shizuku_desc">マップの省電力やハードウェア ボタンのカスタマイズなどの高度な機能を有効にします。</string>
+    <string name="perm_porter_install_action">ポーターをインストールする</string>
+    <string name="perm_shizuku_grant_desc">Google Maps ナビゲーション中に省電力を使用するために Shizuku アクセスを許可します。</string>
+    <string name="perm_root_title">ルートアクセス</string>
+    <string name="perm_root_desc">Root アクセスを使用する場合、高度な機能を使用するために必要です。</string>
+    <string name="perm_notif_listener_title">通知へのアクセス</string>
+    <string name="perm_notif_listener_desc">アイランド、ライブアップデート、再生インジケーターが通知を読み取ることができるようにします。</string>
+    <string name="perm_accessibility_desc_common">アイランド ジェスチャとハードウェア ボタンのカスタマイズを有効にします。</string>
+    <string name="perm_install_packages_title">不明なアプリをインストールする</string>
+    <string name="perm_install_packages_desc">ダウンロードした Nesland アップデートをインストールするために必要です。</string>
+    <string name="downloading_update_progress">アップデートをダウンロード中 (%1$d%%)</string>
+    <string name="perm_accessibility_desc_remap">ハードウェアボタンの押下を検出します。</string>
+    <string name="perm_accessibility_desc_essentials_on_display">Nesland オンディスプレイ オーバーレイをトリガーするために、画面がオフのときに音量キー イベントをインターセプトするために必要です。</string>
+    <string name="perm_write_secure_title">保護されたシステム設定を変更する</string>
+    <string name="perm_write_secure_desc_common">ステータス バー アイコンの変更と、一部のアイランドおよびハードウェア ボタン機能を有効にします。</string>
+    <string name="perm_write_settings_desc">ステータス バー アイコンのシステム設定を変更できます。</string>
+    <string name="perm_overlay_title">他のアプリの上に重ねて表示する</string>
+    <string name="perm_overlay_desc">再生インジケーターを他のアプリの上に表示できるようにします。</string>
+    <string name="perm_xiaomi_background_popup_title">バックグラウンドでのポップアップウィンドウ</string>
+    <string name="perm_xiaomi_background_popup_desc">Xiaomi デバイスでは、アプリを開く遅延が機能するように、Nesland がバックグラウンドでポップアップ ウィンドウを表示できるようにします。</string>
+    <string name="perm_action_grant">アクセスを許可する</string>
+    <string name="perm_action_copy_adb">コピーADBコマンド</string>
+    <string name="perm_action_enable">設定で有効にする</string>
+    <string name="perm_action_how_to">アクセスを許可する方法</string>
+    <string name="perm_action_granted">許可済み</string>
+    <string name="perm_action_grant_root">ルートを使用して付与する</string>
+    <string name="perm_write_secure_instructions">以下の Shizuku を使用するか、コマンドをコピーしてコンピューター上の ADB シェルで実行します。\n\nこの権限を付与する必要があるのは 1 回だけです。</string>
+    <string name="perm_battery_optimization_title">バッテリーの最適化</string>
+    <string name="perm_battery_optimization_desc">Nesland のバッテリーの最適化をオフにして、アイランドをバックグラウンドで実行し続けます。</string>
+    <string name="toast_onboarding_reset">オンボーディングのリセット</string>
+    <string name="whats_new_clear_title">新機能のハイライトを明確にする</string>
+    <string name="whats_new_clear_summary">現在の新機能および変更された機能のハイライトをすべて削除します。</string>
+    <string name="whats_new_clear_empty">すべての変更が承認されました。</string>
+    <string name="whats_new_marked">新機能または変更された機能</string>
+    <string name="welcome_title">Nesland へようこそ</string>
+    <string name="welcome_developer_attribution">Nes0x 著</string>
+    <string name="acknowledgement_desc">一部の Nesland 機能はシステム設定を変更し、携帯電話の動作に影響を与える可能性があります。必要な権限のみを付与します。\n\nNesland は無料でオープンソースです。あなたを追跡しません。信頼できるソースからのみインストールしてください。</string>
+    <string name="acknowledgement_footer">助けが必要ですか?開発者またはコミュニティに問い合わせてください。</string>
+    <string name="action_i_understand">理解しました</string>
+    <string name="feature_intro_desc">機能またはクイック設定タイルを長押しし、「これは何ですか?」を選択します。どのように機能するのか、どの権限が必要なのかを確認してください。</string>
+    <string name="action_let_me_in">アプリを開く</string>
+    <string name="welcome_back_title">Nesland へようこそ</string>
+    <string name="about_desc_statusbar_icons">ステータス バーを完全に制御します。\n\nWi-Fi、Bluetooth、携帯電話データなどの個々のアイコンを非表示にしたり、すべてのシステム アイコンや通知アイコンを一度に非表示にしたり、デバイスがロックされているときにシステム アイコンのみを非表示にしたりできます。 Wi-Fi が接続されているとき、または特定のモードでは、スマートな可視性によりモバイル データを自動的に非表示にすることができます。\n\nまた、時計に秒を表示したり、その位置を変更または非表示にしたり、バッテリーの割合を表示したり、ステータス バー全体を非表示にしたりすることもできます。 Android はカメラとマイクのインジケーターを独立して管理します。一部の高度なフラグには Shizuku または Root が必要です。\n\nこれらは AOSP コントロールであるため、デバイスの OS はそれらのすべてを尊重しない可能性があります。</string>
+    <string name="about_desc_caffeinate">設定した時間または無期限に画面が自動的にオフになるのを防ぎます。レシピを読んだり、レシピに従うときに役立ちます。</string>
+    <string name="about_desc_conscious_gate">ソーシャルメディアなど、選択したアプリを開く前に一時停止してください。数秒後に [続行] ボタンが使用可能になります。アプリを長時間使用した後に一時停止を再度表示することもできます。</string>
+    <string name="about_desc_location_reached">目的地に近づくと通知が届くので、停留所に乗り遅れることがなくなります。\n\nGoogle Mapsに進み、目的地の近くのピンを長押しして「ドロップされたピン」と表示されていることを確認します（そうしないと、距離の計算が正確にならない可能性があります）。そして、Neslandアプリに位置を共有して追跡を開始します。</string>
+    <string name="location_reached_add_title">目的地を追加</string>
+    <string name="location_reached_edit_title">目的地を編集する</string>
+    <string name="location_reached_saved_destinations">保存された目的地</string>
+    <string name="location_reached_no_saved_dest">保存された目的地はありません。</string>
+    <string name="location_reached_instructional_desc">Google Maps にピンをドロップし、Nesland と共有して目的地を保存します。\n\n距離は直線で測定されます。時間と距離は目安です。</string>
+    <string name="location_reached_resume">再開</string>
+    <string name="location_reached_to_go">目的地まで</string>
+    <string name="location_reached_eta_min">%1$d 分</string>
+    <string name="location_reached_eta_hr_min">%1$d 時間 %2$d 分</string>
+    <string name="location_reached_service_remaining_with_eta">残り距離: %1$s (%2$d%%) · 残り時間: %3$s</string>
+    <string name="diy_category_system">システム</string>
+    <string name="location_reached_new_destination">新しい目的地</string>
+    <string name="diy_action_caffeinate_on">画面をオンにしたままにする</string>
+    <string name="diy_action_caffeinate_off">画面のタイムアウトを復元する</string>
+    <string name="diy_action_wifi_on">オンにする Wi-Fi</string>
+    <string name="diy_action_wifi_off">オフにする Wi-Fi</string>
+    <string name="diy_action_wifi_toggle">トグル Wi-Fi</string>
+    <string name="diy_action_state_unknown">%1$s: 現在の状態を読み取れませんでした</string>
+    <string name="diy_action_island_turnon">ターンオンアイランド</string>
+    <string name="diy_action_island_turnoff">アイランドをオフにする</string>
+    <string name="diy_action_island_toggle">トグルアイランド</string>
+    <string name="hotspot_tethering_failed">ホットスポットを変更できませんでした (テザリング エラー %1$d)</string>
+    <string name="action_reset">リセット</string>
+    <string name="app_detection_service_channel_name">アプリ検出サービス</string>
+    <string name="app_detection_service_running_title">アプリ検出がアクティブです</string>
+    <string name="app_detection_service_running_desc">アプリのアクティビティを監視する</string>
+    <string name="update_channel_name">アプリのアップデート</string>
+    <string name="notification_update_subtext">Nesland v%1$s の新機能を確認してください。</string>
+    <string name="action_update_to_version">Nesland v%1$s に更新</string>
+    <string name="action_check_for_updates">更新を確認</string>
+    <string name="network_type_5g">5G</string>
+    <string name="network_type_4g">4G</string>
+    <string name="network_type_3g">3G</string>
+    <string name="error_loading_apps">アプリリストを読み込めませんでした。もう一度やり直してください。</string>
+    <string-array name="keywords_haptic">
+        <item>振動</item>
+        <item>触れる</item>
+        <item>感じる</item>
+    </string-array>
+    <string-array name="keywords_network_visibility">
+        <item>ネットワーク</item>
+        <item>可視性</item>
+        <item>自動</item>
+        <item>隠す</item>
+    </string-array>
+    <string-array name="keywords_restore_default">
+        <item>復元する</item>
+        <item>デフォルト</item>
+        <item>アイコン</item>
+    </string-array>
+    <string-array name="keywords_keyboard">
+        <item>キーボード</item>
+        <item>高さ</item>
+        <item>パディング</item>
+        <item>触覚</item>
+        <item>入力</item>
+    </string-array>
+    <string-array name="keywords_flashlight">
+        <item>光</item>
+        <item>たいまつ</item>
+    </string-array>
+    <string-array name="keywords_flashlight_pulse">
+        <item>光</item>
+        <item>たいまつ</item>
+        <item>パルス</item>
+        <item>通知</item>
+    </string-array>
+    <string-array name="keywords_power_camera_flip">
+        <item>力</item>
+        <item>カメラ</item>
+        <item>フリップ</item>
+        <item>自分撮り</item>
+        <item>ダブル</item>
+    </string-array>
+    <string-array name="keywords_power_hold">
+        <item>力</item>
+        <item>ホールド</item>
+        <item>長押し</item>
+        <item>アシスタント</item>
+        <item>パワーメニュー</item>
+    </string-array>
+    <string-array name="keywords_pocket_detection">
+        <item>ポケット</item>
+        <item>近接性</item>
+        <item>センサー</item>
+        <item>たいまつ</item>
+        <item>自動</item>
+    </string-array>
+    <string-array name="keywords_qs_stay_awake">
+        <item>起きている</item>
+        <item>開発者</item>
+        <item>力</item>
+        <item>充電する</item>
+    </string-array>
+    <string-array name="keywords_notification_lighting">
+        <item>輝き</item>
+        <item>通知</item>
+        <item>導かれた</item>
+    </string-array>
+    <string-array name="keywords_round_shape">
+        <item>丸い</item>
+        <item>形</item>
+        <item>エッジ</item>
+    </string-array>
+    <string-array name="keywords_privacy">
+        <item>安全な</item>
+        <item>プライバシー</item>
+        <item>生体認証</item>
+        <item>顔</item>
+        <item>指紋</item>
+    </string-array>
+    <string-array name="keywords_sound_accessibility">
+        <item>音</item>
+        <item>アクセシビリティ</item>
+        <item>聞く</item>
+    </string-array>
+    <string-array name="keywords_timeout">
+        <item>滞在する</item>
+        <item>に</item>
+        <item>タイムアウト</item>
+    </string-array>
+    <string-array name="keywords_wake_display">
+        <item>触れる</item>
+        <item>目を覚ます</item>
+        <item>ディスプレイ</item>
+    </string-array>
+    <string-array name="keywords_timer">
+        <item>タイマー</item>
+        <item>待ってください</item>
+        <item>タイムアウト</item>
+    </string-array>
+    <string-array name="keywords_selection">
+        <item>リスト</item>
+        <item>ピッカー</item>
+        <item>選択</item>
+    </string-array>
+    <string-array name="keywords_visual_style">
+        <item>アニメーション</item>
+        <item>ビジュアル</item>
+        <item>見てください</item>
+    </string-array>
+    <string-array name="keywords_quiet_filter">
+        <item>静かな</item>
+        <item>無視する</item>
+        <item>フィルター</item>
+    </string-array>
+    <string-array name="keywords_automation_lock">
+        <item>自動化</item>
+        <item>自動</item>
+        <item>ロック</item>
+    </string-array>
+    <string-array name="keywords_adb_debug">
+        <item>adb</item>
+        <item>USB</item>
+        <item>デバッグ</item>
+    </string-array>
+    <string-array name="keywords_float_window">
+        <item>フロート</item>
+        <item>窓</item>
+        <item>オーバーレイ</item>
+    </string-array>
+    <string-array name="keywords_always_display">
+        <item>いつも</item>
+        <item>ディスプレイ</item>
+        <item>時計</item>
+    </string-array>
+    <string-array name="keywords_audio_mute">
+        <item>オーディオ</item>
+        <item>ミュート</item>
+        <item>ボリューム</item>
+    </string-array>
+    <string-array name="keywords_blue_filter">
+        <item>青</item>
+        <item>フィルター</item>
+        <item>自動</item>
+    </string-array>
+    <string-array name="keywords_app_freezing">
+        <item>フリーズする</item>
+        <item>しずく</item>
+    </string-array>
+    <string-array name="keywords_manual_now">
+        <item>マニュアル</item>
+        <item>今</item>
+        <item>しずく</item>
+    </string-array>
+    <string-array name="keywords_proximity_sensor">
+        <item>近接性</item>
+        <item>センサー</item>
+        <item>顔</item>
+        <item>ダウン</item>
+    </string-array>
+    <string-array name="keywords_switch_master">
+        <item>スイッチ</item>
+        <item>マスター</item>
+    </string-array>
+    <string-array name="keywords_vibration">
+        <item>振動</item>
+        <item>感じる</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>バッテリー</item>
+        <item>充電する</item>
+        <item>最適化</item>
+        <item>ピクセル</item>
+    </string-array>
+    <string name="license_emojis_title">emojis.json</string>
+    <string name="license_watch_esim_title">ESIM ヘルパーを見る</string>
+    <string name="license_kaomoji_title">顔文字の生成</string>
+    <string name="license_mit">MIT License</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_unknown">ライセンスが指定されていません</string>
+    <string name="action_website">ウェブサイト</string>
+    <string name="app_overcast">曇り</string>
+    <string name="island_provider_pair_title">アイランドで%1$sを許可しますか?</string>
+    <string name="island_provider_pair_subtitle">%1$s はあなたのアイランドでそのコンテンツを表示したいと考えています。</string>
+    <string name="island_provider_cap_show">アイランドで%1$sを表示</string>
+    <string name="island_provider_cap_views">そこに独自のビューを表示する</string>
+    <string name="island_provider_cap_open">アイランドから%1$sを開く</string>
+    <string name="island_provider_detail_key">署名キー</string>
+    <string name="island_provider_allow">許可する</string>
+    <string name="island_provider_deny">拒否する</string>
+    <string name="island_provider_pair_failed">アプリに接続できませんでした</string>
+    <string name="island_provider_pair_refused">このアプリはこのバージョンの Nesland を信頼しません</string>
+    <string name="app_airsync">エアシンク</string>
+    <string name="app_minus">マイナス</string>
+    <string name="app_synced">同期済み</string>
+    <string name="label_feature_credits">寄稿者</string>
+    <string name="action_collapse">折りたたむ</string>
+    <string name="feat_location_reached_title">目的地アラート</string>
+    <string name="perm_location_desc">Nesland で目的地の近くでアラートを鳴らしましょう。</string>
+    <string name="location_reached_notification_title">目的地に到着しました</string>
+    <string name="location_reached_notification_desc">目的地に到着しました。</string>
+    <string name="location_reached_service_remaining">残り距離:%1$s(%2$d%%)</string>
+    <string name="location_reached_channel_desc">目的地からどれくらい離れているかを示します。</string>
+    <string name="location_reached_alarm_title">近くの目的地</string>
+    <string name="location_reached_alarm_subtitle">降りる準備をする</string>
+    <string name="location_reached_dismiss">閉じる</string>
+    <string name="privileged_mode_shizuku">Shizuku</string>
+    <string name="privileged_mode_dhizuku">ディズク</string>
+    <string name="privileged_mode_porter">ポーター</string>
+    <string name="privileged_mode_root">ルート</string>
+    <string name="perm_nearby_devices_desc">接続された Bluetooth デバイスがアイランドおよびライブ アップデートに表示されるようにします。</string>
+    <string name="time_days_ago">%1$d 日前</string>
+    <plurals name="relative_years_ago">
+        <item quantity="other">%1$d 年前</item>
+    </plurals>
+    <string name="cat_interaction">インタラクション</string>
+    <string name="cat_interface">インターフェース</string>
+    <string name="label_battery_max_current">最大充電電流</string>
+    <string name="label_battery_max_voltage">最大充電電圧</string>
+    <string name="label_battery_tab_apps">アプリ</string>
+    <string name="action_show_all">すべて表示</string>
+    <string name="action_show_top_apps">上位のアプリのみを表示</string>
+    <string name="label_battery_charging_status">充電ステータス</string>
+    <string name="label_battery_current_avg">平均電流</string>
+    <string name="label_battery_remaining_energy">エネルギー残量</string>
+    <string name="label_battery_state_of_health">健康状態</string>
+    <string name="label_battery_manufacturing_date">製造日</string>
+    <string name="label_battery_first_usage_date">最初の使用日</string>
+    <string name="label_battery_serial_number">シリアル番号</string>
+    <string name="label_battery_part_status">部品のステータス</string>
+    <string name="label_battery_grant_stats_title">高度なバッテリー情報のロックを解除する</string>
+    <string name="label_battery_grant_stats_desc">Shizuku または ADB で BATTERY_STATS 権限を付与すると、バッテリーの状態 (%)、製造日、初回使用日を確認できます。</string>
+    <string name="action_grant_shizuku">Shizuku 経由で付与</string>
+    <string name="label_battery_avg_remaining">平均残量</string>
+    <string name="label_thermal_skin">皮膚温度</string>
+    <string name="label_thermal_status_none">ノーマル</string>
+    <string name="label_thermal_status_light">ライトスロットリング</string>
+    <string name="label_thermal_status_moderate">中程度のスロットル</string>
+    <string name="label_thermal_status_severe">深刻なスロットリング</string>
+    <string name="label_thermal_status_critical">クリティカルスロットリング</string>
+    <string name="label_thermal_status_emergency">緊急スロットリング</string>
+    <string name="label_thermal_status_shutdown">シャットダウンが迫っています</string>
+    <string name="label_reset_battery_stats_desc">アプリごとの消費量を含むバッテリーの使用履歴を削除し、現在の充電残量から計測をやり直します。 (dumpsys batterystats --reset)</string>
+    <string name="label_auto_reset_battery_stats_desc">充電が 90% を超えた状態で充電器を外すと、バッテリー統計をリセットします。</string>
+    <string name="label_no_data">データなし</string>
+    <string name="prank_trial_expired_title">Nesland のトライアル期間が終了しました</string>
+    <string name="prank_trial_expired_desc">Neslandの無料お試し期間は終了しました。ボタンの再マップ、アプリのフリーズ、プレミアムの DIY オートメーションなどの高度な機能にアクセスできます。</string>
+    <string name="prank_reveal_desc">冗談ですが、Nesland は現在も、そして今後も常に無料でオープンソースです。楽しむ！ (っ◕‿◕)っ</string>
+    <string name="label_none">なし</string>
+    <string-array name="keywords_back_gesture">
+        <item>戻る</item>
+        <item>スワイプ</item>
+        <item>エッジ</item>
+        <item>ジェスチャー</item>
+        <item>感度</item>
+    </string-array>
+    <string name="external_control_token_saved">アクセスキーが保存されました</string>
+    <string name="perm_external_control_label">コントロール Nesland の機能</string>
+    <string name="perm_external_control_desc">Nesland の機能と設定の読み取り、更新、制御</string>
+    <string name="toast_enter_shizuku_token">最初に設定で Shizuku 個の認証トークンを入力してください</string>
+    <string name="import_config_sheet_title">構成の復元</string>
+    <string name="import_config_sheet_desc">構成を復元する方法を選択します。</string>
+    <string name="import_config_merge_warning">マージするとデータが破損する可能性があります。慎重に進んでください。</string>
+    <string name="action_override">オーバーライド</string>
+    <string name="action_merge">マージ</string>
+    <string name="msg_missing_accessibility_permission">アクセシビリティ権限がありません!</string>
+    <string name="msg_device_admin_required_lockdown">このデバイスをロックダウンするには、デバイス管理者を有効にしてください。</string>
+    <string name="msg_shizuku_root_required_lock">入力メソッドの Shizuku または root 権限がありません。</string>
+    <string name="msg_feature_not_supported">お使いのデバイスでは機能がサポートされていません!</string>
+    <string name="action_clear">クリア</string>
+    <string name="app_medrop">メドロップ</string>
+    <string name="licenses_credits_title">ライセンスとクレジット</string>
+    <string name="licenses_credits_subtitle">Nesland で使用されるオープンソース プロジェクト</string>
+    <string name="action_license">ライセンス</string>
+    <string name="action_source_code">ソースコード</string>
+    <string name="perm_contacts_title">連絡先へのアクセス</string>
+    <string name="perm_contacts_desc">発信者名をアイランドに表示するために必要です。</string>
+    <string name="bubble_web_link_copied">リンクがクリップボードにコピーされました</string>
+    <string name="action_show_more">もっと見る</string>
+    <string name="action_show_less">表示を少なくする</string>
+    <string name="perm_calendar_desc">カレンダーイベントをアイランド上およびライブアップデートに表示できるようにします。</string>
+    <string name="action_show_granted">表示が許可されました</string>
+    <string name="action_hide_granted">非表示が許可されました</string>
+    <string name="perm_sensitive_notifications_desc">Android は通知リスナーからワンタイム コードを非表示にします。 Nesland はアイランドでコードを表示するためにこのアクセスが必要です。</string>
+    <string name="island_auto_align_toast">必ずしも正確ではない可能性があります</string>
+    <string name="foldable_camera_profile_hint">この画面には独自のカメラ配置があります。デバイスを折りたたんだり広げたりして、他のカメラを設定します。</string>
+    <string name="foldable_orientation_profiles_title">縦向きと横向きを別々に配置</string>
+    <string name="foldable_hide_current_orientation_title">この向きではこの画面に非表示になります</string>
+    <string name="duo_battery_charging_color_auto">自動充電速度</string>
+    <string name="duo_action_horizontal_slide_none">なし</string>
+    <string name="duo_action_horizontal_slide_volume">ボリューム</string>
+    <string name="duo_action_none">なし</string>
+    <string name="duo_slide_mirror_direction_title">ミラー方向</string>
+    <string name="status_glance_battery_mode_both">両方</string>
+    <string name="status_glance_calendar_timeframe_1_hour">1時間</string>
+    <string name="status_glance_calendar_timeframe_2_hours">2時間</string>
+    <string name="status_glance_calendar_timeframe_6_hours">6時間</string>
+    <string name="status_glance_calendar_timeframe_24_hours">24時間</string>
+    <string name="status_glance_calendar_timeframe_today">今日</string>
+    <string name="status_glance_calendar_timeframe_next">次へ</string>
+    <string name="status_glance_calendar_no_calendars">デバイスにカレンダーが見つかりません</string>
+    <string name="status_glance_calendar_event_in_time">%1$sで</string>
+    <string name="msg_backup_app_list_success">アプリリストが正常にバックアップされました</string>
+    <string name="msg_backup_app_list_failed">アプリリストのバックアップに失敗しました</string>
+    <string name="island_title">アイランド</string>
+    <string name="about_desc_island">前面カメラの周囲にあるアイランドには、通知、音楽、タイマー、ナビゲーション、バッテリー、その他のライブ情報が表示されます。 エディターで独自の要素を作成したり、互換性のあるアプリからコンテンツを表示したりできます。\n\nアイランドをタップして拡大します。ジェスチャを使用して音量や明るさを制御したり、独自のアクションを実行したりできます。\n\n外観、位置、表示時間、可視性をカスタマイズします。ロック画面で機密コンテンツを非表示にしたり、アイランドと Duo を組み合わせたりできます。</string>
+    <string name="island_section_position">位置と寸法</string>
+    <string name="island_section_placement">位置とサイズ</string>
+    <string name="island_bond_scale_title">装着時のスケール</string>
+    <string name="island_bond_keep_gap_title">カメラギャップを保つ</string>
+    <string name="island_section_statusbar">ステータスバー</string>
+    <string name="island_balance_split_unavailable">二次バブルが分割されている間は使用できません</string>
+    <string name="island_statusbar_aware_width_title">ステータスバー対応の幅</string>
+    <string name="island_max_items_title">表示可能な要素の最大数</string>
+    <string name="island_camera_offset_x_title">水平位置</string>
+    <string name="island_camera_offset_y_title">縦位置</string>
+    <string name="island_camera_size_title">カメラサイズ</string>
+    <string name="island_max_width_desc">画面全体の拡張幅を制限する</string>
+    <string name="island_section_interactions">タッチとジェスチャー</string>
+    <string name="island_section_expanded">拡大図</string>
+    <string name="island_section_landscape">風景とカメラの切り抜き</string>
+    <string name="island_suppress_system_heads_up_desc">デフォルトの Android ヘッドアップ バナーを防止する</string>
+    <string name="island_timeout_title">プレビュー期間</string>
+    <string name="island_show_time_title">時間</string>
+    <string name="island_icon_color_dynamic">ダイナミック</string>
+    <string name="island_icon_color_custom">カスタム</string>
+    <string name="island_icon_material_you_title">素材の色を使用する</string>
+    <string name="island_time_format_title">時刻形式</string>
+    <string name="island_time_format_system">システム</string>
+    <string name="island_time_period_title">AM / PM</string>
+    <string name="island_time_period_am_pm">AM / PM</string>
+    <string name="island_time_period_none">なし</string>
+    <string name="island_show_battery_title">バッテリー</string>
+    <string name="island_battery_style_ring">リング</string>
+    <string name="island_battery_style_icon">アイコン</string>
+    <string name="island_hide_in_owner_app_title">ソースアプリ内の要素を非表示にする</string>
+    <string name="island_hide_media_in_owner_app_title">ソースアプリでメディアを非表示にする</string>
+    <string name="island_battery_percentage_title">バッテリーのパーセンテージを表示</string>
+    <string name="island_battery_percentage_conditional_title">電池の色が変わったときのみ</string>
+    <string name="island_battery_icon_conditional_title">アイドル状態のバッテリーアイコンが単独で表示されている場合は非表示にします</string>
+    <string name="island_glow_rim_title">リムライト</string>
+    <string name="island_expanded_dark_theme_warning">拡張ダークテーマがオンになっています。アイランドの文字や色がおかしい場合は、表示設定でNeslandを除外してください。</string>
+    <string name="island_expanded_dark_theme_action">ディスプレイ設定を開く</string>
+    <string name="island_border_outline_thickness_title">輪郭の太さ</string>
+    <string name="island_pulse_shadow_blur_title">ぼかし</string>
+    <string name="island_pulse_shadow_opacity_title">不透明度</string>
+    <string name="island_notif_themed_bubble_title">泡にアプリの色を使用する</string>
+    <string name="island_notif_themed_bubble_needs_themed_icons">[ビジュアルでテーマ アプリ アイコンを使用する] をオンにします</string>
+    <string name="island_expanded_roundness_title">コーナー半径</string>
+    <string name="island_expanded_timeout_title">拡大表示期間</string>
+    <string name="island_expanded_timeout_desc">この時間が経過すると、展開されたビューが自動的に折りたたまれます。ゼロを指定するとタイマーが無効になります。</string>
+    <string name="island_timeout_infinity">無限大</string>
+    <string name="island_reply_sent">返信を送信しました</string>
+    <string name="island_reply_hint">メッセージを入力してください…</string>
+    <string name="island_expanded_padding_title">内部間隔</string>
+    <string name="island_expanded_top_padding_title">上部の間隔</string>
+    <string name="island_expanded_bottom_padding_title">底部の間隔</string>
+    <string name="island_catch_up_title">プレビュー後もアイコンを保持する</string>
+    <string name="island_catch_up_desc">プレビューが閉じた後も通知アイコンを利用できるようにします。</string>
+    <string name="island_catch_up_timeout_title">アイコンの表示時間</string>
+    <string name="island_carousel_scale_title">カルーセルスケール</string>
+    <string name="island_carousel_scale_desc">拡張されたアイランドの下のストリップのサイズを変更します。</string>
+    <string name="island_calendar_priority_disabled">障害者</string>
+    <string name="island_calendar_priority_minutes">%1$d 分</string>
+    <string name="island_show_when_title">アイランドを表示するとき</string>
+    <string name="island_notif_conceal_chat_pictures_title">チャット写真を非表示にする</string>
+    <string name="island_brief_two_line_header_title">2行ヘッダー</string>
+    <string name="island_preview_stage_auto">自動</string>
+    <string name="island_preview_stage_peek">覗く</string>
+    <string name="island_preview_stage_expanded">拡張された</string>
+    <string name="island_preview_sample_title">サンプル通知</string>
+    <string name="island_preview_sample_text">アイランドを整列させる</string>
+    <string name="island_camera_position_left">左</string>
+    <string name="island_camera_position_right">右</string>
+    <string name="island_show_calls_title">電話</string>
+    <string name="island_status_permissions_title">権限を確認する</string>
+    <string name="island_status_accessibility_missing">Nesland アクセシビリティ サービスがないとアイランドは表示されません。</string>
+    <string name="island_status_notification_access_missing">Nesland がこの機能が動作するための通知を読むことを許可します。</string>
+    <string name="island_status_shown">アイランドで上映</string>
+    <string name="island_status_detected_hidden">発見されましたが、現在はアイランドに隠蔽されています。可視性と優先度を確認します。</string>
+    <string name="island_progress_notifications_title">進捗通知</string>
+    <string name="island_progress_notifications_desc">ダウンロードなど、他のアプリと共有されている進行状況を表示します。 Android 15 で動作します。</string>
+    <string name="live_updates_android_version_desc">システム ライブ アップデートには Android 16 以降が必要です。 Island では引き続き標準の進行状況通知を表示できます。</string>
+    <string name="live_updates_permissions_missing">Nesland に、ライブ アップデートを作成するための通知の読み取りと送信を許可します。</string>
+    <string name="island_flashlight_device_blocked">Nesland カメラと干渉する可能性があるため、このデバイスのフラッシュライトを安全に監視することはできません。</string>
+    <string name="island_flashlight_no_flash">Android は、このデバイス上のカメラのフラッシュを報告していません。</string>
+    <string name="island_flashlight_observation_failed">Nesland は Android から懐中電灯の状態を読み取ることができませんでした。</string>
+    <string name="island_flashlight_unavailable">Android は懐中電灯が利用できないと報告しています。カメラを使用するアプリを閉じてみてください。</string>
+    <string name="island_flashlight_waiting">懐中電灯が消えています。オンにするとアイコンが表示されます。</string>
+    <string name="island_flashlight_source_desc">懐中電灯がオンのときにコントロールを表示します。</string>
+    <string name="island_timers_source_desc">時計と画面録画通知からの経過時間または残り時間を表示します。</string>
+    <string name="island_timers_waiting">タイマー、ストップウォッチ、または画面録画を待っています。一部の通知形式はサポートされていません。</string>
+    <string name="island_timers_filtered">アプリ一覧と画面録画スイッチを確認します。フィルターはアクティブなカウンターをすべて非表示にします。</string>
+    <string name="island_navigation_source_desc">サポートされているナビゲーション通知からの次の曲がり角と距離を表示します。</string>
+    <string name="island_navigation_waiting">指示を待っています。マップまたはナビゲーション通知を送信する別のアプリでルートを開始します。</string>
+    <string name="island_navigation_android_auto_hidden">Android Autoが接続されているため非表示になります。これはナビゲーション オプションで変更できます。</string>
+    <string name="island_calendar_permission_missing">Nesland にカレンダーを読み取らせて、今後のイベントを表示させます。</string>
+    <string name="island_calendar_no_matching_events">アイランド内でのイベントはありません。選択したカレンダー、時間範囲、非表示のイベントを確認します。</string>
+    <string name="island_timer_diagnostic_title">コピークロック診断</string>
+    <string name="island_timer_diagnostic_desc">コピーする前にタイマーまたはストップウォッチを開始してください。レポートには通知メタデータが含まれており、通知テキストはスキップされます。</string>
+    <string name="island_timer_diagnostic_copied">クロック診断がコピーされました</string>
+    <string name="island_timer_options_title">タイマー、ストップウォッチ、録音</string>
+    <string name="island_caffeinate_options_title">画面を維持するオプション</string>
+    <string name="island_timers_show_screen_recorder_title">画面録画を表示する</string>
+    <string name="island_timers_filter_apps_title">選択したアプリのみを表示</string>
+    <string name="island_reorder_hide_line">下にドラッグして非表示にします</string>
+    <string name="island_brief_title">今日のまとめ</string>
+    <string name="island_brief_desc">アイランドをタッチアンドホールドすると、その日、接続されているデバイス、アクティブなタスクが表示されます。</string>
+    <string name="island_brief_no_events">予定はありません</string>
+    <string name="island_brief_all_day">一日中</string>
+    <string name="island_brief_in_minutes">%1$d 分単位</string>
+    <string name="island_brief_in_hours">%1$d 時間内</string>
+    <string name="island_brief_in_hours_minutes">%1$d 時間および%2$d分</string>
+    <string name="island_brief_today">今日 %1$s</string>
+    <string name="island_brief_tomorrow">明日 %1$s</string>
+    <string name="island_brief_now_until">今・今まで%1$s</string>
+    <string name="island_show_devices_title">デバイス</string>
+    <string name="island_show_navigation_title">ナビゲーション</string>
+    <string name="island_navigation_desc">マップやその他のナビゲーション アプリからの次の曲がり角と距離</string>
+    <string name="island_navigation_exit">終了</string>
+    <string name="island_navigation_on_new_expand">展開</string>
+    <string name="island_navigation_on_new_peek">ラインピーク</string>
+    <string name="island_navigation_expand_off">オフ</string>
+    <string name="island_navigation_expand_meters">%d m</string>
+    <string name="island_show_hotspot_title">ホットスポット</string>
+    <string name="island_lock_mode_after_lock_screen">@string/island_device_state_unlocked</string>
+    <string name="island_lock_mode_on_lock_screen">@string/island_device_state_locked</string>
+    <string name="island_hotspot_desc">ホットスポットがオンになっており、接続されたデバイスとデータが共有されているときに表示されます。</string>
+    <string name="island_show_starlink_title">スターリンク</string>
+    <string name="island_starlink_desc">Starlink ネットワークに接続中にディッシュのステータスを表示します</string>
+    <string name="island_starlink_unit_title">ユニット</string>
+    <string name="island_starlink_hide_unit_title">ユニットを隠す</string>
+    <string name="island_starlink_searching">検索中</string>
+    <string name="island_starlink_booting">ブート中</string>
+    <string name="island_starlink_obstructed">妨げられた</string>
+    <string name="island_starlink_alert_motors">モーターが固着している</string>
+    <string name="island_starlink_alert_thermal_shutdown">サーマルシャットダウン</string>
+    <string name="island_starlink_alert_thermal_throttle">サーマルスロットル</string>
+    <string name="island_starlink_alert_location">予期せぬ場所</string>
+    <string name="island_starlink_alert_mast">マストが垂直ではない</string>
+    <string name="island_starlink_alert_ethernet">遅いイーサネット</string>
+    <plurals name="island_hotspot_clients">
+        <item quantity="other">%d台</item>
+    </plurals>
+    <string name="island_devices_connected">接続済み</string>
+    <string name="island_devices_disconnected">切断されました</string>
+    <string name="island_devices_unknown">Bluetoothデバイス</string>
+    <string name="island_battery_state_low">バッテリー残量低下</string>
+    <string name="island_battery_state_critical">重要なバッテリー</string>
+    <string name="island_battery_state_saver">バッテリーセーバー</string>
+    <string name="island_battery_charging">充電中</string>
+    <string name="island_secondary_bubbles_count_title">バブルとアイコンの制限</string>
+    <string name="island_secondary_bubble_side_title">バブルの位置</string>
+    <string name="island_brief_only_title">概要のみに表示</string>
+    <string name="island_progress_open">開く</string>
+    <string name="island_travel_pause">一時停止</string>
+    <string name="island_show_sound_mode_title">サウンドモード</string>
+    <string name="island_show_alarm_title">アラーム</string>
+    <string name="island_brief_show_alarm_title">次のアラームを表示する</string>
+    <string name="island_brief_options_title">概要設定</string>
+    <string name="island_mode_default">デフォルト</string>
+    <string name="island_launcher_mode_hide">ランチャーに隠す</string>
+    <string name="island_launcher_mode_only">ランチャーのみ</string>
+    <string name="island_rotation_mode_portrait">ポートレート時のみ</string>
+    <string name="island_rotation_mode_landscape">風景時のみ</string>
+    <string name="island_provider_chip_title">カプセルで見せる</string>
+    <string name="island_alarm_window_hours">%1$d 時間</string>
+    <string name="island_sound_mode_sound">サウンド</string>
+    <string name="island_sound_mode_vibrate">振動する</string>
+    <string name="island_sound_mode_silent">サイレント</string>
+    <string name="island_sound_mode_mode_fallback">モード</string>
+    <string name="island_network_wifi">Wi-Fi</string>
+    <string name="island_network_connected_to">に接続されています</string>
+    <string name="island_network_disconnected_from">から切断されました</string>
+    <string name="island_timer_default">タイマー</string>
+    <string name="island_stopwatch_default">ストップウォッチ</string>
+    <string name="island_recording_default">録音</string>
+    <string name="island_call_incoming">着信</string>
+    <string name="island_call_incoming_app">%1$s電話</string>
+    <string name="island_call_answer">答え</string>
+    <string name="island_call_decline">辞退</string>
+    <string name="island_call_end">終了</string>
+    <string name="island_calendar_view_event">イベントを見る</string>
+    <string name="island_calendar_all_day">一日中</string>
+    <string name="island_action_hide">非表示</string>
+    <string name="island_action_show">表示</string>
+    <string name="island_notif_conversations_title">グループ会話メッセージ</string>
+    <string name="island_notif_conversations_desc">1 つの会話からの現在のメッセージをまとめて表示します。</string>
+    <string name="island_touch_pause">タッチ中にカウントダウンを一時停止する</string>
+    <string name="island_touch_pause_desc">通知を長押しすると、全画面表示でも表示されたままになります。長押ししてもアプリは開かなくなります。</string>
+    <string name="island_app_durations">アプリごとの表示時間</string>
+    <string name="island_app_durations_desc">アプリを選択してポップアップ時間を設定します。他のアプリはデフォルトを使用します。ワンタイム コードは個別の期間を保持します。</string>
+    <string name="island_reset_duration">%1$s のデフォルトの継続時間を復元します。</string>
+    <string name="island_notif_skip_shown_title">プレビューを繰り返さない</string>
+    <string name="island_notif_skip_shown_desc">同じ通知プレビューを再度表示しないようにします。新しいメッセージが表示される場合もあります。</string>
+    <string name="screenshot_action_undo">元に戻す</string>
+    <plurals name="screenshot_days">
+        <item quantity="other">%d 日</item>
+    </plurals>
+    <plurals name="screenshot_auto_clean_notification_title">
+        <item quantity="other">%d日後にスクリーンショットをゴミ箱に移動します</item>
+    </plurals>
+    <string name="island_notif_peek_style_compact">コンパクト</string>
+    <string name="island_notif_peek_style_expanded">拡張された</string>
+    <string name="island_notif_peek_style_search_desc">幅広、コンパクト、または拡張された通知プレビューを選択します。</string>
+    <string name="island_notif_hub_desc">Android が削除するまで、アクティブな通知アイコンをアイランドに保持します。通知を表示する必要があります。</string>
+    <string name="island_notif_hub_chat_pictures">会話の写真を好む</string>
+    <string name="island_notif_hub_overflow_title">その他の通知</string>
+    <string name="island_notif_hub_overflow_number">番号</string>
+    <string name="island_notif_hub_overflow_dot">ドット</string>
+    <string name="island_notif_hub_overflow_none">なし</string>
+    <string name="island_notif_hub_title">通知ハブ</string>
+    <string name="island_notif_dismiss_elasticity">スワイプ耐性</string>
+    <string name="island_notif_preview_lines_title">プレビューの線</string>
+    <string name="island_notif_shade_section">シェード(Essentials)</string>
+    <string name="island_notif_dismissal_undo">シェードが閉じるまで元に戻すことができます</string>
+    <string name="island_notif_tap_to_expand">タップして通知を展開します</string>
+    <string name="island_notif_summaries">AIでグループを要約する</string>
+    <string name="island_notif_hub_icons_auto">自動</string>
+    <string name="island_notif_hub_order_title">アイコンの順序</string>
+    <string name="island_notif_hub_include_silent">サイレント通知用のアイコンを維持する</string>
+    <string name="island_notif_hub_panel">通知パネルとジェスチャー</string>
+    <string name="island_notif_hub_panel_desc">パネルを選択し、バブル上と画面上部のジェスチャを構成します。</string>
+    <string name="island_notif_clear_group">グループを解除する</string>
+    <string name="island_notif_hub_panel_clear">通知「%1$s」をクリア</string>
+    <string name="island_notif_hub_group_apps">アプリごとにグループ化</string>
+    <string name="island_notif_force_dismiss_on_open">ソースアプリを開くとクリアされます</string>
+    <string name="island_notif_hub_order_dynamic">ダイナミック</string>
+    <string name="island_notif_hub_order_priority">優先順位</string>
+    <string name="island_notif_hub_order_recent">新しい順</string>
+    <string name="island_notif_section_heads_up">アイランドでの通知プレビュー</string>
+    <string name="island_otp_enabled_desc">コピーボタンを使用して通知からワンタイムコードを表示します</string>
+    <string name="island_otp_tap_to_copy_desc">ピークをタップするとコードがコピーされます</string>
+    <string name="island_otp_bypass_filter_desc">通知フィルター外のアプリからもコードが表示される</string>
+    <string name="island_otp_label">OTPコード</string>
+    <string name="island_otp_copy">コードをコピーする</string>
+    <string name="island_otp_dismiss">閉じる</string>
+    <string name="island_otp_copied">コードをコピーしました</string>
+    <string name="island_otp_show_message">メッセージを表示</string>
+    <string name="island_otp_clip_label">ワンタイムコード</string>
+    <string name="island_notif_queue_desc">プレビューを一度に 1 つずつ表示します。</string>
+    <string name="island_media_keep_when_paused_title">一時停止時にアイコンをアイランド上に維持する</string>
+    <string name="shizuku_not_running_title">Shizukuは実行されていません</string>
+    <string name="shizuku_not_running_desc">機能を有効にするには Shizuku を開始してください。</string>
+    <string name="shizuku_not_running_feature_desc">%1$sを使用するにはShizukuを開始してください。</string>
+    <string name="shizuku_permission_missing_title">Shizuku 権限がありません</string>
+    <string name="shizuku_permission_missing_desc">Shizuku で Nesland のアクセスを許可します。</string>
+    <string name="shizuku_permission_missing_feature_desc">%1$sを使用するには、ShizukuでNeslandのアクセスを許可してください。</string>
+    <string name="shizuku_status_alerts_channel_name">Shizuku ステータスアラート</string>
+    <string name="conscious_gate_island_wasting_time">時間を無駄にする</string>
+    <string name="action_expand_notifications">通知を展開する</string>
+    <string name="action_expand_settings">設定を展開する</string>
+    <string name="action_collapse_status_bar">ステータスバーを折りたたむ</string>
+    <string name="island_media_show_other_actions_title">その他</string>
+    <string name="island_media_buttons_title">ボタン</string>
+    <string name="island_media_button_shuffle_title">シャッフル</string>
+    <string name="island_media_button_repeat_title">リピート</string>
+    <string name="island_media_button_dislike_title">嫌い</string>
+    <string name="island_media_button_playlist_title">プレイリストに追加</string>
+    <string name="island_media_button_radio_title">ラジオを開始する</string>
+    <string name="widget_stack_empty">タップしてウィジェットをこのスタックに追加します</string>
+    <string name="widget_stack_previous">前のウィジェット</string>
+    <string name="widget_stack_next">次のウィジェット</string>
+    <string name="widget_stack_show_controls_handle">矢印と点を表示する</string>
+    <string name="feature_reset_hold">長押ししてリセット</string>
+    <string name="settings_reset_all_hold">長押しするとすべてのデータがリセットされます</string>
+    <string name="settings_reset_all_info_title">Neslandデータをリセット</string>
+    <string name="settings_reset_all_info_desc">Nesland の設定とデータをすべてリセットし、最初からやり直します。システム設定、権限、およびデバイス上で変更された内容 Nesland (安全な設定など) は元に戻りません。</string>
+    <string name="feature_reset_done">設定のリセット</string>
+    <string name="feature_reset_info_desc">この機能のすべての Nesland 設定をデフォルトにリセットします。システム設定と権限は変更されません。</string>
+    <string name="diy_cts_method_accessibility">アクセシビリティ</string>
+    <string name="diy_cts_method_shizuku">Shizuku / Root</string>
+    <string name="island_media_bubble_title">バブル内に表示</string>
+    <string name="island_media_bubble_fill_art_title">バブルをカバーアートで埋める</string>
+    <string name="island_backdrop_blur_unavailable_os">背景ブラーには Android 12 以降が必要です。このデバイスは古いバージョンを実行しているため、システムはアイランドの背後にあるものをぼかすことができません。</string>
+    <string name="island_backdrop_blur_unavailable_disabled">Android はウィンドウのぼかしをオフにしました。バッテリーセーバーと開発者オプションを確認してください。ブラーが使用可能な場合、設定は戻ります。</string>
+    <string name="island_backdrop_blur_unavailable_api">このデバイスは、アイランドでの背景ぼかしをサポートしていません。</string>
+    <string name="island_backdrop_blur_available_title">ブラーはこのデバイスでサポートされていると報告されています</string>
+    <string name="island_backdrop_blur_available_note">一部のデバイスではまだ動作しない可能性があります。バッテリー セーバー、開発者向けオプションの「ウィンドウのぼかしを無効にする」などのシステム設定、およびメーカーの制限により、いつでもウィンドウのぼかしをオフにできます。</string>
+    <string name="label_feature_designed_by">によって設計されました</string>
+    <string name="content_desc_developer_avatar">開発者のアバター</string>
+    <string name="license_emojis_desc">内蔵キーボードで使用される包括的な絵文字データセットと分類。</string>
+    <string name="license_watch_esim_desc">Pixel Watch eSIM ハンドオフとアクティベーション コードの解析は、時計の eSIM インストーラーに使用されます。</string>
+    <string name="license_kaomoji_desc">キーボード顔文字用の顔文字データセットと Unicode 文字の組み合わせ。</string>
+    <string name="maps_power_saving_detection_channels">検出チャンネル</string>
+    <string name="maps_power_saving_no_channels">マップ チャネルはまだ見つかりません。ナビゲーション中に検出されると、ここに表示されます。</string>
+    <string name="action_start">スタート</string>
+    <string name="location_reached_coordinates">座標</string>
+    <string name="content_desc_decrease">減少</string>
+    <string name="content_desc_increase">増やす</string>
+    <string name="settings_config_imported">構成が正常にインポートされました</string>
+    <string name="settings_config_import_failed">構成のインポートに失敗しました</string>
+    <string name="settings_config_exported">構成は正常にエクスポートされました</string>
+    <string name="settings_config_export_failed">構成のエクスポートに失敗しました</string>
+    <string name="device_android_version">Android %1$s (%2$s)</string>
+    <string name="travel_compass_map_settings">マップ設定</string>
+    <string name="auth_required_title">認証が必要です</string>
+    <string name="auth_confirm_identity_proceed">続行するには身元を確認してください</string>
+    <string name="input_listener_channel_name">バックグラウンドサービス</string>
+    <string name="input_listener_running_title">ボリュームリスナーの実行中</string>
+    <string name="input_listener_running_text">音量ボタンの長押しを聞く</string>
+    <string name="flashlight_channel_name">懐中電灯のコントロール</string>
+    <string name="flashlight_channel_desc">アクティブな懐中電灯のコントロール</string>
+    <string name="flashlight_active_title">懐中電灯がアクティブです</string>
+    <string name="flashlight_brightness">明るさ: %1$d%%</string>
+    <string name="location_reached_destination">目的地</string>
+    <string name="calendar_unnamed">名前のないカレンダー</string>
+    <string name="calendar_local">ローカル</string>
+    <string name="github_auth_device_code_failed">デバイスコードのリクエストに失敗しました</string>
+    <string name="github_auth_code_expired">コードの有効期限が切れました。もう一度試してください。</string>
+    <string name="github_auth_failed">認証に失敗しました: %1$s</string>
+    <string name="content_desc_hide_token">アクセスキーを隠す</string>
+    <string name="content_desc_show_token">アクセスキーを表示</string>
+    <string name="developer_options_enabled_toast">開発者向けオプションが有効になっている</string>
+    <string name="developer_options_disabled_toast">開発者向けオプションが無効になっています</string>
+    <string name="prank_reset_toast">テストのためのいたずらリセット</string>
+    <string name="accessibility_auto_granted">アクセシビリティの自動付与</string>
+    <string name="button_remap_root_granted">ルートアクセスが許可されました</string>
+    <string name="button_remap_root_found">ルートアクセス: 見つかりました</string>
+    <string name="button_remap_root_not_found">ルートアクセス: 見つかりません</string>
+    <string name="battery_status_discharging">放電中</string>
+    <string name="battery_status_full">フル</string>
+    <string name="battery_status_not_charging">充電していません</string>
+    <string name="battery_health_good">良い</string>
+    <string name="battery_health_overheat">オーバーヒート</string>
+    <string name="battery_health_dead">死んだ</string>
+    <string name="battery_health_over_voltage">過電圧</string>
+    <string name="battery_health_failure">不特定の障害</string>
+    <string name="battery_health_cold">寒い</string>
+    <string name="battery_plugged_ac">AC充電器</string>
+    <string name="battery_plugged_usb">USB ポート</string>
+    <string name="battery_plugged_wireless">ワイヤレス</string>
+    <string name="battery_plugged_dock">ドック</string>
+    <string name="battery_unplugged">プラグが抜かれた</string>
+    <string name="battery_plugged">詰まった</string>
+    <string name="battery_policy_not_optimized">最適化されていない</string>
+    <string name="battery_policy_limited">限られた容量</string>
+    <string name="battery_policy_adaptive">アダプティブ充電</string>
+    <string name="battery_part_original">オリジナル</string>
+    <string name="battery_part_replaced">交換されました</string>
+    <string name="battery_level_critical">クリティカル</string>
+    <string name="battery_level_low">低い</string>
+    <string name="battery_level_normal">ノーマル</string>
+    <string name="battery_level_high">高</string>
+    <string name="battery_time_hm">%1$d 時間 %2$d 分</string>
+    <string name="battery_time_m">%1$d 分</string>
+    <string name="like_song_already_liked">すでに気に入っています♥</string>
+    <string name="like_song_liked">好きな曲♥</string>
+    <string name="diy_no_foreground_task">アクティブなフォアグラウンド タスクが見つかりません</string>
+    <string name="diy_pin_app_failed">アプリを固定できませんでした。</string>
+    <string name="label_feature_settings">機能設定</string>
+    <string name="island_action_open_label">オープンアイランド</string>
+    <string name="island_persistent_order_info">要素間の間隔が不均等であっても、要素を選択した順序に保ちます。</string>
+    <string name="island_timeout_after_marquee_title">テキストのスクロールが終了するまで待ちます</string>
+    <string name="config_share_action_import">インポート</string>
+    <string name="config_share_saved">設定が保存されました</string>
+    <string name="config_share_failed">構成を共有できませんでした</string>
+    <string name="config_share_section_placement">配置</string>
+    <string name="config_share_section_visuals">ビジュアル</string>
+    <string name="config_share_section_plugins">プラグイン</string>
+    <string name="config_share_section_interactions">インタラクション</string>
+    <string name="config_share_section_timing">タイミング</string>
+    <string name="config_share_section_device">デバイス固有のオーバーライド</string>
+    <string name="config_import_sheet_title">構成をインポートする</string>
+    <string name="config_import_from_version">バージョン %1$s 以降</string>
+    <string name="config_import_older_warning">この設定は古いバージョンで作成されました (%1$s、あなたは %2$s)。一部の設定では動作が異なる場合があります。</string>
+    <string name="config_import_newer_warning">この構成は新しいバージョンで作成されました (%1$s、あなたは %2$s)。一部の設定は無視されたり、動作が異なる場合があります。</string>
+    <string name="config_import_replace_note">選択した設定が現在の設定に置き換わります。このファイルにない設定は変更されません。</string>
+    <string name="config_import_apply">適用</string>
+    <string name="config_import_proceed">とにかく続行してください</string>
+    <string name="config_import_confirm_title">現在の設定を置き換えますか?</string>
+    <string name="config_import_confirm_desc">選択したセクションはインポートされた値で上書きされます。これを元に戻すことはできません。</string>
+    <string name="config_import_done">構成がインポートされました</string>
+    <string name="config_import_error_invalid">これは有効な構成ファイルではありません</string>
+    <string name="config_import_error_too_large">このファイルは大きすぎます</string>
+    <string name="config_import_error_wrong_feature">この設定は別の機能用です</string>
+    <string name="config_import_error_newer_schema">この構成には新しいバージョンのアプリが必要です</string>
+    <string name="config_import_error_empty">このファイルには何もインポートできません</string>
+    <string name="config_share_section_icons">アイコン</string>
+    <string name="config_share_section_smart">スマートスイッチング</string>
+    <string name="config_share_section_clock_battery">時計とバッテリー</string>
+    <string name="config_share_section_hiding">隠れる</string>
+    <string name="diy_share_copy">コピー</string>
+    <string name="diy_share_copied">クリップボードにコピーされました</string>
+    <string name="diy_import_paste">クリップボードから貼り付け</string>
+    <string name="diy_paste_action_empty">コピーされたアクションは貼り付けられません</string>
+    <string name="island_timers_stack_title">個々のタイマーをスタックする</string>
+    <string name="island_brief_live_activities_title">ライブ活動</string>
+    <string name="island_brief_square_hint">利用可能なタイルが少なくとも 2 つある場合、タイルは正方形になります</string>
+    <string name="island_notif_peek_on_landscape_title">横向きで 1 行を使用する</string>
+    <string name="island_timers_stack_info">一部の時計アプリは、実行中のすべてのタイマーを 1 つの通知として送信します。\n\nオフ: 各タイマーは独自のライブ アクティビティです。\n\nオン: タイマーは 1 つのライブ アクティビティを共有します。コンパクト ビューには残り時間が最も短いカウントダウンが表示され、展開されたビューにはそれらがすべてリストされます。\n\nボタンは時計アプリからのものです。複数のタイマーが実行されている場合、Google Clock ではすべてのタイマーをリセットするものしか提供されないため、どこをタップしてもすべてのタイマーに影響します。</string>
+    <string name="diy_paste_action_unsupported">このアクションはここでは使用できません</string>
+    <string name="island_starlink_offline">オフライン</string>
+    <string name="tour_toolbar">ツールバーを長押ししてカスタマイズします</string>
+    <string name="tour_feature_item">機能またはカテゴリを長押しして、お気に入りにしたり、詳細を確認したりできます</string>
+    <string name="tour_search_fab">Nesland で何かを検索する</string>
+    <string name="tour_bug_report_fab">何か問題がありますか?バグ報告はこちらから</string>
+    <string name="tour_help_fab">ヘルプが必要な場合はいつでもこれを使用してください</string>
+    <string name="tour_design_switch">マテリアル表現力豊かなデザインがお好みですか?設定を切り替えます</string>
+    <string name="live_updates_battery_until_full">%1$s いっぱいになるまで</string>
+    <string name="island_dismissible_title">解除可能なアイランド</string>
+    <string name="deep_link_unsupported">このリンクは、Nesland のこのバージョンではサポートされていません</string>
+    <string name="duo_outline_color_auto">自動</string>
+    <string name="media_output_this_phone">この電話</string>
+    <string name="media_output_wired">有線</string>
+    <string name="button_remap_idle_actions_title">何も再生されていないときのその他のアクション</string>
+    <string name="island_still_hide_media_icon_title">メディア再生アイコンを非表示にする</string>
+    <string name="island_navigation_hide_in_app_title">ナビゲーションアプリでルート案内を非表示にする</string>
+    <string name="bubble_mode_title">Android会話バブル</string>
+    <string name="bubble_mode_desc">アイランドが Android の会話バブルを処理する方法を選択します。</string>
+    <string name="bubble_show">すべて表示</string>
+    <string name="bubble_open">オープンな会話をスキップする</string>
+    <string name="bubble_all">自動プレビューなし</string>
+    <string name="island_settings_categories">可視性とコントロール</string>
+    <string name="island_settings_placement_summary">カメラのカットアウト、サイズ、間隔</string>
+    <string name="island_settings_visuals_summary">色、効果、テキスト、アニメーション</string>
+    <string name="island_settings_duration_summary">プレビュー、展開ビュー、アイコンの持続時間</string>
+    <string name="island_settings_behavior_summary">アプリ、ソース、状況の例外</string>
+    <string name="island_haptics_title">振動</string>
+    <string name="island_haptics_summary">各要素の振動スタイルと強度</string>
+    <string name="island_haptics_section_global">一般設定</string>
+    <string name="island_haptics_enabled_title">アイランドの振動</string>
+    <string name="island_haptics_enabled_desc">すべてのアイランドの振動をオンまたはオフにします。</string>
+    <string name="island_haptics_unavailable_title">振動は利用できません</string>
+    <string name="island_haptics_no_vibrator">このデバイスには振動モーターがないため、アイランド ハプティクスはオフのままです。</string>
+    <string name="island_haptics_system_disabled_desc">Android音と振動の設定でタッチフィードバックを有効にします。</string>
+    <string name="island_haptics_section_default">デフォルト設定</string>
+    <string name="island_haptics_default_desc">デフォルトに設定された要素では、これらの設定が使用されます。</string>
+    <string name="island_haptics_intensity">強度</string>
+    <string name="island_haptics_test">テスト</string>
+    <string name="island_haptics_section_elements">要素</string>
+    <string name="island_haptics_section_gestures">ジェスチャーとアイランド</string>
+    <string name="island_haptics_mode_default">デフォルト</string>
+    <string name="island_haptics_mode_off">オフ</string>
+    <string name="island_haptics_mode_custom">カスタム</string>
+    <string name="island_haptics_inherits">デフォルト設定を使用します</string>
+    <string name="island_haptics_disabled_hint">この要素の振動はオフになっています</string>
+    <string name="island_haptics_type_default">デフォルト</string>
+    <string name="island_haptics_type_subtle">微妙な</string>
+    <string name="island_haptics_type_tick">短いティック</string>
+    <string name="island_haptics_type_click">クリック</string>
+    <string name="island_haptics_type_double">ダブル</string>
+    <string name="island_haptics_type_strong">強い</string>
+    <string name="island_haptics_type_rumble">ランブル</string>
+    <string name="island_haptics_target_pill_title">コンパクトなバー</string>
+    <string name="island_haptics_target_pill_desc">コンパクトなバーやその他のコンパクトな部品をタップする際の振動。</string>
+    <string name="island_haptics_target_line_title">ライン</string>
+    <string name="island_haptics_target_line_desc">線をタップしてキューにあるプレビューを切り替えます。</string>
+    <string name="island_haptics_target_card_title">要素</string>
+    <string name="island_haptics_target_card_desc">要素、展開されたビュー、およびその背景をタップします。</string>
+    <string name="island_haptics_target_button_title">ボタン</string>
+    <string name="island_haptics_target_button_desc">要素、通知、展開されたビューのボタン。</string>
+    <string name="island_haptics_target_switch_title">スイッチ</string>
+    <string name="island_haptics_target_switch_desc">スイッチやオプションの変更。</string>
+    <string name="island_haptics_target_notification_title">通知</string>
+    <string name="island_haptics_target_notification_desc">通知、アイコン、アクション、およびシェードジェスチャー</string>
+    <string name="island_haptics_target_gesture_title">ジェスチャー</string>
+    <string name="island_haptics_target_gesture_desc">スワイプ、ドラッグ、スクロール時の振動。</string>
+    <string name="island_haptics_target_hold_title">タッチアンドホールド</string>
+    <string name="island_haptics_target_hold_desc">長押しするとフィードバックがかかります。</string>
+    <string name="island_haptics_target_threshold_title">ジェスチャーのアクティベーション</string>
+    <string name="island_haptics_target_threshold_desc">ジェスチャがアクティベーション ポイントに到達したとき、またはアクティベーション ポイントを過ぎて戻ったときのフィードバック。</string>
+    <string name="island_haptics_target_island_title">展開と折りたたみ</string>
+    <string name="island_haptics_target_island_desc">アイランドを開いたり閉じたり、サイズを変更したりします。</string>
+    <string name="island_settings_interactions_summary">アイランドをタップ、ホールド、スワイプします</string>
+    <string name="island_settings_notifications_summary">ハブ、パネル、プレビュー、および OTP コード</string>
+    <string name="island_settings_daily_summary">@string/island_brief_title</string>
+    <string name="island_settings_group_communication">コミュニケーションとアラート</string>
+    <string name="island_settings_group_daily">時間と日常の活動</string>
+    <string name="island_settings_group_media">メディア</string>
+    <string name="island_settings_group_device">電話とシステム</string>
+    <string name="island_settings_group_connection">接続と付属品</string>
+    <string name="island_settings_group_external">外部アプリ</string>
+    <string name="island_settings_priority_title">表示優先度</string>
+    <string name="island_settings_priority_hint">順序を編集して、最初に表示されるソースを変更したり、非表示のソースを復元したりできます。</string>
+    <string name="island_settings_priority_edit_hint">ドラッグして並べ替えます。保存すると、線の下の要素が非表示になります。スイッチはすぐに有効になります。</string>
+    <string name="island_settings_cancel_order">注文変更をキャンセルする</string>
+    <string name="island_settings_preview_stage">短いプレビュー</string>
+    <string name="island_settings_card_stage">@string/island_section_expanded</string>
+    <string name="island_settings_icon_stage">プレビュー後のアイコン</string>
+    <string name="island_settings_app_timing">アプリ固有のタイミング</string>
+    <string name="island_settings_preview_duration_desc">簡単な更新のデフォルト時間。アプリ固有の通知期間はこれをオーバーライドできます。</string>
+    <string name="island_settings_hub_keeps_icons">通知ハブには、Android が削除するまでアクティブな通知が表示されます。</string>
+    <string name="island_settings_dynamic_pin_duration">最新アイコンの優先期間</string>
+    <string name="island_settings_dynamic_pin_desc">動的並べ替えでは、今回は最新のプレビューが最初に表示されます。その後アイコンは消えません。</string>
+    <string name="island_settings_icon_duration_desc">ハブがオフの場合、簡単なプレビューが閉じた後、アイコンが残る時間。</string>
+    <string name="island_settings_landscape_desc">アイランドを風景の中に入れてください。個々の表示ルールがこのデフォルトをオーバーライドする場合があります。</string>
+    <string name="island_settings_owner_inherited">上記の一般ルールはすでにこれを隠しています。</string>
+    <string name="island_settings_media_owner_desc">ソース アプリが開いている間はメディア コントロールのみを非表示にします。</string>
+    <string name="island_settings_navigation_owner_desc">別のアプリに切り替えても、アイランドでの道順を維持できます。</string>
+    <string name="island_settings_preview_behavior">プレビュースタイル</string>
+    <string name="island_notif_keep_reading_title">読書中は通知を開いたままにしてください</string>
+    <string name="island_notif_keep_reading_desc">自分で展開した通知は、閉じるか Android 削除するまで開いたままになります。自動プレビューとワンタイム コードでは、通常のタイマーが維持されます。</string>
+    <string name="island_settings_queue_hub">通知ハブは常に通知キューを保持します。</string>
+    <string name="bubble_show_desc">バブルが開いているときでもプレビューを表示します。</string>
+    <string name="bubble_open_desc">会話バブルが開いている間、Android が抑制する通知を非表示にします。</string>
+    <string name="bubble_all_desc">電話機のロックが解除されている間、閉じたバブルがプレビューなしで通知ハブに表示されることがあります。開いた抑制されたバブルは隠れたままになります。</string>
+    <string name="island_progressive_blur_light_desc">層状要素を開くときおよびパルス中にサーフェス エッジをソフトにします。正確なブラーが有効になっていない限り、軽量エフェクトを使用します。</string>
+    <string name="island_progressive_blur_exact_title">正確なプログレッシブブラー</string>
+    <string name="island_progressive_blur_exact_desc">表面をぼかし、パルス中に光ります。パフォーマンスが低下する可能性があります。</string>
+    <string name="label_reduced_visual_cost">軽量アニメーション</string>
+    <string name="desc_reduced_visual_cost">アイランドのグローとパーティクルのエフェクトを 30 に制限します FPS。ナビゲーションアニメーションは変わりません。</string>
+    <string name="label_visual_diagnostics">フレームタイミング診断</string>
+    <string name="desc_visual_diagnostics">アプリのウィンドウ フレームを 10 秒間記録します。スクロールまたは移動して、ここに戻ります。アイランド オーバーレイまたはシステム コンポジターは測定しません。</string>
+    <string name="visual_diagnostics_start">測定を開始する</string>
+    <string name="visual_diagnostics_stop">測定を終了する</string>
+    <string name="visual_diagnostics_running">アプリフレームを記録中…</string>
+    <string name="visual_diagnostics_empty">有効なフレームが記録されていません。</string>
+    <string name="visual_diagnostics_error">このウィンドウではフレーム タイミングを使用できません。</string>
+    <string name="visual_diagnostics_report">%1$d フレーム · 中央値 %2$.1f ms · 95 パーセンタイル %3$.1f ms</string>
+    <string name="visual_diagnostics_deadlines">期限切れのフレーム: %1$d / %2$d</string>
+    <string name="visual_diagnostics_no_deadlines">フレームの期限は利用できません。</string>
+    <string name="visual_diagnostics_omitted">不足しているサンプル: %1$d</string>
+    <string name="island_progressive_blur_strength_title">ソフトエッジ強度</string>
+    <string name="island_progressive_blur_reach_title">ソフトエッジリーチ</string>
+    <string name="island_progressive_blur_preview">ライト効果のプレビュー</string>
+    <string name="island_progressive_blur_preview_desc">スライダーを調整して、サンプルの背景のピーク時の効果を確認します。</string>
+    <string name="island_progressive_blur_replay">プレイパルス</string>
+    <string name="island_brief_app_search_title">ショートカットを下にスワイプしてアプリを検索します</string>
+    <string name="island_available_when_title">利用可能な時期</string>
+    <string name="island_live_updates_count_title">ライブアップデートの数</string>
+    <string name="island_media_bubble_wide_title">広いプレイヤーバブル</string>
+    <string name="island_section_compact_layout">コンパクトなレイアウト</string>
+    <string name="island_line_peek_title">短いプレビューを表示する</string>
+    <string name="island_line_peek_desc">コンパクト ビューに戻る前に、更新を簡単に表示します。</string>
+    <string name="island_secondary_bubble_split_title">カメラの両面を使用する</string>
+    <string name="island_expanded_bubbles_title">幅広の泡</string>
+    <string name="island_expanded_bubbles_info">メディア、ライブ更新、その他のアクティビティをより広いバブル内に詳細に表示します。</string>
+    <string name="island_chips_title">アイランドカプセル</string>
+    <string name="island_notif_show_time_title">ショータイム</string>
+    <string name="island_time_ago_now">今</string>
+    <string name="island_time_ago_min">%d 分</string>
+    <string name="island_time_ago_hr">%d 時間</string>
+    <string name="island_time_ago_day">%d 日</string>
+    <string name="feat_media_chip_title">再生インジケーター</string>
+    <string name="feat_media_chip_desc">アイランドの下にあるトラックとアーティストをご覧ください。サポートされている場合は、タップしてスキップします。</string>
+    <string name="about_desc_media_chip">インジケーターにはジャケット、タイトル、アーティストが表示されます。通知へのアクセスと他のアプリの上に表示することを許可します。プレーヤーがサポートしている場合はタップしてスキップするか、上にスワイプしてインジケーターを非表示にします。一時停止ボタンを追加することもできます。</string>
+    <string name="media_chip_next">次のトラック</string>
+    <string name="media_chip_pause">一時停止</string>
+    <string name="media_chip_new_track">トラックが変わるとき</string>
+    <string name="media_chip_resume">再生が再開されるとき</string>
+    <string name="media_chip_duration">表示時間</string>
+    <string name="media_chip_undo">一時停止ボタンを表示</string>
+    <string name="island_brief_app_search_bubbles_title">バブルアプリ</string>
+    <string name="island_notif_skip_chat_pictures_title">チャット写真をスキップする</string>
+    <string name="island_always_gestures_portrait_only_title">ポートレートでのみ隠されたアイランドのジェスチャー</string>
+    <string name="app_sort_recent">最近の</string>
+    <string name="island_live_order_title">注文</string>
+    <string name="island_live_order_recent">最近の</string>
+    <string name="island_live_order_priority">優先順位</string>
+    <string name="island_shadow_title">アイランド影</string>
+    <string name="island_shadow_blur_title">ぼかし</string>
+    <string name="island_shadow_spread_title">スプレッド</string>
+    <string name="island_shadow_offset_y_title">垂直オフセット</string>
+    <string name="island_shadow_opacity_title">不透明度</string>
+    <string name="island_shadow_dynamic_title">アクセントカラーを使う</string>
+    <string name="island_shadow_when_title">影を表示する</string>
+    <string name="island_shadow_when_always">いつも</string>
+    <string name="island_shadow_when_compact">コンパクト</string>
+    <string name="island_shadow_when_expanded">拡張された</string>
+    <string name="island_shadow_invert_dark_title">ダークテーマで反転</string>
+    <string name="island_brief_phone_battery_title">デバイスリストに携帯電話のバッテリーを表示する</string>
+    <string name="island_brief_wifi_name_title">Wi-Fi ネットワーク名を表示</string>
+    <string name="island_brief_translucent_cards_title">半透明の要素</string>
+    <string name="island_shade_theme_title">パネルテーマ</string>
+    <string name="island_timers_peek_on_start_title">カウンターの開始時にプレビューを表示する</string>
+    <string name="island_brief_app_search_help">概要を表示したままアプリを見つけて開きます。</string>
+    <string name="island_brief_keep_expanded_help">手動で閉じるまで、概要を開いたままにしておきます。</string>
+    <string name="island_bubbles_layout_section">カメラの周りの気泡</string>
+    <string name="island_other_pulse_description">タイマーやナビゲーションの動作が開始または変更された時点で、アイランドを明るくします。 代わりに、プッシュ通知アイコンをパルスするには、表示ルールを使用してください。</string>
+    <string name="island_inline_peek_title">アイランド内でプレビューを表示する</string>
+    <string name="island_inline_peek_info">一部のアラートはアイランド内に収まるため、サイドバブルが表示されたままになります。</string>
+    <string name="panel_opening_section">パネルを開く</string>
+    <string name="panel_shared_settings">両方のパネル</string>
+    <string name="panel_quick_silent_heading">サイレント通知</string>
+    <string name="panel_quick_show_silent">サイレント通知を表示する</string>
+    <string name="panel_quick_show_silent_desc">クイックパネルのみ変更します。アイランドに表示されるアイコンは変わりません。</string>
+    <string name="panel_style">優先パネル</string>
+    <string name="panel_hold">タッチアンドホールド</string>
+    <string name="panel_default">標準アクション</string>
+    <string name="panel_selected">優先パネル</string>
+    <string name="panel_quick">クイックパネル</string>
+    <string name="panel_essentials">シェード(Essentials)</string>
+    <string name="panel_android">Androidパネル</string>
+    <string name="panel_off">アクションなし</string>
+    <string name="panel_edge_hint">横向きの場合は、ステータス バーが非表示になっている間にさらにドラッグします。パネルが表示されたら、通常のスワイプでパネルが開きます。選択した領域の外側では、Android がジェスチャを処理します。</string>
+    <string name="panel_reset">パネルとジェスチャーをリセットする</string>
+    <string name="panel_open_notification">通知を開く</string>
+    <string name="panel_empty">通知はありません</string>
+    <string name="panel_left_half">左半分</string>
+    <string name="panel_right_half">右半分</string>
+    <string name="panel_full">全幅</string>
+    <string name="panel_show_edge">ジェスチャー領域を表示</string>
+    <string name="panel_edge_start">スワイプの開始</string>
+    <string name="panel_edge_start_auto">自動</string>
+    <string name="panel_edge_start_top">上端で</string>
+    <string name="panel_edge_start_below">ステータスバーの下</string>
+    <string name="island_screen_recording">画面録画</string>
+    <string name="island_settings_layout">レイアウトと外観</string>
+    <string name="island_settings_visibility">画面とロックの状態</string>
+    <string name="island_notification_source_title">通知</string>
+    <string name="island_owner_all_desc">メディアや指示も非表示にします。表示ルールで例外を設定します。</string>
+    <string name="island_duration_seconds">%1$d 秒</string>
+    <string name="island_duration_minutes">%1$d 分</string>
+    <string name="panel_edge_title">上から下にスワイプ</string>
+    <string name="panel_edge_width">ジェスチャー領域の幅</string>
+    <string name="panel_android_hint">クイックパネルまたはShade(Essentials)を選択し、プルダウンエリアを設定します。</string>
+    <string name="content_desc_feature_settings">%1$sの設定</string>
+    <string name="island_android_system">Androidシステム</string>
+    <string name="island_notification_fallback">お知らせ</string>
+    <string name="island_recording_stop_hint">タップして録音を停止します</string>
+    <string name="island_panel_summary">希望パネル・%1$s\nロングタッチ・%2$s</string>
+    <string name="island_brief_hold_desc">このジェスチャに別のアクションを割り当てるには、日次概要をオフにします。</string>
+    <string name="island_discard_title">変更を破棄しますか?</string>
+    <string name="island_discard_desc">保存されていない変更は失われます。</string>
+    <string name="island_discard_action">廃棄する</string>
+    <string name="island_discard_stay">編集を続ける</string>
+    <string name="card_studio_leave_title">編集者を辞める?</string>
+    <string name="card_studio_leave_desc">未保存の変更があります。</string>
+    <string name="card_studio_leave_exit">休暇を取る</string>
+    <string name="card_studio_leave_stay">泊まる</string>
+    <string name="card_studio_host_description">Neslandアイランドでプレビュー</string>
+    <string name="card_studio_save_library">ライブラリに保存</string>
+    <string name="card_studio_library_title">要素ライブラリ</string>
+    <string name="card_studio_library_empty">まだ保存された要素はありません。要素を 1 つ作成するか、JSON から既存の要素をインポートします。</string>
+    <string name="card_studio_close">閉じる</string>
+    <string name="card_studio_delete">削除</string>
+    <string name="card_studio_import_title">インポート JSON</string>
+    <string name="card_studio_import_hint">1 つ以上の要素に JSON を貼り付けます。</string>
+    <string name="card_studio_import_action">インポート</string>
+    <string name="card_studio_import_library">ライブラリに追加</string>
+    <string name="card_studio_imported">要素がロードされました。</string>
+    <string name="card_studio_import_failed">要素をロードできませんでした。 JSONを確認してください。</string>
+    <string name="card_studio_library_added">ライブラリに保存された要素: %1$d</string>
+    <string name="card_studio_saved">要素がライブラリに保存されました。</string>
+    <string name="card_studio_save_failed">要素を保存できませんでした。</string>
+    <string name="card_studio_save_title">要素の保存</string>
+    <string name="card_studio_save_hint">要素名</string>
+    <string name="card_studio_save_action">保存</string>
+    <string name="card_studio_copy_extra">自動化のためのコピー</string>
+    <string name="card_studio_share">シェア JSON</string>
+    <string name="card_studio_copied">クリップボードにコピーされました。</string>
+    <string name="card_studio_export_actions">保存して共有する</string>
+    <string name="card_studio_preview_event">最後のアクション: %1$s</string>
+    <string name="card_studio_test_sent">アイランドに送られました。</string>
+    <string name="card_studio_test_staged">保存されました。この要素は、アイランドの準備ができたときに表示されます。</string>
+    <string name="card_studio_test_blocked">Nesland が統合のアイランドから開くことを許可します。</string>
+    <string name="card_studio_test_missing">この要素はアイランドにはありません。</string>
+    <string name="card_studio_test_no_view">この要素には展開ビューがありません。</string>
+    <string name="card_studio_test_rejected">要素を示すことはできませんでした。 編集者のフィードバックを確認してください。</string>
+    <string name="card_studio_test_attach">パネルが保存されました。これを確認するには、一致するトラックを再生し、プレーヤーを展開します。</string>
+    <string name="card_studio_test_failed">要素をテストできませんでした。設定を確認して、もう一度試してください。</string>
+    <string name="card_studio_unsupported">スキップされたフィールド: %1$s</string>
+    <string name="card_diag_title">診断</string>
+    <string name="card_diag_refresh">リフレッシュ</string>
+    <string name="card_diag_summary_title">アイランドの状況</string>
+    <string name="card_diag_services">機能のステータス</string>
+    <string name="card_diag_service_island">アイランド</string>
+    <string name="card_diag_service_accessibility">アクセシビリティサービス</string>
+    <string name="card_diag_service_cards">要素表示</string>
+    <string name="card_diag_service_brief">今日のまとめ</string>
+    <string name="card_diag_status_active">アクティブ</string>
+    <string name="card_diag_status_off">オフ</string>
+    <string name="card_diag_status_waiting">待っています</string>
+    <string name="card_diag_environment">警告</string>
+    <string name="card_diag_cards">保存された要素</string>
+    <string name="card_diag_empty">保存された要素はありません</string>
+    <string name="card_diag_empty_desc">エディターで要素を作成するか、自動化アプリから送信します。 ここに表示されます。</string>
+    <string name="card_diag_delete_title">要素を削除しますか?</string>
+    <string name="card_diag_delete_desc">アイランドとその保存された構成から要素を削除します。</string>
+    <string name="card_diag_deleted">削除されました%1$s。</string>
+    <string name="card_diag_delete_failed">要素を削除できませんでした。</string>
+    <string name="card_diag_card_meta">%1$s · %2$s</string>
+    <string name="card_diag_state_live">ライブ</string>
+    <string name="card_diag_state_staged">保存されました</string>
+    <string name="card_diag_state_hidden">隠された</string>
+    <string name="card_diag_state_blocked">ブロックされました</string>
+    <string name="card_diag_state_expired">期限切れ</string>
+    <string name="card_diag_island_off">アイランドはオフになっています。</string>
+    <string name="card_diag_accessibility_off">Android設定でNeslandアクセシビリティサービスを有効にします。</string>
+    <string name="card_diag_service_off">アイランドはまだ準備ができていません。保存された要素は開始を待っています。</string>
+    <string name="card_diag_brief_off">毎日の概要がオフになっているため、その要素は非表示になります。</string>
+    <string name="card_diag_expired">要素は期限切れになり、削除されました。</string>
+    <string name="card_diag_no_content">コンテンツを追加して、コンパクトなバー、ライン、または拡張ビューを有効にします。</string>
+    <string name="card_diag_compact_only">この要素はカメラには表示されません。オートメーション アプリからそのビューを開くことができます。</string>
+    <string name="card_diag_open_blocked">このアクションが機能するには、Nesland が統合で開くことを許可します。</string>
+    <string name="card_diag_attach">パネルが保存されます。添付ファイルを有効にして、一致するトラックの再生中にプレーヤーを展開します。</string>
+    <string name="card_diag_duplicate">いくつかの要素タイプは ID %1$s を使用します。自動化フィルターのタイプを選択して、1 つだけを対象にします。</string>
+    <string name="card_diag_essentials">別のIslandアプリがインストールされています。一度に使用できるアイランドは 1 つだけです。</string>
+    <string name="card_diag_essentials_accessibility">別のアイランドも活動中です。 Neslandを有効にする前にオフにしてください。</string>
+    <string name="card_diag_tasker_integration">Tasker Island Integrationも搭載されています。その要素は個別に保存されます。</string>
+    <string name="automation_plugin_allow_open">Nesland が開くことを許可します</string>
+    <string name="automation_plugin_templates">接続方法</string>
+    <string name="automation_plugin_allow_open_desc">自動化アプリが Nesland またはその Island 要素を開くことを許可します。</string>
+    <string name="automation_plugin_hosts_title">サポートされているアプリ</string>
+    <string name="automation_plugin_status_installed">インストール済み</string>
+    <string name="automation_plugin_status_missing">インストールされていません</string>
+    <string name="automation_host_tasker_support">イベント → プラグイン プロファイルでアイランド イベントまたはアプリ イベントを使用します。</string>
+    <string name="automation_host_macrodroid_support">Tasker/Locale Pluginをトリガーまたはアクションとして追加し、Neslandを選択します。</string>
+    <string name="automation_host_automate_support">プラグインアクション、プラグイン判定、プラグインイベントでNeslandを選択します。</string>
+    <string name="automation_plugin_copy_template">コピーガイド</string>
+    <string name="automation_plugin_copy_event_name">ブロードキャストアクションのコピー</string>
+    <string name="island_tasker_size_reduce">構成が自動化アプリには大きすぎます。埋め込まれた画像を削除します。</string>
+    <string name="island_tasker_label_action">@string/plugin_island_action</string>
+    <string name="island_tasker_label_json">カスタム JSON</string>
+    <string name="island_tasker_label_query">@string/plugin_island_query</string>
+    <string name="island_tasker_label_event">@string/plugin_anyevent</string>
+    <string name="island_tasker_label_installed">@string/plugin_installedstate</string>
+    <string name="island_tasker_label_connected">@string/plugin_connectedstate</string>
+    <string name="island_tasker_label_fork">Nesland版</string>
+    <string name="island_tasker_label_active">アイランド要素がアクティブです</string>
+    <string name="island_tasker_var_delivery">コマンドステータスコード</string>
+    <string name="island_tasker_var_feedback">コマンド結果</string>
+    <string name="island_tasker_var_installed">Neslandがインストールされているかどうか</string>
+    <string name="island_tasker_var_connected">アイランドの準備ができているかどうか</string>
+    <string name="island_tasker_var_version">Neslandバージョン</string>
+    <string name="island_tasker_var_fork">これはNeslandかどうか</string>
+    <string name="island_tasker_var_active">選択した ID の要素がアクティブかどうか</string>
+    <string name="island_tasker_var_items">アクティブなアイランド要素の ID</string>
+    <string name="island_tasker_var_kind">アイランド要素タイプ</string>
+    <string name="island_tasker_var_key">要素ID</string>
+    <string name="island_tasker_var_gesture">イベントをトリガーしたアクションまたはジェスチャー</string>
+    <string name="island_tasker_var_id">ボタン、フィールド、またはスイッチ ID</string>
+    <string name="island_tasker_var_value">ボタンの値、送信されたテキスト、ページ番号、またはスイッチの状態</string>
+    <string name="island_tasker_var_data">Island 要素によって返されるデータ</string>
+    <string name="island_tasker_err_configuration">アクション設定を読み取れませんでした。アクションを開いて再度保存します。</string>
+    <string name="island_tasker_err_token">Nesland アクセスがありません。オートメーション アプリでアクションを開き、再度保存します。</string>
+    <string name="island_tasker_err_action">Nesland はこのアクションをサポートしていません。</string>
+    <string name="island_tasker_err_query">クエリの種類を選択します。</string>
+    <string name="island_tasker_err_unknown_var">不明なプラグイン変数: %1$s</string>
+    <string name="nesland_tab_island">アイランド</string>
+    <string name="nesland_tab_builder">エディタ</string>
+    <string name="nesland_tab_integrations">連携</string>
+    <string name="nesland_tab_tools">ツール</string>
+    <string name="nesland_tab_settings">設定</string>
+    <string name="island_tab_section_elements">アイランドの要素</string>
+    <string name="island_tab_elements_hint">要素を選択し、順序を設定し、いつ表示されるかを決定します。</string>
+    <string name="island_notifications_required">最初に通知を表示をオンにする</string>
+    <string name="island_tab_section_behavior">行動</string>
+    <string name="island_media_playback_indicator_title">再生インジケーター</string>
+    <string name="island_media_chip_permissions_hint">通知へのアクセスと他のアプリの上に表示することを許可します。</string>
+    <string name="setting_show_tools_title">ツールを表示</string>
+    <string name="setting_show_tools_desc">設定の前に Dock に [ツール] タブを表示します</string>
+    <string name="integrations_external_title">外部制御</string>
+    <string name="integrations_external_desc">プラグインなしで Nesland を制御するアプリには、このアクセス キーが必要です。プライベートにしておいてください。</string>
+    <string name="ns_settings_help">ヘルプとガイド</string>
+    <string name="ns_settings_bug_report">バグを報告する</string>
+    <string name="ns_settings_updates">アップデート</string>
+    <string name="ns_settings_updates_version">バージョン %1$s</string>
+    <string name="ns_settings_advanced">アドバンスト&amp;API</string>
+    <string name="ns_settings_shizuku_token">Shizuku 認証トークン</string>
+    <string name="ns_settings_shizuku_token_desc">必要に応じて Shizuku を再起動するために使用されます。</string>
+    <string name="ns_settings_shizuku_token_label">Shizuku 認証トークン</string>
+    <string name="ns_settings_external_token">アクセスキー</string>
+    <string name="ns_settings_backup">バックアップ</string>
+    <string name="ns_settings_reset_info">何がリセットされるのか</string>
+    <string name="permission_what_for">それは何のためにあるのでしょうか？</string>
+    <string name="ns_settings_about">このアプリについて</string>
+    <string name="ns_settings_privileged_mode">@string/setting_privileged_mode_title</string>
+    <string name="ns_action_generate">生成する</string>
+    <string name="ns_updates_check_failed">アップデートを確認できませんでした</string>
+    <string name="ns_shizuku_help_title">Shizuku 認証トークン</string>
+    <string name="ns_shizuku_help_desc">Shizuku で「オートメーション アプリでコントロール Shizuku」を開き、「インテントを表示」をタップして、エクストラから認証トークンをコピーします。 Nesland は、必要に応じて Shizuku を再起動するためにそれを使用します。</string>
+    <string name="ns_about_description">Android の動的アイランド、要素、および統合。</string>
+    <string name="ns_about_built_on">Nesland は、Sameera Sandakelum および寄稿者による Essentials に基づいています (MIT ライセンス)。</string>
+    <string name="ns_about_licenses">ライセンス</string>
+    <string name="ns_help_title">ヘルプとガイド</string>
+    <string name="ns_help_subtitle">Nesland をさらに活用するための実践的なヒント。</string>
+    <string name="ns_help_island_title">アイランド</string>
+    <string name="ns_help_island_step_1">[設定] で [アクセス許可] を開き、アクセシビリティ サービスを有効にします。アイランドで通知を表示したい場合は、通知へのアクセスを許可します。</string>
+    <string name="ns_help_island_step_2">アイランドの電源をオンにして、フロントカメラと位置を合わせます。</string>
+    <string name="ns_help_island_step_3">[ソース] で、アイランドに何をいつ表示するかを選択します。 1 つのアプリ内の要素を非表示にするなど、例外には表示ルールを使用します。</string>
+    <string name="ns_help_builder_title">エディタ</string>
+    <string name="ns_help_builder_step_1">テンプレートから始めるか、要素を最初から作成します。室温やバッテリー残量を表示してみてください。</string>
+    <string name="ns_help_builder_step_2">要素のプレビューを確認します。展開すると、他のビューとアクションが表示されます。</string>
+    <string name="ns_help_builder_step_3">後で使用できるように要素を保存します。 Tasker、MacroDroid、Automateから実行することもできます。</string>
+    <string name="ns_help_api_title">自動化</string>
+    <string name="ns_help_api_step_1">[統合] を開いて、サポートされているアプリを確認します: Tasker、MacroDroid、および Automate。</string>
+    <string name="ns_help_api_step_2">オートメーション アプリに Nesland アクションを追加し、要素タイプを選択して保存します。</string>
+    <string name="ns_help_api_step_3">要素をタップしたときにオートメーションを実行するには、アイランド イベントを選択します。</string>
+    <string name="ns_help_perms_title">権限</string>
+    <string name="ns_help_perms_step_1">アクセシビリティ サービスを使用すると、Nesland アイランドを表示したり、ジェスチャやハードウェア ボタンを処理したりできます。</string>
+    <string name="ns_help_perms_step_2">通知にアクセスすると、Nesland 通知を表示し、その内容を更新できます。</string>
+    <string name="ns_help_perms_step_3">再生インジケーターなどの追加要素には、他のアプリの上に表示する必要があります。</string>
+    <string name="whats_new_release_notes">完全なリリースノート</string>
+    <string name="ns_updates_notes_unavailable">リリースノートは入手不可</string>
+    <string name="card_studio_preview_pill">コンパクトバー</string>
+    <string name="card_studio_preview_line">ライン</string>
+    <string name="card_studio_preview_card">要素</string>
+    <string name="card_studio_preview_expanded">拡大図</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">概要要素</string>
+    <string name="builder_brief_options">概要要素</string>
+    <string name="builder_brief_page">要素ページ</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">要素の外観</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">要素を開く</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">連続するボタンの最大数を選択します。デフォルトは、要素ページでは 2 つ、他のパネルでは 4 つです。</string>
+    <string name="builder_haptic_card_help">この要素をタップすると振動します。</string>
+    <string name="event_card_tap">概要カードがタップされました</string>
+    <string name="template_group_brief">概要要素</string>
+    <string name="builder_mode_brief_description">ボタンを使用してページを開くことができる概要要素。</string>
+    <string name="ns_help_island_step_4">通知が見つからない場合は、通知へのアクセス、アプリのフィルター、サイレント通知がスキップされているかどうかを確認してください。</string>
+    <string name="ns_help_island_step_5">ジェスチャー設定で、アイランドをタップ、ホールド、またはスワイプしたときの動作を選択します。毎日の概要と通知センターを調べてください。</string>
+    <string name="ns_help_island_step_6">設定またはナビゲーション バーのアイコンを長押しして、直接リンクをコピーします。</string>
+    <string name="ns_help_builder_step_4">各要素に一意の ID を与えます。同じIDを使用して更新してください。</string>
+    <string name="ns_help_builder_step_5">プレビューには変数名が表示される場合があります。オートメーション アプリでアクションを実行して、その値を確認します。</string>
+    <string name="ns_help_api_step_4">データの変更に応じて要素を更新し、不要になったら要素を削除します。</string>
+    <string name="ns_help_api_step_5">外部 API を使用する場合は、アクセス キーを非公開にしてください。セットアップの詳細については、「統合」を参照してください。</string>
+    <string name="ns_help_perms_step_4">「何のためにあるのですか?」を展開します。どの機能に権限が必要かを確認します。必要なものだけを付与します。</string>
+    <string name="ns_help_perms_step_5">機能が動作しなくなった場合は、その権限を確認してください。アップデートの前に、設定をバックアップできます。</string>
+
+    <!-- studio_messages.xml -->
+    <string name="studio_no_line">このコンパクトなバーのラインをまず有効にしてください。</string>
+    <string name="studio_wrong_type">このコマンドはコンパクトなバーでのみ動作します。</string>
+    <string name="studio_inactive_page">要素ページを開いて、もう一度試してください。</string>
+    <string name="studio_name_required">要素の名前を入力します。</string>
+    <string name="studio_type_mismatch">要素のタイプが保存されたプロジェクトと一致しません。</string>
+    <string name="studio_paste_first">最初に要素 JSON を貼り付けます。</string>
+    <string name="studio_entry_invalid">要素%1$dのJSONを確認してください。</string>
+    <string name="studio_empty_list">リストにはインポートする要素がありません。</string>
+    <string name="studio_command_import">要素をライブラリにインポートする前にコマンドを削除してください。</string>
+    <string name="studio_unknown_type">サポートされていない要素タイプ: %1$s</string>
+    <string name="studio_batch_limit">一度に 1 ～ %1$d 個の要素を送信します。</string>
+    <string name="studio_batch_actions">コマンド、ラインプレビュー、拡張リクエストを個別に送信します。</string>
+
+    <!-- tasker_migration.xml -->
+    <string name="tasker_migration_source">Tasker Island Integrationから</string>
+    <string name="tasker_migration_source_desc">エクスポートされたプロファイル、タスク、またはプロジェクトを Nesland 用に変換します。</string>
+    <string name="tasker_migration_title">Tasker Island Integrationから移動</string>
+    <string name="tasker_migration_intro">Tasker の設定を維持します。エクスポートのコピーで Island プラグインを変更します。</string>
+    <string name="tasker_migration_export_help">Taskerで、プロファイル、タスク、またはプロジェクトをXMLとしてエクスポートします。ここでファイルを選択します。完全 Tasker バックアップは選択しないでください。</string>
+    <string name="tasker_migration_pick">XMLファイルを選択してください</string>
+    <string name="tasker_migration_review">移動できるもの</string>
+    <string name="tasker_migration_actions">アクションとクエリ</string>
+    <string name="tasker_migration_events">イベント</string>
+    <string name="tasker_migration_states">州</string>
+    <string name="tasker_migration_unsupported">手動での変更が必要</string>
+    <string name="tasker_migration_unsupported_hint">認識されないプラグイン ブロックは依然として古いプラグインを参照しています。そのアクセス キーはコピーから削除されます。切り替える前に、Tasker でこれらのブロックを更新します。</string>
+    <string name="tasker_migration_none">このファイルには互換性のあるブロックが見つかりません。</string>
+    <string name="tasker_migration_preserves">タスク名、リンク、変数、その他のアクションは変わりません。 Tasker のコピーを有効にする前に確認してください。</string>
+    <string name="tasker_migration_key_notice">プライベート コピーには、古いキーの代わりに既存の Nesland アクセス キーが含まれます。</string>
+    <string name="tasker_migration_no_key">Nesland アクセス キーはまだありません。最初に Tasker でアイランド アクションを保存してから戻ってくるか、このコピーを今すぐ保存して再度開き、移行された各ブロックを Tasker で保存します。</string>
+    <string name="tasker_migration_keep_private">このファイルをデバイス上に保存してください。プライベート設定またはアクセス キーが含まれる場合があります。共有しないでください。</string>
+    <string name="tasker_migration_save_copy">プライベートコピーを保存する</string>
+    <string name="tasker_migration_done">完了</string>
+    <string name="tasker_migration_saved">コピーの準備ができました</string>
+    <string name="tasker_migration_import_next">Tasker の一致するプロファイル、タスク、またはプロジェクト タブからコピーをインポートします。新しいプロファイルを有効にする前に、名前の競合を確認し、移行されたブロックをテストし、古いプロファイルを無効にしてください。</string>
+    <string name="tasker_migration_open_tasker">Tasker を開く</string>
+    <string name="tasker_migration_invalid">エクスポートされた有効な Tasker プロファイル、タスク、またはプロジェクト (XML、最大 8 個 MB) を選択します。完全バックアップはサポートされていません。</string>
+    <string name="tasker_migration_failed">コピーを保存できませんでした。もう一度やり直してください。</string>
+    <string name="tasker_migration_private_destination">ローカル ストレージ内の別のファイルを選択してください。元のファイルは変更しないでください。</string>
+    <string name="tasker_migration_share_target">Neslandへ移動</string>
+    <string name="tasker_migration_share_invalid">共有 XML を読み取れませんでした。代わりにファイルを選択してください。</string>
+    <string name="tasker_migration_share_help">XML ファイルを Nesland と直接開いたり、共有したりすることもできます。</string>
+    <string name="tasker_migration_direct_import">Tasker にインポート</string>
+    <string name="tasker_migration_direct_notice">Tasker は非公開の一時コピーを受け取ります。インポートすると、同じ名前または ID のプロファイルまたはタスクが置き換えられる場合があります。元のエクスポートを保持します。</string>
+    <string name="tasker_migration_direct_opened">Taskerでオープンしました</string>
+    <string name="tasker_migration_direct_finish">Tasker でインポートを確認し、名前の競合を確認し、有効にする前に新しいセットアップをテストします。ファイルが開かなかった場合は、コピーを保存して手動でインポートします。</string>
+    <string name="tasker_migration_direct_unavailable">直接輸入はできません。プライベート コピーを保存し、Tasker にインポートします。</string>
+
+    <!-- tasker_picker_strings.xml -->
+    <string name="tasker_picker_category_intro">カテゴリを選択するか、すべてのオプションを名前で検索します。</string>
+    <string name="tasker_picker_search_all">すべてのオプションを検索</string>
+    <string name="tasker_picker_no_results">一致するオプションはありません。</string>
+    <string name="tasker_picker_clear_search">検索をクリア</string>
+    <string name="tasker_picker_categories">カテゴリー</string>
+    <string name="tasker_picker_option_count">オプション: %1$d</string>
+    <string name="tasker_picker_choose_option">オプションを選択してください</string>
+    <string name="tasker_picker_all_changes_summary">サポートされているすべての設定の変更に対応します。</string>
+    <string name="tasker_picker_elements">アイランドの要素</string>
+    <string name="tasker_picker_elements_summary">個々の要素または保存された要素を操作します。</string>
+    <string name="tasker_picker_commands">アイランドのコマンド</string>
+    <string name="tasker_picker_commands_summary">アイランドにすでに存在するものを制御します。</string>
+    <string name="tasker_picker_visibility">表示と視認性</string>
+    <string name="tasker_picker_visibility_summary">表示、展開、折りたたむ、または閉じる。</string>
+    <string name="tasker_picker_manage_elements">要素の管理</string>
+    <string name="tasker_picker_manage_summary">削除、再公開、有効期限の更新、または複数の要素の送信を行います。</string>
+    <string name="tasker_picker_apps">アプリ</string>
+    <string name="tasker_picker_apps_summary">Island コマンドを使用してアプリを開きます。</string>
+    <string name="tasker_picker_island_events">アイランド</string>
+    <string name="tasker_picker_island_events_summary">アイランド全体に変化が起こります。</string>
+    <string name="tasker_picker_any_event">任意の要素イベント</string>
+    <string name="tasker_picker_any_event_summary">カスタム要素がイベントを送信するたびにタスクを実行します。</string>
+    <string name="tasker_picker_interactions">要素の相互作用</string>
+    <string name="tasker_picker_interactions_summary">タッチ、ボタン、入力、ページング、スイッチのイベント。</string>
+    <string name="tasker_picker_element_lifecycle">要素のライフサイクル</string>
+    <string name="tasker_picker_element_lifecycle_summary">開始、可視性、解雇、および有効期限。</string>
+    <string name="tasker_picker_host">アイランドの状況</string>
+    <string name="tasker_picker_host_summary">接続とバージョン情報。</string>
+    <string name="tasker_picker_other">その他</string>
+    <string name="tasker_picker_custom_elements_section">カスタム要素</string>
+    <string name="tasker_picker_builtin_elements_section">内蔵要素</string>
+    <string name="tasker_picker_builtin_sources">情報源と活動</string>
+    <string name="tasker_picker_builtin_sources_summary">ソースアクティビティの通知と変更。</string>
+    <string name="tasker_picker_builtin_interactions">要素の相互作用</string>
+    <string name="tasker_picker_builtin_interactions_summary">タップ、長押し、その他のジェスチャ。</string>
+    <string name="tasker_picker_builtin_visibility">要素の可視性</string>
+    <string name="tasker_picker_builtin_visibility_summary">ビューの表示、非表示、展開、折りたたみを行います。</string>
+    <string name="tasker_picker_builtin_any">任意の組み込みイベント</string>
+    <string name="tasker_picker_builtin_any_summary">あらゆる組み込みイベントに反応します。</string>
+    <string name="tasker_picker_camera_position">カメラと位置</string>
+    <string name="tasker_picker_layout_text">レイアウトとテキスト</string>
+    <string name="tasker_picker_effects">効果</string>
+    <string name="tasker_picker_communication">コミュニケーション</string>
+    <string name="tasker_picker_time_calendar">時間とカレンダー</string>
+    <string name="tasker_picker_device_connections">デバイスと接続</string>
+    <string name="tasker_picker_notification_groups">グループ化とキュー</string>
+    <string name="tasker_picker_gesture_actions">アクション</string>
+
+    <!-- ux_builder_haptics.xml -->
+    <string name="builder_test_vibration">試験振動</string>
+    <string name="builder_vibration_global_off">アイランドの振動は設定でオフになっています。</string>
+    <string name="builder_vibration_value_unavailable">振動値は、自動化が実行されるまで使用できません。</string>
+
+    <!-- ux_crash_reports.xml -->
+    <string name="crash_reports_title">クラッシュレポート</string>
+    <string name="crash_reports_privacy">クラッシュ後、レポートはローカルに保存されます。共有する前に内容を確認してください。自動的には何も送信されません。</string>
+    <string name="crash_reports_empty">まだ記録されたクラッシュはありません。</string>
+    <string name="crash_reports_clear">クラッシュレポートをクリアする</string>
+    <string name="crash_reports_back">レポートに戻る</string>
+    <string name="crash_reports_reading">読書レポート…</string>
+    <string name="crash_reports_preview_limit">プレビューには、このレポートの冒頭が表示されます。ファイルを共有して完全なレポートを取得します。</string>
+    <string name="crash_reports_copy">コピー</string>
+    <string name="crash_reports_share">レポートを共有する</string>
+    <string name="crash_reports_error">レポートの読み取り、コピー、または共有ができませんでした。ファイルが大きい場合は共有してみてください。</string>
+    <string name="crash_reports_copied">レポートをコピーしました</string>
+    <string name="crash_reports_clear_confirm">この電話から保存されているクラッシュ レポートをすべて削除しますか?</string>
+
+    <!-- ux_creator_visibility.xml -->
+    <string name="creator_visibility_description">ソース設定を使用するか、独自の設定を選択します。最初にアイランド設定でカプセルとバブルを有効にします。</string>
+
+    <!-- ux_diagnostics.xml -->
+    <string name="ux_diagnostics_help">アイランドにどの要素が表示されるか、必要なサービスが実行されているかどうか、要素が非表示またはブロックされている理由を確認します。再度確認するには更新してください。要素を削除すると、保存されている構成も削除されます。</string>
+
+    <!-- ux_help_permissions.xml -->
+    <string name="ux_help_permissions_required">権限</string>
+    <string name="ux_help_permissions_optional">オプション、有効な機能に応じて</string>
+
+    <!-- ux_integrations.xml -->
+    <string name="ux_integrations_guide_desc">要素を表示し、ステータスを確認し、アイランドのイベントに応答します。</string>
+    <string name="ux_integrations_advanced_desc">どのアプリが Nesland を開いて Android ブロードキャスト名を検索できるかを制御します。</string>
+
+    <!-- ux_island.xml -->
+    <string name="ux_island_look_title">見た目と位置</string>
+    <string name="ux_island_rules_section">例外</string>
+    <string name="ux_island_bulk_hint">複数の要素に共通の表示オプションを一度に設定します。</string>
+    <string name="ux_island_source_settings">要素</string>
+    <string name="ux_island_source_settings_hint">この要素とその動作をカスタマイズします。</string>
+    <string name="ux_island_source_visibility">ディスプレイ</string>
+    <string name="ux_island_source_visibility_hint">この要素がいつ、どこに表示されるかを選択します。</string>
+    <string name="island_battery_percentage_shared_help">電話機と接続されたデバイスに適用されます。</string>
+    <string name="island_sources_title">情報源</string>
+    <string name="island_expanded_shape">角と間隔</string>
+
+    <!-- ux_item_terms.xml -->
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">保存されているすべての要素、添付ファイル、およびオプションを削除します。</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">コンパクトなバーの拡張や要素の削除など、アイランド要素の対応方法を選択してください。</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">要素のタイトル</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">要素行に表示されるタイトル。</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">要素上の余分なテキスト。その位置は要素の形状によって異なります。</string>
+    <string name="inline_card_shape_sdk">要素形状</string>
+    <string name="inline_draw_card_content">カスタム要素のコンテンツ</string>
+    <string name="inline_card_tap_action_sdk">要素ページを開く代わりに</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">要素の左側にある絵文字 (📅 など)。</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">要素の右側にテキストが表示されます。</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">要素のタイトルが空白の場合に使用されます。</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">ボタン、入力、その他の詳細用のスペースを備えたページを追加します。ページをオフにすると、要素は表示されたままになります。</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">要素ページが開いたら</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">要素ヘッダーを使用する</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">ページにタイトルや説明がない場合は、要素のタイトルまたはサブタイトルを使用します。</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">コンパクトバーおよび概要カード</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">要素ページを開いた後のその他のアクション</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">要素ページが開いたら・をタップします</string>
+    <string name="template_brief_battery">角型電池素子</string>
+    <string name="template_batch_desc">コンパクトなバーと概要カードを1つのTaskerアクションで送信してください。</string>
+    <string name="builder_haptics_brief">素子振動</string>
+    <string name="builder_haptic_card">要素タップ</string>
+    <string name="builder_brief_panel_options">要素を開いたときに表示されるページ</string>
+    <string name="builder_brief_custom_content">カスタム要素のコンテンツ</string>
+    <string name="ux_clipboard_item">Nesland要素</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">要素ページを有効にする</string>
+    <string name="warn_page">要素ページは無効になっています。ボタン、フィールド、アクションを使用できるようにします。</string>
+    <string name="template_laundry_desc">洗濯が終わると表示されます。完了すると要素が削除されます。</string>
+    <string name="builder_haptic_background_help">展開表示の背景をタップしたときに振動します。</string>
+
+    <!-- ux_preview_interaction.xml -->
+    <string name="preview_send_events">オートメーションに送信</string>
+    <string name="preview_send_events_warning">テスト中に送信されたイベントにより自動化を実行できます。変数はプレビューに表示されているとおりに正確に送信されます。</string>
+    <string name="preview_events_sent">オートメーションに送信: %1$d/%2$d</string>
+    <string name="preview_events_simulated">模擬イベント · %1$d。何も送信されませんでした。</string>
+    <string name="preview_test_interaction">テスト</string>
+    <string name="preview_all_views">ビュー</string>
+    <string name="preview_test_events">イベントをトリガーする</string>
+    <string name="preview_restart">やり直す</string>
+    <string name="preview_trigger_open">開く</string>
+    <string name="preview_trigger_dismiss">閉じる</string>
+    <string name="preview_trigger_timeout">時間切れ</string>
+    <string name="preview_trigger_shown">示されている</string>
+    <string name="preview_trigger_hidden">隠された</string>
+    <string name="preview_trigger_expire">要素の有効期限が切れます</string>
+    <string name="preview_item_removed">要素がプレビューから削除されました。</string>
+    <string name="preview_switch_on">オン</string>
+    <string name="preview_switch_off">オフ</string>
+    <string name="preview_events_none">イベントは送信されませんでした。</string>
+    <string name="preview_gallery_hint">ビューをタップしてテストを開始します。</string>
+    <string name="preview_result_title">前回の結果</string>
+    <string name="preview_simulation_only">プレビューのみが変更されます。イベントは送信されません。</string>
+    <string name="preview_test_hint">要素をタップまたはホールドして、そのアクションを試します。</string>
+
+    <!-- ux_preview_presentation.xml -->
+    <string name="ux_preview_bubble">バブル</string>
+
+    <!-- ux_search.xml -->
+    <string name="ux_search_title">検索設定</string>
+    <string name="ux_search_hint">設定または機能を探す</string>
+    <string name="ux_search_intro">通知、ジェスチャー、許可などを検索します。</string>
+    <string name="ux_search_clear">検索をクリア</string>
+    <string name="ux_search_media_visibility">メディアの可視性</string>
+
+    <!-- ux_settings_explanations.xml -->
+    <string name="island_attachments_summary">展開されたアイランドの下に追加のコンテンツを表示します。</string>
+    <string name="island_prefer_still_summary">バッテリーを節約するために、アイドル状態のときにアイランドのアニメーションを一時停止します。</string>
+    <string name="island_other_pulse_summary">アクティビティが開始または変更されると、アイランドがライトアップされます。</string>
+    <string name="island_progressive_blur_light_summary">膨張中およびパルス中にアイランドのエッジを柔らかくします。</string>
+    <string name="island_app_durations_summary">個々のアプリのプレビュー期間を設定します。</string>
+    <string name="icon_motorola_ims_summary">サポートされている Motorola 電話で IMS アイコンを表示または非表示にします。</string>
+    <string name="reduced_visual_cost_summary">装飾的なアイランドの効果を 30 に制限します FPS。</string>
+    <string name="setting_use_usage_access_summary">アクセシビリティを使用せずに、開いているアプリを検出します。</string>
+    <string name="island_notif_hub_summary">アイランド上でアクティブな通知アイコンを維持します。</string>
+    <string name="island_brief_sections_summary">概要に表示するセクションを選択します。</string>
+    <string name="location_reached_instructional_summary">Google Maps のピンを共有して目的地を追加します。</string>
+
+    <!-- ux_settings_tools.xml -->
+    <string name="ux_settings_interface_title">アプリのインターフェース</string>
+    <string name="ux_tools_display_activities">展示とアクティビティ</string>
+    <string name="ux_tools_buttons_apps">ボタンとアプリ</string>
+    <string name="ux_tools_travel_navigation">旅行とナビゲーション</string>
+
+    <!-- ux_source_activation.xml -->
+    <string name="island_source_permission_required">この要素を使用するために必要な権限を付与します。</string>
+    <string name="island_source_no_bluetooth">このデバイスは Bluetooth のサポートを報告していません。</string>
+
+    <!-- ux_source_items.xml -->
+    <string name="island_source_custom_items">カスタム要素</string>
+    <string name="island_source_custom_items_desc">Builder で作成された要素、または自動化アプリから送信された要素</string>
+    <string name="island_source_notifications_bubble_hint">表示ルールはこの選択をオーバーライドできます。</string>
+
+    <!-- ux_tutorial.xml -->
+    <string name="tutorial_title">チュートリアル</string>
+    <string name="tutorial_exit">チュートリアルを終了する</string>
+    <string name="tutorial_back">前のステップ</string>
+    <string name="tutorial_skip_all">すべてスキップ</string>
+    <string name="tutorial_progress">%1$d/%2$d</string>
+    <string name="tutorial_skip_step">ステップをスキップ</string>
+    <string name="tutorial_next">次へ</string>
+    <string name="tutorial_finish">終了</string>
+    <string name="tutorial_customize">カスタマイズ</string>
+    <string name="tutorial_hide_customization">設定を非表示にする</string>
+    <string name="tutorial_preferences_note">変更は自動的に保存されます。</string>
+    <string name="tutorial_presets_title">開始レイアウトを選択してください</string>
+    <string name="tutorial_presets_desc">プリセットを選択するか、この手順をスキップして現在の設定を維持します。</string>
+    <string name="tutorial_dock_title">タブを見てみる</string>
+    <string name="tutorial_dock_desc">バー上のアイコンをタップします。</string>
+    <string name="tutorial_dock_island">外観、要素、ジェスチャー。</string>
+    <string name="tutorial_dock_builder">独自の要素を作成します。</string>
+    <string name="tutorial_dock_integrations">自動化アプリを接続します。</string>
+    <string name="tutorial_dock_tools">追加の電話機能。</string>
+    <string name="tutorial_dock_settings">権限、テーマ、バックアップ。</string>
+    <string name="tutorial_dock_tools_toggle">このタブを非表示にしても、ツールは引き続き機能します。</string>
+    <string name="tutorial_links_hint">アイコンまたは設定を長押しして、そのリンクをコピーします。</string>
+    <string name="tutorial_access_title">スワイプでパネルを開く</string>
+    <string name="tutorial_access_desc">ハイライト表示された領域から下にスワイプします。</string>
+    <string name="tutorial_panel_choice">どのパネルを開けばよいでしょうか?</string>
+    <string name="tutorial_zone_width">ジェスチャーエリア: %1$d%%</string>
+    <string name="tutorial_zone_left">左から</string>
+    <string name="tutorial_zone_right">右から</string>
+    <string name="tutorial_zone_demo_only">ジェスチャ領域の例</string>
+    <string name="tutorial_zone_real_preview">あなたのジェスチャーエリア</string>
+    <string name="tutorial_zone_active_hint">この領域の外では、スワイプは通常どおりに機能します。</string>
+    <string name="tutorial_zone_a11y">ハイライト表示された領域をスワイプしてみてください</string>
+    <string name="tutorial_zone_retry">反対側にスワイプしてみてください。</string>
+    <string name="tutorial_access_permission">Nesland 以外でジェスチャを使用するには、[設定] → [アクセス許可] でアクセシビリティ サービスを有効にします。</string>
+    <string name="tutorial_elements_title">アイランドの要素</string>
+    <string name="tutorial_elements_desc">カメラの周囲に表示されるものを選択します。</string>
+    <string name="tutorial_overview_hint">アイランドをタッチアンドホールドすると、毎日の概要が開きます。</string>
+    <string name="tutorial_element_rules_hint">表示ルールを使用して、特定のアプリまたは要素に例外を作成します。</string>
+    <string name="tutorial_sample_label">インタラクティブなプレビュー</string>
+    <string name="tutorial_sample_island">アイランド</string>
+    <string name="tutorial_sample_track">音楽</string>
+    <string name="tutorial_sample_opened_title">さらに詳しく</string>
+    <string name="tutorial_sample_opened_desc">あなたの情報と素早い行動。</string>
+    <string name="tutorial_sample_tap">タップして展開します。</string>
+    <string name="tutorial_sample_collapse">タップすると折りたたまれます。</string>
+    <string name="tutorial_sample_hold">長押しするとサンプルの概要が開きます</string>
+    <string name="tutorial_sample_gestures">タップするか長押しします。</string>
+    <string name="tutorial_sample_overview_title">毎日の概要のサンプル</string>
+    <string name="tutorial_sample_overview_text">時間、バッテリー、アクティビティ。</string>
+    <string name="tutorial_notifications_title">通知の概要</string>
+    <string name="tutorial_notifications_desc">現在のアプリを終了せずに通知を読みます。</string>
+    <string name="tutorial_sample_notification_count">2 通知</string>
+    <string name="tutorial_sample_notification_title">新しいメッセージ</string>
+    <string name="tutorial_sample_notification_text">16時に会いましょう?</string>
+    <string name="tutorial_sample_notification_second">リマインダー · 17:00</string>
+    <string name="tutorial_notifications_permission">「設定」→「許可」で通知へのアクセスを許可します。</string>
+    <string name="tutorial_notifications_permission_granted">通知へのアクセスはすでに有効になっています。</string>
+    <string name="tutorial_creator_title">独自の要素を作成する</string>
+    <string name="tutorial_creator_desc">アイランドの室温を表示してみます。</string>
+    <string name="tutorial_sample_temperature">21℃・室内</string>
+    <string name="tutorial_sample_temperature_title">室温</string>
+    <string name="tutorial_sample_temperature_text">たった今更新されました</string>
+    <string name="tutorial_creator_content_title">作成してテストする</string>
+    <string name="tutorial_creator_content_desc">内容 · オプション · エクスポート</string>
+    <string name="tutorial_creator_automation_title">Automate あなたの要素</string>
+    <string name="tutorial_creator_automation_desc">Tasker · MacroDroid · Automate</string>
+    <string name="tutorial_sample_disabled">ここで要素を有効にして試してみます。</string>
+    <string name="tutorial_sample_show_line">行を表示</string>
+    <string name="tutorial_sample_show_overview">毎日の概要を表示</string>
+    <string name="tutorial_example_local">例のみ</string>
+    <string name="tutorial_try_sample">例を試してみる</string>
+    <string name="tutorial_use_my_settings">私の設定を使用する</string>
+    <string name="tutorial_stage_compact">コンパクトビュー</string>
+    <string name="tutorial_stage_line">ラインプレビュー</string>
+    <string name="tutorial_stage_expanded">拡大図</string>
+    <string name="tutorial_collapse_action">折りたたむ</string>
+    <string name="tutorial_expand_action">展開例</string>
+    <string name="tutorial_receive_sample">サンプル通知を受け取る</string>
+    <string name="tutorial_temperature_value">%1$d℃</string>
+    <string name="tutorial_cue_appearance">アイランドの様子</string>
+    <string name="tutorial_cue_elements">アイランドの要素</string>
+    <string name="tutorial_cue_test">要素をテストする</string>
+    <string name="tutorial_cue_apps">接続されたアプリ</string>
+    <string name="tutorial_cue_actions">アクションとイベント</string>
+    <string name="tutorial_cue_screen">画面をオンにしたままにする</string>
+    <string name="tutorial_cue_notifications">通知</string>
+    <string name="tutorial_cue_theme">テーマと色</string>
+    <string name="tutorial_cue_backup">バックアップ</string>
+    <string name="tutorial_zone_success">パネルが開いた状態。</string>
+    <string name="tutorial_retry_sample">もう一度試してください</string>
+    <string name="tutorial_creator_draft_hint">プレビューで温度を変更します。</string>
+    <string name="tutorial_notification_demo_hint">ここにはサンプル メッセージのみが表示されます。</string>
+    <string name="tutorial_sample_time">12:00</string>
+    <string name="tutorial_sample_time_seconds">12:00:00</string>
+    <string name="tutorial_sample_battery">72%</string>
+
+    <!-- ux_welcome_migration.xml -->
+    <string name="welcome_nesland_title">Nesland へようこそ</string>
+    <string name="welcome_nesland_subtitle">アイランドを自分のものにしましょう。開始方法を選択してください。</string>
+    <string name="welcome_migration_title">Essentials から移行しますか?</string>
+    <string name="welcome_migration_description">互換性のあるアイランド設定を引き継ぎます。</string>
+    <string name="welcome_migration_action">インポート設定</string>
+    <string name="welcome_fresh_title">最初から設定</string>
+    <string name="welcome_fresh_description">アイランドを発見し、自分好みに設定しましょう。</string>
+    <string name="welcome_start_tutorial">チュートリアル</string>
+    <string name="welcome_skip_tutorial">チュートリアルをスキップ</string>
+    <string name="migration_title">Essentials からインポート</string>
+    <string name="migration_conflict_title">Essentialsがインストールされています</string>
+    <string name="migration_conflict_description">両方のアプリがアクティブな場合、それらのアイランド、ジェスチャー、通知プレビューが重なる可能性があります。</string>
+    <string name="migration_conflict_active">Essentials にはすでにアクセシビリティまたは通知へのアクセス権があります。アクティブなアイランド、ジェスチャー、プレビューは重複する場合があります。</string>
+    <string name="migration_conflict_manual">これらの機能を処理するアプリを自分で選択してください。 Nesland は自動的には何も変更しません。</string>
+    <string name="migration_instructions">Essentials では、[設定] &gt; [バックアップ] から設定をエクスポートします。ここでは JSON ファイルを選択します。</string>
+    <string name="migration_privacy">互換性のある設定のみがインポートされます。権限、アカウント、キー、その他のアプリデータはそのまま残ります。</string>
+    <string name="migration_select_title">インポートする設定を選択してください</string>
+    <string name="migration_group_general">その他の設定</string>
+    <string name="migration_section_count">%1$s (%2$d)</string>
+    <string name="migration_ignored">互換性のない設定またはプライベート設定をスキップしました: %1$d。</string>
+    <string name="migration_choose_file">JSONファイルを選択してください</string>
+    <string name="migration_choose_another">別のファイルを選択してください</string>
+    <string name="migration_apply">選択した設定をインポートする</string>
+    <string name="migration_confirm_title">これらの設定をインポートしますか?</string>
+    <string name="migration_confirm_body">これにより、Nesland で選択された互換性のある設定のみが置き換えられます。他の設定は変更されません。</string>
+    <string name="migration_cancel">キャンセル</string>
+    <string name="migration_back">戻る</string>
+    <string name="migration_done">完了</string>
+    <string name="migration_success">インポートされた設定: %1$d</string>
+    <string name="migration_success_note">アイランドを開いたときにレイアウトと権限を確認してください。 Essentials では何も無効になっていません。</string>
+    <string name="migration_no_changes">互換性のある設定はインポートされませんでした。</string>
+    <string name="migration_apply_failed">選択した設定をインポートできませんでした。ファイルを確認して、再試行してください。</string>
+    <string name="settings_tutorial_replay">チュートリアルを再度実行する</string>
+    <string name="settings_tutorial_replay_desc">アイランド、ジェスチャー、エディタを探索してください。</string>
+    <string name="settings_essentials_import_desc">Essentials バックアップから互換性のある設定をインポートします。</string>
+
+    <!-- whats_new_summary.xml -->
+    <string name="whats_new_summary_setting_desc">最新のアップデートで何が変更されたかを確認してください。</string>
+    <string name="whats_new_summary_version">バージョン %1$s</string>
+    <string name="update_apk_failed">アップデートをダウンロードまたは確認できませんでした。 GitHub のリリースを確認してください。</string>
+    <string name="audit_trip_title">到着アラーム</string>
+    <string name="audit_trip_body">前回の旅行の進行状況を引き継がずに目的地を切り替えます。コンパスは開いている間のみ位置情報を使用します。</string>
+    <string name="audit_controls_title">通知と翻訳</string>
+    <string name="audit_controls_body">アイランドは、アクセスが終了すると通知リストをクリアします。ラベルを編集するには、翻訳モードでドック アクションを押し続けます。</string>
+    <string name="locale_update_title">翻訳の追加</string>
+    <string name="locale_update_body">より多くのメニューや設定、ヒントが日本語で表示されます。</string>
+</resources>

@@ -5,7 +5,6 @@
   <string name="about_desc_maps_power_saving">모든 Android 기기의 잠금 화면에 표시할 수 있는 최소한의 칠흑색 배경을 갖춘 Pixel 10 시리즈 전용 Google 지도 절전 모드를 사용해 보세요. 내비게이션 세션을 시작하고 화면을 껐다가 다시 켜세요.</string>
   <string name="action_add">추가</string>
   <string name="action_all_set">전부 완료됨</string>
-  <string name="action_back">뒤</string>
   <string name="action_cancel">취소</string>
   <string name="action_check_whats_new">새로운 기능 알아보기</string>
   <string name="action_collapse">무너지다</string>
@@ -19,13 +18,10 @@
   <string name="action_pin">즐겨찾기에 고정</string>
   <string name="action_preview">미리보기</string>
   <string name="action_profile">윤곽</string>
-  <string name="action_remove">제거</string>
   <string name="action_report_bug">버그 신고</string>
   <string name="action_reset_all_icons">모든 아이콘 재설정</string>
   <string name="action_restart_systemui">SystemUI 재시작</string>
   <string name="action_retry">다시 해 보다</string>
-  <string name="action_save">구하다</string>
-  <string name="action_search">찾기</string>
   <string name="action_see_whats_new">새 기능 알아보기</string>
   <string name="action_select_app">앱 선택</string>
   <string name="action_select_apps">앱 선택</string>
@@ -70,7 +66,6 @@
   <string name="cat_protection">보호</string>
   <string name="cat_system">시스템</string>
   <string name="cat_tools">도구</string>
-  <string name="content_desc_back">뒤</string>
   <string name="content_desc_drag_reorder">드래그하여 재정렬하세요.</string>
   <string name="content_desc_settings">설정</string>
   <string name="desc_auto_check_updates">앱 실행 시 업데이트 확인</string>
@@ -194,8 +189,6 @@
   <string name="label_disabled">비활성화</string>
   <string name="label_enabled">활성화됨</string>
   <string name="label_help_guide">도움말 및 가이드</string>
-  <string name="label_search">찾기</string>
-  <string name="label_search_content_description">찾다</string>
   <string name="label_settings">설정</string>
   <string name="label_sort">정렬</string>
   <string name="label_unknown">알려지지 않은</string>
@@ -215,8 +208,6 @@
   <string name="location_reached_stop_tracking">추적 중지</string>
   <string name="network_type_other">다른</string>
   <string name="notification_update_available">업데이트 가능</string>
-  <string name="off">끄기</string>
-  <string name="on">켜기</string>
   <string name="perm_accessibility_desc_lighting">새 알림에 대한 알림 조명을 트리거하는 데 필요합니다.</string>
   <string name="perm_accessibility_desc_night_light">포그라운드 애플리케이션을 모니터링하는 데 필요합니다.</string>
   <string name="perm_accessibility_title">접근성 서비스</string>
@@ -282,7 +273,6 @@
   <string name="status_bar_category_oem_specific">OEM 특정</string>
   <string name="status_bar_category_phone_network">전화 및 네트워크</string>
   <string name="status_bar_category_system_status">시스템 상태</string>
-  <string name="status_bar_icons_disclaimer">이러한 옵션의 구현은 OEM에 따라 다를 수 있으며 일부는 전혀 작동하지 않을 수도 있습니다.</string>
   <string name="status_bar_section_advanced">추가 설정</string>
   <string name="status_up_to_date">당신은 최신 상태입니다</string>
   <string name="stb_battery_percentage">배터리 비율</string>

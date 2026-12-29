@@ -41,7 +41,8 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 - Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
 - Twórz własne elementy bez pisania kodu, a potem testuj je w podglądzie.
 - Steruj wyspą i ustawieniami przez Taskera, MacroDroid, Automate lub [zewnętrzne API](docs/EXTERNAL_CONTROL.md).
-- Przytrzymaj element w trybie tłumaczenia, aby zmienić jego nazwę na swoim telefonie. Przenieś zgodne ustawienia z Essentials.
+- Wybierz jeden z 41 języków. W trybie tłumaczenia przytrzymaj element, aby zmienić jego nazwę na telefonie.
+- Przenieś zgodne ustawienia z Essentials.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
 
 ## Jak zacząć?

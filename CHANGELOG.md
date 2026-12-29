@@ -2,6 +2,7 @@
 
 ## 1.0.0 (unreleased)
 
+- Translate missing settings, setup steps, display rules and editor controls across the 41 supported languages. Simplify permission and setup instructions.
 - Keep arrival and stop actions with their original trip. Suspend compass requests while the activity is paused.
 - Clear private notification state on listener disconnect and reject stale text during extraction.
 - Support translation from the full touch area of dock buttons, tutorial controls, previews, permission actions, migration, settings and dialogs and localize shared translation actions across all supported languages.

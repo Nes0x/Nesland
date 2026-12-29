@@ -21,7 +21,6 @@
   <string name="action_reset_all_icons">Ресетуј све иконе</string>
   <string name="action_retry">Покушајте поново</string>
   <string name="action_save">Сачувај</string>
-  <string name="action_search">Тражи</string>
   <string name="action_select_app">Изаберите апликацију</string>
   <string name="action_select_apps">Изаберите апликације</string>
   <string name="action_sign_in_github">Пријавите се са ГитХуб-ом</string>
@@ -62,7 +61,6 @@
   <string name="cat_interface">Интерфејс</string>
   <string name="cat_protection">Заштита</string>
   <string name="cat_system">Систем</string>
-  <string name="cat_tools">Алати</string>
   <string name="content_desc_back">Назад</string>
   <string name="content_desc_drag_reorder">Превуците да бисте променили редослед</string>
   <string name="content_desc_settings">Подешавања</string>
@@ -173,8 +171,6 @@
   <string name="label_disabled">Онемогућено</string>
   <string name="label_enabled">Омогућено</string>
   <string name="label_help_guide">Помоћ и водичи</string>
-  <string name="label_search">Тражи</string>
-  <string name="label_search_content_description">Тражи</string>
   <string name="label_settings">Подешавања</string>
   <string name="label_sort">Сортирај</string>
   <string name="label_unknown">Непознато</string>
@@ -193,8 +189,6 @@
   <string name="network_type_5g">5Г</string>
   <string name="network_type_other">Остало</string>
   <string name="notification_update_available">Доступно је ажурирање</string>
-  <string name="off">Офф</string>
-  <string name="on">Он</string>
   <string name="perm_accessibility_desc_lighting">Неопходно да се активира осветљење обавештења о новим обавештењима</string>
   <string name="perm_accessibility_desc_night_light">Потребно за праћење апликација у првом плану.</string>
   <string name="perm_accessibility_title">Услуга приступачности</string>
@@ -256,7 +250,6 @@
   <string name="status_bar_category_oem_specific">ОЕМ Специфиц</string>
   <string name="status_bar_category_phone_network">Телефон и мрежа</string>
   <string name="status_bar_category_system_status">Статус система</string>
-  <string name="status_bar_icons_disclaimer">Имајте на уму да имплементација ових опција може зависити од ОЕМ-а, а неке можда уопште неће бити функционалне.</string>
   <string name="status_bar_section_advanced">Још подешавања</string>
   <string name="status_up_to_date">Ви сте у току</string>
   <string name="stb_battery_percentage">Проценат батерије</string>

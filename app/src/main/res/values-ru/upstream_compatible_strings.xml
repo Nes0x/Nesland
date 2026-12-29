@@ -4,8 +4,6 @@
   <string name="about_desc_button_remap">Переназначьте аппаратные кнопки для выполнения различных действий и ярлыков.\n\nНастройте то, что происходит при длительном нажатии кнопок громкости при определенных условиях. \n\nНекоторые функции, такие как триггер выключения экрана или элементы управления фонариком, могут зависеть от OEM-производителя и работать не на всех устройствах должным образом. Некоторые сценарии можно обойти, используя разрешения Shizuku, но из-за реализаций они могут не дать такого же результата.</string>
   <string name="about_desc_maps_power_saving">Получите эксклюзивный режим энергосбережения Google Maps для серии Pixel 10 с минимальным черным фоном для отображения на экране блокировки на любом устройстве Android. Запустите сеанс навигации, выключите и снова включите экран.</string>
   <string name="about_desc_tab_your_android">С первого взгляда смотрите характеристики своего устройства и отслеживайте обновления приложений, за которыми вы следите на GitHub. </string>
-  <string name="acknowledgement_desc">Это приложение представляет собой набор утилит, которые могут глубоко взаимодействовать с системой вашего устройства. Использование некоторых функций может привести к неожиданным результатам. \n\nВам нужно предоставить приложению только необходимые разрешения для выбранных функций, которые вы используете, это обеспечит наибольшую стабильность и полный контроль над приложением. \n\nБолее того, приложение не отслеживает и не хранит ваши личные данные, они мне не нужны... Берегите себя. Вы можете обратиться к исходному коду для получения дополнительной информации. \n\nЭто приложение имеет полностью открытый исходный код и всегда будет бесплатным. Не покупайте и не устанавливайте его из неизвестных источников.</string>
-  <string name="acknowledgement_footer">Я знаю что ты даже не вчитывался, но в случае, если тебе нужна помощь, не стесняйся обратиться к разработчику и сообществу.</string>
   <string name="acknowledgement_title">Подтверждение</string>
   <string name="acknowledgement_warning">ВНИМАНИЕ: Используйте на свой страх и риск. Разработчик не отвечает за возникновение нестабильности системы, потери данных и прочих ошибок во время использования приложения. Продолжая, вы подтверждаете свое согласие с данными рисками.</string>
   <string name="action_abort">Отменить</string>
@@ -22,13 +20,9 @@
   <string name="action_expand">Развернуть</string>
   <string name="action_got_it">Понял</string>
   <string name="action_help_guide">Руководство</string>
-  <string name="action_i_understand">Я понимаю</string>
   <string name="action_invert_selection">Инвертировать выделение</string>
-  <string name="action_let_me_in">Ну давай же, впусти меня</string>
-  <string name="action_lets_begin">Давайте начнём</string>
   <string name="action_ok">ОК</string>
   <string name="action_pin">Закрепить в избранном</string>
-  <string name="action_preview">Просмотр</string>
   <string name="action_profile">Профиль</string>
   <string name="action_remove">Удалить</string>
   <string name="action_report_bug">Сообщить об ошибке</string>
@@ -36,7 +30,6 @@
   <string name="action_reset_battery_stats">Сброс статистики </string>
   <string name="action_restart_systemui">Перезапустить SystemUI</string>
   <string name="action_retry">Повторить попытку</string>
-  <string name="action_save">Сохранять</string>
   <string name="action_search">Поиск</string>
   <string name="action_see_whats_new">Что нового</string>
   <string name="action_select_app">Выберите приложение</string>
@@ -90,12 +83,10 @@
   <string name="cat_interaction">Взаимодействие</string>
   <string name="cat_interface">Интерфейс</string>
   <string name="cat_protection">Защита</string>
-  <string name="cat_system">Система</string>
   <string name="cat_tools">Инструменты</string>
   <string name="conscious_gate_delay_desc">Время, пока кнопка Продолжить остается неактивной</string>
   <string name="conscious_gate_delay_title">Длительность паузы</string>
   <string name="conscious_gate_feel_every_second_title">Ощущать каждую потерянную секунду</string>
-  <string name="conscious_gate_reappear_off">Отключить</string>
   <string name="conscious_gate_reappear_title">Повторный показ</string>
   <string name="conscious_gate_select_apps_title">Выбрать приложения</string>
   <string name="content_desc_back">Назад</string>
@@ -158,7 +149,6 @@
   <string name="duo_action_horizontal_slide_title">Горизонтальный свайп</string>
   <string name="duo_action_horizontal_slide_track">Переключить трек</string>
   <string name="duo_action_horizontal_slide_track_desc">Активно только при воспроизведении медиа</string>
-  <string name="duo_action_long_press_title">Длинное удержание</string>
   <string name="duo_battery_low_level_title">Низкий заряд батареи </string>
   <string name="duo_media_skip_apps_title">Черный список приложений</string>
   <string name="duo_section_actions">Действия</string>
@@ -193,7 +183,6 @@
   <string name="feat_smart_pixels_title">Умные пиксели</string>
   <string name="feat_snooze_notifications_title">Заглушить уведомления</string>
   <string name="feat_text_snippets_title">Фрагменты текста</string>
-  <string name="feature_intro_desc">Если вы не знаете, что делает функция или панель быстрых настроек и какие разрешения для нее могут потребоваться, просто нажмите на нее и выберите \"Что это?\", чтобы узнать больше.</string>
   <string name="feature_intro_footer">Вы можете сообщить об ошибке или найти полезные руководства в настройках приложения в любой момент.</string>
   <string name="feature_reset_info_title">Сбросить эту функцию</string>
   <string name="flashlight_always_off_desc">Даже при включенном экране</string>
@@ -281,8 +270,6 @@
   <string name="island_call_sticky_title">Не сворачиваться автоматически </string>
   <string name="island_camera_gap_toggle_title">Вырез камеры</string>
   <string name="island_camera_position_center">Центр</string>
-  <string name="island_camera_position_left">Лево</string>
-  <string name="island_camera_position_right">Право</string>
   <string name="island_camera_position_title">Позиция камеры</string>
   <string name="island_cutout_gap_title">Отступ от камеры</string>
   <string name="island_desc">Динамический остров</string>
@@ -404,7 +391,6 @@
   <string name="island_time_leading_zero_title">Показывать 0 в однозначных часах</string>
   <string name="island_time_show_seconds_title">Показать секунды </string>
   <string name="island_time_tap_opens_clock_title">Открывать часы при нажатии</string>
-  <string name="island_title">Остров </string>
   <string name="island_transparency_intensity_title">Интенсивность прозрачности</string>
   <string name="island_transparency_title">Прозрачность острова </string>
   <string name="keyword_feature">особенность</string>
@@ -452,7 +438,6 @@
   <string name="label_how_to_use">Как использовать </string>
   <string name="label_marquee_speed">скорость прокрутки текста</string>
   <string name="label_notify_new_updates">Уведомлять о новых обновлениях </string>
-  <string name="label_reset_battery_stats_desc">Сброс статистики батареи системы (dumpsys batterystat - сброс). Это очищает историческое использование батареи и данные о расходе приложений, поэтому он начинает отслеживать свежий текущий заряд. </string>
   <string name="label_reset_battery_stats_title">Сброс статистики батареи </string>
   <string name="label_search">Поиск</string>
   <string name="label_search_content_description">Поиск</string>
@@ -470,7 +455,6 @@
   <string name="label_your_name">Ваше имя</string>
   <string name="location_reached_alarm_subtitle">Приготовьтесь выйти</string>
   <string name="location_reached_calculating">Расчет…</string>
-  <string name="location_reached_cancel_btn">Отменить</string>
   <string name="location_reached_channel_name">Прогресс путешествия</string>
   <string name="location_reached_dismiss">Отклонить</string>
   <string name="location_reached_dist_km">%1$.1f км</string>
@@ -491,14 +475,11 @@
   <string name="location_reached_save_btn">Сохранить</string>
   <string name="location_reached_service_title">Поездка в %1$s</string>
   <string name="location_reached_stop_tracking">Прекратить отслеживание</string>
-  <string name="location_reached_to_go">Осталось</string>
   <string name="location_reached_tracking_now">Отслеживаем сейчас</string>
   <string name="lock_screen_clock_weather">Погода</string>
   <string name="msg_flashbang">Приготовься к вспышке!</string>
   <string name="network_type_other">Другое</string>
   <string name="notification_update_available">Доступно обновление</string>
-  <string name="off">Выключено</string>
-  <string name="on">Включено</string>
   <string name="perm_accessibility_desc_lighting">Требуется для включения подсветки уведомлений на новые уведомления</string>
   <string name="perm_accessibility_desc_night_light">Требуется для мониторинга приоритетных приложений.</string>
   <string name="perm_accessibility_title">Служба доступности</string>
@@ -516,11 +497,6 @@
   <string name="perm_shizuku_install_action">Установить Shizuku</string>
   <string name="perm_usage_stats_desc_app_lock">Требуется для обнаружения функций блокировки приложений переднего плана, когда специальные возможности не используются.</string>
   <string name="perm_write_secure_desc_night_light">Требуется для переключения ночного света. Предоставить через ADB или Root-права.</string>
-  <string name="perm_write_secure_instructions">Это разрешение можно выдать с помощью ПК через ADB. Скопируйте команду ADB и выполните её в оболочке.
-
-Или вы можете легко выдать его с помощью Shizuku, нажав кнопку ниже.
-
-Это разрешение нужно выдать только один раз.</string>
   <string name="perm_write_settings_title">Изменить настройки системы</string>
   <string name="permission_grant_action">Выдать разрешение</string>
   <string name="permission_post_notifications_title">Отправка уведомлений</string>
@@ -556,9 +532,6 @@
   <string name="search_smart_data_desc">Скрыть мобильные данные в определенных режимах</string>
   <string name="search_smart_data_title">Умные данные</string>
   <string name="setting_app_color_title">Цвет приложения</string>
-  <string name="setting_hidden_debugging_help_1">в Android 17 QPR1 Google представила изменение В Android 17 QPR1 Google внесла изменение, при котором статус параметров разработчика и отладки по USB скрыт для сторонних приложений и всегда отображается как 0.</string>
-  <string name="setting_hidden_debugging_help_2">This helps to counter the garbage banking and other Это помогает противостоять некачественным банковским и другим приложениям с нелепыми мерами безопасности, которым мы также противодействуем с помощью функции «Заткнись».</string>
-  <string name="setting_hidden_debugging_title">Скрытая поддержка отладки</string>
   <string name="setting_location_reached_full_screen_alarm_desc">Проигрывает звук будильника и показывает уведомление на весь экран</string>
   <string name="setting_location_reached_full_screen_alarm_title">Сообщение на весь экран</string>
   <string name="setting_pitch_black_theme_desc">Использовать чёрный фон в темном режиме</string>
@@ -569,7 +542,6 @@
   <string name="setting_use_usage_access_title">Использовать доступ к использованию</string>
   <string name="settings_section_animations">Анимации</string>
   <string name="settings_section_haptic">Вибрация</string>
-  <string name="settings_section_permissions">Разрешения </string>
   <string name="settings_section_smart_visibility">Умная видимость</string>
   <string name="shizuku_detected_prefix">Обнаружено %1$s</string>
   <string name="shizuku_not_running_toast">Shizuku не запущен</string>
@@ -585,7 +557,6 @@
   <string name="status_bar_category_oem_specific">OEM-специфический</string>
   <string name="status_bar_category_phone_network">Телефон и сеть</string>
   <string name="status_bar_category_system_status">Статус системы</string>
-  <string name="status_bar_icons_disclaimer">Обратите внимание, что реализация этих функций может зависеть от производителя оригинального оборудования, а некоторые из них могут быть вообще недоступны.</string>
   <string name="status_bar_section_advanced">Дополнительные настройки</string>
   <string name="status_glance_calendar_options_title">Параметры ивентов календаря</string>
   <string name="status_glance_calendar_show_all_day_title">Показывать события на весь день </string>

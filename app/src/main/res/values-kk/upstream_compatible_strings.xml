@@ -4,17 +4,12 @@
   <string name="about_desc_button_remap">Құрылғы түймелеріне әрекеттер мен жарлықтар тағайындаңыз.\n\nДыбыс түймесін ұзақ басқанда қандай жағдайда не орындалатынын баптаңыз. Кейбір әрекеттерге қосымша рұқсаттар немесе құрылғы қолдауы қажет болуы мүмкін.</string>
   <string name="about_desc_maps_power_saving">Қолдау көрсетілетін Android құрылғыларында Google Maps қуат үнемдеу режимін пайдаланыңыз. Құлыптау экранында қап-қара фонда жол бағыты көрсетіледі. Бағыт бойынша жүруді бастаңыз, экранды өшіріп, қайта қосыңыз.</string>
   <string name="accessibility_auto_granted">Арнайы мүмкіндіктерге автоматты түрде рұқсат берілді</string>
-  <string name="acknowledgement_desc">Это приложение представляет собой набор утилит, которые могут глубоко взаимодействовать с системой вашего устройства. Использование некоторых функций может привести к неожиданным результатам. \n\nВам нужно предоставить приложению только необходимые разрешения для выбранных функций, которые вы используете, это обеспечит наибольшую стабильность и полный контроль над приложением. \n\nБолее того, приложение не отслеживает и не хранит ваши личные данные, они мне не нужны... Берегите себя. Вы можете обратиться к исходному коду для получения дополнительной информации. \n\nЭто приложение имеет полностью открытый исходный код и всегда будет бесплатным. Не покупайте и не устанавливайте его из неизвестных источников.</string>
-  <string name="acknowledgement_footer">Я знаю что ты даже не вчитывался, но в случае, если тебе нужна помощь, не стесняйся обратиться к разработчику и сообществу.</string>
   <string name="acknowledgement_title">Подтверждение</string>
   <string name="acknowledgement_warning">ВНИМАНИЕ: Используйте на свой страх и риск. Разработчик не отвечает за возникновение нестабильности системы, потери данных и прочих ошибок во время использования приложения. Продолжая, вы подтверждаете свое согласие с данными рисками.</string>
   <string name="action_abort">Болдырмау</string>
-  <string name="action_add">қосу</string>
   <string name="action_all_set">Отметить всё</string>
   <string name="action_back">Артқа</string>
   <string name="action_backup_app_list">Сақтық көшірме қолданбалар тізімі</string>
-  <string name="action_cancel">Болдырмау</string>
-  <string name="action_check_for_updates">Жаңартуларды тексеріңіз</string>
   <string name="action_check_whats_new">Проверьте \"Что нового?\"</string>
   <string name="action_clear">Таза</string>
   <string name="action_collapse">Жыйрату</string>
@@ -31,18 +26,13 @@
   <string name="action_grant_shizuku">Шизуку арқылы грант</string>
   <string name="action_help_guide">Гид</string>
   <string name="action_hide_granted">Жасыру рұқсат етілген</string>
-  <string name="action_i_understand">Я понимаю</string>
   <string name="action_install_update">Жаңартуды орнату</string>
   <string name="action_invert_selection">Таңдауды инверсиялау</string>
-  <string name="action_let_me_in">Ну давай же, впусти меня</string>
-  <string name="action_lets_begin">Давайте начнём</string>
   <string name="action_merge">Біріктіру</string>
   <string name="action_ok">Жарайды</string>
   <string name="action_override">Қайта анықтау</string>
   <string name="action_pin">Таңдаулыларға бекіту</string>
-  <string name="action_preview">Көру</string>
   <string name="action_profile">Бейін</string>
-  <string name="action_remove">Жою</string>
   <string name="action_reorder">Қайта тапсырыс беру</string>
   <string name="action_report_bug">Қате туралы хабарлау</string>
   <string name="action_reset">Қалпына келтіру</string>
@@ -216,7 +206,6 @@
   <string name="conscious_gate_reappear_15min">15 минут</string>
   <string name="conscious_gate_reappear_5min">5 минут</string>
   <string name="conscious_gate_reappear_custom_label">Арнаулы минуттар (0 = өшірулі)</string>
-  <string name="conscious_gate_reappear_off">Өшіру</string>
   <string name="conscious_gate_reappear_title">Қайталау</string>
   <string name="conscious_gate_select_apps_title">Қолданбаларды таңдаңыз</string>
   <string name="conscious_gate_selected_apps_more_suffix">+%1$d тағы</string>
@@ -307,7 +296,6 @@
   <string name="duo_action_horizontal_slide_track">Жолды ауыстыру</string>
   <string name="duo_action_horizontal_slide_track_desc">Тек мультимедиа ойнату кезінде белсенді</string>
   <string name="duo_action_horizontal_slide_volume">Көлемі</string>
-  <string name="duo_action_long_press_title">Ұзақ ұстау</string>
   <string name="duo_action_none">Жоқ</string>
   <string name="duo_action_pick_title">Әрекетті таңдау</string>
   <string name="duo_battery_charging_color_auto">Автоматты зарядтау жылдамдығы</string>
@@ -345,7 +333,6 @@
   <string name="feat_smart_pixels_title">Ақылды пиксельдер</string>
   <string name="feat_snooze_notifications_title">Хабарландырулардың дыбысын өшіру</string>
   <string name="feat_text_snippets_title">Мәтін үзінділері</string>
-  <string name="feature_intro_desc">Если вы не знаете, что делает функция или панель быстрых настроек и какие разрешения для нее могут потребоваться, просто нажмите на нее и выберите \"Что это?\", чтобы узнать больше.</string>
   <string name="feature_intro_footer">Вы можете сообщить об ошибке или найти полезные руководства в настройках приложения в любой момент.</string>
   <string name="feature_reset_done">Параметрлер қалпына келтірілді</string>
   <string name="feature_reset_hold">Қалпына келтіру үшін басып тұрыңыз</string>
@@ -516,8 +503,6 @@
   <string name="island_camera_offset_x_title">Көлденең позиция</string>
   <string name="island_camera_offset_y_title">Тік позиция</string>
   <string name="island_camera_position_center">Орталық</string>
-  <string name="island_camera_position_left">Солға</string>
-  <string name="island_camera_position_right">Дұрыс</string>
   <string name="island_camera_position_title">Камераның орны</string>
   <string name="island_camera_size_title">Камера өлшемі</string>
   <string name="island_cutout_gap_title">Камераның ауытқуы</string>
@@ -644,7 +629,6 @@
   <string name="island_preview_stage_expanded">Кеңейтілген</string>
   <string name="island_preview_stage_peek">Қараңыз</string>
   <string name="island_preview_stage_title">Алдын ала қарау режимі</string>
-  <string name="island_progress_open">Ашық</string>
   <string name="island_progressive_blur_title">Біртіндеп бұлыңғырлау анимациясы</string>
   <string name="island_provider_allow">Рұқсат етіңіз</string>
   <string name="island_provider_cap_open">Аралдан %1$s ашыңыз</string>
@@ -819,9 +803,7 @@
   <string name="label_no_data">Деректер жоқ</string>
   <string name="label_no_recent_searches">Соңғы іздеулер жоқ</string>
   <string name="label_notify_new_updates">Жаңа жаңартулар туралы хабарлау</string>
-  <string name="label_open_with">Көмегімен ашу</string>
   <string name="label_recent_searches">Соңғы іздеулер</string>
-  <string name="label_reset_battery_stats_desc">Жүйелік батарея статистикасын қалпына келтіреді (dumpsys batterystats --reset). Бұл батареяның тарихи пайдаланылуын және қолданбаның төгілу деректерін өшіреді, осылайша ол ағымдағы зарядты жаңадан бақылай бастайды.</string>
   <string name="label_reset_battery_stats_title">Батарея статистикасын қалпына келтіру</string>
   <string name="label_search">Іздеу</string>
   <string name="label_search_content_description">Іздеу</string>
@@ -872,7 +854,6 @@
   <string name="location_reached_save_btn">Сақтау</string>
   <string name="location_reached_service_title">%1$s жеріне саяхат</string>
   <string name="location_reached_stop_tracking">Бақылауды тоқтату</string>
-  <string name="location_reached_to_go">Қалды</string>
   <string name="location_reached_tracking_now">Бақылау жүріп жатыр</string>
   <string name="lock_screen_clock_weather">ауа райы</string>
   <string name="maps_power_saving_detection_channels">Анықталатын арналар</string>
@@ -887,14 +868,12 @@
   <string name="network_type_other">Басқа</string>
   <string name="notification_update_available">Жаңарту қолжетімді</string>
   <string name="off">Өшірулі</string>
-  <string name="on">енгізілген</string>
   <string name="perm_accessibility_desc_lighting">Жаңа хабарландырулар үшін хабарландыруды бөлектеуді қосу үшін қажет</string>
   <string name="perm_accessibility_desc_night_light">Басымдық қолданбаларды бақылау үшін қажет.</string>
   <string name="perm_accessibility_title">Арнайы мүмкіндіктер</string>
   <string name="perm_action_check">Тексеру</string>
   <string name="perm_action_grant_root">Root арқылы рұқсат беріңіз</string>
   <string name="perm_action_grant_shizuku">Шизуку арқылы грант беріңіз</string>
-  <string name="perm_action_granted">Берілді</string>
   <string name="perm_bg_location_desc">Қолданба жабылған немесе экран өшірілген кезде келуіңізді бақылау үшін қажет.</string>
   <string name="perm_bg_location_title">Фондық орын</string>
   <string name="perm_calendar_title">Күнтізбе</string>
@@ -911,11 +890,6 @@
   <string name="perm_shizuku_title">Shizuku рұқсаты</string>
   <string name="perm_usage_stats_desc_app_lock">Арнайы мүмкіндіктер пайдаланылмаған кезде қолданбаны блоктау мүмкіндіктерін анықтау үшін қажет.</string>
   <string name="perm_write_secure_desc_night_light">Түнгі шамды ауыстыру қажет. ADB немесе түбірлік құқықтар арқылы қамтамасыз етіңіз.</string>
-  <string name="perm_write_secure_instructions">Бұл рұқсатты АДБ арқылы компьютер арқылы беруге болады. ADB пәрменін көшіріп, оны қабықшада іске қосыңыз.
-
-Немесе төмендегі түймені басу арқылы оны Shizuku көмегімен оңай шығаруға болады.
-
-Бұл рұқсат тек бір рет берілуі керек.</string>
   <string name="perm_write_settings_title">Жүйелік баптауларды өзгерту</string>
   <string name="permission_grant_action">Рұқсат беру</string>
   <string name="permission_post_notifications_title">Хабарландырулар жіберу</string>
@@ -968,13 +942,10 @@
   <string name="search_smart_data_title">Ақылды деректер</string>
   <string name="setting_hidden_debugging_auto_title">Автоматты анықтау</string>
   <string name="setting_hidden_debugging_detected">Жасырын күй анықталды. Қолдау қосылды.</string>
-  <string name="setting_hidden_debugging_help_1">Android 17 QPR1 жүйесінде Google үшінші тарап қолданбалары үшін әзірлеуші опциялары мен USB жөндеу опцияларының күйі жасырылған және әрқашан 0 деп есептейтін өзгеріс енгізді.</string>
-  <string name="setting_hidden_debugging_help_2">Бұл қоқыс банкингіне және BS қауіпсіздік шаралары бар басқа қолданбаларға қарсы тұруға көмектеседі, біз «Өшіру» мүмкіндігімен де қарсымыз.</string>
   <string name="setting_hidden_debugging_inconclusive">Айта алмады. Әзірлеуші ​​опцияларын немесе USB арқылы жөндеуді қосып, әрекетті қайталаңыз.</string>
   <string name="setting_hidden_debugging_needs_shizuku">Шизукуды бастаңыз және алдымен рұқсат беріңіз.</string>
   <string name="setting_hidden_debugging_not_hidden">Бұл құрылғыда күй жасырылмаған.</string>
   <string name="setting_hidden_debugging_shizuku_required">Шизуку қажет</string>
-  <string name="setting_hidden_debugging_title">Жасырын жөндеуді қолдау</string>
   <string name="setting_location_reached_full_screen_alarm_desc">Дабыл дыбысын ойнатады және хабарландыруды толық экранда көрсетеді</string>
   <string name="setting_location_reached_full_screen_alarm_title">Толық экран хабары</string>
   <string name="setting_pitch_black_theme_desc">Қараңғы режимде таза қара фонды қолдану</string>
@@ -1012,7 +983,6 @@
   <string name="status_bar_category_oem_specific">Өндірушіге тән белгішелер</string>
   <string name="status_bar_category_phone_network">Телефон желісі</string>
   <string name="status_bar_category_system_status">Жүйелік күй</string>
-  <string name="status_bar_icons_disclaimer">Бұл мүмкіндіктердің орындалуы OEM түріне қарай әр түрлі болуы мүмкін екенін және кейбіреулері мүлдем қол жетімді болмауы мүмкін екенін ескеріңіз.</string>
   <string name="status_bar_section_advanced">Қосымша параметрлер</string>
   <string name="status_glance_battery_mode_both">Екеуі де</string>
   <string name="status_glance_calendar_event_in_time">%1$s ішінде</string>
@@ -1030,7 +1000,6 @@
   <string name="status_glance_calendar_timeframe_next">Келесі</string>
   <string name="status_glance_calendar_timeframe_title">Келесіде алдағы оқиғаларды көрсету</string>
   <string name="status_glance_calendar_timeframe_today">бүгін</string>
-  <string name="status_glance_section_appearance">Сыртқы түрі</string>
   <string name="status_glance_show_calendar_title">Күнтізбе оқиғалары</string>
   <string name="status_up_to_date">Барлық қолданбалар жаңартылған</string>
   <string name="stb_advanced_flags_title">Жетілдірілген (Sizzuku/Root қажет)</string>
@@ -1040,8 +1009,6 @@
   <string name="stb_battery_percentage_never">Ешқашан</string>
   <string name="stb_clock_position">Сағат орны</string>
   <string name="stb_clock_position_center">Орталық</string>
-  <string name="stb_clock_position_left">Солға</string>
-  <string name="stb_clock_position_right">Дұрыс</string>
   <string name="stb_clock_seconds">Сағаттағы секундтарды көрсету</string>
   <string name="stb_hide_entire_status_bar_title">Күй жолағын толығымен жасырыңыз</string>
   <string name="stb_info_broken_android_16_qpr1">Android 16 QPR1 кейін жұмыс істемеуі мүмкін</string>

@@ -15,7 +15,6 @@
   <string name="action_invert_selection">Inverteix la selecció</string>
   <string name="action_ok">d\'acord</string>
   <string name="action_pin">Fixeu-vos a Preferits</string>
-  <string name="action_preview">Vista prèvia</string>
   <string name="action_profile">Perfil</string>
   <string name="action_report_bug">Informar d\'un error</string>
   <string name="action_reset_all_icons">Restableix totes les icones</string>
@@ -212,8 +211,6 @@
   <string name="lock_screen_clock_weather">Temps</string>
   <string name="network_type_other">Altres</string>
   <string name="notification_update_available">Actualització disponible</string>
-  <string name="off">Apagat</string>
-  <string name="on">Encès</string>
   <string name="perm_accessibility_desc_lighting">Necessari per activar la il·luminació de notificacions en notificacions noves</string>
   <string name="perm_accessibility_desc_night_light">Necessàries per supervisar les aplicacions en primer pla.</string>
   <string name="perm_accessibility_title">Servei d\'accessibilitat</string>
@@ -255,7 +252,6 @@
   <string name="search_results_title">Resultats de la cerca</string>
   <string name="search_smart_data_desc">Amaga les dades mòbils en determinats modes</string>
   <string name="search_smart_data_title">Dades intel·ligents</string>
-  <string name="setting_hidden_debugging_title">Suport de depuració ocult</string>
   <string name="setting_pitch_black_theme_desc">Utilitzeu fons negre pur en mode fosc</string>
   <string name="setting_pitch_black_theme_title">Tema negre del to</string>
   <string name="setting_swipe_tabs_title">Lliscar entre pestanyes</string>
@@ -277,7 +273,6 @@
   <string name="status_bar_category_oem_specific">OEM específic</string>
   <string name="status_bar_category_phone_network">Telèfon i xarxa</string>
   <string name="status_bar_category_system_status">Estat del sistema</string>
-  <string name="status_bar_icons_disclaimer">Tingueu en compte que la implementació d\'aquestes opcions pot dependre de l\'OEM i algunes poden no ser funcionals en absolut.</string>
   <string name="status_bar_section_advanced">Més configuració</string>
   <string name="status_glance_show_calendar_title">Esdeveniments del calendari </string>
   <string name="status_up_to_date">Estàs al dia</string>

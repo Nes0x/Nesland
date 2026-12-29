@@ -4,8 +4,6 @@
   <string name="about_desc_button_remap">Farklı eylemler ve kısayollar gerçekleştirmek için donanım düğmelerinizi yeniden eşleyin.\n\nSes düğmelerine belirli koşullar altında uzun bastığınızda ne olacağını özelleştirin. \n\nEkran kapatma tetikleyicisi veya el feneri kontrolleri gibi bazı davranışlar, bunların OEM uygulamasına bağlı olabilir ve beklendiği gibi tüm cihazlarda çalışmayabilir. Bazı senaryolar Shizuku izinleri kullanılarak çözülebilir ancak uygulamalar nedeniyle aynı deneyimi vermeyebilir.</string>
   <string name="about_desc_maps_power_saving">Pixel 10 serisine özel Google Haritalar Güç Tasarrufu modunu, herhangi bir Android cihazınızda kilit ekranınızın üzerinde görüntülenecek minimal, simsiyah bir arka planla edinin. Bir navigasyon oturumu başlatın, ekranı kapatın ve tekrar açın. </string>
   <string name="about_desc_tab_your_android">Cihazınızın özelliklerini bir bakışta görün ve GitHub\'ta takip ettiğiniz uygulamaların güncellemelerini izleyin.</string>
-  <string name="acknowledgement_desc">Bu uygulama, cihazınızın sistemiyle derinlemesine etkileşim kurabilen bir dizi yardımcı programdan oluşmaktadır. Bazı özelliklerin kullanımı, sistem ayarlarını veya davranışlarını beklenmedik şekillerde değiştirebilir. \n\nYalnızca kullandığınız seçili özellikler için gerekli olan izinleri vermeniz yeterlidir; bu da uygulamanın davranışları üzerinde tam kontrol sahibi olmanızı sağlar. \n\nAyrıca, uygulama kişisel verilerinizin hiçbirini takip etmez veya saklamaz, bunlara ihtiyacım yok... Güvende kalın. Daha fazla bilgi için kaynak koduna bakabilirsiniz. \n\nBu uygulama tamamen açık kaynaklıdır ve her zaman ücretsiz olarak kullanılabilir. Bilinmeyen kaynaklardan ücret ödemeyin veya yüklemeyin.</string>
-  <string name="acknowledgement_footer">Bunu dikkatlice okumadığınızı biliyorum ama yine de yardıma ihtiyacınız olursa geliştiriciye veya topluluğa ulaşmaktan çekinmeyin.</string>
   <string name="acknowledgement_title">Teşekkür</string>
   <string name="acknowledgement_warning">Uyarı: Dikkatle ilerleyin. Geliştirici, bu uygulamanın kullanımından kaynaklanan sistem kararsızlığı, veri kaybı veya diğer sorunlardan hiçbir sorumluluk kabul etmez. Devam ederek, bu riskleri kabul etmiş olursunuz.</string>
   <string name="action_abort">İptal et</string>
@@ -18,7 +16,6 @@
   <string name="action_collapse">Yıkılmak</string>
   <string name="action_continue">Devam et</string>
   <string name="action_delete">Sil</string>
-  <string name="action_done">Tamamlamak</string>
   <string name="action_download">İndirmek</string>
   <string name="action_expand">Genişletmek</string>
   <string name="action_got_it">Anladım</string>
@@ -26,13 +23,10 @@
   <string name="action_i_understand">Anladım</string>
   <string name="action_install_update">Güncellemeyi Yükle</string>
   <string name="action_invert_selection">Seçimi tersine çevir</string>
-  <string name="action_let_me_in">Beni içeri alın Artık</string>
-  <string name="action_lets_begin">Hadi Başlayalım</string>
   <string name="action_merge">Birleştir</string>
   <string name="action_ok">TAMAM</string>
   <string name="action_override">Değiştir</string>
   <string name="action_pin">Favorilere Sabitle</string>
-  <string name="action_preview">Ön izleme</string>
   <string name="action_profile">Profil</string>
   <string name="action_remove">Kaldır</string>
   <string name="action_reorder">Sırala</string>
@@ -99,7 +93,6 @@
   <string name="cat_interface">Arayüz</string>
   <string name="cat_protection">Koruma</string>
   <string name="cat_system">Sistem</string>
-  <string name="cat_tools">Aletler</string>
   <string name="conscious_gate_close_button">Kapat</string>
   <string name="conscious_gate_delay_desc">Devam\'ın ne kadar süreyle devre dışı kalacağı</string>
   <string name="conscious_gate_delay_title">Duraklatma gecikmesi</string>
@@ -152,7 +145,6 @@
   <string name="duo_action_horizontal_slide_track">Parçayı değiştir</string>
   <string name="duo_action_horizontal_slide_track_desc">Sadece medya oynatılırken aktif olur</string>
   <string name="duo_action_horizontal_slide_volume">Ses</string>
-  <string name="duo_action_long_press_title">Uzun basma</string>
   <string name="duo_battery_low_level_title">Düşük batarya seviyesi</string>
   <string name="duo_battery_options_title">Batarya seçenekleri</string>
   <string name="duo_media_skip_apps_title">Atlanacak uygulamaları seç</string>
@@ -187,7 +179,6 @@
   <string name="feat_smart_pixels_title">Akıllı pikseller</string>
   <string name="feat_snooze_notifications_title">Sistem bildirimlerini erteleme</string>
   <string name="feat_text_snippets_title">Metin Parçaları</string>
-  <string name="feature_intro_desc">Bir özelliğin veya Hızlı Ayarlar kutucuğunun ne işe yaradığını ve hangi izinlerin gerekli olduğunu anlamadığınızda, üzerine uzun süre basılı tutun ve daha fazla bilgi edinmek için \'Bu nedir?\' seçeneğini seçin.</string>
   <string name="feature_intro_footer">Uygulama ayarlarından istediğiniz zaman hataları bildirebilir veya yararlı kılavuzlara ulaşabilirsiniz.</string>
   <string name="feature_reset_info_title">Bu özelliği sıfırla</string>
   <string name="flashlight_always_off_desc">Ekran açıkken bile</string>
@@ -437,7 +428,6 @@
   <string name="label_recent_searches">Son Aramalar</string>
   <string name="label_reset_battery_stats_title">Batarya İstatistiklerini Sıfırla</string>
   <string name="label_search">Ara</string>
-  <string name="label_search_content_description">Aramak</string>
   <string name="label_settings">Ayarlar</string>
   <string name="label_size">Boyut</string>
   <string name="label_sort">Sırala</string>
@@ -455,7 +445,6 @@
   <string name="live_updates_temporary_duration_title">Değişiklikleri göster</string>
   <string name="location_reached_alarm_subtitle">İnmeye hazırlanın</string>
   <string name="location_reached_calculating">Hesaplanıyor…</string>
-  <string name="location_reached_cancel_btn">İptal et</string>
   <string name="location_reached_channel_name">Seyahat İlerlemesi</string>
   <string name="location_reached_dismiss">Azletmek</string>
   <string name="location_reached_dist_m">%1$d M</string>
@@ -476,7 +465,6 @@
   <string name="location_reached_save_btn">Kaydet</string>
   <string name="location_reached_service_title">%1$s\'a yolculuk</string>
   <string name="location_reached_stop_tracking">Durdur</string>
-  <string name="location_reached_to_go">Kaldı</string>
   <string name="location_reached_tracking_now">Şimdi takip ediliyor</string>
   <string name="lock_screen_clock_weather">Hava durumu</string>
   <string name="msg_flashbang">Şok bombasına hazır olun!</string>
@@ -490,7 +478,6 @@
   <string name="perm_action_check">Kontrol et</string>
   <string name="perm_action_grant_root">Root kullanarak izin ver</string>
   <string name="perm_action_grant_shizuku">Shizuku kullanarak izin ver</string>
-  <string name="perm_action_granted">Verildi</string>
   <string name="perm_bg_location_desc">Uygulama kapalıyken veya ekran kapalıyken varışınızı izlemek için gereklidir.</string>
   <string name="perm_bg_location_title">Arka Plan Konumu</string>
   <string name="perm_calendar_title">Takvim</string>
@@ -504,11 +491,6 @@
   <string name="perm_shizuku_install_action">Shizuku\'yu yükleyin</string>
   <string name="perm_usage_stats_desc_app_lock">Uygulama Kilidi özellikleri için erişilebilirlik kullanılmadığında ön planda çalışan uygulamaları tespit etmek için gereklidir.</string>
   <string name="perm_write_secure_desc_night_light">Gece Işığını açmak için gerekli. ADB veya root yoluyla verin.</string>
-  <string name="perm_write_secure_instructions">Bu izin, ADB kullanarak bir bilgisayar üzerinden verilebilir. ADB komutunu kopyalayıp kabukta çalıştırın.
-
-Veya aşağıdaki düğmeyi kullanarak Shizuku üzerinden kolayca verebilirsiniz.
-
-Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
   <string name="perm_write_settings_title">Sistem Ayarlarını Değiştirin</string>
   <string name="permission_grant_action">İzin Ver</string>
   <string name="permission_post_notifications_title">Bildirim Gönder</string>
@@ -546,9 +528,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
   <string name="search_smart_data_title">Akıllı Veriler</string>
   <string name="setting_app_color_title">Uygulama rengi</string>
   <string name="setting_hidden_debugging_auto_title">Otomatik algıla</string>
-  <string name="setting_hidden_debugging_help_1">Android 17 QPR1\'de Google, üçüncü taraf uygulamalar için geliştirici seçenekleri ve USB hata ayıklama seçeneklerinin durumunu gizleyen ve her zaman 0 olarak bildiren bir değişiklik getirdi.</string>
-  <string name="setting_hidden_debugging_help_2">Bu, bizim de \"Sustur\" özelliğiyle karşı koyduğumuz, saçma güvenlik önlemlerine sahip çöp bankacılık ve diğer uygulamalara karşı koymaya yardımcı olur.</string>
-  <string name="setting_hidden_debugging_title">Gizli hata ayıklama desteği</string>
   <string name="setting_location_reached_full_screen_alarm_desc">Varıldığında alarm zil sesini çal ve tam ekran uyarısı göster</string>
   <string name="setting_location_reached_full_screen_alarm_title">Tam ekran alarm</string>
   <string name="setting_pitch_black_theme_desc">Karanlık modda saf siyah arka plan kullanın</string>
@@ -575,7 +554,6 @@ Bu izin için sadece şunlara ihtiyaç duyulmaktadır: </string>
   <string name="status_bar_category_oem_specific">OEM\'e Özel</string>
   <string name="status_bar_category_phone_network">Telefon &amp; Ağ</string>
   <string name="status_bar_category_system_status">Sistem Durumu</string>
-  <string name="status_bar_icons_disclaimer">Bu seçeneklerin uygulanmasının OEM\'e bağlı olabileceğini ve bazılarının hiç çalışmayabileceğini lütfen unutmayın.</string>
   <string name="status_bar_section_advanced">Diğer Ayarlar</string>
   <string name="status_glance_calendar_options_title">Takvim etkinlik seçenekleri</string>
   <string name="status_glance_calendar_select_calendars_title">Gösterilcek etkinlikler</string>

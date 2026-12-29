@@ -1,0 +1,2270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_automation_catalog.xml -->
+    <string name="app_automation_catalog_invalid">قيمة الإعداد غير صالحة</string>
+    <string name="app_automation_catalog_read_only">هذا الإعداد للقراءة فقط</string>
+    <string name="app_automation_catalog_unavailable">هذا الإعداد غير متوفر في التكوين الحالي</string>
+    <string name="app_automation_catalog_inherit">استخدم الافتراضي</string>
+    <string name="app_automation_catalog_pattern">نمط الاهتزاز</string>
+    <string name="app_automation_catalog_intensity">الشدة</string>
+    <string name="app_automation_catalog_off">متوقف</string>
+
+    <!-- app_automation_integration.xml -->
+    <string name="app_automation_access_change_failed">تعذر تغيير الوصول التلقائي للتطبيق.</string>
+
+    <!-- app_picker_strings.xml -->
+    <string name="app_picker_empty">لم يتم العثور على أي تطبيقات.</string>
+
+    <!-- app_tasker_strings.xml -->
+    <string name="app_tasker_label_action">عمل التطبيق</string>
+    <string name="app_tasker_label_state">حالة التطبيق</string>
+    <string name="app_tasker_label_event">حدث التطبيق</string>
+    <string name="app_tasker_access_title">الوصول إلى أتمتة التطبيق</string>
+    <string name="app_tasker_access_summary">اسمح لتطبيقات التشغيل الآلي الموثوقة بقراءة الإعدادات وتغييرها والاستجابة للتحديثات.</string>
+    <string name="app_tasker_access_revoke_summary">يؤدي إيقاف هذا إلى إلغاء الوصول. إذا قمت بتشغيله مرة أخرى، فاحفظ كتل التطبيق الخاصة بك مرة أخرى.</string>
+    <string name="app_tasker_access_consent">هل تريد منح الوصول لتكوين وقراءة الإعدادات المدعومة Nesland من خلال تطبيقات التشغيل الآلي الموثوقة؟ أتمتة التطبيق منفصلة عن إجراءات الجزيرة. لا يمكن تغيير أي أذونات أو بيانات اعتماد خاصة بهذه الطريقة. يمكنك إلغاء الوصول في عمليات التكامل.</string>
+    <string name="app_tasker_access_denied">السماح بأتمتة التطبيق وحفظ هذه الكتلة مرة أخرى.</string>
+    <string name="app_tasker_allow">السماح والحفظ</string>
+    <string name="app_tasker_grant_on_save">سيُطلب منك السماح بأتمتة التطبيق قبل الحفظ.</string>
+    <string name="app_tasker_action_summary">قراءة أو تغيير أو تبديل الإعداد.</string>
+    <string name="app_tasker_state_summary">تحقق من الإعداد مقابل القيمة.</string>
+    <string name="app_tasker_event_summary">قم بتشغيل مهمة عندما يتغير الإعداد في Nesland أو من خلال الأتمتة.</string>
+    <string name="app_tasker_all_settings">جميع الإعدادات المدعومة</string>
+    <string name="app_tasker_group">الفئة</string>
+    <string name="app_tasker_setting">الإعداد</string>
+    <string name="app_tasker_choose_setting">اختر إعدادًا</string>
+    <string name="app_tasker_operation">العمل</string>
+    <string name="app_tasker_value">القيمة</string>
+    <string name="app_tasker_set">تعيين القيمة</string>
+    <string name="app_tasker_toggle">تبديل</string>
+    <string name="app_tasker_read">قراءة القيمة</string>
+    <string name="app_tasker_equals">يساوي</string>
+    <string name="app_tasker_not_equals">لا يساوي</string>
+    <string name="app_tasker_any">أي تغيير</string>
+    <string name="app_tasker_outputs">متغيرات النتيجة</string>
+    <string name="app_tasker_output_help" formatted="false">%nesland_app_setting يحدد الإعداد. %nesland_app_value يحتوي على قيمته الحالية.</string>
+    <string name="app_tasker_event_output_help" formatted="false">%nesland_app_setting يحدد الإعداد. %nesland_app_value هي القيمة الجديدة و%nesland_app_previous هي القيمة السابقة.</string>
+    <string name="app_tasker_var_setting">معرف الإعداد</string>
+    <string name="app_tasker_var_value">القيمة الحالية أو الجديدة</string>
+    <string name="app_tasker_var_previous">القيمة السابقة</string>
+    <string name="app_tasker_unknown_setting">هذا الإعداد غير متاح.</string>
+    <string name="app_tasker_invalid_operation">اختر إجراءً مختلفًا لهذا الإعداد.</string>
+    <string name="app_tasker_not_writable">يمكنك فقط قراءة هذا الإعداد.</string>
+    <string name="app_tasker_invalid_value">تحقق من القيمة ومداها. إذا استخدمت متغيرًا، فتأكد من وجوده.</string>
+    <string name="app_tasker_change_failed">لا يمكن تغيير هذا الإعداد. تحقق من القيمة ودعم الجهاز.</string>
+    <string name="app_tasker_variable">استخدم متغيرًا</string>
+    <string name="app_tasker_variable_hint">أدخل اسمًا متغيرًا. Nesland يتحقق من قيمته عند تشغيل الإجراء.</string>
+    <string name="app_tasker_on">مفعّل</string>
+    <string name="app_tasker_off">متوقف</string>
+    <string name="app_tasker_choose_value">اختر قيمة</string>
+    <string name="app_tasker_range_hint">أدخل قيمة من %1$s إلى %2$s.</string>
+    <string name="app_tasker_text_hint">حد الأحرف: %1$d.</string>
+    <string name="app_tasker_search_setting">إعدادات البحث</string>
+    <string name="app_tasker_no_settings">لا توجد إعدادات مطابقة.</string>
+    <string name="app_tasker_variable_example" formatted="false">%my_value</string>
+
+    <!-- automation_guide.xml -->
+    <string name="guide_title">البدء</string>
+    <string name="guide_summary">استخدم تطبيق الأتمتة الخاص بك للتحكم في الجزيرة وتغيير إعدادات Nesland.</string>
+    <string name="guide_connect">في Tasker، قم بإضافة إجراء ضمن البرنامج المساعد → Nesland. في MacroDroid، اختر Tasker/Locale Plugin. في Automate، استخدم كتلة إجراء المكون الإضافي.</string>
+    <string name="guide_show">اختر عمل الجزيرة وقم بإعداد عنصر، مثل شريط مدمج أو مفتاح. اضغط على حفظ، ثم قم بتشغيل الإجراء لإظهار العنصر.</string>
+    <string name="guide_query">اختر الحصول على معلومات للتحقق من الجزيرة أو عنصر محدد.</string>
+    <string name="guide_event">في Tasker، استخدم الحدث → البرنامج المساعد. في MacroDroid، قم بإضافة مشغل Tasker/Locale Plugin. في Automate، استخدم حدث Plug-in. اختر Nesland → حدث الجزيرة للرد على لمسة أو ضغطة زر.</string>
+    <string name="guide_activity">ضمن نشاط الجزيرة، اختر وقت تشغيل المهمة، مثل وقت توسيع الجزيرة أو بدء تشغيل المؤقت.</string>
+    <string name="guide_broadcast">ترسل العناصر المخصصة أيضًا Android عمليات بث بهذه الحقول: %1$s.</string>
+    <string name="guide_variables" formatted="false">Tasker المتغيرات تبدأ بـ %nesland_. على سبيل المثال، يحمل %nesland_value القيمة التي يرسلها العنصر.</string>
+    <string name="guide_app">لتغيير إعدادات Nesland، قم بتمكين أتمتة التطبيق في عمليات التكامل. اختر إجراء التطبيق، وحدد إعدادًا وقيمة، ثم احفظ.</string>
+    <string name="guide_access">استخدم حالة التطبيق للتحقق من الإعداد وحدث التطبيق للتفاعل مع التغييرات. يمكنك إلغاء الوصول إلى الإعدادات في عمليات التكامل والاحتفاظ بالوصول إلى الجزيرة.</string>
+    <string name="guide_key">يقوم البرنامج الإضافي بحفظ مفتاح الوصول الخاص به تلقائيًا. احتفظ بالتكوينات التي تحتوي على المفتاح خاصة.</string>
+
+    <!-- backup_workflow.xml -->
+    <string name="backup_save_title">حفظ التكوين</string>
+    <string name="backup_save_summary">حفظ نسخة احتياطية كاملة أو الإعدادات المحددة.</string>
+    <string name="backup_load_title">تحميل التكوين</string>
+    <string name="backup_load_summary">تم حفظ إعدادات التحميل بواسطة Nesland أو Essentials.</string>
+    <string name="backup_all_title">النسخ الاحتياطي الكامل</string>
+    <string name="backup_all_desc">احفظ جميع إعدادات التطبيقات المدعومة.</string>
+    <string name="backup_selected_title">الإعدادات المحددة</string>
+    <string name="backup_selected_desc">اختر الأقسام وقم بتسمية التكوين الخاص بك.</string>
+    <string name="backup_source_nesland">من Nesland</string>
+    <string name="backup_source_nesland_desc">قم بتحميل التكوين الكامل أو الشخصي أو المميز.</string>
+    <string name="backup_choose_essentials_notice">هذا الملف من Essentials. اختر استيراد من Essentials.</string>
+    <string name="backup_full_detected">هذه نسخة احتياطية كاملة. إذا جاء من Essentials، فارجع واختر استيراد من Essentials.</string>
+    <string name="backup_restore_merge_desc">تم العثور على إعدادات التحديث في النسخة الاحتياطية. احتفظ بجميع القيم الأخرى.</string>
+    <string name="backup_restore_replace_desc">استبدل الإعدادات التي تغطيها هذه النسخة الاحتياطية بالقيم المحفوظة.</string>
+    <string name="backup_restore_replace_warning">ستتم إزالة الإعدادات المفقودة من النسخة الاحتياطية. قم بعمل نسخة احتياطية من إعداداتك الحالية أولاً.</string>
+    <string name="backup_apply_title">تطبيق</string>
+
+    <!-- bluetooth_icons.xml -->
+    <string name="bt_icon_group_audio">الصوت</string>
+    <string name="bt_icon_headphones">سماعات الرأس</string>
+    <string name="bt_icon_earbuds_2">سماعات الأذن</string>
+    <string name="bt_icon_earbud_left">سماعة الأذن اليسرى</string>
+    <string name="bt_icon_earbud_right">سماعة الأذن اليمنى</string>
+    <string name="bt_icon_earbud_case">حالة سماعة الأذن</string>
+    <string name="bt_icon_earbuds">براعم</string>
+    <string name="bt_icon_headset_mic">سماعة الرأس</string>
+    <string name="bt_icon_speaker">المتحدث</string>
+    <string name="bt_icon_speaker_group">مجموعة المتحدثين</string>
+    <string name="bt_icon_soundbar">مكبرات الصوت</string>
+    <string name="bt_icon_home_speaker">المتحدث المنزلي</string>
+    <string name="bt_icon_nest_audio">مكبر صوت ذكي</string>
+    <string name="bt_icon_hearing_aid">السمع</string>
+    <string name="bt_icon_hearing">السمع</string>
+    <string name="bt_icon_music_note">موسيقى</string>
+    <string name="bt_icon_radio">راديو</string>
+    <string name="bt_icon_piano">بيانو</string>
+    <string name="bt_icon_mic">ميكروفون</string>
+    <string name="bt_icon_group_wearables">الأجهزة القابلة للارتداء</string>
+    <string name="bt_icon_watch">شاهد</string>
+    <string name="bt_icon_watch_wake">ساعة ذكية</string>
+    <string name="bt_icon_fitness_center">اللياقة البدنية</string>
+    <string name="bt_icon_monitor_heart">مراقب القلب</string>
+    <string name="bt_icon_ecg_heart">ECG</string>
+    <string name="bt_icon_directions_run">الجري</string>
+    <string name="bt_icon_eyeglasses">نظارات</string>
+    <string name="bt_icon_view_in_ar">VR / AR</string>
+    <string name="bt_icon_scale">مقياس</string>
+    <string name="bt_icon_group_input">الإدخال</string>
+    <string name="bt_icon_keyboard">لوحة المفاتيح</string>
+    <string name="bt_icon_keyboard_alt">بديل لوحة المفاتيح</string>
+    <string name="bt_icon_mouse">الفأر</string>
+    <string name="bt_icon_trackpad_input">لوحة التتبع</string>
+    <string name="bt_icon_stylus_note">قلم</string>
+    <string name="bt_icon_stylus">قلم</string>
+    <string name="bt_icon_joystick">عصا التحكم</string>
+    <string name="bt_icon_gamepad">لوحة اللعبة</string>
+    <string name="bt_icon_stadia_controller">المراقب المالي</string>
+    <string name="bt_icon_sports_esports">الألعاب</string>
+    <string name="bt_icon_videogame_asset">وحدة التحكم</string>
+    <string name="bt_icon_settings_remote">بعيد</string>
+    <string name="bt_icon_remote_gen">جهاز التحكم عن بعد الذكي</string>
+    <string name="bt_icon_group_computers">أجهزة الكمبيوتر والهواتف</string>
+    <string name="bt_icon_laptop_mac">كمبيوتر محمول</string>
+    <string name="bt_icon_laptop_windows">كمبيوتر محمول ويندوز</string>
+    <string name="bt_icon_laptop_chromebook">جهاز Chromebook</string>
+    <string name="bt_icon_computer">الكمبيوتر</string>
+    <string name="bt_icon_desktop_windows">سطح المكتب</string>
+    <string name="bt_icon_desktop_mac">آي ماك</string>
+    <string name="bt_icon_monitor">مراقب</string>
+    <string name="bt_icon_tv">TV</string>
+    <string name="bt_icon_tv_gen">تلفزيون ذكي</string>
+    <string name="bt_icon_smart_display">شاشة ذكية</string>
+    <string name="bt_icon_tablet">قرص</string>
+    <string name="bt_icon_tablet_android">Android قرص</string>
+    <string name="bt_icon_tablet_mac">آي باد</string>
+    <string name="bt_icon_smartphone">الهاتف</string>
+    <string name="bt_icon_phone_android">Android الهاتف</string>
+    <string name="bt_icon_phone_iphone">ايفون</string>
+    <string name="bt_icon_group_cameras">الكاميرات والطابعات</string>
+    <string name="bt_icon_photo_camera">الكاميرا</string>
+    <string name="bt_icon_camera">عدسة</string>
+    <string name="bt_icon_videocam">كاميرا فيديو</string>
+    <string name="bt_icon_print">طابعة</string>
+    <string name="bt_icon_group_vehicles">المركبات</string>
+    <string name="bt_icon_directions_car">سيارة</string>
+    <string name="bt_icon_electric_car">سيارة كهربائية</string>
+    <string name="bt_icon_two_wheeler">دراجة نارية</string>
+    <string name="bt_icon_pedal_bike">دراجة</string>
+    <string name="bt_icon_electric_bike">الدراجة الإلكترونية</string>
+    <string name="bt_icon_electric_scooter">سكوتر</string>
+    <string name="bt_icon_local_shipping">شاحنة</string>
+    <string name="bt_icon_directions_bus">حافلة</string>
+    <string name="bt_icon_train">قطار</string>
+    <string name="bt_icon_flight">طائرة</string>
+    <string name="bt_icon_directions_boat">قارب</string>
+    <string name="bt_icon_sports_motorsports">خوذة</string>
+    <string name="bt_icon_ev_station">شاحن السيارة الكهربائية</string>
+    <string name="bt_icon_group_trackers">أجهزة التتبع وغيرها</string>
+    <string name="bt_icon_key">مفتاح</string>
+    <string name="bt_icon_nfc">NFC</string>
+    <string name="bt_icon_sell">علامة</string>
+    <string name="bt_icon_luggage">الأمتعة</string>
+    <string name="bt_icon_backpack">حقيبة الظهر</string>
+    <string name="bt_icon_pets">حيوان أليف</string>
+    <string name="bt_icon_lock">قفل</string>
+    <string name="bt_icon_usb">USB</string>
+    <string name="bt_icon_memory">رقاقة</string>
+    <string name="bt_icon_sensors">الاستشعار</string>
+    <string name="bt_icon_thermostat">ترموستات</string>
+    <string name="bt_icon_lightbulb">ضوء</string>
+    <string name="bt_icon_power">القوة</string>
+    <string name="bt_icon_router">جهاز التوجيه</string>
+    <string name="bt_icon_hub">المحور</string>
+    <string name="bt_icon_cast">يلقي</string>
+    <string name="bt_icon_robot_2">روبوت</string>
+    <string name="bt_icon_vacuum">فراغ</string>
+    <string name="bt_icon_mop">ممسحة</string>
+    <string name="bt_icon_cleaning_services">التنظيف</string>
+    <string name="bt_icon_microwave">الجهاز</string>
+    <string name="bt_icon_smart_toy">لعبة</string>
+    <string name="bt_icon_toys">ألعاب</string>
+    <string name="bt_icon_health_and_safety">الصحة</string>
+    <string name="bt_icon_sports_soccer">كرة القدم</string>
+    <string name="bt_icon_sports_tennis">التنس</string>
+    <string name="bt_icon_sports_basketball">كرة السلة</string>
+    <string name="bt_icon_sports_baseball">البيسبول</string>
+    <string name="bt_icon_bluetooth">Bluetooth</string>
+    <string name="bt_icon_bluetooth_connected">Bluetooth متصل</string>
+    <string name="bt_icon_devices_other">جهاز آخر</string>
+    <string name="bt_icon_bed">سرير</string>
+    <string name="bt_icon_bedtime">النوم</string>
+    <string name="bt_icon_restaurant">مطبخ</string>
+    <string name="bt_icon_dock">قفص الاتهام</string>
+    <string name="bt_icon_cable">كابل</string>
+    <string name="bt_icon_light_mode">مصباح</string>
+
+    <!-- brief_fixes.xml -->
+    <string name="island_brief_show_below_title">القائمة أدناه نظرة عامة</string>
+    <string name="island_brief_show_below_last">آخر قائمة مفتوحة</string>
+    <string name="island_brief_show_below_hidden">عناصر الجزيرة المخفية</string>
+    <string name="island_brief_carousel_prefers_help">اختر القائمة الموجودة أسفل النظرة العامة. إذا كانت فارغة، تظهر القائمة الأخرى.</string>
+    <string name="island_brief_alarm_help">يعرض منبه الساعة التالي، بما في ذلك التنبيهات في الأيام اللاحقة.</string>
+    <string name="island_brief_alarm_masked">Tasker يخفي الإنذار التالي. Shizuku لم يتمكن من التحقق من وقته. تأكد من أن Shizuku قيد التشغيل وأن Nesland لديه حق الوصول.</string>
+    <string name="island_brief_devices_section_title">بطاريات الجهاز</string>
+    <string name="island_brief_section_devices_help">الأجهزة المتصلة مع بيانات البطارية. قم بتفعيل خيار بطارية الهاتف أعلاه ليشمل الهاتف.</string>
+    <string name="island_brief_section_live_help">يعرض الموقتات النشطة والملاحة والأنشطة الحية الأخرى. يتم إخفاء الأقسام الفارغة.</string>
+    <string name="island_brief_section_provider_help">يظهر عناصر النظرة العامة من هذا التطبيق.</string>
+    <string name="island_brief_section_calendar_help">قم بتشغيل التقويم والسماح بالوصول إلى التقويم.</string>
+    <string name="island_brief_header_section_title">رأس</string>
+    <string name="island_brief_header_clock">الساعة</string>
+    <string name="island_brief_header_date">التاريخ</string>
+    <string name="island_brief_header_battery">بطارية الهاتف</string>
+    <string name="island_brief_header_battery_help">يتجنب إظهار البطارية مرتين عندما يكون الهاتف في قائمة الأجهزة.</string>
+    <string name="island_brief_header_signal">إشارة الجوال و Wi-Fi</string>
+    <string name="island_brief_header_sound">وضع الصوت</string>
+    <string name="island_brief_sections_personalization_help">قم بتمكين الأقسام التي تحتاجها فقط. قم بتمرير النظرة العامة إذا لم تكن مناسبة للشاشة.</string>
+    <string name="island_brief_section_options_title">إعدادات القسم</string>
+    <string name="island_brief_section_media_title">مشغل الوسائط</string>
+    <string name="island_brief_section_media_help">يظهر أثناء تشغيل الوسائط مع العمل الفني.</string>
+    <string name="island_brief_below_section_title">أسفل النظرة العامة</string>
+    <string name="island_brief_live_sources_title">أنواع النشاط المباشر</string>
+    <string name="island_brief_live_sources_help">اختر الأنشطة التي تظهر في النظرة العامة.</string>
+    <string name="island_brief_empty_content">لا شيء لإظهاره. اختر المحتوى في إعدادات النظرة العامة اليومية.</string>
+
+    <!-- builder_dependencies.xml -->
+    <string name="builder_dependency_open_settings">افتح الإعدادات</string>
+    <string name="builder_dependency_line_disabled">تم إيقاف عرض الخط في إعدادات الجزيرة.</string>
+    <string name="builder_dependency_hold_brief">عقد شريط مدمج يفتح نظرة عامة يومية. قم بإيقاف تشغيل ذلك لاستخدام هذا الإجراء.</string>
+    <string name="builder_dependency_hold_action">إن حمل الشريط المضغوط يستخدم لفتتك العالمية. وضح هذه اللفتة لاستخدام هذا الإجراء.</string>
+
+    <!-- compatibility_strings.xml -->
+    <string name="compatibility_title">وضع التوافق</string>
+    <string name="compatibility_summary">قم بإيقاف تشغيل إمكانية الوصول Nesland فقط في التطبيقات المحددة.</string>
+    <string name="compatibility_intro">Nesland يقوم بإيقاف تشغيل خدمة الوصول الخاصة به في التطبيقات المحددة واستعادتها بعد الخروج المؤكد. لا تتم إعادة تعيين الإخطارات.</string>
+    <string name="compatibility_manual_pause">توقف يدويًا</string>
+    <string name="compatibility_manual_pause_summary">أبقِ Nesland متوقفًا مؤقتًا حتى تقوم بإيقاف تشغيل هذا.</string>
+    <string name="compatibility_apps_title">التطبيقات المحمية</string>
+    <string name="compatibility_apps_summary">قم بتمكين التطبيقات التي تريد Nesland إيقاف تشغيل إمكانية الوصول إليها. وهذا يتطلب الإذنShizuku.</string>
+    <string name="compatibility_choose_apps">اختر التطبيقات</string>
+    <string name="compatibility_no_apps">لم يتم تحديد أي تطبيقات.</string>
+    <string name="compatibility_resume_delay">استئناف بعد مغادرة التطبيق</string>
+    <string name="compatibility_delay_immediate">على الفور</string>
+    <string name="compatibility_delay_seconds">%1$d ث</string>
+    <string name="compatibility_accessibility_title">Nesland خدمة الوصول</string>
+    <string name="compatibility_accessibility_summary">قد تستمر بعض التطبيقات في تقييد الوصول. لا يغير وضع التوافق عمليات التحقق من الأمان أو يضمن الوصول.</string>
+    <string name="compatibility_disable_accessibility">قم بإيقاف تشغيل إمكانية الوصول Nesland</string>
+    <string name="compatibility_open_accessibility">افتح Android إعدادات إمكانية الوصول</string>
+    <string name="compatibility_disable_confirm">سيتم إيقاف تشغيل خدمة الوصول Nesland فقط. قم بتشغيله يدويًا في Android إعدادات إمكانية الوصول عندما يكون جاهزًا.</string>
+    <string name="compatibility_disable_confirm_button">إيقاف</string>
+    <string name="compatibility_disable_requested">تم إرسال طلب الإيقاف. قم بتشغيل Nesland يدويًا في Android إعدادات إمكانية الوصول عندما تكون جاهزًا.</string>
+    <string name="compatibility_disable_failed">لا يمكن طلب التغيير. استخدم Android إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_open_accessibility_failed">افتح إعدادات إمكانية الوصول من Android الإعدادات.</string>
+    <string name="compatibility_manual_paused_status">الإيقاف المؤقت اليدوي قيد التشغيل.</string>
+    <string name="compatibility_not_connected">الخدمة غير متصلة. تحقق من Android إعدادات إمكانية الوصول لاستخدام الجزيرة مرة أخرى.</string>
+    <string name="compatibility_suspend_accessibility">قم بإيقاف تشغيل إمكانية الوصول عبر Shizuku</string>
+    <string name="compatibility_suspend_accessibility_summary">قم بإيقاف تشغيل Nesland فقط واستعادته بعد مغادرة هذا التطبيق.</string>
+    <string name="compatibility_suspend_accessibility_help">يتطلب Android 12 أو أحدث ومصرح به Shizuku. إذا تم تمكين خدمات أخرى، فإن الاسترداد يتطلب الاشتراك المنفصل أدناه. إذا لم تكن الاستعادة الآمنة ممكنة، قم بتشغيل Nesland يدويًا في Android. لا يغير التطبيق عمليات التحقق الأمني ​​للتطبيقات الأخرى.</string>
+    <string name="compatibility_automatic_recovery_status">Nesland إمكانية الوصول متوقفة مؤقتًا. إذا لم يتم استئنافه تلقائيًا، فافتح Android إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_recovery_notification">Nesland إمكانية الوصول معطلة. انقر لفتح Android إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_cancel_restore">إلغاء الاسترداد</string>
+    <string name="compatibility_preserve_other_services">استعادة مع الخدمات الأخرى النشطة</string>
+    <string name="compatibility_preserve_other_services_summary">احتفظ بالخدمات الأخرى وأضف Nesland مرة أخرى. قد يتعارض التغيير المتزامن.</string>
+    <string name="compatibility_preserve_other_services_help">Android يخزن جميع خدمات الوصول النشطة في قائمة واحدة. Nesland يضيف نفسه فقط إلى القائمة الحالية ويتحقق من التغييرات، ولكن لا يمكن استبعاد تغييرات النظام المتزامنة بالكامل. إذا تم اكتشاف تغيير، قم باستعادة Nesland في الإعدادات Android. لا يتم تغيير أي خدمات أخرى أو علامات عالمية عمدا.</string>
+    <string name="compatibility_recovery_requested">Android تلقى طلب الاستعادة. إذا كان Nesland لا يزال قيد إيقاف التشغيل، فقم بتمكينه في إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_recovery_permission_unavailable">Shizuku غير متوفر. تحقق من Android إعدادات إمكانية الوصول وShizuku.</string>
+    <string name="compatibility_recovery_conflict">تم تغيير قائمة الخدمات أو تعذر التحقق منها. قم بتمكين Nesland في إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_recovery_write_failed">تعذر إكمال طلب الاستعادة. قم بتمكين Nesland في إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_recovery_unconfirmed">لا يمكن تأكيد طلب الاستعادة. تحقق من إعدادات إمكانية الوصول.</string>
+    <string name="compatibility_recovery_stopped">توقف الاسترداد التلقائي قبل الاستعادة. قم بتمكين Nesland في إعدادات إمكانية الوصول.</string>
+
+    <!-- compatibility_tile_strings.xml -->
+    <string name="compatibility_tile_label">Nesland وقفة</string>
+    <string name="compatibility_tile_paused">تم الإيقاف مؤقتًا يدويًا</string>
+    <string name="compatibility_tile_running">إيقاف الإيقاف المؤقت اليدوي</string>
+    <string name="compatibility_tile_resume">السيرة الذاتية Nesland</string>
+    <string name="compatibility_tile_pause">وقفة Nesland</string>
+
+    <!-- island_icon_threshold.xml -->
+    <string name="island_rule_app_icon_threshold">متى تستخدم أيقونة التطبيق</string>
+    <string name="island_rule_app_icon_count">الحد الأدنى من الإخطارات</string>
+    <string name="island_rule_app_icon_count_help">يعتبر الإشعار الفردي بمثابة إشعار واحد. في إحدى المجموعات، قم بحساب الإشعارات المعروضة في تلك المجموعة.</string>
+    <string name="island_rule_app_icon_count_error">أدخل عددًا صحيحًا من 1 أو أكثر.</string>
+    <plurals name="island_rule_app_icon_from">
+        <item quantity="zero">أيقونة التطبيق من %1$d إشعار</item>
+        <item quantity="one">أيقونة التطبيق من %1$d إشعار</item>
+        <item quantity="two">أيقونة التطبيق من %1$d إشعار</item>
+        <item quantity="few">أيقونة التطبيق من %1$d إشعارات</item>
+        <item quantity="many">أيقونة التطبيق من %1$d إشعار</item>
+        <item quantity="other">أيقونة التطبيق من %1$d إشعار</item>
+    </plurals>
+
+    <!-- island_lifecycle_strings.xml -->
+    <string name="island_lifecycle_expanded">توسعت الجزيرة</string>
+    <string name="island_lifecycle_collapsed">انهارت الجزيرة</string>
+    <string name="island_lifecycle_stage_description">توسعت الجزيرة أو انهارت خارج المعاينة.</string>
+    <string name="island_lifecycle_notification">إشعار الجزيرة الجديدة</string>
+    <string name="island_lifecycle_notification_description">وصل إشعار إلى الجزيرة أثناء فتح الشاشة. يظل معرفه ومحتواه خاصين.</string>
+    <string name="island_lifecycle_source_started">ظهر النشاط</string>
+    <string name="island_lifecycle_source_stopped">اختفى النشاط</string>
+    <string name="island_lifecycle_source_description">ظهر العنصر الأول من المصدر أو اختفى العنصر الأخير. يمكن أن يؤدي تغيير إعدادات المصدر أيضًا إلى حدوث ذلك.</string>
+    <string name="island_lifecycle_source_filter">المصدر</string>
+    <string name="island_builtin_any">أي حدث مدمج</string>
+    <string name="island_builtin_any_description">اختر مصدرًا لتحديد الأحداث المضمنة التي تبدأ مهمتك.</string>
+    <string name="island_builtin_tap">تم النقر على العنصر</string>
+    <string name="island_builtin_long_press">عقد العنصر</string>
+    <string name="island_builtin_interaction_description">تؤدي اللمسة على عنصر مضمن إلى مشاركة نوع المصدر الخاص به فقط.</string>
+    <string name="island_builtin_open">طلب فتح التطبيق</string>
+    <string name="island_builtin_open_description">حاول أحد العناصر فتح تطبيق. ربما لا يزال التطبيق مغلقًا.</string>
+    <string name="island_builtin_dismiss">تجاهل الإيماءة</string>
+    <string name="island_builtin_dismiss_description">قبلت الجزيرة هذه البادرة. Android قد يحتفظ بالإشعار أو النشاط.</string>
+    <string name="island_builtin_shown">المصدر مبين</string>
+    <string name="island_builtin_hidden">المصدر مخفي</string>
+    <string name="island_builtin_visibility_description">ظهر العنصر الأول من هذا المصدر أو اختفى العنصر الأخير. ربما لا يزال النشاط قيد التشغيل.</string>
+    <string name="island_builtin_expanded">تم توسيع المصدر</string>
+    <string name="island_builtin_collapsed">انهار المصدر</string>
+    <string name="island_builtin_expanded_description">يتغير المصدر الموسع أثناء فتح عرض الجزيرة أو إغلاقه أو تبديله.</string>
+    <string name="island_lifecycle_clear_filters">مسح المرشحات غير المتوافقة</string>
+    <string name="island_lifecycle_call">المكالمات</string>
+    <string name="island_lifecycle_timer">الموقتات وساعات التوقف</string>
+    <string name="island_lifecycle_progress">الأنشطة الحية</string>
+    <string name="island_lifecycle_media">وسائل الإعلام</string>
+    <string name="island_lifecycle_navigation">الملاحة</string>
+    <string name="island_lifecycle_travel">المسافة إلى الوجهة</string>
+    <string name="island_lifecycle_caffeinate">إبقاء الشاشة قيد التشغيل</string>
+    <string name="island_lifecycle_flashlight">مصباح يدوي</string>
+    <string name="island_lifecycle_hotspot">نقطة اتصال</string>
+    <string name="island_lifecycle_custom_any">أي حدث عنصر مخصص</string>
+    <string name="island_lifecycle_custom_any_description">يعمل للعناصر المخصصة فقط. اختر حدثًا مدمجًا للعناصر الأخرى.</string>
+    <string name="island_lifecycle_group">نشاط الجزيرة</string>
+    <string name="island_lifecycle_shown">الجزيرة المعروضة</string>
+    <string name="island_lifecycle_hidden">الجزيرة مخفية</string>
+    <string name="island_lifecycle_visibility_description">ظهرت الجزيرة أو اختفت. يتم تجاهل المعاينات وأقفال الشاشة.</string>
+    <string name="island_builtin_advance">قائمة الانتظار متقدمة</string>
+    <string name="island_builtin_advance_description">قبلت الجزيرة لفتة لإظهار العنصر التالي.</string>
+
+    <!-- island_news_232.xml -->
+    <string name="news_232_defaults_title">إعدادات العرض في مكان واحد</string>
+    <string name="news_232_defaults_summary">مسح الفئات والإعدادات المجمعة لكل مصدر</string>
+    <string name="news_232_defaults_body">في علامة التبويب \"الجزيرة\"، اختر وقت ظهور العناصر واضبط المصادر والإشعارات والفقاعات والوظائف الإضافية والنظرة العامة اليومية. يمكنك تطبيق الإعدادات المحددة على عدة مصادر في وقت واحد.</string>
+    <string name="news_232_rules_title">قواعد العرض والإخطار</string>
+    <string name="news_232_rules_summary">اختر ما يظهر ومتى وكيف</string>
+    <string name="news_232_rules_body">مطابقة التطبيق أو عنوان الإشعار أو الرسالة أو معرف العنصر. اختر كيفية تجميع الإشعارات ومتى يتم تغيير الأيقونة وكيفية عرض القائمة. تحتفظ الإعدادات الأخرى بقيمتها الافتراضية.</string>
+    <string name="news_232_panel_summary">قم بتكوين الإيماءات واللوحات دون أن تفقد طريقة العرض الخاصة بك</string>
+    <string name="news_232_panel_body">اختر اللوحة التي سيتم فتحها عند التمرير لأسفل أو اللمس مع الاستمرار. ضبط منطقة الإيماءات. انقر فوق إشعار للحصول على التفاصيل أو الرمز الخاص به لفتح التطبيق. يمكنك تجميع الإشعارات الصامتة بشكل منفصل في اللوحة السريعة.</string>
+    <string name="news_232_notifications_title">قوائم الإخطار كاملة</string>
+    <string name="news_232_notifications_summary">تصفح المجموعات وحافظ على التنبيهات المستقلة متميزة</string>
+    <string name="news_232_notifications_body">اضغط على عدد المجموعات لرؤية إشعاراتها. تظل الإشعارات النشطة متاحة بعد انتهاء المعاينة. تقوم الرسائل المحررة بتحديث سجل المحادثات دون إضافة نسخ مكررة.</string>
+    <string name="news_232_brief_title">ملخص اليوم</string>
+    <string name="news_232_brief_summary">اختر بالضبط ما يظهر</string>
+    <string name="news_232_brief_body">افتح نظرة عامة يومية على علامة تبويب الجزيرة. اختر الأقسام والأنشطة التي تريد إظهارها، ثم اسحبها لإعادة ترتيبها. إذا قام Tasker بإخفاء المنبه التالي، فيمكن لـ Nesland التحقق من وقته من خلال Shizuku بإذن منك.</string>
+    <string name="news_232_music_title">مؤشر التشغيل</string>
+    <string name="news_232_music_summary">تتبع العمل الفني والفنان والإجراء التالي</string>
+    <string name="news_232_music_body">يعرض المؤشر المسار والفنان والغلاف أو أيقونة التطبيق. انقر للتخطي إذا كان المشغل الخاص بك يدعم ذلك. السماح بالوصول إلى الإشعارات وعرضها على التطبيقات الأخرى. Shizuku اختياري.</string>
+    <string name="news_232_motion_title">الرسوم المتحركة الجزيرة</string>
+    <string name="news_232_motion_summary">احترام Android سرعة الرسوم المتحركة</string>
+    <string name="news_232_motion_body">تتبع انتقالات الجزيرة الآن مقياس الرسوم المتحركة للنظام Android.</string>
+    <string name="news_232_layout_title">تحسينات الجزيرة والثنائي</string>
+    <string name="news_232_layout_summary">تحسين المعاينات المدمجة ووضع المناظر الطبيعية</string>
+    <string name="news_232_layout_body">المعاينة المدمجة تناسب الآن بشكل أفضل. في المشهد الطبيعي، تتم محاذاة الجزيرة مع الكاميرا. تبقى الفقاعات الإضافية مخفية عندما تلمس الجزيرة الحافة. تعمل إيماءات الثنائي كما كان من قبل.</string>
+
+    <!-- island_rule_redesign.xml -->
+    <string name="island_rule_step_content_tab">ماذا؟</string>
+    <string name="island_rule_step_when_tab">متى؟</string>
+    <string name="island_rule_step_how_tab">كيف؟</string>
+    <string name="island_rule_step_content_hint">اختر ما تنطبق عليه هذه القاعدة.</string>
+    <string name="island_rule_step_when_hint">اختر متى تصبح القاعدة سارية المفعول.</string>
+    <string name="island_rule_step_how_hint">اختر ما يتغير على الجزيرة.</string>
+    <string name="island_rule_step_progress">الخطوة %1$d من %2$d</string>
+    <string name="island_rule_step_next">التالي</string>
+    <string name="island_rule_advanced_filters">مرشحات محددة</string>
+    <string name="island_rule_owner_section">في التطبيق المصدر</string>
+    <string name="island_rule_foreground_summary">أثناء الاستخدام %1$s</string>
+    <string name="island_rule_list_intro">القواعد هي استثناءات لإعدادات الجزيرة الخاصة بك.</string>
+    <string name="island_rule_list_count">القواعد: %1$d</string>
+    <string name="island_rule_unnamed">القاعدة %1$d</string>
+    <string name="island_rule_check_intro">جرب موقفًا لترى كيف ستتصرف الجزيرة. لم يتم حفظ أي شيء.</string>
+    <string name="island_rule_more_info">كيف يعمل؟</string>
+    <string name="rule_effect_pulse">نبض: %1$s</string>
+    <string name="rule_effect_panel">اللوحة السريعة: %1$s</string>
+    <string name="rule_effect_list">القائمة: %1$s</string>
+    <string name="rule_effect_both_lists">اللوحة والقائمة: %1$s</string>
+    <string name="rule_effect_keep_visible">إبقاء مرئية: %1$s</string>
+
+    <!-- island_rules.xml -->
+    <string name="island_rule_sources_title">إعدادات المصدر</string>
+    <string name="island_rule_sources_summary">اختر متى وأين يظهر كل عنصر.</string>
+    <string name="island_rule_title">قواعد العرض</string>
+    <string name="island_rule_defaults_title">الافتراضيات</string>
+    <string name="island_rule_defaults_summary">اختر الإعدادات الافتراضية للجزيرة أو لمصدر واحد.</string>
+    <string name="island_rule_defaults">الرؤية الافتراضية</string>
+    <string name="island_rule_override">اختر وقت إظهار العنصر حتى لو كانت إعداداتك العامة تخفيه. ولا تزال القيود الأخرى سارية.</string>
+    <string name="island_rule_check">قواعد الاختبار</string>
+    <string name="island_rule_unknown">غير محدد</string>
+    <string name="island_rule_portrait">التوجهات البورتريه</string>
+    <string name="island_rule_full_portrait">شاشة كاملة في صورة</string>
+    <string name="island_rule_scope">تفترض المعاينة أن العنصر قيد التشغيل. لا يزال بإمكان شاشة القفل أو لوحة الإشعارات أو إعدادات الشاشة القابلة للطي أو الإعدادات الخاصة بالعنصر إخفاءه.</string>
+    <string name="island_rule_add">أضف القاعدة</string>
+    <string name="island_rule_remove">حذف</string>
+    <string name="island_rule_mode">وضع الشاشة</string>
+    <string name="island_rule_group">عنصر الجزيرة</string>
+    <string name="island_rule_source">التطبيق يوفر العنصر</string>
+    <string name="island_rule_foreground">التطبيق الذي تستخدمه</string>
+    <string name="island_rule_when_owner">استخدام التطبيق المصدر</string>
+    <string name="island_rule_when_owner_inside">داخل التطبيق المصدر</string>
+    <string name="island_rule_when_owner_outside">خارج التطبيق المصدر</string>
+    <string name="island_rule_when_owner_help">قم بتطبيق جميع الخيارات المحددة فقط في الموقف المختار.</string>
+    <string name="island_rule_test_open_source">افتح التطبيق المصدر في المعاينة</string>
+    <string name="island_rule_all">جميع التطبيقات</string>
+    <string name="island_rule_whole">الجزيرة بأكملها</string>
+    <string name="island_rule_search">تطبيقات البحث</string>
+    <string name="island_rule_always">أي وضع</string>
+    <string name="island_rule_landscape">التوجه إلى المناظر الطبيعية</string>
+    <string name="island_rule_fullscreen">شاشة كاملة</string>
+    <string name="island_rule_both">شاشة كاملة في المناظر الطبيعية</string>
+    <string name="island_rule_normal">عرض قياسي</string>
+    <string name="island_rule_expanded">توسيع</string>
+    <string name="island_rule_line">سطر واحد</string>
+    <string name="island_rule_compact">أيقونات فقط</string>
+    <string name="island_rule_hidden">إخفاء</string>
+    <string name="island_rule_replace">هناك قاعدة تطابق هذه الشروط بالفعل. الادخار سوف يحل محله.</string>
+    <string name="island_rule_hint">لا يزال من الممكن فتح الرموز يدويًا. تظل العناصر التي ليس لها العرض المطلوب مضغوطة.</string>
+    <string name="island_rule_remote">عناصر من الوظائف الإضافية والتطبيقات الأخرى</string>
+    <string name="island_other_pulse_title">توهج النشاط (وليس الإخطارات)</string>
+    <string name="island_rule_icon_location">وضع أيقونة الإخطار</string>
+    <string name="island_rule_auto_bubble">فقاعة إذا تم تمكينها</string>
+    <string name="island_rule_inline">دائما على الجزيرة</string>
+    <string name="island_notif_section_messages">المحادثات والتكرار</string>
+    <string name="island_notif_section_queue">قائمة الانتظار</string>
+    <string name="island_rule_empty">لا توجد قواعد مخصصة حتى الآن. تنطبق إعداداتك العامة.</string>
+    <string name="island_rule_exception_short">استثناءات الرؤية</string>
+    <string name="island_rule_enabled">تمكين القاعدة</string>
+    <string name="island_rule_edit">تحرير القاعدة</string>
+    <string name="island_rule_editor_presentation">كيف تظهر</string>
+    <string name="island_rule_editor_no_exceptions">لا استثناءات</string>
+    <string name="island_rule_step_content">ماذا</string>
+    <string name="island_rule_step_when">متى</string>
+    <string name="island_rule_step_how">كيف</string>
+    <string name="island_rule_normal_desc">استخدم سلوك الجزيرة القياسي.</string>
+    <string name="island_rule_expanded_desc">إظهار العنصر بالكامل تلقائيًا.</string>
+    <string name="island_rule_line_desc">عرض معاينة قصيرة في السطر.</string>
+    <string name="island_rule_compact_desc">إظهار الرموز دون فتح المعاينة.</string>
+    <string name="island_rule_hidden_desc">لا تظهر العنصر المطابق.</string>
+    <string name="island_rule_windowed">ليست ملء الشاشة</string>
+    <string name="island_rule_windowed_portrait">صورة شخصية وليست ملء الشاشة</string>
+    <string name="island_rule_windowed_landscape">منظر طبيعي وليس ملء الشاشة</string>
+    <string name="island_rule_save">حفظ القاعدة</string>
+    <string name="island_rule_exception_landscape">التوجه إلى المناظر الطبيعية</string>
+    <string name="island_rule_exception_fullscreen">شاشة كاملة</string>
+    <string name="island_rule_exception_owner">الرؤية في التطبيق المصدر</string>
+    <string name="island_rule_owner_show">عرض العرض المعتاد</string>
+    <string name="island_rule_owner_hide">إخفاء</string>
+    <string name="island_rule_owner_summary">في التطبيق المصدر · %1$s</string>
+    <string name="island_rule_outer_presentation">المنظر المعتاد</string>
+    <string name="island_rule_owner_presentation_help">يمكن للعرض المحدد هنا أن يبقي العنصر مرئيًا حتى إذا كنت تخفيه عادةً في التطبيق الخاص به.</string>
+    <string name="island_rule_owner_notification_options">الإخطارات في هذا التطبيق</string>
+    <string name="island_rule_owner_options_help">\"لا يوجد تغيير\" يحافظ على القيمة من هذه القاعدة. إذا لم يتم تعيين أي شيء، Nesland يتحقق من قواعد المطابقة الأخرى، ثم الإعدادات الافتراضية الخاصة بك.</string>
+    <string name="island_rule_owner_visibility_help">اختر \"إظهار العرض المعتاد\" لإبقاء العنصر مرئيًا عند فتح التطبيق الخاص به.</string>
+    <string name="island_rule_inherit_view_desc">احتفظ بالعرض المعتاد ما لم تقم قاعدة مطابقة أخرى بتعيين طريقة عرض.</string>
+    <string name="island_rule_exception_all">حدد الكل</string>
+    <string name="island_rule_exception_clear">مسح الكل</string>
+    <string name="island_rule_multi_help">حدد خيارات متعددة لكل حقل. تحتاج القاعدة إلى مطابقة واحدة في كل حقل مكتمل. الحقول الفارغة تطابق أي شيء.</string>
+    <string name="island_rule_more_selected">%1$s + %2$d أكثر</string>
+    <string name="island_rule_selected_count">مختارة: %1$d</string>
+    <string name="island_rule_selection_done">تم</string>
+    <string name="island_rule_text_title">العنوان</string>
+    <string name="island_rule_text_body">رسالة</string>
+    <string name="island_rule_text_either">العنوان أو الرسالة</string>
+    <string name="island_rule_text_contains">يحتوي على</string>
+    <string name="island_rule_text_exact">تطابق تام</string>
+    <string name="island_rule_text_summary">%1$s · %2$s: %3$s</string>
+    <string name="island_rule_test_title">عنوان المثال</string>
+    <string name="island_rule_test_body">رسالة المثال</string>
+    <string name="island_rule_text_query">البحث عن النص في الإخطارات</string>
+    <string name="island_rule_text_help">اختياري. اتركه فارغًا لتجاهل النص. إذا تم ملؤها، تنطبق هذه القاعدة فقط على الإشعارات وتتجاهل حالة الأحرف.</string>
+    <string name="island_rule_text_field">أين تنظر</string>
+    <string name="island_rule_text_match">كيف تتطابق</string>
+    <string name="island_rule_grouping">تجميع الإخطار</string>
+    <string name="island_rule_grouping_merge">المجموعة</string>
+    <string name="island_rule_grouping_separate">عرض بشكل منفصل</string>
+    <string name="island_rule_grouping_help">يؤدي هذا إلى تغيير التجميع على الجزيرة، وليس في لوحة الإشعارات Android. تظل الإشعارات الواردة من الدردشات غير ذات الصلة متميزة.</string>
+    <string name="island_rule_options_default">لا تغيير</string>
+    <string name="island_rule_group_icon">رمز الإخطار</string>
+    <string name="island_rule_group_app">رمز التطبيق</string>
+    <string name="island_rule_group_original">صورة الإشعار إذا كانت متوفرة</string>
+    <string name="island_rule_pulse">نبض عند الوصول</string>
+    <string name="island_rule_pulse_off">متوقف</string>
+    <string name="island_rule_pulse_all">جميع التنبيهات</string>
+    <string name="island_rule_pulse_group">المجموعات فقط</string>
+    <string name="island_rule_pulse_single">تنبيهات فردية فقط</string>
+    <string name="island_rule_panel_layout">تخطيط سريع للوحة</string>
+    <string name="island_rule_carousel_layout">القائمة أسفل الجزيرة</string>
+    <string name="island_rule_layout_all">تنبيهات منفصلة</string>
+    <string name="island_rule_layout_group">المجموعات والتنبيهات الفردية</string>
+    <string name="island_rule_layout_groups_only">المجموعات فقط (2+)</string>
+    <string name="island_rule_layout_help">انقر أو قم بالتبديل إلى مجموعة لرؤية القائمة نفسها. اسحب صفًا لتجاهل هذا الإشعار؛ تقوم إيماءة طرد الجزيرة بإزالة العنصر الأول. تفتح اللوحة السريعة أيضًا المجموعات من خلال النقر عليها. العرض بشكل منفصل يمنع تجميع التنبيهات المطابقة.</string>
+    <string name="island_rule_open_group">مشاهدة الكل (%1$d)</string>
+    <string name="island_rule_group_count">%1$s · %2$d</string>
+    <string name="island_rule_name">اسم القاعدة (اختياري)</string>
+    <string name="island_rule_more_apps">و%1$d أكثر</string>
+    <string name="island_rule_priority_title">الأولوية والافتراضيات</string>
+    <string name="island_rule_notification_help_title">كيف يعمل التجميع</string>
+    <string name="island_rule_view_help_title">حول وجهات النظر المتاحة</string>
+    <string name="island_rule_review_inherited">الإعدادات تركت دون تغيير: %1$s</string>
+    <string name="island_rule_details_shown">التفاصيل المعروضة</string>
+    <string name="island_rule_details_hidden">التفاصيل مخفية</string>
+    <string name="island_rule_priority_help">القاعدة الأكثر تحديدًا لها الأولوية. إذا كانت هناك قاعدتان متساويتان في التحديد، فإن القاعدة الأعلى في القائمة تأتي أولاً. بالنسبة لأي إعداد مفقود، Nesland يتحقق من قاعدة المطابقة التالية، ثم الإعدادات الافتراضية.</string>
+    <string name="island_rule_options_inheritance">من خلال \"لا تغيير\"، Nesland يتحقق من قواعد المطابقة الأخرى أولاً، ثم يستخدم الإعدادات الافتراضية الخاصة بك.</string>
+    <string name="island_rule_conversation_help">تؤثر الإشعارات المنفصلة على القائمة، وليس على سجل الرسائل. للاحتفاظ برسائل من محادثة واحدة معًا، قم بتشغيل رسائل المحادثة الجماعية في إعدادات الجزيرة.</string>
+    <string name="island_rule_conversation_on">على. تبقى الرسائل من نفس الدردشة معًا.</string>
+    <string name="island_rule_conversation_off">عن. قم بتشغيله في إعدادات الجزيرة للاحتفاظ بالرسائل من نفس الدردشة معًا.</string>
+    <string name="island_rule_provider_surface">العرض المتاح</string>
+    <string name="island_rule_provider_any_surface">أي وجهة نظر</string>
+    <string name="island_rule_provider_pill">الشريط المصغّر</string>
+    <string name="island_rule_provider_expanded">عرض موسع</string>
+    <string name="island_rule_provider_surface_help">قم بمطابقة العناصر التي تقدم طريقة العرض هذه. اختر ما تريد إظهاره في الخطوة التالية.</string>
+    <string name="island_rule_provider_id">معرف العنصر (اختياري)</string>
+    <string name="island_rule_provider_id_help">أدخل المعرف الدقيق للوظيفة الإضافية، بما في ذلك الأحرف الكبيرة. اتركه فارغًا لجميع المعرفات.</string>
+    <string name="island_rule_provider_id_summary">المعرف: %1$s</string>
+    <string name="island_rule_provider_one_app_help">اختر تطبيقًا واحدًا للتصفية حسب معرف العنصر.</string>
+    <string name="island_rule_provider_action_help">يجب أن تقدم الوظيفة الإضافية العرض المحدد. لفتح عنصر جديد تلقائيًا، قم بمطابقة معرفه أو نوع العرض الخاص به. بدون أي مرشح، يمكنك فقط إظهار العناصر أو إخفائها.</string>
+    <string name="island_rule_provider_tester_help">معرف الاختبار وعرض المرشحات مع الوظيفة الإضافية الفعلية. تتخطى المعاينة هذه المرشحات.</string>
+    <string name="island_rule_provider_view_help">إظهار طريقة العرض هذه إذا كانت الوظيفة الإضافية توفرها.</string>
+    <string name="island_rule_provider_compact_help">أظهر الشريط المدمج إذا كانت الوظيفة الإضافية توفر واحدة.</string>
+    <string name="island_rule_manage">إضافة واختبار استثناءات العرض</string>
+    <string name="island_rule_result">النتيجة</string>
+    <string name="island_source_bulk_title">تحرير كافة المصادر</string>
+    <string name="island_source_bulk_description">اختر الإعدادات التي سيتم تطبيقها على جميع المصادر المتوافقة.</string>
+    <string name="island_source_bulk_no_change">ترك دون تغيير</string>
+    <string name="island_source_bulk_apply">تطبيق التغييرات</string>
+    <string name="island_source_bulk_confirm">هل تنطبق على جميع المصادر المدعومة؟</string>
+    <string name="island_source_bulk_scope">المصادر المتأثرة بتغيير واحد على الأقل: %1$d من %2$d. تبقى قواعد العرض كما هي.</string>
+    <string name="island_rule_delete_confirm">هل تريد حذف هذه القاعدة؟</string>
+    <string name="island_defaults_visibility_title">الرؤية</string>
+    <string name="island_defaults_visibility_desc">الشاشة وحالة القفل وحد العنصر وشريط الحالة.</string>
+    <string name="island_defaults_bubbles_title">الفقاعات والإضافات</string>
+    <string name="island_defaults_bubbles_desc">موضع الفقاعة والعدد والمحتوى.</string>
+    <string name="island_defaults_brief_desc">اختر ما يظهر في النظرة العامة اليومية.</string>
+    <string name="island_help_rules">أضف استثناءات للتطبيقات أو المصادر أو محتوى الإشعارات. الإعدادات العادية موجودة في علامة التبويب \"الجزيرة\". يمكن لقاعدة واحدة استخدام طرق عرض مختلفة داخل التطبيق المصدر وخارجه. اختبر النتيجة قبل استخدامها مباشرة.</string>
+    <string name="island_help_defaults">اضبط السلوك المعتاد للجزيرة. المصادر المفتوحة لتخصيص عنصر واحد. يمكن لقاعدة المطابقة أن تتجاوز هذه الإعدادات.</string>
+    <string name="island_help_visibility">اختر متى وأين تظهر الجزيرة: بعد إلغاء القفل، أو أثناء تشغيل الشاشة، أو في الوضع الأفقي، أو في تطبيقات ملء الشاشة. الحد من عدد العناصر وتخصيص شريط الحالة. يمكن للقواعد تجاوز هذه الإعدادات.</string>
+    <string name="island_help_bubbles">تعرض الفقاعات الإضافية عناصر بجانب الكاميرا، مثل الإشعارات والوسائط. اختر جانبهم وعددهم ومظهرهم. يمكنك أيضًا السماح بالمحتوى من الوظائف الإضافية للتطبيقات المتصلة.</string>
+    <string name="island_help_brief">اختر الأقسام التي تظهر في النظرة العامة اليومية وبأي ترتيب. تظهر بعض الأقسام فقط عند توفر البيانات.</string>
+    <string name="island_help_timing">اختر المدة التي تعرض فيها الجزيرة المعاينة والعرض الموسع والأيقونات. تعود الفترات الأقصر إلى العرض المضغوط عاجلاً.</string>
+    <string name="island_help_sources">استخدم العناصر لتشغيل المصادر أو إيقاف تشغيلها وضبط خياراتها وتغيير ترتيبها. في شاشة العرض، اختر وقت ظهور مصدر واحد أو أكثر. تحتفظ المصادر غير النشطة بإعداداتها.</string>
+    <string name="island_help_source_detail">اختر متى يظهر هذا المصدر. تعتمد خيارات الفقاعة والنظرة العامة اليومية على الميزات التي تقوم بتمكينها. قد تتجاوز قاعدة العرض المطابقة هذه الإعدادات.</string>
+    <string name="island_help_bulk">حدد فقط الخيارات التي تريد تغييرها عبر المصادر القابلة للتطبيق. تبقى الخيارات التي تتركها غير محددة دون تغيير. راجع عدد المصادر التي ستتأثر قبل التقديم.</string>
+    <string name="island_help_check">اختر مثالاً للموقف والمصدر والتطبيق لمعرفة القاعدة التي سيتم تطبيقها. يمكنك أيضًا إدخال عنوان أو نص الإشعار. الاختبار لا يغير الإعدادات.</string>
+    <string name="island_help_editor">اختر العناصر التي تغطيها القاعدة ومتى يتم تطبيقها وكيف تظهر. يمكنك أيضًا إضافة استثناءات. احفظ لتطبيق تغييراتك.</string>
+    <string name="island_rule_test_other_app">اختبار خارج التطبيق المصدر</string>
+
+    <!-- island_source_state.xml -->
+    <string name="island_sources_active">المصادر النشطة</string>
+    <string name="island_sources_inactive">مصادر غير نشطة</string>
+
+    <!-- localized_status.xml -->
+    <string name="travel_paused">متوقف مؤقتًا</string>
+    <string name="travel_arrived">وصل</string>
+    <string name="travel_remaining">الوقت المتبقي: %1$s</string>
+    <string name="duration_hours_short">%1$d س</string>
+    <string name="duration_days_short">%1$d يوم</string>
+    <string name="duration_days_hours_short">%1$d يوم %2$d س</string>
+    <string name="flashlight_dimmer">خافت</string>
+    <string name="flashlight_brighter">سطع</string>
+    <string name="github_name">GitHub</string>
+    <string name="welcome_version">Nesland ت%1$s</string>
+    <string name="studio_copy_failed">لا يمكن نسخ العنصر. حاول ثانية.</string>
+    <string name="studio_share_failed">لا يمكن فتح قائمة المشاركة.</string>
+    <string name="duration_less_than_minute">&lt;1 دقيقة</string>
+    <plurals name="relative_weeks_ago">
+        <item quantity="zero">قبل %1$d أسبوع</item>
+        <item quantity="one">قبل %1$d أسبوع</item>
+        <item quantity="two">قبل %1$d أسبوع</item>
+        <item quantity="few">قبل %1$d أسابيع</item>
+        <item quantity="many">قبل %1$d أسبوعًا</item>
+        <item quantity="other">قبل %1$d أسبوع</item>
+    </plurals>
+    <plurals name="relative_months_ago">
+        <item quantity="zero">قبل %1$d شهر</item>
+        <item quantity="one">قبل %1$d شهر</item>
+        <item quantity="two">قبل %1$d شهر</item>
+        <item quantity="few">قبل %1$d أشهر</item>
+        <item quantity="many">قبل %1$d شهرًا</item>
+        <item quantity="other">قبل %1$d شهر</item>
+    </plurals>
+
+    <!-- native_brief_capacity.xml -->
+    <string name="studio_brief_capacity">يمكنك الاحتفاظ بما يصل إلى %1$d من عناصر النظرة العامة النشطة. قم بإزالة واحدة قبل إضافة أخرى.</string>
+
+    <!-- native_island_actions.xml -->
+    <string name="island_native_action_title">إجراء الجزيرة</string>
+    <string name="island_native_action_intro">قم بإنشاء العناصر الخاصة بك وإدارتها، أو التحكم في العناصر المضمنة التي تظهر على الجزيرة.</string>
+    <string name="island_native_choose_action">اختر الإجراء</string>
+    <string name="island_native_custom_builder">الخالق والأوامر</string>
+    <string name="island_native_custom_hint">إنشاء أو تعديل أو إزالة العناصر الخاصة بك.</string>
+    <string name="island_native_hide_all">إخفاء كافة العناصر</string>
+    <string name="island_native_restore_all">استعادة كافة العناصر</string>
+    <string name="island_native_hide">إخفاء العناصر الحالية</string>
+    <string name="island_native_restore">استعادة العناصر المخفية</string>
+    <string name="island_native_expand">قم بتوسيع العنصر</string>
+    <string name="island_native_collapse">طي العنصر</string>
+    <string name="island_native_peek">إظهار المعاينة</string>
+    <string name="island_native_target">ينطبق على</string>
+    <string name="island_native_choose_source">اختر العناصر</string>
+    <string name="island_native_all_builtin">جميع العناصر المضمنة</string>
+    <string name="island_native_all_elements">العناصر المدمجة والخاصة</string>
+    <string name="island_native_hide_hint">يخفي العناصر الحالية من الجزيرة مؤقتًا. لا يتجاهل Android الإشعارات أو يوقف التشغيل أو ينهي الموقتات أو يحذف العناصر المحفوظة. قد تظهر العناصر الجديدة بشكل طبيعي.</string>
+    <string name="island_native_restore_hint">يُظهر العناصر المخفية بواسطة هذا الأمر مرة أخرى، وفقًا لإعدادات العرض الخاصة بك.</string>
+    <string name="island_native_collapse_hint">يغلق العرض الموسع الحالي أو المعاينة إذا كان يطابق التحديد. يبقى العنصر متاحا.</string>
+    <string name="island_native_active_hint">قم بتشغيل الجزيرة وافتح الشاشة. يجب أن يكون العنصر نشطًا ويقدم العرض المحدد.</string>
+    <string name="island_native_all_hint">يتضمن عناصر مدمجة ومخصصة. تبقى المشاهدات من التطبيقات الأخرى دون تغيير.</string>
+    <string name="island_native_duration">وقت المعاينة خلال ms (1000 إلى 10000)</string>
+
+    <!-- navigation_swipe_strings.xml -->
+    <string name="setting_app_navigation_swipe_title">انتقد التنقل في التطبيق</string>
+    <string name="setting_app_navigation_swipe_desc">اسحب لليسار أو لليمين في أي مكان على شاشتي علامات التبويب والخطوات، بما في ذلك البرنامج التعليمي وقواعد العرض. الضوابط تبقي الإيماءات الخاصة بهم.</string>
+    <string name="setting_builder_step_swipe_title">انتقد بين علامات التبويب المنشئ</string>
+    <string name="setting_builder_step_swipe_desc">اسحب لليسار أو لليمين للتبديل بين المحتوى والخيارات والتصدير أثناء تحرير أحد العناصر.</string>
+
+    <!-- nesland_host_strings.xml -->
+    <string name="plugin_event_support">اختر ما يبدأ المهمة. اترك عوامل التصفية فارغة لجميع العناصر المخصصة.</string>
+    <string name="plugin_event_open_description">Nesland طلب فتح العنصر. ربما لا تزال وجهة نظرها مخفية.</string>
+    <string name="variable_priority_hint" formatted="false">Nesland يستخدم الأعداد الصحيحة من 11 إلى 100. على سبيل المثال، اضبط %priority على 30.</string>
+    <string name="form_color_host">Nesland الخلفية</string>
+    <string name="builder_mode_option_description">رمز التبديل الذي يرسل حدث الجزيرة عندما تتغير حالته.</string>
+    <string name="builder_action_default">Nesland السلوك</string>
+    <string name="query_installed">هل تم تثبيت Nesland؟</string>
+    <string name="query_connected">الاتصال بـ Nesland</string>
+    <string name="query_version">Nesland النسخة</string>
+    <string name="query_fork">فحص الطبعة القديمة</string>
+    <string name="event_open">طلب مفتوح من Nesland</string>
+    <string name="plugin_island_action">إجراء الجزيرة</string>
+    <string name="event_tap">تم النقر على العنصر</string>
+    <string name="plugin_installedstate">Nesland مثبت</string>
+    <string name="plugin_connectedstate">متصل بـ Nesland</string>
+    <string name="plugin_forkstate">فحص الطبعة القديمة</string>
+    <string name="inline_skip_this_action_used_alone_058a1980" formatted="false">لا تقم بتشغيل الإجراء. لا يستخدم Skip، بمفرده، الإجراء الافتراضي Nesland.</string>
+    <string name="inline_use_essentials_defaults_expa_6a138d1f" formatted="false">اسمح Nesland بفتح العرض الموسع أو صفحة النظرة العامة.</string>
+    <string name="inline_remove_this_item_and_update_e865d2d1" formatted="false">قم بإزالة هذا العنصر وتحديثه Nesland.</string>
+    <string name="inline_open_tasker_island_integrati_345243e6" formatted="false">افتح Nesland إذا كان مسموحًا به في الإعدادات. وإلا قم بإرسال حدث الجزيرة.</string>
+    <string name="inline_1000_8000_ms_1_8_seconds_ent_2b831722" formatted="false">أدخل من 1000 إلى 8000 ms (من 1 إلى 8 ثوانٍ). اتركه فارغًا لمدة 5 ثوانٍ أو أدخل 0 لاستخدام الإعداد Nesland.</string>
+    <string name="inline_for_compatible_essentials_ve_9fd58503" formatted="false">للإصدارات Nesland المتوافقة. يستخدم الإصدار الحالي لون النص الخاص بموضوعه، لذلك قد لا يؤثر هذا الإعداد على المظهر.</string>
+    <string name="inline_turn_off_to_keep_this_item_o_5e45c902" formatted="false">إخفاء شريط مدمج بواسطة الكاميرا. الخط والإقامة الموسعة المتاحة.</string>
+    <string name="inline_pinned_positioned_closer_to_e3302980" formatted="false">تبقى القضبان المدمجة المثبتة بالقرب من الكاميرا. تستخدم القضبان المدمجة الديناميكية المساحة المتاحة.</string>
+    <string name="inline_determines_which_items_take_85049037" formatted="false">Nesland يستخدم القيم من 11 إلى 100. الأرقام الأقل تأتي أولاً. الافتراضي هو 30. طلبك في Nesland له الأولوية.</string>
+    <string name="inline_use_e_g_15_to_temporarily_ov_c0f48ddd" formatted="false">أدخل الأولوية من 11 إلى 100 لتجاوز طلبك في Nesland. الأرقام الأقل تأتي أولاً.</string>
+    <string name="inline_request_a_brief_line_display_b5f31c09" formatted="false">اطلب Nesland إظهار الخط لفترة وجيزة بعد الإرسال. انتظر 10 ثواني بين المحاولات. إذا فتحت اللوحة بعد الإرسال، فستأخذ الأولوية.</string>
+    <string name="inline_request_the_expanded_view_im_502fbc82" formatted="false">اطلب Nesland لتوسيع الشريط المضغوط بعد إرساله. تمكين وجهة النظر الموسعة أولاً. انتظر 30 ثانية بين الطلبات.</string>
+    <string name="inline_card_shape_help_sdk">اختر شكل هذا العنصر في النظرة العامة. امنح كل عنصر معرفًا فريدًا. يأخذ الشكل المحدد للوظيفة الإضافية بأكملها في Nesland الأولوية.</string>
+    <string name="inline_draw_card_content_help">إظهار عنوان أو وصف أو صورة أو تقدم مخصص للعنصر، حتى عندما تكون صفحته مغلقة. يتطلب دعم الشكل المخصص.</string>
+    <string name="inline_card_tap_action_help_sdk">اختر ما يحدث عند النقر على العنصر بدلاً من فتح صفحته. أرسل حدثًا على الجزيرة أو اجمع بين إجراءات متعددة.</string>
+    <string name="inline_change_the_tint_of_the_card_34e30201" formatted="false">قم بتغيير لون الأيقونة اليسرى للعنصر. لا يزال النص يتبع الموضوع Nesland.</string>
+    <string name="inline_right_icon_tint_text_uses_es_b2fd29b7" formatted="false">لون الأيقونة اليمنى. يستخدم النص Nesland الألوان.</string>
+    <string name="inline_80_640_dp_essentials_adjusts_5f63a9e2" formatted="false">أدخل 80 إلى 640 dp. تبدأ الصفحة بـ 240 dp بمحتوى مخصص أو 96 dp بدونه. Nesland يجوز تغيير حجمه.</string>
+    <string name="inline_enter_the_track_title_this_p_d37e1ca3" formatted="false">أدخل عنوان المسار الكامل. Nesland يتجاهل حالة الأحرف والمسافات في الأطراف. اتركه فارغًا لإظهار هذه اللوحة في حالة عدم تطابق أي مرفق.</string>
+    <string name="inline_shift_the_timing_of_the_puls_4043ddc9" formatted="false">يتحول عندما ينبض التوهج. اضبط فترة النبض أولاً. Nesland يحتاج أيضًا إلى معرفة الوضع الحالي في المسار.</string>
+    <string name="inline_after_this_many_seconds_from_f4433e81" formatted="false">أدخل من 1 إلى 86400 ثانية، واتركه فارغًا للمؤقت Nesland أو أدخل 0 لإيقاف تشغيله. يتم إغلاق اللوحة عند انتهاء الوقت ما لم تقم بتعيين إجراء آخر.</string>
+    <string name="inline_enter_a_color_such_as_101820_f4aa76c7" formatted="false">اختر لونًا أو أدخل رمزًا مثل #101820. Nesland الخلفية تستخدم ألوان الجزيرة.</string>
+    <string name="inline_action_when_holding_the_item_7aa0610b" formatted="false">الضغط المطول على الجزيرة بأكملها يأخذ الأولوية.</string>
+    <string name="inline_action_when_essentials_deleg_5265c3e8" formatted="false">اختر ما يحدث عندما يطلب Nesland فتح العنصر. وهذا منفصل عن العرض الذي يظهر.</string>
+    <string name="inline_run_an_action_when_the_panel_9e2026cf" formatted="false">يتم تشغيله في كل مرة يقوم فيها Nesland بتحميل اللوحة، بما في ذلك عند إعادة فتحها.</string>
+    <string name="inline_target_nes0x_fork_0b0ef689" formatted="false">تشمل Nesland الميزات</string>
+    <string name="inline_long_unavailable_if_essentia_003c8b1c" formatted="false">الضغط لفترة طويلة: لا يتلقى تطبيق الأتمتة هذا الحدث إذا كان Nesland يتعامل مع الإيماءة.</string>
+    <string name="inline_opens_tasker_island_integrat_75b91046" formatted="false">يطلب من Nesland فتح تطبيقه من الجزيرة.</string>
+    <string name="inline_uses_the_island_accent_color_55bde464" formatted="false">لهجة الجزيرة يلي Nesland. عند تمكين الألوان التلقائية، يمكنها متابعة صورة الألبوم.</string>
+    <string name="inline_uses_the_essentials_warning_bf001eab" formatted="false">يستخدم التحذير لون التنبيه من Nesland.</string>
+    <string name="command_expand">يطلب Nesland فتح العرض الموسع للشريط المضغوط. انتظر 30 ثانية قبل المحاولة مرة أخرى.</string>
+    <string name="compatibility">إصدارات أخرى من Nesland</string>
+    <string name="portable_explanation">قم بتضمين إجراءات المؤقت والتمرير السريع في عملية التصدير. وهي تعمل فقط في الإصدارات Nesland المتوافقة.</string>
+    <string name="after_send_variable_conflict">إذا قام Tasker بتشغيل كلا الخيارين، فإن الوظيفة الإضافية تطلب من Nesland توسيع العرض، وليس إظهار الخط.</string>
+    <string name="line_hint_host_controls">لكي يظهر الخط، قم بتشغيل \"نظرة خاطفة على الخط\" في Nesland.</string>
+    <string name="inline_collapse_the_island_for_an_i_d6cfb1d8" formatted="false">قم بطي العرض الموسع أو صفحة العنصر دون إزالة العنصر.</string>
+    <string name="inline_expand_this_item_use_expand_0a2f0b45" formatted="false">افتح هذا العنصر. استخدم expand:key لفتح عنصر مختلف. من شريط مدمج ، expand:brief يفتح النظرة اليومية.</string>
+    <string name="inline_the_line_is_a_short_wider_in_577abd02" formatted="false">الخط عبارة عن معاينة قصيرة وأوسع بجوار الكاميرا. تمكينه لا يعرضه تلقائيًا.</string>
+    <string name="inline_initial_view_height_80_640_d_b38c6afc" formatted="false">ارتفاع العرض الأولي: 80-640 dp، أو 40-240 dp للإضافات الصوتية. يأخذ ارتفاع صفحة العنصر المنفصل الأولوية.</string>
+    <string name="inline_on_open_f551468d" formatted="false">بناء على طلب مفتوح</string>
+    <string name="inline_republishes_saved_entries_an_bc97789e" formatted="false">يرسل كافة العناصر المحفوظة ويتحول إلى Nesland مرة أخرى.</string>
+    <string name="template_brief_battery_desc">يظهر بطارية الهاتف في النظرة العامة. قم بإقرانه بعنصر مربع آخر لعرضهما جنبًا إلى جنب.</string>
+    <string name="template_light_desc">استخدم النقر على صفحة العنصر في Tasker لتبديل الضوء.</string>
+    <string name="builder_action_callback">إرسال حدث الجزيرة</string>
+    <string name="event_any">أي حدث الجزيرة</string>
+    <string name="inline_choose_whether_the_switch_st_6bcf316e" formatted="false">اختر ما إذا كان المفتاح سيبدأ أم لا. التغييرات إرسال حدث الجزيرة.</string>
+    <string name="inline_choose_an_action_after_navig_43ecda10" formatted="false">اختر ما يحدث عندما تتغير الصفحة. يقوم حدث Send Island بإرجاع رقم الصفحة (بدءًا من 1) في %nesland_value.</string>
+    <string name="inline_choose_what_happens_when_inp_438d5513" formatted="false">اختر ما يحدث عند إرسال النص. يقوم حدث Send Island بإرجاع النص المقدم في %nesland_value.</string>
+    <string name="inline_join_actions_with_example_ca_00da97d2" formatted="false">انضم إلى الإجراءات باستخدام +. يمكنك أيضًا إدخال %actions وتعيينه على callback في Tasker لإرسال حدث الجزيرة.</string>
+    <string name="plugin_event_any_description">يقوم بتشغيل المهمة لكل حدث على الجزيرة يطابق عوامل التصفية.</string>
+    <string name="plugin_identifier">معرف الزر أو الحقل أو التبديل</string>
+    <string name="plugin_task_variables">تم إرجاع البيانات إلى التطبيق</string>
+    <string name="plugin_active_entry_description">يكون العنصر نشطًا أثناء حفظه ولم تنتهي صلاحيته. لا يجب أن تكون مرئية.</string>
+    <string name="builder_haptic_pill_help">يستخدم الإعداد الافتراضي إعدادات اهتزاز الجزيرة. إيقاف تعطيل الاهتزاز. يتيح لك Custom اختيار ما يناسبك.</string>
+    <string name="builder_haptic_button_help">قم بتعيين الاهتزاز لجميع الأزرار الموجودة على هذا العنصر، أو اختر تعليقات مختلفة للأزرار الفردية.</string>
+    <string name="builder_haptic_switch_help">الاهتزاز عندما يغير المفتاح الحالة.</string>
+    <string name="builder_haptic_type_tick">علامة قصيرة</string>
+    <string name="builder_haptics_option">تبديل الاهتزاز</string>
+    <string name="builder_hint_tasker_value">يقوم تطبيق الأتمتة الخاص بك بملء هذه القيمة عند تشغيل المهمة. تستخدم المعاينة بيانات نموذجية.</string>
+    <string name="warn_timer">وقت العرض معطل. امسح الحقل لاستخدام إعدادات الجزيرة، أو أدخل من 1 إلى 86400 ثانية.</string>
+    <string name="inline_input_value_entered_text_653cec3f" formatted="false">بعد إرسال حدث الجزيرة، يتوفر النص في %nesland_value.</string>
+    <string name="inline_base64_image_up_to_180_dp_hi_32e1fdce" formatted="false">اختر صورة للعرض الموسع: ملف أو رابط أو متغير يحتوي على بيانات الصورة Base64.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_82e09814" formatted="false">اختر صورتك الخاصة لتحل محل أيقونة الشريط المضغوط.</string>
+    <string name="inline_paste_a_base64_encoded_png_t_6ae16077" formatted="false">اختر صورتك الخاصة لتحل محل أيقونة العنصر اليسرى.</string>
+    <string name="inline_a_custom_base64_png_replaces_18e0b20c" formatted="false">اختر صورتك الخاصة للخط. بدون واحد ، يتم استخدام رمز الشريط أو الشريط الصغير.</string>
+    <string name="inline_base64_right_icon_fcae7c82" formatted="false">اختر صورتك الخاصة للأيقونة الموجودة على يمين العنصر.</string>
+    <string name="inline_enter_a_task_name_or_other_t_92cd4718" formatted="false">تم تمرير النص مع حدث الجزيرة. وفي Tasker قرأه من %nesland_data.</string>
+    <string name="inline_enter_e_g_add_a_note_to_add_efe524e6" formatted="false">أدخل تلميحًا، مثل إضافة ملاحظة. إذا قمت بإرسال حدث جزيرة، فسيتلقى Tasker النص المُدخل في %nesland_value.</string>
+    <string name="inline_add_buttons_to_the_view_each_15ca830d" formatted="false">إضافة أزرار إلى العرض الموسع. مع حدث Send Island، يستقبل Tasker %nesland_id و%nesland_value.</string>
+    <string name="inline_option_id_option_key_value_t_2d0d3de5" formatted="false">الخيار - %nesland_id = معرف التبديل، %nesland_value = true/false</string>
+    <string name="inline_page_value_page_number_5ecf6eb0" formatted="false">الصفحة - %nesland_value = رقم الصفحة</string>
+
+    <!-- notification_group_badges.xml -->
+    <string name="island_notif_group_badge_style">شارة عدد المجموعات</string>
+    <string name="island_notif_group_badge_position">موقف الشارة</string>
+    <string name="island_notif_group_badge_off">متوقف</string>
+    <string name="island_notif_group_badge_contrast">التباين العالي</string>
+    <string name="island_notif_group_badge_accent">لون مميز</string>
+    <string name="island_notif_group_badge_top">أعلى اليمين</string>
+    <string name="island_notif_group_badge_bottom">أسفل اليمين</string>
+    <string name="island_notif_group_badge_preview">مثال لمجموعة بها 3 إشعارات.</string>
+    <plurals name="island_notif_group_badge_count">
+        <item quantity="zero">%d إشعار</item>
+        <item quantity="one">%d إشعار</item>
+        <item quantity="two">%d إشعار</item>
+        <item quantity="few">%d إشعارات</item>
+        <item quantity="many">%d إشعار</item>
+        <item quantity="other">%d إشعار</item>
+    </plurals>
+
+    <!-- notification_rule_conditions.xml -->
+    <string name="island_rule_notification_category">فئة الإخطار</string>
+    <string name="island_rule_notification_channel">قناة الإخطار</string>
+    <string name="island_rule_category_any">أي فئة</string>
+    <string name="island_rule_channel_any">أي قناة</string>
+    <string name="island_rule_category_unknown">فئة أخرى</string>
+    <string name="island_rule_channel_unavailable">القناة: %1$s</string>
+    <string name="island_rule_channel_wait">انشر إشعارًا من هذا التطبيق لاكتشاف القنوات المتاحة.</string>
+    <string name="island_rule_category_message">الرسائل</string>
+    <string name="island_rule_category_email">البريد الإلكتروني</string>
+    <string name="island_rule_category_call">المكالمات</string>
+    <string name="island_rule_category_missed_call">المكالمات الفائتة</string>
+    <string name="island_rule_category_alarm">الإنذارات</string>
+    <string name="island_rule_category_event">الأحداث</string>
+    <string name="island_rule_category_reminder">تذكيرات</string>
+    <string name="island_rule_category_progress">التقدم</string>
+    <string name="island_rule_category_navigation">الملاحة</string>
+    <string name="island_rule_category_social">اجتماعي</string>
+    <string name="island_rule_category_promo">الترقيات</string>
+    <string name="island_rule_category_service">الخدمات</string>
+    <string name="island_rule_category_status">الحالة</string>
+    <string name="island_rule_category_system">النظام</string>
+    <string name="island_rule_category_error">أخطاء</string>
+    <string name="island_rule_category_transport">النقل</string>
+    <string name="island_rule_category_recommendation">التوصيات</string>
+    <string name="island_rule_category_location">الموقع</string>
+    <string name="island_rule_category_workout">تجريب</string>
+    <string name="island_rule_category_stopwatch">ساعة توقيت</string>
+    <string name="island_rule_channel_refresh">تحديث القنوات</string>
+
+    <!-- personal_configs.xml -->
+    <string name="preset_catalog_title">تكوينات جاهزة</string>
+    <string name="preset_catalog_summary">اختر ما يظهر على جزيرتك.</string>
+    <string name="preset_minimal_title">الحد الأدنى</string>
+    <string name="preset_minimal_summary">الأساسيات فقط: الساعة والبطارية والإشعارات.</string>
+    <string name="preset_daily_title">كل يوم</string>
+    <string name="preset_daily_summary">النشاط اليومي ونظرة عامة يومية.</string>
+    <string name="preset_active_title">نشط</string>
+    <string name="preset_active_summary">المزيد من الأنشطة الحية والاتصال.</string>
+    <string name="preset_confirm_notice">يحافظ على القواعد والعناصر المخصصة والإعدادات الأخرى.</string>
+    <string name="preset_status_bar_notice">قد تظل بعض رموز النظام مرئية، اعتمادًا على هاتفك وأذوناتك.</string>
+    <string name="preset_apply">تطبيق التكوين</string>
+    <string name="personal_config_export_title">قم بإنشاء التكوين الخاص بك</string>
+    <string name="personal_config_export_summary">قم بتسمية الإعدادات المحددة وحفظها في ملف قابل لإعادة الاستخدام.</string>
+    <string name="personal_config_import_title">تحميل التكوين الشخصي</string>
+    <string name="personal_config_import_summary">مراجعة وتطبيق الإعدادات المحددة من ملف.</string>
+    <string name="personal_config_export_notice">اختر الإعدادات المحفوظة التي تريد تضمينها. يتم استبعاد مفاتيح الوصول والحسابات والأذونات والقواعد الخاصة وقوائم التطبيقات.</string>
+    <string name="personal_config_import_notice">سيتم تحديث المجموعات المحددة فقط. وستبقى الإعدادات الأخرى كما هي.</string>
+    <string name="personal_config_name">اسم التكوين</string>
+    <string name="personal_config_empty">لا تتوفر أي إعدادات محفوظة متوافقة.</string>
+    <string name="personal_config_invalid">هذا الملف ليس تكوينًا شخصيًا صالحًا أو لا يحتوي على إعدادات متوافقة.</string>
+    <string name="personal_config_group_island">الجزيرة</string>
+    <string name="personal_config_group_duo">شريط الوصول</string>
+    <string name="personal_config_group_status">شريط الحالة</string>
+    <string name="personal_config_section_count">%1$s (%2$d)</string>
+    <string name="personal_config_save">حفظ التكوين</string>
+    <string name="preset_preview_label">مثال الجزيرة</string>
+    <string name="preset_preview_notice">اضغط أو استمر في الضغط على الجزيرة لتجربتها. بيانات العينة فقط.</string>
+    <string name="preset_includes">ما تحصل عليه</string>
+    <string name="preset_feature_base">الساعة والبطارية والإخطارات</string>
+    <string name="preset_feature_daily">الوسائط والمكالمات والمؤقتات والإنذارات والملاحة</string>
+    <string name="preset_feature_overview">ملخص اليوم</string>
+    <string name="preset_feature_active">التقويم والاتصال والتحديثات الحية والسفر</string>
+    <string name="preset_feature_max_items">ما يصل إلى %1$d عنصر</string>
+    <string name="preset_feature_clean_status">إخفاء أيقونات النظام المدعومة</string>
+    <string name="preset_feature_normal_status">شريط الحالة القياسي Android</string>
+    <string name="preset_permissions_notice">يتطلب الجزيرة وأذوناتها.</string>
+    <string name="preset_sample_navigation">انعطف يمينًا</string>
+    <string name="preset_sample_distance">300 م</string>
+    <string name="preset_sample_calendar">اجتماع</string>
+    <string name="preset_sample_track_next">المسار التالي</string>
+    <string name="preset_sample_artist">فنان عينة</string>
+
+    <!-- quick_notification_previews.xml -->
+    <string name="panel_quick_group_preview_count">معاينات الإخطار المجمعة</string>
+    <string name="panel_quick_group_preview_count_desc">كم عدد المعاينات التي سيتم عرضها أسفل المجموعة المطوية؛ 0 يظهر العدد فقط.</string>
+
+    <!-- sample_notifications.xml -->
+    <string name="sample_whatsapp">واتساب</string>
+    <string name="sample_whatsapp_1_sender">أليس</string>
+    <string name="sample_whatsapp_1_body">الغداء الساعة 12:30؟</string>
+    <string name="sample_whatsapp_2_sender">العائلة</string>
+    <string name="sample_whatsapp_2_body">نحن في طريقنا.\nنراكم في عشر دقائق!</string>
+    <string name="sample_whatsapp_3_sender">فريق</string>
+    <string name="sample_whatsapp_3_body">يبدأ اللقاء في الساعة 10:00. هل يمكنك إحضار الملاحظات؟</string>
+    <string name="sample_telegram">برقية</string>
+    <string name="sample_telegram_1_sender">أليكس</string>
+    <string name="sample_telegram_1_body">ماذا عن المشي بعد العمل؟</string>
+    <string name="sample_telegram_2_sender">نادي الكتاب</string>
+    <string name="sample_telegram_2_body">اخترنا كتابًا لشهر مايو.\nألق نظرة عندما يكون لديك دقيقة.</string>
+    <string name="sample_gmail">بريد جوجل</string>
+    <string name="sample_gmail_1_sender">التقويم</string>
+    <string name="sample_gmail_1_title">تذكير بالاجتماع</string>
+    <string name="sample_gmail_1_body">يبدأ اجتماع الفريق خلال 15 دقيقة.</string>
+    <string name="sample_gmail_2_sender">مكتبة</string>
+    <string name="sample_gmail_2_title">الطلب جاهز</string>
+    <string name="sample_gmail_2_body">كتبك جاهزة للتجميع.\nنحن مفتوحون حتى الساعة 18:00.</string>
+    <string name="sample_github">GitHub</string>
+    <string name="sample_github_1_title">المراجعة مطلوبة</string>
+    <string name="sample_github_1_body">هل يمكنك التحقق من تخطيط الإشعارات الجديد؟</string>
+    <string name="sample_github_2_title">تعليق جديد</string>
+    <string name="sample_github_2_body">أصبحت الأزرار أسهل في القراءة الآن. شكرًا!</string>
+    <string name="sample_messages">الرسائل</string>
+    <string name="sample_messages_1_sender">ديفيد</string>
+    <string name="sample_messages_1_body">هل يمكنك التقاط بعض الحليب في طريقك إلى المنزل؟</string>
+    <string name="sample_messages_2_sender">التحقق</string>
+    <string name="sample_messages_2_body">رمز التحقق النموذجي: 849201. صالح لمدة 5 دقائق.</string>
+    <string name="sample_slack">سلاك</string>
+    <string name="sample_slack_1_body">الصور من الرحلة جاهزة.</string>
+    <string name="sample_slack_2_sender">التصميم</string>
+    <string name="sample_slack_2_body">يرجى التحقق من الألوان الجديدة في الوضع الداكن.</string>
+    <string name="sample_reply">رد</string>
+    <string name="sample_mark_read">وضع علامة كمقروءة</string>
+    <string name="sample_mute">كتم الصوت</string>
+    <string name="sample_archive">أرشيف</string>
+    <string name="sample_changes">عرض العلاقات العامة</string>
+    <string name="sample_approve">موافقة</string>
+    <string name="sample_channel">افتح القناة</string>
+
+    <!-- strings.xml -->
+    <string name="app_name">Nesland</string>
+    <string name="message_information_title">معلومات</string>
+    <string name="message_warning_title">تحذير</string>
+    <string name="message_error_title">خطأ</string>
+    <string name="message_show_information">عرض المعلومات</string>
+    <string name="message_show_warning">إظهار التحذير</string>
+    <string name="message_show_error">إظهار الخطأ</string>
+    <string name="accessibility_service_description"><b>Nesland خدمة إمكانية الوصول</b>\n\nهذه الخدمة مطلوبة للميزات المتقدمة التالية:\n\n<b>• إعادة تعيين الزر الفعلي:</b>\nيكتشف الضغط على زر الصوت حتى عندما تكون الشاشة مغلقة لتشغيل إجراءات مثل المصباح اليدوي.\n\n<b>• الإعدادات لكل تطبيق:</b>\nيراقب التطبيق النشط حاليًا لتطبيق ملفات تعريف محددة لـ Dynamic Night Light وألوان إضاءة الإشعارات وقفل التطبيقات.\n\n<b>• التحكم بالشاشة:</b>\nللسماح للتطبيق بقفل الشاشة (على سبيل المثال، عبر النقر المزدوج أو الأدوات) واكتشاف التغييرات في حالة الشاشة.\n\n<b>• الأمن:</b>\nيمنع التغييرات غير المصرح بها عن طريق الكشف عن محتوى النافذة عند قفل الجهاز.\n\n<small>لا يتم جمع أو نقل أي نص إدخال أو بيانات حساسة للمستخدم.</small></string>
+    <string name="toolbar_section_hidden">مخفي من شريط الأدوات</string>
+    <string name="toolbar_hidden_hint">اسحب العناصر هنا لإزالتها من شريط الأدوات. وسوف تظهر في علامة التبويب Nesland.</string>
+    <string name="toolbar_show_tab_names">إظهار أسماء علامات التبويب</string>
+    <string name="toolbar_show_tab_names_unavailable">لا يمكن عرض أسماء علامات التبويب إلا عندما يحتوي شريط الأدوات على ما يصل إلى %1$d عنصر. إخفاء بعض علامات التبويب لإفساح المجال لأسمائهم.</string>
+    <string name="action_customize">تخصيص</string>
+    <string name="header_greeting_name">مرحبا %1$s!</string>
+    <string name="label_your_name">اسمك</string>
+    <string name="about_desc_tab_your_android">اطلع على مواصفات جهازك في لمحة سريعة وتتبع تحديثات التطبيقات التي تتابعها على GitHub.</string>
+    <string name="toolbar_tab_your_android_desc">المواصفات وتتبع تحديثات التطبيق</string>
+    <string name="label_open_with">فتح</string>
+    <string name="setting_hidden_debugging_title">كشف إعدادات التصحيح المخفية</string>
+    <string name="setting_hidden_debugging_help_1">منذ Android 17 QPR1، قد ترى التطبيقات أن خيارات المطور وUSB تصحيح الأخطاء معطلة حتى عندما تكون قيد التشغيل.</string>
+    <string name="setting_hidden_debugging_help_2">ويؤثر هذا أيضًا على التطبيقات التي تتحقق من هذه الإعدادات قبل أن تسمح لك بتسجيل الدخول.</string>
+    <string name="setting_hidden_debugging_help_3">قم بتمكين هذا الخيار للسماح لـ Nesland بالتحقق من هذه الإعدادات باستخدام Shizuku. Android لا يزال يُظهر حالة تصحيح الأخطاء اللاسلكية.</string>
+    <string name="setting_hidden_debugging_auto_help">قم بتشغيل خيارات المطور وتصحيح الأخطاء USB.</string>
+    <string name="setting_use_usage_access_desc">اكتشف التطبيق الحالي باستخدام الوصول للاستخدام بدلاً من إمكانية الوصول، على سبيل المثال عند تأخير تشغيل التطبيق.</string>
+    <string name="conscious_gate_enable_title">تمكين تأخير فتح التطبيق</string>
+    <string name="conscious_gate_select_apps_desc">اختر التطبيقات التي تتطلب توقفًا قصيرًا قبل فتحها.</string>
+    <string name="conscious_gate_delay_seconds_value">%1$d ث</string>
+    <string name="conscious_gate_reappear_desc">إظهار شاشة الإيقاف المؤقت مرة أخرى بعد فترة زمنية محددة من الاستخدام المتواصل.</string>
+    <string name="conscious_gate_reappear_off">متوقف</string>
+    <string name="conscious_gate_reappear_minutes_value">%1$d د</string>
+    <string name="conscious_gate_preview_button">معاينة شاشة التوقف المؤقت</string>
+    <string name="conscious_gate_appearance_title">وقفة مظهر الشاشة</string>
+    <string name="button_remap_enable_title">تخصيص أزرار الأجهزة</string>
+    <string name="button_remap_pause_on_volume_dialog_title">توقف مؤقتًا بينما تكون لوحة مستوى الصوت مفتوحة</string>
+    <string name="feat_essentials_on_display_title">Nesland على الشاشة</string>
+    <string name="button_remap_screen_off_hint">مع إيقاف تشغيل الشاشة، اضغط مع الاستمرار على الزر المحدد لتشغيل الإجراء الخاص به. تتطلب هواتف Pixel ميزة العرض دائمًا.</string>
+    <string name="button_remap_screen_on_hint">أثناء تشغيل الشاشة، اضغط مع الاستمرار على الزر المحدد لتشغيل الإجراء.</string>
+    <string name="button_remap_power_hold_handled_hint">Nesland يقوم بتشغيل هذه الإيماءة، لذا قم بتشغيل \"%1$s\". لم يعد الضغط على الزر يفتح قائمة الطاقة إلا إذا قمت باختيارها.</string>
+    <string name="permission_post_notifications_desc">يسمح بالتحديثات المباشرة وإشعارات متابعة الشاشة وإنذارات الموقع.</string>
+    <string name="caffeinate_notification_title">تظل الشاشة قيد التشغيل</string>
+    <string name="caffeinate_skip_countdown_desc">إبقاء الشاشة على الفور، دون العد التنازلي.</string>
+    <string name="perm_notif_policy_desc">مطلوب للتبديل بين أوضاع الصوت والاهتزاز والصامت من الجزيرة.</string>
+    <string name="caffeinate_timeout_infinity">∞</string>
+    <string name="caffeinate_live_channel_desc">إشعار مستمر أثناء إبقاء الشاشة قيد التشغيل</string>
+    <string name="perm_usage_stats_title">الوصول إلى الاستخدام</string>
+    <string name="perm_usage_stats_desc">يكتشف التطبيق الموجود حاليًا على الشاشة لتأخير فتح التطبيق ومؤشر نقطة الاتصال.</string>
+    <string name="island_dynamic_hide_status_bar_title">إخفاء أيقونات شريط الحالة عند توسيعها</string>
+    <string name="island_hide_icons_title">إخفاء أيقونات شريط الحالة أثناء ظهور الجزيرة</string>
+    <string name="debugging_tap_action_usb">USB</string>
+    <string name="on">مفعّل</string>
+    <string name="off">متوقف</string>
+    <string name="dns_preset_adguard">AdGuard DNS</string>
+    <string name="dns_preset_quad9">Quad9 DNS</string>
+    <string name="label_charging_mode_off">متوقف</string>
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="icon_vpn">VPN</string>
+    <string name="icon_volte">VoLTE / VoNR</string>
+    <string name="icon_motorola_ims">رمز موتورولا آي إم إس</string>
+    <string name="icon_motorola_ims_desc">إظهار رمز حالة IMS عند دعمه. يؤدي إيقاف تشغيل هذا إلى إخفاء الرمز دون تعطيل خدمات VoLTE أو IMS.</string>
+    <string name="icon_wifi_calling">Wi-Fi الاتصال / VoWiFi</string>
+    <string name="icon_tty">TTY</string>
+    <string name="stb_privacy_chip">مؤشرات الكاميرا والميكروفون</string>
+    <string name="stb_privacy_chip_summary">يديره Android</string>
+    <string name="stb_privacy_chip_info">Android يعرض الإصدار 12 والأحدث مؤشر الكاميرا أو الميكروفون عندما يصل أحد التطبيقات إلى هذه المستشعرات. Nesland لا يمكن التحكم بشكل موثوق في مؤشر النظام هذا. أنها لا تنتمي إلى الجزيرة.</string>
+    <string name="permission_read_phone_state_desc">مطلوب لإظهار حالة المكالمة وتفاصيل بطاقة SIM في الجزيرة.</string>
+    <string name="smart_wifi_title">سمارت Wi-Fi</string>
+    <string name="smart_wifi_desc">إخفاء بيانات الجوال عندما يكون Wi-Fi متصلاً</string>
+    <string name="status_bar_icons_disclaimer">قد تكون بعض الخيارات غير متاحة على هاتفك.</string>
+    <string name="search_privacy_chip_desc">مؤشر النظام للوصول إلى الكاميرا والميكروفون</string>
+    <string name="cat_tools">الأدوات</string>
+    <string name="search_placeholder">بحث Nesland</string>
+    <string name="feature_device_unsupported_title">غير مدعوم على هذا الجهاز</string>
+    <string name="feature_device_unsupported_desc">هذا الهاتف أو الإصدار Android لا يدعم هذه الميزة.</string>
+    <string name="status_bar_settings_title">شريط الحالة</string>
+    <string name="feat_statusbar_icons_title">أيقونات شريط الحالة</string>
+    <string name="feat_statusbar_icons_desc">أيقونات شريط الحالة، وسلوك الساعة والجزيرة</string>
+    <string name="status_bar_section_island">شريط حالة الجزيرة</string>
+    <string name="feat_caffeinate_title">إبقاء الشاشة قيد التشغيل</string>
+    <string name="feat_button_remap_title">إجراءات زر الأجهزة</string>
+    <string name="feat_conscious_gate_title">تأخير فتح التطبيق</string>
+    <string name="search_smart_wifi_title">سمارت Wi-Fi</string>
+    <string name="search_smart_wifi_desc">إخفاء بيانات الجوال عندما يكون Wi-Fi متصلاً</string>
+    <string name="search_caffeinate_abort_screen_off_title">توقف عند إيقاف تشغيل الشاشة</string>
+    <string name="search_caffeinate_abort_screen_off_desc">توقف عن إبقاء الشاشة قيد التشغيل عند قفل الهاتف يدويًا.</string>
+    <string name="search_remap_enable_title">تخصيص أزرار الأجهزة</string>
+    <string name="search_conscious_gate_enable_title">تمكين تأخير فتح التطبيق</string>
+    <string name="search_conscious_gate_enable_desc">قم بتشغيل أو إيقاف تشغيل شاشة الإيقاف المؤقت للتطبيقات المحددة.</string>
+    <string name="search_conscious_gate_pick_desc">اختر التطبيقات التي تعرض شاشة الإيقاف المؤقت.</string>
+    <string name="perm_shizuku_desc">لتمكين الميزات المتقدمة، مثل توفير طاقة الخرائط وتخصيص أزرار الأجهزة.</string>
+    <string name="perm_shizuku_grant_desc">السماح لـ Shizuku بالوصول لاستخدام توفير الطاقة أثناء التنقل Google Maps.</string>
+    <string name="perm_root_title">الوصول إلى الجذر</string>
+    <string name="perm_root_desc">مطلوب للميزات المتقدمة عند استخدام الوصول إلى الجذر.</string>
+    <string name="perm_notif_listener_title">الوصول إلى الإخطار</string>
+    <string name="perm_notif_listener_desc">يسمح للجزيرة والتحديثات المباشرة ومؤشر التشغيل بقراءة الإشعارات.</string>
+    <string name="perm_accessibility_desc_common">لتمكين إيماءات الجزيرة وتخصيص أزرار الأجهزة.</string>
+    <string name="perm_install_packages_title">تثبيت تطبيقات غير معروفة</string>
+    <string name="perm_install_packages_desc">مطلوب لتثبيت التحديثات التي تم تنزيلها Nesland.</string>
+    <string name="perm_accessibility_desc_remap">يكتشف الضغط على زر الأجهزة.</string>
+    <string name="perm_accessibility_desc_essentials_on_display">مطلوب لاعتراض أحداث مفتاح مستوى الصوت أثناء إيقاف تشغيل الشاشة لتشغيل تراكب Nesland On Display.</string>
+    <string name="perm_write_secure_title">تعديل إعدادات النظام المحمية</string>
+    <string name="perm_write_secure_desc_common">تمكين تغييرات رمز شريط الحالة وبعض ميزات زر الجزيرة والأجهزة.</string>
+    <string name="perm_write_settings_desc">يسمح بإجراء تغييرات على إعدادات النظام لأيقونات شريط الحالة.</string>
+    <string name="perm_overlay_title">العرض على التطبيقات الأخرى</string>
+    <string name="perm_overlay_desc">يسمح لمؤشر التشغيل بالظهور فوق التطبيقات الأخرى.</string>
+    <string name="perm_xiaomi_background_popup_title">النوافذ المنبثقة في الخلفية</string>
+    <string name="perm_xiaomi_background_popup_desc">على أجهزة Xiaomi، اسمح لـ Nesland بإظهار النوافذ المنبثقة في الخلفية حتى يعمل تأخير فتح التطبيق.</string>
+    <string name="perm_action_grant">منح الوصول</string>
+    <string name="perm_action_copy_adb">نسخ الأمر ADB</string>
+    <string name="perm_action_enable">تمكين في الإعدادات</string>
+    <string name="perm_action_how_to">كيفية منح الوصول</string>
+    <string name="perm_action_granted">مسموح</string>
+    <string name="perm_write_secure_instructions">استخدم Shizuku أدناه أو انسخ الأمر وقم بتشغيله في غلاف ADB على جهاز الكمبيوتر الخاص بك.\n\nما عليك سوى منح هذا الإذن مرة واحدة.</string>
+    <string name="perm_battery_optimization_title">تحسين البطارية</string>
+    <string name="perm_battery_optimization_desc">قم بإيقاف تشغيل تحسين البطارية لـ Nesland للحفاظ على تشغيل الجزيرة في الخلفية.</string>
+    <string name="whats_new_clear_title">مسح أبرز الميزات الجديدة</string>
+    <string name="whats_new_clear_summary">قم بإزالة جميع أبرز الميزات الجديدة والمتغيرة الحالية.</string>
+    <string name="whats_new_clear_empty">تم الاعتراف بجميع التغييرات.</string>
+    <string name="whats_new_marked">الميزات الجديدة أو المتغيرة</string>
+    <string name="welcome_title">مرحبًا بك في Nesland</string>
+    <string name="welcome_developer_attribution">بواسطة Nes0x</string>
+    <string name="action_lets_begin">ابدأ</string>
+    <string name="acknowledgement_desc">تعمل بعض الميزات Nesland على تغيير إعدادات النظام وقد تؤثر على كيفية عمل هاتفك. منح الأذونات التي تحتاجها فقط.\n\nNesland مجاني ومفتوح المصدر. لا يتتبعك. قم بتثبيته فقط من مصدر موثوق.</string>
+    <string name="acknowledgement_footer">بحاجة الى مساعدة؟ اسأل المطور أو المجتمع.</string>
+    <string name="action_i_understand">فهمت</string>
+    <string name="feature_intro_desc">اضغط مع الاستمرار على إحدى الميزات أو لوحة الإعدادات السريعة واختر \"ما هذا؟\" لمعرفة كيفية عمله والأذونات التي يحتاجها.</string>
+    <string name="action_let_me_in">الدخول إلى التطبيق</string>
+    <string name="welcome_back_title">مرحبا بكم مرة أخرى في Nesland</string>
+    <string name="about_desc_statusbar_icons">السيطرة الكاملة على شريط الحالة الخاص بك.\n\nإخفاء الرموز الفردية مثل Wi-Fi، Bluetooth، أو البيانات الخلوية، أو إخفاء جميع أيقونات النظام أو الإشعارات مرة واحدة، أو إخفاء أيقونات النظام فقط أثناء قفل الجهاز. يمكن للرؤية الذكية إخفاء بيانات الهاتف المحمول تلقائيًا عند توصيل Wi-Fi أو في أوضاع معينة.\n\nيمكنك أيضًا إظهار الثواني في الساعة، أو تغيير موضعها أو إخفائها، أو إظهار نسبة البطارية، أو إخفاء شريط الحالة بالكامل. Android يدير مؤشرات الكاميرا والميكروفون بشكل مستقل. تحتاج بعض العلامات المتقدمة إلى Shizuku أو الجذر.\n\nهذه هي AOSP عناصر التحكم، لذا قد لا يحترمها نظام تشغيل جهازك جميعًا.</string>
+    <string name="about_desc_caffeinate">يمنع إيقاف تشغيل الشاشة تلقائيًا لفترة محددة أو لأجل غير مسمى. مفيدة عند القراءة أو اتباع وصفة.</string>
+    <string name="about_desc_conscious_gate">توقف مؤقتًا قبل فتح التطبيقات المحددة، مثل الوسائط الاجتماعية. يصبح زر المتابعة متاحًا بعد بضع ثوانٍ. يمكنك أيضًا إظهار الإيقاف المؤقت مرة أخرى بعد استخدام التطبيق لفترة أطول.</string>
+    <string name="about_desc_location_reached">احصل على إشعار عندما تقترب من وجهتك لضمان عدم تفويت المحطة أبدًا.\n\nانتقل إلى Google Maps، اضغط لفترة طويلة على دبوس قريب من وجهتك وتأكد من أنه مكتوب عليه \"دبوس مسقط\" (وإلا قد لا يكون حساب المسافة دقيقًا)، ثم قم بمشاركة الموقع مع التطبيق Nesland وابدأ التتبع.</string>
+    <string name="location_reached_add_title">أضف الوجهة</string>
+    <string name="location_reached_edit_title">تحرير الوجهة</string>
+    <string name="location_reached_saved_destinations">الوجهات المحفوظة</string>
+    <string name="location_reached_no_saved_dest">لا توجد وجهات محفوظة.</string>
+    <string name="location_reached_instructional_desc">قم بإسقاط دبوس في Google Maps وشاركه مع Nesland لحفظ وجهتك.\n\nيتم قياس المسافة في خط مستقيم. الأوقات والمسافات هي تقديرات.</string>
+    <string name="location_reached_to_go">المسافة المتبقية</string>
+    <string name="location_reached_service_remaining_with_eta">المسافة المتبقية: %1$s (%2$d%%) · الوقت المتبقي: %3$s</string>
+    <string name="location_reached_new_destination">وجهة جديدة</string>
+    <string name="diy_action_caffeinate_on">إبقاء الشاشة قيد التشغيل</string>
+    <string name="diy_action_caffeinate_off">استعادة مهلة الشاشة</string>
+    <string name="diy_action_wifi_on">تشغيل Wi-Fi</string>
+    <string name="diy_action_wifi_off">إيقاف Wi-Fi</string>
+    <string name="diy_action_wifi_toggle">تبديل Wi-Fi</string>
+    <string name="diy_action_circle_to_search">دائرة للبحث</string>
+    <string name="update_channel_name">تحديثات التطبيق</string>
+    <string name="notification_update_subtext">اطلع على الجديد في Nesland الإصدار%1$s</string>
+    <string name="action_update_to_version">التحديث إلى Nesland الإصدار %1$s</string>
+    <string name="action_check_for_updates">البحث عن تحديثات</string>
+    <string name="network_type_5g">5G</string>
+    <string name="network_type_4g">4G</string>
+    <string name="network_type_3g">3G</string>
+    <string name="error_loading_apps">تعذر تحميل قائمة التطبيقات. حاول ثانية.</string>
+    <string-array name="keywords_haptic">
+        <item>اهتزاز</item>
+        <item>المس</item>
+        <item>يشعر</item>
+    </string-array>
+    <string-array name="keywords_network_visibility">
+        <item>شبكة</item>
+        <item>الرؤية</item>
+        <item>تلقائي</item>
+        <item>إخفاء</item>
+    </string-array>
+    <string-array name="keywords_restore_default">
+        <item>استعادة</item>
+        <item>default</item>
+        <item>أيقونة</item>
+    </string-array>
+    <string-array name="keywords_keyboard">
+        <item>لوحة المفاتيح</item>
+        <item>الارتفاع</item>
+        <item>الحشو</item>
+        <item>لمسي</item>
+        <item>إدخال</item>
+    </string-array>
+    <string-array name="keywords_flashlight">
+        <item>ضوء</item>
+        <item>الشعلة</item>
+    </string-array>
+    <string-array name="keywords_flashlight_pulse">
+        <item>ضوء</item>
+        <item>الشعلة</item>
+        <item>نبض</item>
+        <item>إشعار</item>
+    </string-array>
+    <string-array name="keywords_power_camera_flip">
+        <item>القوة</item>
+        <item>كاميرا</item>
+        <item>الوجه</item>
+        <item>selfie</item>
+        <item>مزدوج</item>
+    </string-array>
+    <string-array name="keywords_power_hold">
+        <item>القوة</item>
+        <item>عقد</item>
+        <item>اضغط لفترة طويلة</item>
+        <item>مساعد</item>
+        <item>قائمة الطاقة</item>
+    </string-array>
+    <string-array name="keywords_pocket_detection">
+        <item>جيب</item>
+        <item>القرب</item>
+        <item>الاستشعار</item>
+        <item>الشعلة</item>
+        <item>تلقائي</item>
+    </string-array>
+    <string-array name="keywords_qs_stay_awake">
+        <item>مستيقظا</item>
+        <item>مطور</item>
+        <item>القوة</item>
+        <item>تهمة</item>
+    </string-array>
+    <string-array name="keywords_notification_lighting">
+        <item>توهج</item>
+        <item>إشعار</item>
+        <item>أدى</item>
+    </string-array>
+    <string-array name="keywords_round_shape">
+        <item>جولة</item>
+        <item>الشكل</item>
+        <item>حافة</item>
+    </string-array>
+    <string-array name="keywords_privacy">
+        <item>آمن</item>
+        <item>الخصوصية</item>
+        <item>البيومترية</item>
+        <item>وجه</item>
+        <item>بصمة</item>
+    </string-array>
+    <string-array name="keywords_sound_accessibility">
+        <item>صوت</item>
+        <item>إمكانية الوصول</item>
+        <item>اسمع</item>
+    </string-array>
+    <string-array name="keywords_timeout">
+        <item>البقاء</item>
+        <item>على</item>
+        <item>مهلة</item>
+    </string-array>
+    <string-array name="keywords_wake_display">
+        <item>المس</item>
+        <item>استيقظ</item>
+        <item>عرض</item>
+    </string-array>
+    <string-array name="keywords_timer">
+        <item>مؤقت</item>
+        <item>انتظر</item>
+        <item>مهلة</item>
+    </string-array>
+    <string-array name="keywords_selection">
+        <item>قائمة</item>
+        <item>منتقي</item>
+        <item>اختيار</item>
+    </string-array>
+    <string-array name="keywords_visual_style">
+        <item>الرسوم المتحركة</item>
+        <item>البصرية</item>
+        <item>انظر</item>
+    </string-array>
+    <string-array name="keywords_quiet_filter">
+        <item>هادئ</item>
+        <item>تجاهل</item>
+        <item>مرشح</item>
+    </string-array>
+    <string-array name="keywords_automation_lock">
+        <item>الأتمتة</item>
+        <item>تلقائي</item>
+        <item>قفل</item>
+    </string-array>
+    <string-array name="keywords_adb_debug">
+        <item>بنك التنمية الآسيوي</item>
+        <item>usb</item>
+        <item>تصحيح</item>
+    </string-array>
+    <string-array name="keywords_float_window">
+        <item>تعويم</item>
+        <item>نافذة</item>
+        <item>تراكب</item>
+    </string-array>
+    <string-array name="keywords_always_display">
+        <item>دائما</item>
+        <item>عرض</item>
+        <item>ساعة</item>
+    </string-array>
+    <string-array name="keywords_audio_mute">
+        <item>الصوت</item>
+        <item>كتم الصوت</item>
+        <item>حجم</item>
+    </string-array>
+    <string-array name="keywords_blue_filter">
+        <item>أزرق</item>
+        <item>مرشح</item>
+        <item>تلقائي</item>
+    </string-array>
+    <string-array name="keywords_app_freezing">
+        <item>تجميد</item>
+        <item>شيزوكو</item>
+    </string-array>
+    <string-array name="keywords_manual_now">
+        <item>دليل</item>
+        <item>الآن</item>
+        <item>شيزوكو</item>
+    </string-array>
+    <string-array name="keywords_proximity_sensor">
+        <item>القرب</item>
+        <item>الاستشعار</item>
+        <item>وجه</item>
+        <item>أسفل</item>
+    </string-array>
+    <string-array name="keywords_switch_master">
+        <item>التبديل</item>
+        <item>سيد</item>
+    </string-array>
+    <string-array name="keywords_vibration">
+        <item>اهتزاز</item>
+        <item>يشعر</item>
+    </string-array>
+    <string-array name="keywords_battery">
+        <item>البطارية</item>
+        <item>تهمة</item>
+        <item>التحسين</item>
+        <item>بكسل</item>
+    </string-array>
+    <string name="license_emojis_title">emojis.json</string>
+    <string name="license_watch_esim_title">شاهد مساعد eSIM</string>
+    <string name="license_kaomoji_title">توليد kaomoji</string>
+    <string name="license_mit">MIT License</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_unknown">الترخيص غير محدد</string>
+    <string name="action_website">موقع الكتروني</string>
+    <string name="app_overcast">ملبد بالغيوم</string>
+    <string name="island_provider_pair_refused">هذا التطبيق لا يثق بهذا الإصدار من Nesland</string>
+    <string name="app_airsync">إيرسينك</string>
+    <string name="app_minus">ناقص</string>
+    <string name="app_synced">تمت المزامنة</string>
+    <string name="feat_location_reached_title">تنبيه الوجهة</string>
+    <string name="perm_location_desc">يتيح Nesland تنبيهك بالقرب من وجهتك.</string>
+    <string name="location_reached_notification_title">تم الوصول إلى الوجهة</string>
+    <string name="location_reached_notification_desc">لقد وصلت إلى وجهتك.</string>
+    <string name="location_reached_service_remaining">المسافة المتبقية: %1$s (%2$d%%)</string>
+    <string name="location_reached_channel_desc">يظهر مدى بعدك عن وجهتك.</string>
+    <string name="location_reached_alarm_title">الوجهة قريبة</string>
+    <string name="privileged_mode_shizuku">Shizuku</string>
+    <string name="privileged_mode_dhizuku">ديزوكو</string>
+    <string name="privileged_mode_porter">بورتر</string>
+    <string name="perm_nearby_devices_desc">يسمح للأجهزة المتصلة Bluetooth بالظهور على الجزيرة وفي التحديثات المباشرة.</string>
+    <plurals name="relative_years_ago">
+        <item quantity="zero">قبل %1$d سنة</item>
+        <item quantity="one">قبل %1$d سنة</item>
+        <item quantity="two">قبل %1$d سنة</item>
+        <item quantity="few">قبل %1$d سنوات</item>
+        <item quantity="many">قبل %1$d سنة</item>
+        <item quantity="other">قبل %1$d سنة</item>
+    </plurals>
+    <string name="label_battery_grant_stats_desc">امنح إذن BATTERY_STATS عبر Shizuku أو ADB لعرض صحة البطارية (%) وتاريخ تصنيعها وأول استخدام لها.</string>
+    <string name="label_reset_battery_stats_desc">يمحو سجل استهلاك البطارية، بما في ذلك استهلاك التطبيقات، ويبدأ القياس من مستوى الشحن الحالي. (dumpsys batterystats --reset)</string>
+    <string name="label_auto_reset_battery_stats_desc">إعادة ضبط إحصاءات البطارية عند فصل الشاحن إذا تجاوز الشحن 90%.</string>
+    <string name="label_marquee_speed">سرعة تمرير النص</string>
+    <string name="prank_trial_expired_title">انتهت صلاحية النسخة التجريبية Nesland الخاصة بك</string>
+    <string name="prank_trial_expired_desc">انتهت الفترة التجريبية المجانية التي تبلغ Nesland الخاصة بك. الوصول إلى الميزات المتقدمة مثل Button Remap وتجميد التطبيقات والأتمتة الذاتية مع Premium.</string>
+    <string name="prank_reveal_desc">فقط أمزح، Nesland هو وسيظل دائمًا مجانيًا ومفتوح المصدر. يتمتع! (っ◕‿◕)っ</string>
+    <string name="label_none">لا شيء</string>
+    <string-array name="keywords_back_gesture">
+        <item>العودة</item>
+        <item>انتقد</item>
+        <item>حافة</item>
+        <item>لفتة</item>
+        <item>حساسية</item>
+    </string-array>
+    <string name="external_control_token_saved">تم حفظ مفتاح الوصول</string>
+    <string name="perm_external_control_label">ميزات التحكم Nesland</string>
+    <string name="perm_external_control_desc">قراءة وتحديث والتحكم في الميزات والإعدادات Nesland.</string>
+    <string name="app_medrop">MeDrop</string>
+    <string name="licenses_credits_title">التراخيص والاعتمادات</string>
+    <string name="licenses_credits_subtitle">المشاريع مفتوحة المصدر المستخدمة في Nesland</string>
+    <string name="action_license">الترخيص</string>
+    <string name="action_source_code">كود المصدر</string>
+    <string name="perm_contacts_title">الوصول إلى جهات الاتصال</string>
+    <string name="perm_contacts_desc">مطلوب لإظهار أسماء المتصلين في الجزيرة.</string>
+    <string name="settings_section_permissions">الأذونات</string>
+    <string name="perm_calendar_desc">يسمح لأحداث التقويم بالظهور على الجزيرة وفي التحديثات المباشرة.</string>
+    <string name="perm_sensitive_notifications_desc">Android يخفي الرموز لمرة واحدة من مستمعي الإشعارات. Nesland يحتاج إلى هذا الوصول لإظهار الرموز على الجزيرة.</string>
+    <string name="duo_action_long_press_title">ضغط مطوّل</string>
+    <string name="about_desc_island">تعرض الجزيرة حول الكاميرا الأمامية الإشعارات والموسيقى وأجهزة ضبط الوقت والملاحة والبطارية وغيرها من المعلومات الحية. قم بإنشاء العناصر الخاصة بك في المحرر أو عرض المحتوى من التطبيقات المتوافقة.\n\nاضغط على الجزيرة لتوسيعها. استخدم الإيماءات للتحكم في مستوى الصوت أو السطوع أو تشغيل الإجراءات الخاصة بك.\n\nقم بتخصيص مظهره وموضعه ومدة العرض وإمكانية الرؤية. قم بإخفاء المحتوى الحساس على شاشة القفل، أو قم بدمج الجزيرة مع Duo.</string>
+    <string name="island_section_placement">الموقف والحجم</string>
+    <string name="island_bond_scale_title">مقياس عندما تعلق</string>
+    <string name="island_always_bond_title">درجة صورة</string>
+    <string name="island_bond_keep_gap_title">حافظ على فجوة الكاميرا</string>
+    <string name="island_section_statusbar">شريط الحالة</string>
+    <string name="island_balance_split_unavailable">غير متاح أثناء تقسيم الفقاعات الثانوية</string>
+    <string name="island_statusbar_aware_width_title">عرض شريط الحالة على علم</string>
+    <string name="island_max_items_title">الحد الأقصى للعناصر المرئية</string>
+    <string name="island_peek_width_title">عرض نظرة خاطفة</string>
+    <string name="island_section_interactions">اللمس والإيماءات</string>
+    <string name="island_section_expanded">عرض موسع</string>
+    <string name="island_section_landscape">انقطاع المناظر الطبيعية والكاميرا</string>
+    <string name="island_section_attachments">المرفقات</string>
+    <string name="island_attachments_title">السماح بمرفقات التطبيق</string>
+    <string name="island_attachments_info">يتيح للتطبيقات المتصلة عرض محتوى إضافي في شكل مرفق أسفل الجزيرة الموسعة، مثل كلمات الأغاني المتزامنة ضمن مشغل الوسائط. قم بإيقاف تشغيل هذا لإخفاء المرفقات من كل تطبيق. يمكنك أيضًا إيقاف تشغيلها لتطبيق واحد في خيارات الجزيرة الخاصة به.</string>
+    <string name="island_timeout_title">مدة المعاينة</string>
+    <string name="island_hide_in_owner_app_title">إخفاء العناصر في التطبيق المصدر الخاص بهم</string>
+    <string name="island_hide_media_in_owner_app_title">إخفاء الوسائط في التطبيق المصدر الخاص بها</string>
+    <string name="island_battery_percentage_title">إظهار نسبة البطارية</string>
+    <string name="island_battery_percentage_conditional_title">فقط عندما يتغير لون البطارية</string>
+    <string name="island_battery_status_icon_title">إظهار رمز الحالة</string>
+    <string name="island_battery_icon_conditional_title">إخفاء أيقونة البطارية الخاملة عندما تظهر بمفردها</string>
+    <string name="island_glow_rim_title">حافة الضوء</string>
+    <string name="island_expanded_dark_theme_warning">المظهر الداكن الموسع قيد التشغيل. إذا كان نص الجزيرة أو ألوانها تبدو خاطئة، فقم بتصفية Nesland منها في إعدادات العرض.</string>
+    <string name="island_notif_themed_bubble_title">استخدم ألوان التطبيق للفقاعات</string>
+    <string name="island_expanded_roundness_title">شعاع الزاوية</string>
+    <string name="island_expanded_timeout_title">مدة العرض الموسعة</string>
+    <string name="island_expanded_timeout_desc">طي العرض الموسع تلقائيًا بعد هذا الوقت. الصفر يعطل الموقت.</string>
+    <string name="island_expanded_padding_title">التباعد الداخلي</string>
+    <string name="island_expanded_top_padding_title">التباعد العلوي</string>
+    <string name="island_expanded_bottom_padding_title">تباعد القاع</string>
+    <string name="island_catch_up_title">احتفظ بالأيقونات بعد المعاينة</string>
+    <string name="island_catch_up_desc">احتفظ بأيقونات الإشعارات متاحة بعد إغلاق المعاينة.</string>
+    <string name="island_catch_up_timeout_title">وقت عرض الأيقونة</string>
+    <string name="island_carousel_scale_title">مقياس دائري</string>
+    <string name="island_carousel_scale_desc">يغير حجم الشريط الموجود أسفل الجزيرة الموسعة.</string>
+    <string name="island_calendar_priority_minutes">%1$d د</string>
+    <string name="island_show_when_title">عرض الجزيرة متى</string>
+    <string name="island_call_ring_shake_title">اهتز أثناء الرنين</string>
+    <string name="island_sound_mode_vibrate_shake_title">اهتز عند التبديل إلى الاهتزاز</string>
+    <string name="island_battery_charging_anim_title">تحريك المخطط التفصيلي عند الشحن</string>
+    <string name="island_battery_critical_anim_title">مخطط النبض في البطارية الحرجة</string>
+    <string name="island_brief_two_line_header_title">2 رأس الخط</string>
+    <string name="island_brief_event_count_title">أحداث التقويم</string>
+    <string name="island_status_permissions_title">تحقق من الأذونات</string>
+    <string name="island_status_accessibility_missing">لا يمكن أن تظهر الجزيرة بدون خدمة إمكانية الوصول Nesland.</string>
+    <string name="island_status_notification_access_missing">اسمح Nesland بقراءة الإشعارات حتى تعمل هذه الميزة.</string>
+    <string name="island_status_shown">تظهر على الجزيرة</string>
+    <string name="island_status_detected_hidden">تم اكتشافه ولكنه مخفي حاليًا على الجزيرة. تحقق من الرؤية والأولوية.</string>
+    <string name="island_progress_notifications_title">إخطارات التقدم</string>
+    <string name="island_progress_notifications_desc">يعرض التقدم الذي تشاركه التطبيقات الأخرى، مثل التنزيلات. يعمل على Android 15.</string>
+    <string name="live_updates_android_version_desc">تحتاج تحديثات النظام المباشرة إلى الإصدار Android 16 أو إصدار أحدث. لا يزال بإمكان الجزيرة إظهار إشعارات التقدم القياسية.</string>
+    <string name="live_updates_permissions_missing">السماح لـ Nesland بقراءة الإشعارات وإرسالها لإنشاء تحديثات مباشرة.</string>
+    <string name="island_flashlight_device_blocked">Nesland لا يمكن مراقبة المصباح اليدوي الموجود على هذا الجهاز بأمان لأنه قد يتداخل مع الكاميرا.</string>
+    <string name="island_flashlight_no_flash">Android لم يتم الإبلاغ عن فلاش الكاميرا على هذا الجهاز.</string>
+    <string name="island_flashlight_observation_failed">Nesland تعذر قراءة حالة المصباح من Android.</string>
+    <string name="island_flashlight_unavailable">Android تفيد بأن المصباح غير متوفر. حاول إغلاق التطبيقات التي تستخدم الكاميرا.</string>
+    <string name="island_flashlight_waiting">المصباح مطفأ. تظهر الأيقونة الخاصة به عند تشغيله.</string>
+    <string name="island_flashlight_source_desc">يظهر عنصر تحكم عندما يكون المصباح قيد التشغيل.</string>
+    <string name="island_timers_source_desc">إظهار الوقت المنقضي أو المتبقي من إشعارات الساعة وتسجيل الشاشة.</string>
+    <string name="island_timers_waiting">في انتظار مؤقت أو ساعة توقيت أو تسجيل الشاشة. بعض تنسيقات الإشعارات غير مدعومة.</string>
+    <string name="island_timers_filtered">تحقق من قائمة التطبيقات ومفتاح تسجيل الشاشة. تقوم عوامل التصفية الخاصة بك بإخفاء جميع العدادات النشطة.</string>
+    <string name="island_navigation_source_desc">يعرض المنعطف التالي والمسافة من إشعار التنقل المدعوم.</string>
+    <string name="island_navigation_waiting">في انتظار الاتجاهات. ابدأ مسارًا في تطبيق الخرائط أو أي تطبيق آخر يرسل إشعارات التنقل.</string>
+    <string name="island_navigation_android_auto_hidden">مخفي لأن Android Auto متصل. يمكنك تغيير هذا في خيارات التنقل.</string>
+    <string name="island_calendar_permission_missing">اسمح لـ Nesland بقراءة التقويم الخاص بك لإظهار الأحداث القادمة.</string>
+    <string name="island_calendar_no_matching_events">لا توجد أحداث في الجزيرة. تحقق من التقويمات المحددة والنطاق الزمني والأحداث المخفية.</string>
+    <string name="island_timer_diagnostic_title">نسخ تشخيصات الساعة</string>
+    <string name="island_timer_diagnostic_desc">ابدأ تشغيل مؤقت أو ساعة توقيت قبل النسخ. يتضمن التقرير بيانات تعريف الإشعارات ويتخطى نص الإشعار.</string>
+    <string name="island_timer_diagnostic_copied">تم نسخ تشخيصات الساعة</string>
+    <string name="island_timer_options_title">الموقتات وساعات التوقف والتسجيل</string>
+    <string name="island_caffeinate_options_title">إبقاء الشاشة على الخيارات</string>
+    <string name="island_timers_show_screen_recorder_title">إظهار تسجيل الشاشة</string>
+    <string name="island_timers_filter_apps_title">إظهار التطبيقات المحددة فقط</string>
+    <string name="island_brief_title">ملخص اليوم</string>
+    <string name="island_brief_desc">المس الجزيرة مع الاستمرار لرؤية يومك والأجهزة المتصلة والمهام النشطة.</string>
+    <string name="island_navigation_expand_off">متوقف</string>
+    <string name="island_lock_mode_after_lock_screen">@string/island_device_state_unlocked</string>
+    <string name="island_lock_mode_on_lock_screen">@string/island_device_state_locked</string>
+    <string name="island_show_starlink_title">ستارلينك</string>
+    <plurals name="island_hotspot_clients">
+        <item quantity="zero">%d جهاز</item>
+        <item quantity="one">%d جهاز</item>
+        <item quantity="two">%d جهاز</item>
+        <item quantity="few">%d أجهزة</item>
+        <item quantity="many">%d جهاز</item>
+        <item quantity="other">%d جهاز</item>
+    </plurals>
+    <string name="island_secondary_bubbles_count_title">حد الفقاعة والرمز</string>
+    <string name="island_secondary_bubble_side_title">موقف الفقاعة</string>
+    <string name="island_brief_only_title">تظهر فقط في النظرة العامة</string>
+    <string name="island_brief_show_alarm_title">عرض التنبيه التالي</string>
+    <string name="island_brief_options_title">إعدادات نظرة عامة</string>
+    <string name="island_launcher_mode_title">قاذفة</string>
+    <string name="island_mode_default">الافتراضي</string>
+    <string name="island_launcher_mode_hide">إخفاء في قاذفة</string>
+    <string name="island_launcher_mode_only">فقط في قاذفة</string>
+    <string name="island_rotation_mode_title">دوران</string>
+    <string name="island_rotation_mode_portrait">فقط عندما صورة</string>
+    <string name="island_rotation_mode_landscape">فقط عندما المناظر الطبيعية</string>
+    <string name="island_provider_chip_title">تظهر في كبسولة</string>
+    <string name="island_provider_attachments_title">السماح بالمرفقات</string>
+    <string name="island_alarm_window_hours">%1$d س</string>
+    <string name="island_network_wifi">Wi-Fi</string>
+    <string name="island_notif_conversations_title">رسائل المحادثة الجماعية</string>
+    <string name="island_notif_conversations_desc">إظهار الرسائل الحالية من محادثة واحدة معًا.</string>
+    <string name="island_touch_pause">وقفة العد التنازلي أثناء اللمس</string>
+    <string name="island_touch_pause_desc">احتفظ بإشعار لإبقائه مرئيًا، حتى في وضع ملء الشاشة. الضغط لفترة طويلة لن يفتح التطبيق بعد الآن.</string>
+    <string name="island_app_durations">عرض الوقت عن طريق التطبيق</string>
+    <string name="island_app_durations_desc">اختر تطبيقًا لتعيين مدة النافذة المنبثقة. تستخدم التطبيقات الأخرى الإعداد الافتراضي. تحتفظ الرموز لمرة واحدة بمدتها المنفصلة.</string>
+    <string name="island_reset_duration">استعادة المدة الافتراضية لـ %1$s</string>
+    <string name="island_notif_skip_shown_title">لا تكرر المعاينات</string>
+    <string name="island_notif_skip_shown_desc">تجنب إظهار نفس معاينة الإشعارات مرة أخرى. لا يزال من الممكن ظهور رسائل جديدة.</string>
+    <plurals name="screenshot_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">%d يوم</item>
+        <item quantity="two">%d يوم</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="screenshot_auto_clean_notification_title">
+        <item quantity="zero">نقل لقطة الشاشة إلى المهملات بعد %d يوم</item>
+        <item quantity="one">نقل لقطة الشاشة إلى المهملات بعد %d يوم</item>
+        <item quantity="two">نقل لقطة الشاشة إلى المهملات بعد %d يوم</item>
+        <item quantity="few">نقل لقطة الشاشة إلى المهملات بعد %d أيام</item>
+        <item quantity="many">نقل لقطة الشاشة إلى المهملات بعد %d يوم</item>
+        <item quantity="other">نقل لقطة الشاشة إلى المهملات بعد %d يوم</item>
+    </plurals>
+    <string name="island_notif_peek_style_search_desc">اختر معاينة إشعارات واسعة أو مدمجة أو موسعة.</string>
+    <string name="island_notif_hub_desc">يحتفظ بأيقونات الإشعارات النشطة على الجزيرة حتى يقوم Android بإزالتها. يتطلب إظهار الإخطارات.</string>
+    <string name="island_notif_hub_chat_pictures">تفضل صور المحادثة</string>
+    <string name="island_notif_hub_overflow_title">المزيد من الإخطارات</string>
+    <string name="island_notif_hub_title">مركز الإخطار</string>
+    <string name="island_notif_dismiss_elasticity">انتقاد المقاومة</string>
+    <string name="island_notif_preview_lines_title">الخطوط في المعاينة</string>
+    <string name="island_notif_shade_section">الظل (Essentials)</string>
+    <string name="island_notif_dismissal_undo">السماح بالتراجع حتى يغلق الظل</string>
+    <string name="island_notif_tap_to_expand">انقر لتوسيع الإشعار</string>
+    <string name="island_notif_summaries">تلخيص المجموعات باستخدام الذكاء الاصطناعي</string>
+    <string name="island_notif_hub_order_title">ترتيب الأيقونة</string>
+    <string name="island_notif_hub_include_silent">احتفظ بأيقونات للإشعارات الصامتة</string>
+    <string name="island_notif_hub_panel">لوحات الإخطار والإيماءات</string>
+    <string name="island_notif_hub_panel_desc">اختر لوحة وقم بتكوين الإيماءات على الفقاعات وفي الجزء العلوي من الشاشة.</string>
+    <string name="island_notif_clear_group">رفض المجموعة</string>
+    <string name="island_notif_hub_panel_clear">مسح الإشعار \"%1$s\"</string>
+    <string name="island_notif_hub_group_apps">المجموعة حسب التطبيق</string>
+    <string name="island_notif_force_dismiss_on_open">واضح عند فتح التطبيق المصدر</string>
+    <string name="island_notif_hub_order_recent">الأحدث أولاً</string>
+    <string name="island_notif_section_heads_up">معاينات الإخطار على الجزيرة</string>
+    <string name="island_notif_queue_desc">عرض المعاينات واحدة تلو الأخرى.</string>
+    <string name="island_media_keep_when_paused_title">احتفظ بالأيقونة على الجزيرة عند الإيقاف المؤقت</string>
+    <string name="shizuku_permission_missing_desc">السماح لـ Nesland بالوصول إلى Shizuku.</string>
+    <string name="shizuku_permission_missing_feature_desc">لاستخدام %1$s، اسمح لـ Nesland بالوصول إلى Shizuku.</string>
+    <string name="island_media_show_other_actions_title">أخرى</string>
+    <string name="island_media_buttons_title">الأزرار</string>
+    <string name="island_media_button_shuffle_title">خلط ورق اللعب</string>
+    <string name="island_media_button_repeat_title">كرر</string>
+    <string name="island_media_button_dislike_title">لا يعجبني</string>
+    <string name="island_media_button_playlist_title">أضف إلى قائمة التشغيل</string>
+    <string name="island_media_button_radio_title">ابدأ الراديو</string>
+    <string name="settings_reset_all_info_title">إعادة تعيين Nesland البيانات</string>
+    <string name="settings_reset_all_info_desc">يعيد ضبط جميع الإعدادات والبيانات Nesland إلى بداية جديدة. لا يتم التراجع عن إعدادات النظام والأذونات وأي شيء Nesland تم تغييره على جهازك، مثل الإعدادات الآمنة.</string>
+    <string name="feature_reset_info_desc">يعيد ضبط كل إعداد Nesland لهذه الميزة على الوضع الافتراضي. لا يتم تغيير إعدادات النظام والأذونات.</string>
+    <string name="island_media_bubble_title">تظهر في فقاعة</string>
+    <string name="island_media_bubble_fill_art_title">املأ الفقاعة بغطاء فني</string>
+    <string name="island_backdrop_blur_incompatible_chip">يقوم الجهاز بالإبلاغ عن عدم التوافق</string>
+    <string name="island_backdrop_blur_unavailable_disabled">Android قام بإيقاف تعتيم النافذة. تحقق من خيارات توفير البطارية والمطور. يعود الإعداد عندما يكون التمويه متاحًا.</string>
+    <string name="island_backdrop_blur_unavailable_api">لا يدعم هذا الجهاز طمس الخلفية على الجزيرة.</string>
+    <string name="license_emojis_desc">مجموعة بيانات وتصنيفات الرموز التعبيرية الشاملة المستخدمة في لوحة المفاتيح المدمجة.</string>
+    <string name="license_watch_esim_desc">تسليم Pixel Watch eSIM وتحليل رمز التنشيط المستخدم في أداة تثبيت eSIM للساعة.</string>
+    <string name="license_kaomoji_desc">مجموعة بيانات Kaomoji ومجموعات أحرف Unicode لـ kaomojis على لوحة المفاتيح.</string>
+    <string name="device_android_version">Android %1$s (%2$s)</string>
+    <string name="content_desc_hide_token">إخفاء مفتاح الوصول</string>
+    <string name="content_desc_show_token">إظهار مفتاح الوصول</string>
+    <string name="button_remap_root_granted">تم منح الوصول إلى الجذر</string>
+    <string name="diy_pin_app_failed">تعذر تثبيت التطبيق.</string>
+    <string name="island_persistent_order_info">يحافظ على العناصر بالترتيب المختار، حتى لو كانت الفجوات بينها غير متساوية.</string>
+    <string name="island_timeout_after_marquee_title">انتظر حتى ينتهي النص من التمرير</string>
+    <string name="diy_paste_action_empty">لا يوجد إجراء منسوخ للصقه</string>
+    <string name="island_timers_stack_title">كومة الموقتات الفردية</string>
+    <string name="island_brief_live_activities_title">الأنشطة الحية</string>
+    <string name="island_brief_square_hint">سيتم تربيع البلاط عند توفر قطعتين على الأقل</string>
+    <string name="island_notif_peek_on_landscape_title">استخدم سطرًا واحدًا في الوضع الأفقي</string>
+    <string name="island_timers_stack_info">ترسل بعض تطبيقات الساعة جميع المؤقتات قيد التشغيل كإشعار واحد.\n\nإيقاف: كل مؤقت هو نشاط مباشر خاص به.\n\nتشغيل: تشارك الموقتات نشاطًا مباشرًا واحدًا. يُظهر العرض المضغوط العد التنازلي بأقل وقت متبقي، بينما يسرد العرض الموسع كل هذه العناصر.\n\nالأزرار تأتي من تطبيق الساعة. مع تشغيل العديد من المؤقتات، Google Clock يقدم واحدًا فقط يقوم بإعادة ضبطها جميعًا، لذلك فهو يؤثر على كل مؤقت أينما تنقر عليه.</string>
+    <string name="diy_paste_action_unsupported">لا يمكن استخدام هذا الإجراء هنا</string>
+    <string name="diy_action_dark_theme_on">قم بتشغيل المظهر الداكن</string>
+    <string name="diy_action_dark_theme_off">قم بإيقاف تشغيل المظهر الداكن</string>
+    <string name="diy_action_dark_theme_toggle">تبديل المظهر الداكن</string>
+    <string name="diy_action_show_taps_on">قم بتشغيل إظهار الصنابير</string>
+    <string name="diy_action_show_taps_off">قم بإيقاف تشغيل إظهار الصنابير</string>
+    <string name="diy_action_show_taps_toggle">تبديل إظهار الصنابير</string>
+    <string name="island_camera_gap_toggle_title">فجوة الكاميرا</string>
+    <string name="island_starlink_status_color_title">ألوان الحالة</string>
+    <string name="island_starlink_offline">غير متصل</string>
+    <string name="tour_toolbar">اضغط لفترة طويلة على شريط الأدوات لتخصيصه</string>
+    <string name="tour_feature_item">اضغط لفترة طويلة على أي ميزة أو فئة لوضعها في المفضلة أو معرفة المزيد</string>
+    <string name="tour_search_fab">ابحث عن أي شيء في Nesland</string>
+    <string name="tour_bug_report_fab">شيء غير صحيح؟ الإبلاغ عن خطأ من هنا</string>
+    <string name="tour_help_fab">استخدم هذا في أي وقت للحصول على المساعدة</string>
+    <string name="tour_design_switch">هل تفضل التصميم المعبر عن المواد؟ التبديل في الإعدادات</string>
+    <string name="feat_live_updates_desc">المعلومات الخاصة بك في شريحة شريط الحالة</string>
+    <string name="live_updates_enable_title">تمكين التحديثات المباشرة</string>
+    <string name="live_updates_promotion_blocked_title">السماح بالتحديثات المباشرة في إعدادات النظام</string>
+    <string name="live_updates_battery_always_title">اعرض دائما</string>
+    <string name="live_updates_battery_until_full">%1$s حتى يكتمل</string>
+    <string name="live_updates_media_chip_title">نص رقاقة</string>
+    <string name="live_updates_media_chip_song">أغنية</string>
+    <string name="live_updates_media_chip_artist">فنان</string>
+    <string name="live_updates_media_like_title">استبدل السابق بمثل</string>
+    <string name="live_updates_temporary_duration_title">عرض التغييرات ل</string>
+    <string name="live_updates_seconds">%1$d ث</string>
+    <string name="live_updates_calendar_lead_title">اعرض قبل البدء</string>
+    <string name="live_updates_any_time">في أي وقت</string>
+    <string name="live_updates_sound_mode_keep_title">استمر في العرض أثناء النشاط</string>
+    <string name="live_updates_starlink_speed_chip_title">إظهار السرعة في الشريحة</string>
+    <string name="live_updates_media_chip_liked">أعجبني</string>
+    <string name="live_updates_starlink_only_offline_title">تظهر فقط عندما تكون غير متصل بالإنترنت</string>
+    <string name="live_updates_marquee_title">قم بتمرير نص الشريحة الطويلة</string>
+    <string name="hide_clock_on_launcher_title">إخفاء الوقت على المشغل</string>
+    <string name="island_dismissible_title">جزيرة قابلة للرفض</string>
+    <string name="deep_link_unsupported">هذا الرابط غير مدعوم في هذا الإصدار من Nesland</string>
+    <string name="action_copy_link">انسخ الرابط</string>
+    <string name="action_set_value">تعيين القيمة</string>
+    <string name="duo_outline_color_auto">تلقائي</string>
+    <string name="duo_outline_color_dark">داكن</string>
+    <string name="duo_outline_color_light">فاتح</string>
+    <string name="media_output_this_phone">هذا الهاتف</string>
+    <string name="media_output_wired">سلكي</string>
+    <string name="button_remap_idle_actions_title">إجراءات أخرى عندما لا يتم تشغيل أي شيء</string>
+    <string name="island_still_hide_media_icon_title">إخفاء أيقونة تشغيل الوسائط</string>
+    <string name="island_navigation_hide_in_app_title">إخفاء الاتجاهات في تطبيق الملاحة</string>
+    <string name="bubble_mode_title">Android فقاعات المحادثة</string>
+    <string name="bubble_mode_desc">اختر كيفية تعامل الجزيرة مع Android فقاعات المحادثة.</string>
+    <string name="bubble_show">إظهار الكل</string>
+    <string name="bubble_open">تخطي المحادثات المفتوحة</string>
+    <string name="bubble_all">لا توجد معاينات تلقائية</string>
+    <string name="island_settings_categories">الرؤية والضوابط</string>
+    <string name="island_settings_placement_summary">انقطاع الكاميرا والحجم والتباعد</string>
+    <string name="island_settings_visuals_summary">الألوان والمؤثرات والنصوص والرسوم المتحركة</string>
+    <string name="island_settings_duration_summary">المعاينة والعرض الموسع ومدة الرمز</string>
+    <string name="island_settings_behavior_summary">استثناءات للتطبيقات والمصادر والمواقف</string>
+    <string name="island_haptics_title">الاهتزاز</string>
+    <string name="island_haptics_summary">نمط الاهتزاز وشدته لكل عنصر</string>
+    <string name="island_haptics_section_global">الإعدادات العامة</string>
+    <string name="island_haptics_enabled_title">اهتزاز الجزيرة</string>
+    <string name="island_haptics_enabled_desc">قم بتشغيل أو إيقاف جميع اهتزازات الجزيرة.</string>
+    <string name="island_haptics_unavailable_title">الاهتزاز غير متاح</string>
+    <string name="island_haptics_no_vibrator">لا يحتوي هذا الجهاز على محرك اهتزاز، لذلك تبقى اللمسات على الجزيرة بعيدة عن العمل.</string>
+    <string name="island_haptics_system_disabled_desc">تمكين ردود الفعل اللمسية في Android إعدادات الصوت والاهتزاز.</string>
+    <string name="island_haptics_section_default">الإعدادات الافتراضية</string>
+    <string name="island_haptics_default_desc">العناصر المعينة على الافتراضي تستخدم هذه الإعدادات.</string>
+    <string name="island_haptics_intensity">الشدة</string>
+    <string name="island_haptics_test">اختبار</string>
+    <string name="island_haptics_section_elements">العناصر</string>
+    <string name="island_haptics_section_gestures">الإيماءات والجزيرة</string>
+    <string name="island_haptics_mode_default">الافتراضي</string>
+    <string name="island_haptics_mode_off">متوقف</string>
+    <string name="island_haptics_mode_custom">مخصص</string>
+    <string name="island_haptics_inherits">يستخدم الإعدادات الافتراضية</string>
+    <string name="island_haptics_disabled_hint">تم إيقاف الاهتزاز لهذا العنصر</string>
+    <string name="island_haptics_type_default">الافتراضي</string>
+    <string name="island_haptics_type_subtle">خفية</string>
+    <string name="island_haptics_type_tick">علامة قصيرة</string>
+    <string name="island_haptics_type_click">انقر</string>
+    <string name="island_haptics_type_double">مزدوج</string>
+    <string name="island_haptics_type_strong">قوي</string>
+    <string name="island_haptics_type_rumble">الدمدمة</string>
+    <string name="island_haptics_target_pill_title">قضبان مدمجة</string>
+    <string name="island_haptics_target_pill_desc">الاهتزاز عند النقر على القضبان المدمجة والعناصر المدمجة الأخرى.</string>
+    <string name="island_haptics_target_line_title">السطر</string>
+    <string name="island_haptics_target_line_desc">النقر على الخط وتبديل المعاينات الموجودة في قائمة الانتظار.</string>
+    <string name="island_haptics_target_card_title">العناصر</string>
+    <string name="island_haptics_target_card_desc">النقرات على العناصر وطرق العرض الموسعة وخلفياتها.</string>
+    <string name="island_haptics_target_button_title">الأزرار</string>
+    <string name="island_haptics_target_button_desc">أزرار على العناصر والإشعارات وطرق العرض الموسعة.</string>
+    <string name="island_haptics_target_switch_title">مفاتيح</string>
+    <string name="island_haptics_target_switch_desc">تغيير المفاتيح والخيارات.</string>
+    <string name="island_haptics_target_notification_title">الإشعارات</string>
+    <string name="island_haptics_target_notification_desc">الإخطارات والأيقونات والإجراءات وإيماءات الظل</string>
+    <string name="island_haptics_target_gesture_title">الإيماءات</string>
+    <string name="island_haptics_target_gesture_desc">الاهتزاز عند الضرب والسحب والتمرير.</string>
+    <string name="island_haptics_target_hold_title">المس مع الاستمرار</string>
+    <string name="island_haptics_target_hold_desc">الضغط لفترة طويلة وردود الفعل أثناء الضغط.</string>
+    <string name="island_haptics_target_threshold_title">تفعيل الإيماءات</string>
+    <string name="island_haptics_target_threshold_desc">ردود الفعل عندما تصل الإيماءة إلى نقطة التنشيط الخاصة بها أو تتراجع عنها.</string>
+    <string name="island_haptics_target_island_title">توسيع والانهيار</string>
+    <string name="island_haptics_target_island_desc">فتح وإغلاق وتغيير حجم الجزيرة.</string>
+    <string name="island_settings_interactions_summary">انقر مع الاستمرار واسحب على الجزيرة</string>
+    <string name="island_settings_notifications_summary">المحور واللوحات والمعاينات والرموز OTP.</string>
+    <string name="island_settings_daily_summary">@string/island_brief_title</string>
+    <string name="island_settings_group_communication">التواصل والتنبيهات</string>
+    <string name="island_settings_group_daily">الوقت والأنشطة اليومية</string>
+    <string name="island_settings_group_media">وسائل الإعلام</string>
+    <string name="island_settings_group_device">الهاتف والنظام</string>
+    <string name="island_settings_group_connection">التوصيلات والملحقات</string>
+    <string name="island_settings_group_external">التطبيقات الخارجية</string>
+    <string name="island_settings_priority_title">أولوية العرض</string>
+    <string name="island_settings_priority_hint">قم بتحرير الترتيب لتغيير المصادر التي تظهر أولاً أو استعادة المصادر المخفية.</string>
+    <string name="island_settings_priority_edit_hint">اسحب لإعادة الترتيب. يؤدي الحفظ إلى إخفاء العناصر الموجودة أسفل السطر. تصبح المفاتيح سارية المفعول على الفور.</string>
+    <string name="island_settings_cancel_order">إلغاء تغييرات الطلب</string>
+    <string name="island_settings_preview_stage">معاينة قصيرة</string>
+    <string name="island_settings_card_stage">@string/island_section_expanded</string>
+    <string name="island_settings_icon_stage">الرموز بعد المعاينة</string>
+    <string name="island_settings_app_timing">توقيت خاص بالتطبيق</string>
+    <string name="island_settings_preview_duration_desc">الوقت الافتراضي لتحديث موجز. يمكن أن تتجاوز فترات الإشعارات الخاصة بالتطبيق هذه المدة.</string>
+    <string name="island_settings_hub_keeps_icons">يعرض مركز الإشعارات الإشعارات النشطة حتى يقوم Android بإزالتها.</string>
+    <string name="island_settings_dynamic_pin_duration">أحدث مدة أولوية الرمز</string>
+    <string name="island_settings_dynamic_pin_desc">في الفرز الديناميكي، تظل المعاينة الأخيرة أولاً في هذا الوقت. ولا يختفي الرمز بعد ذلك.</string>
+    <string name="island_settings_icon_duration_desc">المدة التي يظل فيها الرمز بعد إغلاق المعاينة الموجزة، عندما يكون المحور مغلقًا.</string>
+    <string name="island_settings_landscape_desc">السماح للجزيرة في المناظر الطبيعية. قد تتجاوز قواعد العرض الفردية هذا الإعداد الافتراضي.</string>
+    <string name="island_settings_owner_inherited">القاعدة العامة المذكورة أعلاه تخفي هذا بالفعل.</string>
+    <string name="island_settings_media_owner_desc">إخفاء عناصر التحكم في الوسائط فقط أثناء فتح التطبيق المصدر.</string>
+    <string name="island_settings_navigation_owner_desc">احتفظ بالاتجاهات على الجزيرة عند التبديل إلى تطبيق آخر.</string>
+    <string name="island_settings_preview_behavior">أسلوب المعاينة</string>
+    <string name="island_notif_keep_reading_title">إبقاء الإخطارات مفتوحة أثناء القراءة</string>
+    <string name="island_notif_keep_reading_desc">يظل الإشعار الذي تقوم بتوسيعه بنفسك مفتوحًا حتى تقوم بإغلاقه أو Android بإزالته. تحافظ المعاينات التلقائية والرموز التي تستخدم لمرة واحدة على مؤقتاتها العادية.</string>
+    <string name="island_settings_queue_hub">يحتفظ مركز الإشعارات دائمًا بقائمة انتظار الإشعارات.</string>
+    <string name="bubble_show_desc">إظهار المعاينات حتى عندما تكون الفقاعة مفتوحة.</string>
+    <string name="bubble_open_desc">إخفاء الإشعارات التي Android يمنعها عندما تكون فقاعة المحادثة مفتوحة.</string>
+    <string name="bubble_all_desc">أثناء فتح قفل الهاتف، لا يزال من الممكن ظهور الفقاعات المغلقة في مركز الإشعارات دون معاينة. تبقى الفقاعات المكبوتة المفتوحة مخفية.</string>
+    <string name="island_progressive_blur_light_desc">ينعم حواف السطح عند فتح عنصر متعدد الطبقات وأثناء النبضات. يستخدم تأثيرًا خفيفًا ما لم يتم تمكين التمويه الدقيق.</string>
+    <string name="island_progressive_blur_exact_title">طمس تدريجي دقيق</string>
+    <string name="island_progressive_blur_exact_desc">يطمس السطح ويتوهج أثناء النبضات. قد يقلل من الأداء.</string>
+    <string name="label_reduced_visual_cost">الرسوم المتحركة خفيفة الوزن</string>
+    <string name="desc_reduced_visual_cost">الحد من توهج الجزيرة وتأثيرات الجسيمات إلى 30 FPS. تظل الرسوم المتحركة للتنقل كما هي.</string>
+    <string name="label_visual_diagnostics">تشخيص توقيت الإطار</string>
+    <string name="desc_visual_diagnostics">سجل 10 ثوانٍ من إطارات نوافذ التطبيق. قم بالتمرير أو التنقل، ثم العودة إلى هنا. لا يقيس تراكب الجزيرة أو مكون النظام.</string>
+    <string name="visual_diagnostics_start">ابدأ القياس</string>
+    <string name="visual_diagnostics_stop">الانتهاء من القياس</string>
+    <string name="visual_diagnostics_running">تسجيل إطارات التطبيق…</string>
+    <string name="visual_diagnostics_empty">لم يتم تسجيل أي إطارات صالحة.</string>
+    <string name="visual_diagnostics_error">توقيت الإطار غير متوفر في هذه النافذة.</string>
+    <string name="visual_diagnostics_report">%1$d الإطارات · الوسيط %2$.1f ms · المئين 95 %3$.1f ms</string>
+    <string name="visual_diagnostics_deadlines">المواعيد النهائية للإطار الفائت: %1$d / %2$d</string>
+    <string name="visual_diagnostics_no_deadlines">المواعيد النهائية للإطار غير متوفرة.</string>
+    <string name="visual_diagnostics_omitted">العينات المفقودة: %1$d</string>
+    <string name="island_progressive_blur_strength_title">قوة الحافة الناعمة</string>
+    <string name="island_progressive_blur_reach_title">الوصول إلى الحافة الناعمة</string>
+    <string name="island_progressive_blur_preview">معاينة تأثير الضوء</string>
+    <string name="island_progressive_blur_preview_desc">اضبط أشرطة التمرير لرؤية التأثير في ذروته على خلفية نموذجية.</string>
+    <string name="island_progressive_blur_replay">لعب النبض</string>
+    <string name="island_brief_app_search_title">اسحب لأسفل على الاختصار للبحث في التطبيقات</string>
+    <string name="island_available_when_title">متاح عندما</string>
+    <string name="island_live_updates_count_title">عدد التحديثات الحية</string>
+    <string name="island_media_bubble_wide_title">فقاعة لاعب واسعة</string>
+    <string name="island_section_compact_layout">تصميم مدمج</string>
+    <string name="island_line_peek_title">عرض معاينات قصيرة</string>
+    <string name="island_line_peek_desc">قم بعرض التحديث لفترة وجيزة قبل العودة إلى العرض المضغوط.</string>
+    <string name="island_secondary_bubble_split_title">استخدم كلا جانبي الكاميرا</string>
+    <string name="island_expanded_bubbles_title">فقاعات واسعة</string>
+    <string name="island_expanded_bubbles_info">يعرض الوسائط والتحديثات المباشرة والأنشطة الأخرى بمزيد من التفاصيل في فقاعة أوسع.</string>
+    <string name="island_chips_title">كبسولات الجزيرة</string>
+    <string name="diy_action_clear_recents">مسح الأحداث الأخيرة</string>
+    <string name="island_notif_show_time_title">عرض الوقت</string>
+    <string name="island_time_ago_now">الآن</string>
+    <string name="island_time_ago_min">%d د</string>
+    <string name="island_time_ago_hr">%d س</string>
+    <string name="island_time_ago_day">%d يوم</string>
+    <string name="feat_media_chip_title">مؤشر التشغيل</string>
+    <string name="feat_media_chip_desc">شاهد المسار والفنان أسفل الجزيرة. انقر للتخطي إذا كان مدعومًا.</string>
+    <string name="about_desc_media_chip">يظهر المؤشر الغلاف والعنوان والفنان. السماح بالوصول إلى الإشعارات وعرضها على التطبيقات الأخرى. انقر للتخطي إذا كان المشغل الخاص بك يدعمه، أو قم بالتمرير لأعلى لإخفاء المؤشر. يمكنك أيضًا إضافة زر الإيقاف المؤقت.</string>
+    <string name="media_chip_next">المسار التالي</string>
+    <string name="media_chip_pause">وقفة</string>
+    <string name="media_chip_new_track">عندما يتغير المسار</string>
+    <string name="media_chip_resume">عند استئناف التشغيل</string>
+    <string name="media_chip_duration">وقت العرض</string>
+    <string name="media_chip_undo">إظهار زر الإيقاف المؤقت</string>
+    <string name="island_brief_app_search_bubbles_title">تطبيقات الفقاعات</string>
+    <string name="setting_force_mobile_layout_title">فرض تخطيط المحمول</string>
+    <string name="island_notif_skip_chat_pictures_title">تخطي صور الدردشة ل</string>
+    <string name="island_always_gestures_portrait_only_title">إيماءات الجزيرة المخفية في الوضع الرأسي فقط</string>
+    <string name="app_sort_recent">الأخيرة</string>
+    <string name="island_live_order_title">الطلب</string>
+    <string name="island_live_order_recent">الأخيرة</string>
+    <string name="island_live_order_priority">الأولوية</string>
+    <string name="diy_action_bluetooth_on">تشغيل Bluetooth</string>
+    <string name="diy_action_bluetooth_off">إيقاف Bluetooth</string>
+    <string name="diy_action_bluetooth_toggle">تبديل Bluetooth</string>
+    <string name="island_shadow_title">ظل الجزيرة</string>
+    <string name="island_shadow_blur_title">طمس</string>
+    <string name="island_shadow_spread_title">انتشار</string>
+    <string name="island_shadow_offset_y_title">إزاحة عمودية</string>
+    <string name="island_shadow_opacity_title">العتامة</string>
+    <string name="island_shadow_dynamic_title">استخدم لون التمييز</string>
+    <string name="island_shadow_when_title">إظهار الظل</string>
+    <string name="island_shadow_when_always">دائما</string>
+    <string name="island_shadow_when_compact">مدمج</string>
+    <string name="island_shadow_when_expanded">موسعة</string>
+    <string name="island_shadow_invert_dark_title">عكس في موضوع الظلام</string>
+    <string name="island_brief_phone_battery_title">إظهار بطارية الهاتف في قائمة الأجهزة</string>
+    <string name="island_brief_wifi_name_title">إظهار Wi-Fi اسم الشبكة</string>
+    <string name="island_brief_translucent_cards_title">عناصر شفافة</string>
+    <string name="island_shade_theme_title">موضوع اللوحة</string>
+    <string name="island_timers_peek_on_start_title">إظهار معاينة عند بدء العداد</string>
+    <string name="island_brief_app_search_help">ابحث عن التطبيقات وافتحها دون مغادرة النظرة العامة.</string>
+    <string name="island_brief_keep_expanded_help">أبقِ النظرة العامة مفتوحة حتى تقوم بإغلاقها يدويًا.</string>
+    <string name="island_bubbles_layout_section">فقاعات حول الكاميرا</string>
+    <string name="island_other_pulse_description">نظرة عامة تضيء الجزيرة عندما يبدأ أو يتغير توقيت أو نشاط الملاحة. لنبض رموز الإشعارات بدلاً من ذلك، استخدم قواعد العرض.</string>
+    <string name="island_inline_peek_title">عرض المعاينات داخل الجزيرة</string>
+    <string name="island_inline_peek_info">تتناسب بعض التنبيهات مع الجزيرة بحيث تظل الفقاعات الجانبية مرئية.</string>
+    <string name="panel_opening_section">فتح الألواح</string>
+    <string name="panel_shared_settings">كلا الفريقين</string>
+    <string name="panel_quick_silent_heading">الإخطارات الصامتة</string>
+    <string name="panel_quick_show_silent">إظهار الإخطارات الصامتة</string>
+    <string name="panel_quick_show_silent_desc">يغير فقط اللوحة السريعة. ولا يغير الرموز التي تظهر على الجزيرة.</string>
+    <string name="panel_style">اللوحة المفضلة</string>
+    <string name="panel_hold">المس مع الاستمرار</string>
+    <string name="panel_default">الإجراء القياسي</string>
+    <string name="panel_selected">اللوحة المفضلة</string>
+    <string name="panel_quick">لوحة سريعة</string>
+    <string name="panel_essentials">الظل (Essentials)</string>
+    <string name="panel_android">Android لوحة</string>
+    <string name="panel_off">لا يوجد إجراء</string>
+    <string name="panel_edge_hint">في الوضع الأفقي، اسحب أبعد بينما يكون شريط الحالة مخفيًا. بمجرد ظهوره، يؤدي التمرير العادي إلى فتح اللوحة. خارج المنطقة المحددة، يتولى Android التعامل مع الإيماءة.</string>
+    <string name="panel_reset">إعادة ضبط اللوحة والإيماءات</string>
+    <string name="panel_open_notification">فتح الإخطار</string>
+    <string name="panel_empty">لا الإخطارات</string>
+    <string name="panel_left_half">النصف الأيسر</string>
+    <string name="panel_right_half">النصف الأيمن</string>
+    <string name="panel_full">العرض الكامل</string>
+    <string name="panel_show_edge">إظهار منطقة الإيماءات</string>
+    <string name="panel_edge_start">بداية التمرير</string>
+    <string name="panel_edge_start_auto">تلقائي</string>
+    <string name="panel_edge_start_top">في الحافة العلوية</string>
+    <string name="panel_edge_start_below">أسفل شريط الحالة</string>
+    <string name="island_screen_recording">تسجيل الشاشة</string>
+    <string name="island_settings_layout">التخطيط والمظهر</string>
+    <string name="island_settings_visibility">حالة الشاشة والقفل</string>
+    <string name="island_notification_source_title">الإشعارات</string>
+    <string name="island_owner_all_desc">يخفي أيضًا الوسائط والاتجاهات. قم بتعيين الاستثناءات ضمن قواعد العرض.</string>
+    <string name="island_duration_seconds">%1$d ث</string>
+    <string name="island_duration_minutes">%1$d د</string>
+    <string name="panel_edge_title">اسحب لأسفل من الأعلى</string>
+    <string name="panel_edge_width">عرض منطقة الإيماءة</string>
+    <string name="panel_android_hint">اختر اللوحة السريعة أو الظل (Essentials) لإعداد منطقة منسدلة.</string>
+    <string name="content_desc_feature_settings">إعدادات %1$s</string>
+    <string name="island_android_system">Android النظام</string>
+    <string name="island_notification_fallback">إشعار</string>
+    <string name="island_recording_stop_hint">انقر لإيقاف التسجيل</string>
+    <string name="island_panel_summary">اللوحة المفضلة · %1$s\nالمس مع الاستمرار · %2$s</string>
+    <string name="island_brief_hold_desc">قم بإيقاف تشغيل النظرة العامة اليومية لتعيين إجراء مختلف لهذه الإيماءة.</string>
+    <string name="island_discard_title">هل تريد تجاهل التغييرات؟</string>
+    <string name="island_discard_desc">سيتم فقدان التغييرات غير المحفوظة.</string>
+    <string name="island_discard_action">تجاهل</string>
+    <string name="island_discard_stay">استمر في التحرير</string>
+    <string name="card_studio_leave_title">أترك المحرر؟</string>
+    <string name="card_studio_leave_desc">لديك تغييرات غير محفوظة.</string>
+    <string name="card_studio_leave_exit">غادر</string>
+    <string name="card_studio_leave_stay">البقاء</string>
+    <string name="card_studio_host_description">المعاينة على الجزيرة Nesland</string>
+    <string name="card_studio_save_library">حفظ في المكتبة</string>
+    <string name="card_studio_library_title">مكتبة العناصر</string>
+    <string name="card_studio_library_empty">لا توجد عناصر محفوظة حتى الآن. قم بإنشاء واحد أو قم باستيراد عنصر موجود من JSON.</string>
+    <string name="card_studio_close">إغلاق</string>
+    <string name="card_studio_delete">حذف</string>
+    <string name="card_studio_import_title">استيراد JSON</string>
+    <string name="card_studio_import_hint">الصق JSON لعنصر واحد أو أكثر.</string>
+    <string name="card_studio_import_action">استيراد</string>
+    <string name="card_studio_import_library">أضف إلى المكتبة</string>
+    <string name="card_studio_imported">تم تحميل العنصر.</string>
+    <string name="card_studio_import_failed">لا يمكن تحميل العنصر. تحقق من JSON.</string>
+    <string name="card_studio_library_added">العناصر المحفوظة في المكتبة: %1$d</string>
+    <string name="card_studio_saved">تم حفظ العنصر في المكتبة.</string>
+    <string name="card_studio_save_failed">لا يمكن حفظ العنصر.</string>
+    <string name="card_studio_save_title">حفظ العنصر</string>
+    <string name="card_studio_save_hint">اسم العنصر</string>
+    <string name="card_studio_save_action">حفظ</string>
+    <string name="card_studio_copy_extra">نسخ للأتمتة</string>
+    <string name="card_studio_share">مشاركة JSON</string>
+    <string name="card_studio_copied">تم النسخ إلى الحافظة.</string>
+    <string name="card_studio_export_actions">حفظ ومشاركة</string>
+    <string name="card_studio_preview_event">الإجراء الأخير: %1$s</string>
+    <string name="card_studio_test_sent">تم إرساله إلى الجزيرة.</string>
+    <string name="card_studio_test_staged">أنقذ. يمكن أن يظهر العنصر عندما تكون الجزيرة جاهزة.</string>
+    <string name="card_studio_test_blocked">اسمح لـ Nesland بالفتح من الجزيرة في التكاملات.</string>
+    <string name="card_studio_test_missing">هذا العنصر مفقود من الجزيرة.</string>
+    <string name="card_studio_test_no_view">هذا العنصر ليس له عرض موسع.</string>
+    <string name="card_studio_test_rejected">لم أتمكن من إظهار العنصر. تحقق من ملاحظات المحرر.</string>
+    <string name="card_studio_test_attach">تم حفظ اللوحة. لرؤيتها، قم بتشغيل المسار المطابق وقم بتوسيع المشغل.</string>
+    <string name="card_studio_test_failed">لا يمكن اختبار العنصر. تحقق من إعداداته وحاول مرة أخرى.</string>
+    <string name="card_studio_unsupported">الحقول التي تم تخطيها: %1$s</string>
+    <string name="card_diag_title">التشخيص</string>
+    <string name="card_diag_refresh">تحديث</string>
+    <string name="card_diag_summary_title">وضع الجزيرة</string>
+    <string name="card_diag_services">حالة الميزة</string>
+    <string name="card_diag_service_island">الجزيرة</string>
+    <string name="card_diag_service_accessibility">خدمة إمكانية الوصول</string>
+    <string name="card_diag_service_cards">عرض العنصر</string>
+    <string name="card_diag_service_brief">ملخص اليوم</string>
+    <string name="card_diag_status_active">نشط</string>
+    <string name="card_diag_status_off">متوقف</string>
+    <string name="card_diag_status_waiting">في انتظار</string>
+    <string name="card_diag_environment">تحذيرات</string>
+    <string name="card_diag_cards">العناصر المحفوظة</string>
+    <string name="card_diag_empty">لا توجد عناصر محفوظة</string>
+    <string name="card_diag_empty_desc">إنشاء عنصر في المحرر أو إرسال واحد من تطبيق أتمتة. سيظهر هنا.</string>
+    <string name="card_diag_delete_title">هل تريد حذف العنصر؟</string>
+    <string name="card_diag_delete_desc">إزالة العنصر من الجزيرة وتكوينها المحفوظ.</string>
+    <string name="card_diag_deleted">محذوف %1$s.</string>
+    <string name="card_diag_delete_failed">لا يمكن إزالة العنصر.</string>
+    <string name="card_diag_card_meta">%1$s · %2$s</string>
+    <string name="card_diag_state_live">مباشر</string>
+    <string name="card_diag_state_staged">تم الحفظ</string>
+    <string name="card_diag_state_hidden">مخفي</string>
+    <string name="card_diag_state_blocked">محظور</string>
+    <string name="card_diag_state_expired">انتهت صلاحيتها</string>
+    <string name="card_diag_island_off">تم إيقاف الجزيرة.</string>
+    <string name="card_diag_accessibility_off">قم بتمكين خدمة الوصول Nesland في الإعدادات Android.</string>
+    <string name="card_diag_service_off">الجزيرة ليست جاهزة العناصر المحفوظة تنتظر أن تبدأ.</string>
+    <string name="card_diag_brief_off">تم إيقاف النظرة العامة اليومية، لذلك تم إخفاء عناصرها.</string>
+    <string name="card_diag_expired">انتهت صلاحية العنصر وتمت إزالته.</string>
+    <string name="card_diag_no_content">أضف المحتوى وقم بتمكين الشريط المدمج أو الخط أو العرض الموسع.</string>
+    <string name="card_diag_compact_only">لن يظهر العنصر بواسطة الكاميرا. يمكنك فتح طريقة العرض الخاصة به من تطبيق التشغيل الآلي.</string>
+    <string name="card_diag_open_blocked">اسمح لـ Nesland بالفتح في عمليات التكامل حتى يعمل هذا الإجراء.</string>
+    <string name="card_diag_attach">يتم حفظ اللوحة. تمكين المرفقات وتوسيع المشغل أثناء تشغيل المسار المطابق.</string>
+    <string name="card_diag_duplicate">تستخدم العديد من أنواع العناصر المعرف %1$s. حدد نوعًا في مرشحات التشغيل الآلي لاستهداف نوع واحد فقط.</string>
+    <string name="card_diag_essentials">تم تثبيت تطبيق Island آخر. استخدم جزيرة واحدة فقط في كل مرة.</string>
+    <string name="card_diag_essentials_accessibility">جزيرة أخرى نشطة. قم بإيقاف تشغيله قبل التمكين Nesland.</string>
+    <string name="card_diag_tasker_integration">Tasker Island Integration تم تركيبه أيضًا. يتم تخزين عناصره بشكل منفصل.</string>
+    <string name="automation_plugin_allow_open">اسمح Nesland بالفتح</string>
+    <string name="automation_plugin_templates">كيفية الاتصال</string>
+    <string name="automation_plugin_allow_open_desc">السماح لتطبيقات التشغيل الآلي بفتح Nesland أو عناصر الجزيرة الخاصة بها.</string>
+    <string name="automation_plugin_hosts_title">التطبيقات المدعومة</string>
+    <string name="automation_plugin_status_installed">تم التثبيت</string>
+    <string name="automation_plugin_status_missing">غير مثبت</string>
+    <string name="automation_host_tasker_support">استخدم حدث الجزيرة أو حدث التطبيق في حدث → ملف تعريف البرنامج المساعد.</string>
+    <string name="automation_host_macrodroid_support">أضف Tasker/Locale Plugin كمشغل أو إجراء واختر Nesland.</string>
+    <string name="automation_host_automate_support">اختر Nesland في إجراء المكون الإضافي أو قرار المكون الإضافي أو حدث المكون الإضافي.</string>
+    <string name="automation_plugin_copy_template">نسخ الدليل</string>
+    <string name="automation_plugin_copy_event_name">نسخ إجراء البث</string>
+    <string name="island_tasker_size_reduce">التكوين كبير جدًا بالنسبة لتطبيق التشغيل الآلي. إزالة الصور المضمنة.</string>
+    <string name="island_tasker_label_action">@string/plugin_island_action</string>
+    <string name="island_tasker_label_json">مخصص JSON</string>
+    <string name="island_tasker_label_query">@string/plugin_island_query</string>
+    <string name="island_tasker_label_event">@string/plugin_anyevent</string>
+    <string name="island_tasker_label_installed">@string/plugin_installedstate</string>
+    <string name="island_tasker_label_connected">@string/plugin_connectedstate</string>
+    <string name="island_tasker_label_fork">Nesland الطبعة</string>
+    <string name="island_tasker_label_active">عنصر الجزيرة نشط</string>
+    <string name="island_tasker_var_delivery">رمز حالة الأمر</string>
+    <string name="island_tasker_var_feedback">نتيجة الأمر</string>
+    <string name="island_tasker_var_installed">ما إذا كان Nesland مثبتًا</string>
+    <string name="island_tasker_var_connected">ما إذا كانت الجزيرة جاهزة</string>
+    <string name="island_tasker_var_version">Nesland النسخة</string>
+    <string name="island_tasker_var_fork">سواء كان هذا Nesland</string>
+    <string name="island_tasker_var_active">ما إذا كان العنصر ذو المعرف المحدد نشطًا أم لا</string>
+    <string name="island_tasker_var_items">معرفات عناصر الجزيرة النشطة</string>
+    <string name="island_tasker_var_kind">نوع عنصر الجزيرة</string>
+    <string name="island_tasker_var_key">معرف العنصر</string>
+    <string name="island_tasker_var_gesture">الإجراء أو الإيماءة التي أدت إلى الحدث</string>
+    <string name="island_tasker_var_id">معرف الزر أو الحقل أو التبديل</string>
+    <string name="island_tasker_var_value">قيمة الزر أو النص المقدم أو رقم الصفحة أو حالة التبديل</string>
+    <string name="island_tasker_var_data">البيانات التي تم إرجاعها بواسطة عنصر الجزيرة</string>
+    <string name="island_tasker_err_configuration">لا يمكن قراءة إعدادات الإجراء. افتح الإجراء واحفظه مرة أخرى.</string>
+    <string name="island_tasker_err_token">Nesland الوصول مفقود. افتح الإجراء في تطبيق الأتمتة الخاص بك واحفظه مرة أخرى.</string>
+    <string name="island_tasker_err_action">Nesland لا يؤيد هذا الإجراء.</string>
+    <string name="island_tasker_err_query">اختر نوع الاستعلام.</string>
+    <string name="island_tasker_err_unknown_var">متغير البرنامج المساعد غير معروف: %1$s</string>
+    <string name="nesland_tab_island">الجزيرة</string>
+    <string name="nesland_tab_builder">المحرر</string>
+    <string name="nesland_tab_integrations">التكاملات</string>
+    <string name="nesland_tab_tools">الأدوات</string>
+    <string name="nesland_tab_settings">الإعدادات</string>
+    <string name="island_tab_section_elements">عناصر الجزيرة</string>
+    <string name="island_tab_elements_hint">اختر العناصر واضبط ترتيبها وحدد موعد ظهورها.</string>
+    <string name="island_notifications_required">قم بتشغيل إظهار الإشعارات أولاً</string>
+    <string name="island_tab_section_behavior">السلوك</string>
+    <string name="island_media_playback_indicator_title">مؤشر التشغيل</string>
+    <string name="island_media_chip_permissions_hint">السماح بالوصول إلى الإشعارات وعرضها على التطبيقات الأخرى.</string>
+    <string name="setting_show_tools_title">إظهار الأدوات</string>
+    <string name="setting_show_tools_desc">إظهار علامة التبويب \"الأدوات\" في Dock قبل \"الإعدادات\".</string>
+    <string name="integrations_external_title">السيطرة الخارجية</string>
+    <string name="integrations_external_desc">تحتاج التطبيقات التي تتحكم في Nesland بدون المكون الإضافي إلى مفتاح الوصول هذا. اجعل الأمر خاصًا.</string>
+    <string name="ns_settings_help">مساعدة وأدلة</string>
+    <string name="ns_settings_bug_report">الإبلاغ عن خطأ</string>
+    <string name="ns_settings_updates">التحديثات</string>
+    <string name="ns_settings_updates_version">الإصدار %1$s</string>
+    <string name="ns_settings_advanced">متقدم &amp; API</string>
+    <string name="ns_settings_shizuku_token">Shizuku رمز المصادقة</string>
+    <string name="ns_settings_shizuku_token_desc">يستخدم لإعادة التشغيل Shizuku عند الحاجة.</string>
+    <string name="ns_settings_shizuku_token_label">Shizuku رمز المصادقة</string>
+    <string name="ns_settings_external_token">مفتاح الوصول</string>
+    <string name="ns_settings_backup">النسخ الاحتياطي</string>
+    <string name="ns_settings_reset_info">ما يتم إعادة تعيينه</string>
+    <string name="permission_what_for">ما الغرض منه؟</string>
+    <string name="ns_settings_about">حول التطبيق</string>
+    <string name="ns_settings_privileged_mode">@string/setting_privileged_mode_title</string>
+    <string name="ns_action_generate">إنشاء</string>
+    <string name="ns_updates_check_failed">لا يمكن التحقق من وجود تحديثات</string>
+    <string name="ns_shizuku_help_title">Shizuku رمز المصادقة</string>
+    <string name="ns_shizuku_help_desc">في Shizuku افتح \"التحكم Shizuku باستخدام تطبيقات التشغيل الآلي\"، وانقر على \"عرض المقاصد\" وانسخ رمز المصادقة من الإضافات. Nesland يستخدمه لإعادة التشغيل Shizuku عند الحاجة.</string>
+    <string name="ns_about_description">الجزيرة الديناميكية والعناصر والتكاملات لـ Android.</string>
+    <string name="ns_about_built_on">Nesland يعتمد على Essentials بقلم سميرة سانداكيلوم والمساهمين (ترخيص معهد ماساتشوستس للتكنولوجيا).</string>
+    <string name="ns_about_licenses">التراخيص</string>
+    <string name="ns_help_title">مساعدة وأدلة</string>
+    <string name="ns_help_subtitle">نصائح عملية لتحقيق أقصى استفادة من Nesland.</string>
+    <string name="ns_help_island_title">الجزيرة</string>
+    <string name="ns_help_island_step_1">افتح الأذونات في الإعدادات وقم بتمكين خدمة إمكانية الوصول. امنح حق الوصول إلى الإشعارات إذا كنت تريد رؤية الإشعارات على الجزيرة.</string>
+    <string name="ns_help_island_step_2">قم بتشغيل الجزيرة، ثم قم بمحاذاتها مع الكاميرا الأمامية.</string>
+    <string name="ns_help_island_step_3">في المصادر، اختر ما يظهر على الجزيرة ومتى. استخدم قواعد العرض للاستثناءات، مثل إخفاء عنصر في تطبيق واحد.</string>
+    <string name="ns_help_builder_title">المحرر</string>
+    <string name="ns_help_builder_step_1">ابدأ بقالب أو قم بإنشاء عنصر من البداية. حاول إظهار درجة حرارة الغرفة أو مستوى البطارية.</string>
+    <string name="ns_help_builder_step_2">تحقق من معاينة العنصر. قم بتوسيعه لرؤية وجهات النظر والإجراءات الأخرى.</string>
+    <string name="ns_help_builder_step_3">احفظ العنصر الخاص بك لوقت لاحق. يمكنك أيضًا تشغيله من Tasker أو MacroDroid أو Automate.</string>
+    <string name="ns_help_api_title">الأتمتة</string>
+    <string name="ns_help_api_step_1">افتح عمليات التكامل لرؤية التطبيقات المدعومة: Tasker وMacroDroid وAutomate.</string>
+    <string name="ns_help_api_step_2">أضف إجراء Nesland في تطبيق التشغيل الآلي الخاص بك، واختر نوع العنصر واحفظه.</string>
+    <string name="ns_help_api_step_3">اختر حدث الجزيرة لتشغيل التشغيل التلقائي عند النقر فوق أحد العناصر.</string>
+    <string name="ns_help_perms_title">الأذونات</string>
+    <string name="ns_help_perms_step_1">تتيح خدمة إمكانية الوصول Nesland عرض الجزيرة والتعامل مع الإيماءات وأزرار الأجهزة.</string>
+    <string name="ns_help_perms_step_2">يتيح الوصول إلى الإشعارات Nesland عرض الإشعارات وتحديث محتواها.</string>
+    <string name="ns_help_perms_step_3">يلزم العرض فوق التطبيقات الأخرى لبعض العناصر الإضافية، مثل مؤشر التشغيل.</string>
+    <string name="whats_new_release_notes">ملاحظات الإصدار الكاملة</string>
+    <string name="ns_updates_notes_unavailable">ملاحظات الإصدار غير متاحة</string>
+    <string name="card_studio_preview_pill">الشريط المصغّر</string>
+    <string name="card_studio_preview_line">السطر</string>
+    <string name="card_studio_preview_card">العنصر</string>
+    <string name="card_studio_preview_expanded">عرض موسع</string>
+    <string name="inline_brief_card_ad60bbee" formatted="false">عنصر نظرة عامة</string>
+    <string name="builder_brief_options">عنصر نظرة عامة</string>
+    <string name="builder_brief_page">صفحة العنصر</string>
+    <string name="inline_brief_row_appearance_97c7870d" formatted="false">مظهر العنصر</string>
+    <string name="inline_brief_tap_and_page_e1639034" formatted="false">فتح العنصر</string>
+    <string name="inline_defaults_to_2_on_brief_pages_2e7d66f2" formatted="false">اختر الحد الأقصى لعدد الأزرار في الصف. الافتراضي هو اثنان على صفحة العنصر وأربعة على اللوحات الأخرى.</string>
+    <string name="builder_haptic_card_help">الاهتزاز عند استغلال هذا العنصر.</string>
+    <string name="event_card_tap">تم النقر على بطاقة النظرة العامة</string>
+    <string name="template_group_brief">عناصر نظرة عامة</string>
+    <string name="builder_mode_brief_description">عنصر نظرة عامة يمكنه فتح صفحة بها أزرار.</string>
+    <string name="ns_help_island_step_4">إذا كانت الإشعارات مفقودة، فتحقق من الوصول إلى الإشعارات ومرشح التطبيق وما إذا تم تخطي الإشعارات الصامتة.</string>
+    <string name="ns_help_island_step_5">اختر ما يفعله النقر على الجزيرة أو الضغط عليها أو تمريرها سريعًا في إعدادات الإيماءات. استكشف النظرة العامة اليومية ومركز الإشعارات.</string>
+    <string name="ns_help_island_step_6">المس مع الاستمرار أحد الإعدادات أو أيقونة شريط التنقل لنسخ رابط مباشر.</string>
+    <string name="ns_help_builder_step_4">امنح كل عنصر معرفًا فريدًا. استخدم نفس المعرف لتحديثه.</string>
+    <string name="ns_help_builder_step_5">قد تظهر المعاينة أسماء المتغيرات. قم بتشغيل الإجراء في تطبيق الأتمتة الخاص بك لرؤية قيمه.</string>
+    <string name="ns_help_api_step_4">قم بتحديث عنصر مع تغير بياناته وإزالته عندما لم تعد بحاجة إليه.</string>
+    <string name="ns_help_api_step_5">إذا كنت تستخدم API الخارجي، فاحتفظ بمفتاح الوصول الخاص بك خاصًا. ابحث عن تفاصيل الإعداد في عمليات التكامل.</string>
+    <string name="ns_help_perms_step_4">قم بتوسيع \"لماذا هذا؟\" لمعرفة الميزات التي تحتاج إلى إذن. منح فقط تلك التي تحتاج إليها.</string>
+    <string name="ns_help_perms_step_5">إذا توقفت إحدى الميزات عن العمل، فتحقق من أذوناتها. قبل التحديث، يمكنك إجراء نسخ احتياطي لإعداداتك.</string>
+
+    <!-- studio_messages.xml -->
+    <string name="studio_no_line">قم بتمكين الخط لهذا الشريط المدمج أولاً.</string>
+    <string name="studio_wrong_type">هذا الأمر يعمل فقط مع الحانات المدمجة.</string>
+    <string name="studio_inactive_page">افتح صفحة العنصر وحاول مرة أخرى.</string>
+    <string name="studio_name_required">أدخل اسمًا للعنصر.</string>
+    <string name="studio_type_mismatch">نوع العنصر لا يتطابق مع المشروع المحفوظ.</string>
+    <string name="studio_paste_first">الصق العنصر JSON أولاً.</string>
+    <string name="studio_entry_invalid">تحقق من JSON للعنصر %1$d.</string>
+    <string name="studio_empty_list">لا تحتوي القائمة على عناصر لاستيرادها.</string>
+    <string name="studio_command_import">قم بإزالة الأوامر قبل استيراد العناصر إلى المكتبة.</string>
+    <string name="studio_unknown_type">نوع العنصر غير معتمد: %1$s</string>
+    <string name="studio_batch_limit">أرسل ما بين 1 و %1$d عنصر في المرة الواحدة.</string>
+    <string name="studio_batch_actions">إرسال الأوامر ومعاينات الخط وطلبات التوسعة بشكل منفصل.</string>
+
+    <!-- tasker_migration.xml -->
+    <string name="tasker_migration_source">من Tasker Island Integration</string>
+    <string name="tasker_migration_source_desc">تحويل الملفات الشخصية أو المهام أو المشاريع المصدرة لـ Nesland.</string>
+    <string name="tasker_migration_title">الانتقال من Tasker Island Integration</string>
+    <string name="tasker_migration_intro">احتفظ بإعداداتك Tasker . قم بتغيير المكون الإضافي Island في نسخة التصدير الخاصة بك.</string>
+    <string name="tasker_migration_export_help">في Tasker، قم بتصدير ملف تعريف أو مهمة أو مشروع كـ XML. اختر الملف هنا. لا تقم بتحديد نسخة احتياطية كاملة Tasker.</string>
+    <string name="tasker_migration_pick">اختر ملف XML</string>
+    <string name="tasker_migration_review">ما يمكن نقله</string>
+    <string name="tasker_migration_actions">الإجراءات والاستعلامات</string>
+    <string name="tasker_migration_events">الأحداث</string>
+    <string name="tasker_migration_states">الدول</string>
+    <string name="tasker_migration_unsupported">تحتاج إلى تغييرات يدوية</string>
+    <string name="tasker_migration_unsupported_hint">لا تزال كتل المكونات الإضافية غير المعروفة تشير إلى المكونات الإضافية القديمة. تتم إزالة مفاتيح الوصول الخاصة به من النسخة. قم بتحديث هذه الكتل في Tasker قبل التبديل.</string>
+    <string name="tasker_migration_none">لم يتم العثور على كتل متوافقة في هذا الملف.</string>
+    <string name="tasker_migration_preserves">تظل أسماء المهام والروابط والمتغيرات والإجراءات الأخرى كما هي. قم بمراجعة النسخة في Tasker قبل تمكينها.</string>
+    <string name="tasker_migration_key_notice">تتضمن النسخة الخاصة مفتاح الوصول الموجود Nesland بدلاً من المفتاح القديم.</string>
+    <string name="tasker_migration_no_key">لا يوجد Nesland مفتاح وصول حتى الآن. احفظ إجراء الجزيرة في Tasker أولاً ثم عد، أو احفظ هذه النسخة الآن وأعد فتحها واحفظ كل كتلة تم ترحيلها في Tasker.</string>
+    <string name="tasker_migration_keep_private">احتفظ بهذا الملف على جهازك. قد يحتوي على إعدادات خاصة أو مفاتيح وصول. لا تشاركه.</string>
+    <string name="tasker_migration_save_copy">حفظ نسخة خاصة</string>
+    <string name="tasker_migration_done">تم</string>
+    <string name="tasker_migration_saved">نسختك جاهزة</string>
+    <string name="tasker_migration_import_next">قم باستيراد النسخة من علامة التبويب \"ملفات التعريف\" أو \"المهام\" أو \"المشاريع\" المطابقة في Tasker. تحقق من تعارضات الأسماء، واختبر الكتل التي تم ترحيلها، وقم بتعطيل ملف التعريف القديم قبل تمكين الملف الجديد.</string>
+    <string name="tasker_migration_open_tasker">فتح Tasker</string>
+    <string name="tasker_migration_invalid">اختر ملف تعريف أو مهمة أو مشروع صالحًا تم تصديره Tasker (XML، حتى 8 MB). النسخ الاحتياطية الكاملة غير مدعومة.</string>
+    <string name="tasker_migration_failed">تعذر حفظ النسخة. حاول ثانية.</string>
+    <string name="tasker_migration_private_destination">اختر ملفًا مختلفًا في التخزين المحلي. يجب أن يبقى الملف الأصلي دون تغيير.</string>
+    <string name="tasker_migration_share_target">انتقل إلى Nesland</string>
+    <string name="tasker_migration_share_invalid">لا يمكن قراءة المشتركة XML. اختر الملف بدلاً من ذلك.</string>
+    <string name="tasker_migration_share_help">يمكنك أيضًا فتح الملف XML أو مشاركته مباشرة مع Nesland.</string>
+    <string name="tasker_migration_direct_import">استيراد في Tasker</string>
+    <string name="tasker_migration_direct_notice">Tasker سيحصل على نسخة مؤقتة خاصة. قد يؤدي الاستيراد إلى استبدال ملف تعريف أو مهمة بنفس الاسم أو المعرف. احتفظ بالتصدير الأصلي.</string>
+    <string name="tasker_migration_direct_opened">افتتح في Tasker</string>
+    <string name="tasker_migration_direct_finish">قم بمراجعة الاستيراد في Tasker، وتحقق من تعارضات الأسماء واختبر الإعداد الجديد قبل تمكينه. إذا لم يتم فتح الملف، فاحفظ نسخة واستورده يدويًا.</string>
+    <string name="tasker_migration_direct_unavailable">الاستيراد المباشر غير متاح. احفظ نسخة خاصة واستوردها في Tasker.</string>
+
+    <!-- tasker_picker_strings.xml -->
+    <string name="tasker_picker_category_intro">اختر فئة أو ابحث في جميع الخيارات بالاسم.</string>
+    <string name="tasker_picker_search_all">البحث في جميع الخيارات</string>
+    <string name="tasker_picker_no_results">لا توجد خيارات مطابقة.</string>
+    <string name="tasker_picker_clear_search">مسح البحث</string>
+    <string name="tasker_picker_categories">الفئات</string>
+    <string name="tasker_picker_option_count">الخيارات: %1$d</string>
+    <string name="tasker_picker_choose_option">اختر خيارًا</string>
+    <string name="tasker_picker_all_changes_summary">الرد على التغييرات عبر جميع الإعدادات المدعومة.</string>
+    <string name="tasker_picker_elements">عناصر الجزيرة</string>
+    <string name="tasker_picker_elements_summary">العمل مع العناصر الفردية أو المحفوظة.</string>
+    <string name="tasker_picker_commands">أوامر الجزيرة</string>
+    <string name="tasker_picker_commands_summary">السيطرة على ما هو موجود بالفعل في الجزيرة.</string>
+    <string name="tasker_picker_visibility">العرض والرؤية</string>
+    <string name="tasker_picker_visibility_summary">إظهار أو توسيع أو طي أو رفض.</string>
+    <string name="tasker_picker_manage_elements">إدارة العناصر</string>
+    <string name="tasker_picker_manage_summary">إزالة أو إعادة نشر أو تحديث انتهاء الصلاحية أو إرسال عناصر متعددة.</string>
+    <string name="tasker_picker_apps">تطبيقات</string>
+    <string name="tasker_picker_apps_summary">افتح تطبيقًا باستخدام أمر Island.</string>
+    <string name="tasker_picker_island_events">الجزيرة</string>
+    <string name="tasker_picker_island_events_summary">التغييرات في الجزيرة بأكملها.</string>
+    <string name="tasker_picker_any_event">أي حدث العنصر</string>
+    <string name="tasker_picker_any_event_summary">قم بتشغيل مهمة عندما يرسل عنصر مخصص حدثًا.</string>
+    <string name="tasker_picker_interactions">تفاعلات العناصر</string>
+    <string name="tasker_picker_interactions_summary">أحداث اللمس والزر والإدخال والصفحة والتبديل.</string>
+    <string name="tasker_picker_element_lifecycle">دورة حياة العنصر</string>
+    <string name="tasker_picker_element_lifecycle_summary">الافتتاح والرؤية والفصل والانتهاء.</string>
+    <string name="tasker_picker_host">وضع الجزيرة</string>
+    <string name="tasker_picker_host_summary">معلومات الاتصال والإصدار.</string>
+    <string name="tasker_picker_other">أخرى</string>
+    <string name="tasker_picker_custom_elements_section">عناصر مخصصة</string>
+    <string name="tasker_picker_builtin_elements_section">العناصر المضمنة</string>
+    <string name="tasker_picker_builtin_sources">المصادر والأنشطة</string>
+    <string name="tasker_picker_builtin_sources_summary">الإخطارات والتغييرات في نشاط المصدر.</string>
+    <string name="tasker_picker_builtin_interactions">تفاعلات العناصر</string>
+    <string name="tasker_picker_builtin_interactions_summary">الصنابير والضغطات الطويلة والإيماءات الأخرى.</string>
+    <string name="tasker_picker_builtin_visibility">رؤية العنصر</string>
+    <string name="tasker_picker_builtin_visibility_summary">إظهار وإخفاء وتوسيع وطي طرق العرض.</string>
+    <string name="tasker_picker_builtin_any">أي حدث مدمج</string>
+    <string name="tasker_picker_builtin_any_summary">الرد على أي حدث مدمج.</string>
+    <string name="tasker_picker_camera_position">الكاميرا والموقف</string>
+    <string name="tasker_picker_layout_text">التخطيط والنص</string>
+    <string name="tasker_picker_effects">التأثيرات</string>
+    <string name="tasker_picker_communication">الاتصالات</string>
+    <string name="tasker_picker_time_calendar">الوقت والتقويم</string>
+    <string name="tasker_picker_device_connections">الجهاز والاتصالات</string>
+    <string name="tasker_picker_notification_groups">التجمع وقائمة الانتظار</string>
+    <string name="tasker_picker_gesture_actions">الإجراءات</string>
+
+    <!-- ux_builder_haptics.xml -->
+    <string name="builder_test_vibration">اختبار الاهتزاز</string>
+    <string name="builder_vibration_global_off">تم إيقاف اهتزاز الجزيرة في الإعدادات.</string>
+    <string name="builder_vibration_value_unavailable">لا تتوفر قيمة الاهتزاز حتى يتم تشغيل الأتمتة.</string>
+
+    <!-- ux_crash_reports.xml -->
+    <string name="crash_reports_title">تقارير الأعطال</string>
+    <string name="crash_reports_privacy">يتم حفظ التقارير محليًا بعد حدوث عطل. قم بمراجعة محتوياتها قبل مشاركتها؛ لا يتم إرسال أي شيء تلقائيًا.</string>
+    <string name="crash_reports_empty">لم يتم تسجيل أي حوادث حتى الآن.</string>
+    <string name="crash_reports_clear">مسح تقارير الأعطال</string>
+    <string name="crash_reports_back">العودة إلى التقارير</string>
+    <string name="crash_reports_reading">قراءة التقرير…</string>
+    <string name="crash_reports_preview_limit">تظهر المعاينة بداية هذا التقرير. شارك الملف لتحصل على التقرير الكامل.</string>
+    <string name="crash_reports_copy">نسخ</string>
+    <string name="crash_reports_share">مشاركة التقرير</string>
+    <string name="crash_reports_error">لا يمكن قراءة التقرير أو نسخه أو مشاركته. حاول مشاركة الملف إذا كان كبيرًا.</string>
+    <string name="crash_reports_copied">تم نسخ التقرير</string>
+    <string name="crash_reports_clear_confirm">هل تريد حذف جميع تقارير الأعطال المحفوظة من هذا الهاتف؟</string>
+
+    <!-- ux_creator_visibility.xml -->
+    <string name="creator_visibility_description">استخدم إعدادات المصدر أو اختر إعداداتك الخاصة. قم بتمكين الكبسولات والفقاعات في إعدادات الجزيرة أولاً.</string>
+
+    <!-- ux_diagnostics.xml -->
+    <string name="ux_diagnostics_help">تحقق من العناصر التي تظهر على الجزيرة، وما إذا كانت الخدمات المطلوبة قيد التشغيل، وسبب إخفاء العنصر أو حظره. قم بالتحديث للتحقق مرة أخرى. تؤدي إزالة عنصر أيضًا إلى حذف التكوين المحفوظ الخاص به.</string>
+
+    <!-- ux_help_permissions.xml -->
+    <string name="ux_help_permissions_required">الأذونات</string>
+    <string name="ux_help_permissions_optional">اختياري، اعتمادًا على الميزات الممكّنة</string>
+
+    <!-- ux_integrations.xml -->
+    <string name="ux_integrations_guide_desc">إظهار العناصر والتحقق من حالتها والرد على أحداث الجزيرة.</string>
+    <string name="ux_integrations_advanced_desc">تحكم في التطبيقات التي يمكنها فتح Nesland والعثور على اسم البث Android.</string>
+
+    <!-- ux_island.xml -->
+    <string name="ux_island_look_title">المظهر والموقف</string>
+    <string name="ux_island_rules_section">الاستثناءات</string>
+    <string name="ux_island_bulk_hint">قم بتعيين خيارات العرض المشتركة لعناصر متعددة في وقت واحد.</string>
+    <string name="ux_island_source_settings">العناصر</string>
+    <string name="ux_island_source_settings_hint">تخصيص هذا العنصر وسلوكه.</string>
+    <string name="ux_island_source_visibility">عرض</string>
+    <string name="ux_island_source_visibility_hint">اختر متى وأين يظهر هذا العنصر.</string>
+    <string name="island_battery_percentage_shared_help">ينطبق على الهاتف والأجهزة المتصلة.</string>
+    <string name="island_sources_title">المصادر</string>
+    <string name="island_expanded_shape">الزوايا والتباعد</string>
+
+    <!-- ux_item_terms.xml -->
+    <string name="inline_remove_all_saved_items_cards_88e2a0cf" formatted="false">قم بإزالة جميع العناصر والمرفقات والخيارات المحفوظة.</string>
+    <string name="inline_choose_what_to_do_with_islan_fecaac00" formatted="false">اختر ما يجب القيام به مع عناصر الجزيرة ، مثل توسيع شريط مدمج أو إزالة عنصر.</string>
+    <string name="inline_card_title_a29b34d2" formatted="false">عنوان العنصر</string>
+    <string name="inline_up_to_32_characters_in_the_c_e6ff7677" formatted="false">العنوان يظهر في صف العنصر.</string>
+    <string name="inline_up_to_120_characters_in_the_ca0917e4" formatted="false">نص إضافي على العنصر. موقعها يعتمد على شكل العنصر.</string>
+    <string name="inline_card_shape_sdk">شكل العنصر</string>
+    <string name="inline_draw_card_content">محتوى العنصر المخصص</string>
+    <string name="inline_card_tap_action_sdk">بدلاً من فتح صفحة العنصر</string>
+    <string name="inline_emoji_on_the_left_of_the_car_1ad4f821" formatted="false">رمز تعبيري على يسار العنصر، مثل 📅.</string>
+    <string name="inline_right_text_up_to_16_characte_3c36940f" formatted="false">النص الموضح على يمين العنصر.</string>
+    <string name="inline_shown_when_the_card_title_is_e46047f0" formatted="false">يُستخدم عندما يكون عنوان العنصر فارغًا.</string>
+    <string name="inline_enable_to_open_the_brief_car_ab32ca6e" formatted="false">أضف صفحة بها مساحة للأزرار والإدخال والمزيد من التفاصيل. يؤدي إيقاف تشغيل الصفحة إلى إبقاء العنصر مرئيًا.</string>
+    <string name="inline_on_card_tap_20bf2d80" formatted="false">عندما تفتح صفحة العنصر</string>
+    <string name="inline_use_card_header_6f6bc2ae" formatted="false">استخدم رأس العنصر</string>
+    <string name="inline_fill_a_missing_page_title_or_12930668" formatted="false">استخدم عنوان العنصر أو العنوان الفرعي عندما لا تحتوي الصفحة على عنوان أو وصف.</string>
+    <string name="inline_batch_pill_and_brief_d2d72390">شريط مدمج وبطاقة نظرة عامة</string>
+    <string name="inline_advanced_card_tap_actions_3978858d" formatted="false">المزيد من الإجراءات بعد فتح صفحة العنصر</string>
+    <string name="inline_tap_when_the_card_page_opens_cb44317a" formatted="false">اضغط على · عند فتح صفحة العنصر</string>
+    <string name="template_brief_battery">عنصر البطارية المربعة</string>
+    <string name="template_batch_desc">أرسل شريطًا مدمجًا وبطاقة نظرة عامة في إجراء واحد Tasker.</string>
+    <string name="builder_haptics_brief">اهتزاز العنصر</string>
+    <string name="builder_haptic_card">اضغط على العنصر</string>
+    <string name="builder_brief_panel_options">تظهر الصفحة عند فتح العنصر</string>
+    <string name="builder_brief_custom_content">محتوى العنصر المخصص</string>
+    <string name="ux_clipboard_item">Nesland العنصر</string>
+    <string name="inline_enable_card_page_f5236807" formatted="false">تمكين صفحة العنصر</string>
+    <string name="warn_page">تم تعطيل صفحة العنصر. تمكينه من استخدام الأزرار والحقول والإجراءات الخاصة به.</string>
+    <string name="template_laundry_desc">يظهر عندما يتم الغسيل. تم إزالة العنصر.</string>
+    <string name="builder_haptic_background_help">الاهتزاز عند النقر على خلفية العرض الموسعة.</string>
+
+    <!-- ux_preview_interaction.xml -->
+    <string name="preview_send_events">إرسال إلى الأتمتة</string>
+    <string name="preview_send_events_warning">يمكن للأحداث المرسلة أثناء الاختبار تشغيل عمليات التشغيل التلقائي الخاصة بك. يتم إرسال المتغيرات تمامًا كما هو موضح في المعاينة.</string>
+    <string name="preview_events_sent">تم الإرسال إلى الأتمتة: %1$d/%2$d</string>
+    <string name="preview_events_simulated">أحداث محاكاة · %1$d. لم يتم إرسال أي شيء.</string>
+    <string name="preview_test_interaction">اختبار</string>
+    <string name="preview_all_views">وجهات النظر</string>
+    <string name="preview_test_events">إطلاق حدث</string>
+    <string name="preview_restart">ابدأ من جديد</string>
+    <string name="preview_trigger_open">فتح</string>
+    <string name="preview_trigger_dismiss">استبعاد</string>
+    <string name="preview_trigger_timeout">نفاد الوقت</string>
+    <string name="preview_trigger_shown">معروض</string>
+    <string name="preview_trigger_hidden">مخفي</string>
+    <string name="preview_trigger_expire">تنتهي صلاحية العنصر</string>
+    <string name="preview_item_removed">تمت إزالة العنصر من المعاينة.</string>
+    <string name="preview_switch_on">مفعّل</string>
+    <string name="preview_switch_off">متوقف</string>
+    <string name="preview_events_none">لم يتم إرسال أي أحداث.</string>
+    <string name="preview_gallery_hint">اضغط على طريقة عرض لبدء اختبارها.</string>
+    <string name="preview_result_title">النتيجة الأخيرة</string>
+    <string name="preview_simulation_only">تتغير المعاينة فقط. يتم إرسال أية أحداث.</string>
+    <string name="preview_test_hint">اضغط مع الاستمرار على العنصر لتجربة إجراءاته.</string>
+
+    <!-- ux_preview_presentation.xml -->
+    <string name="ux_preview_bubble">فقاعة</string>
+
+    <!-- ux_search.xml -->
+    <string name="ux_search_title">إعدادات البحث</string>
+    <string name="ux_search_hint">ابحث عن إعداد أو ميزة</string>
+    <string name="ux_search_intro">ابحث عن أشياء مثل الإشعارات أو الإيماءات أو الأذونات.</string>
+    <string name="ux_search_clear">مسح البحث</string>
+    <string name="ux_search_media_visibility">الرؤية الإعلامية</string>
+
+    <!-- ux_settings_explanations.xml -->
+    <string name="island_attachments_summary">عرض محتوى إضافي أسفل الجزيرة الموسعة.</string>
+    <string name="island_prefer_still_summary">قم بإيقاف الرسوم المتحركة للجزيرة مؤقتًا عندما تكون في وضع الخمول لتوفير البطارية.</string>
+    <string name="island_other_pulse_summary">قم بإضاءة الجزيرة عندما يبدأ النشاط أو يتغير.</string>
+    <string name="island_progressive_blur_light_summary">تليين حواف الجزيرة أثناء التمدد والنبض.</string>
+    <string name="island_app_durations_summary">ضبط مدة المعاينة للتطبيقات الفردية.</string>
+    <string name="icon_motorola_ims_summary">إظهار أو إخفاء أيقونة IMS على هواتف موتورولا المدعومة.</string>
+    <string name="reduced_visual_cost_summary">الحد من تأثيرات الجزيرة المزخرفة إلى 30 FPS.</string>
+    <string name="setting_use_usage_access_summary">اكتشف التطبيق المفتوح دون استخدام إمكانية الوصول.</string>
+    <string name="island_notif_hub_summary">احتفظ بأيقونات الإشعارات النشطة على الجزيرة.</string>
+    <string name="island_brief_sections_summary">اختر الأقسام التي تظهر في النظرة العامة.</string>
+    <string name="location_reached_instructional_summary">شارك دبوسًا من Google Maps لإضافة وجهة.</string>
+
+    <!-- ux_settings_tools.xml -->
+    <string name="ux_settings_interface_title">واجهة التطبيق</string>
+    <string name="ux_tools_display_activities">العرض والأنشطة</string>
+    <string name="ux_tools_buttons_apps">الأزرار والتطبيقات</string>
+    <string name="ux_tools_travel_navigation">السفر والملاحة</string>
+
+    <!-- ux_source_activation.xml -->
+    <string name="island_source_permission_required">منح الأذونات المطلوبة لاستخدام هذا العنصر.</string>
+    <string name="island_source_no_bluetooth">هذا الجهاز لا يبلغ عن دعم Bluetooth.</string>
+
+    <!-- ux_source_items.xml -->
+    <string name="island_source_custom_items">عناصر مخصصة</string>
+    <string name="island_source_custom_items_desc">العناصر التي تم إنشاؤها في Builder أو المرسلة من تطبيقات التشغيل الآلي</string>
+    <string name="island_source_notifications_bubble_hint">يمكن أن تتجاوز قواعد العرض هذا الاختيار.</string>
+
+    <!-- ux_tutorial.xml -->
+    <string name="tutorial_title">البرنامج التعليمي</string>
+    <string name="tutorial_exit">الخروج من البرنامج التعليمي</string>
+    <string name="tutorial_back">الخطوة السابقة</string>
+    <string name="tutorial_skip_all">تخطي الكل</string>
+    <string name="tutorial_progress">%1$d/%2$d</string>
+    <string name="tutorial_skip_step">تخطي الخطوة</string>
+    <string name="tutorial_next">التالي</string>
+    <string name="tutorial_finish">إنهاء</string>
+    <string name="tutorial_customize">تخصيص</string>
+    <string name="tutorial_hide_customization">إخفاء الإعدادات</string>
+    <string name="tutorial_preferences_note">يتم حفظ التغييرات تلقائيا.</string>
+    <string name="tutorial_presets_title">اختر تخطيط البداية</string>
+    <string name="tutorial_presets_desc">اختر إعدادًا مسبقًا أو قم بتخطي هذه الخطوة للاحتفاظ بإعداداتك الحالية.</string>
+    <string name="tutorial_dock_title">استكشف علامات التبويب</string>
+    <string name="tutorial_dock_desc">اضغط على أيقونة على الشريط.</string>
+    <string name="tutorial_dock_island">المظهر والعناصر والإيماءات.</string>
+    <string name="tutorial_dock_builder">إنشاء العناصر الخاصة بك.</string>
+    <string name="tutorial_dock_integrations">قم بتوصيل تطبيقات الأتمتة الخاصة بك.</string>
+    <string name="tutorial_dock_tools">مميزات اضافية للهاتف .</string>
+    <string name="tutorial_dock_settings">الأذونات والموضوع والنسخ الاحتياطية.</string>
+    <string name="tutorial_dock_tools_toggle">تستمر أدواتك في العمل عندما تقوم بإخفاء علامة التبويب هذه.</string>
+    <string name="tutorial_links_hint">اضغط مع الاستمرار على أيقونة أو إعداد لنسخ الرابط الخاص بها.</string>
+    <string name="tutorial_access_title">افتح اللوحة بتمريرة سريعة</string>
+    <string name="tutorial_access_desc">اسحب لأسفل من المنطقة المميزة.</string>
+    <string name="tutorial_panel_choice">أي لوحة يجب أن تفتح؟</string>
+    <string name="tutorial_zone_width">منطقة الإيماءة: %1$d%%</string>
+    <string name="tutorial_zone_left">من اليسار</string>
+    <string name="tutorial_zone_right">من اليمين</string>
+    <string name="tutorial_zone_demo_only">منطقة الإيماءات سبيل المثال</string>
+    <string name="tutorial_zone_real_preview">منطقة لفتاتك</string>
+    <string name="tutorial_zone_active_hint">خارج هذه المنطقة، يعمل السحب كالمعتاد.</string>
+    <string name="tutorial_zone_a11y">حاول التمرير في المنطقة المميزة</string>
+    <string name="tutorial_zone_retry">حاول الضرب على الجانب الآخر.</string>
+    <string name="tutorial_access_permission">لاستخدام الإيماءات خارج Nesland، قم بتمكين خدمة الوصول في الإعدادات → الأذونات.</string>
+    <string name="tutorial_elements_title">عناصر الجزيرة</string>
+    <string name="tutorial_elements_desc">اختر ما يظهر حول الكاميرا.</string>
+    <string name="tutorial_overview_hint">المس الجزيرة مع الاستمرار لفتح النظرة العامة اليومية.</string>
+    <string name="tutorial_element_rules_hint">استخدم قواعد العرض لإجراء استثناءات لتطبيقات أو عناصر محددة.</string>
+    <string name="tutorial_sample_label">المعاينة التفاعلية</string>
+    <string name="tutorial_sample_island">الجزيرة</string>
+    <string name="tutorial_sample_track">موسيقى</string>
+    <string name="tutorial_sample_opened_title">مزيد من التفاصيل</string>
+    <string name="tutorial_sample_opened_desc">المعلومات الخاصة بك والإجراءات السريعة.</string>
+    <string name="tutorial_sample_tap">انقر للتوسيع.</string>
+    <string name="tutorial_sample_collapse">انقر لطي.</string>
+    <string name="tutorial_sample_hold">اضغط باستمرار لفتح نظرة عامة على المثال</string>
+    <string name="tutorial_sample_gestures">اضغط أو اضغط مع الاستمرار.</string>
+    <string name="tutorial_sample_overview_title">عينة من النظرة العامة اليومية</string>
+    <string name="tutorial_sample_overview_text">الوقت والبطارية والأنشطة.</string>
+    <string name="tutorial_notifications_title">الإخطارات في لمحة</string>
+    <string name="tutorial_notifications_desc">قراءة الإخطارات دون مغادرة التطبيق الحالي.</string>
+    <string name="tutorial_sample_notification_count">2 إشعارات</string>
+    <string name="tutorial_sample_notification_title">رسالة جديدة</string>
+    <string name="tutorial_sample_notification_text">أراك الساعة 16:00؟</string>
+    <string name="tutorial_sample_notification_second">تذكير · الساعة 17:00</string>
+    <string name="tutorial_notifications_permission">السماح بالوصول إلى الإشعارات في الإعدادات → الأذونات.</string>
+    <string name="tutorial_notifications_permission_granted">تم تمكين الوصول إلى الإشعارات بالفعل.</string>
+    <string name="tutorial_creator_title">قم بإنشاء العنصر الخاص بك</string>
+    <string name="tutorial_creator_desc">حاول إظهار درجة حرارة الغرفة على الجزيرة.</string>
+    <string name="tutorial_sample_temperature">21 درجة مئوية · الغرفة</string>
+    <string name="tutorial_sample_temperature_title">درجة حرارة الغرفة</string>
+    <string name="tutorial_sample_temperature_text">تم التحديث للتو</string>
+    <string name="tutorial_creator_content_title">إنشاء واختبار</string>
+    <string name="tutorial_creator_content_desc">المحتوى · الخيارات · تصدير</string>
+    <string name="tutorial_creator_automation_title">Automate عناصرك</string>
+    <string name="tutorial_creator_automation_desc">Tasker · MacroDroid · Automate</string>
+    <string name="tutorial_sample_disabled">تمكين عنصر لتجربته هنا.</string>
+    <string name="tutorial_sample_show_line">عرض الخط</string>
+    <string name="tutorial_sample_show_overview">عرض نظرة عامة يومية</string>
+    <string name="tutorial_example_local">مثال فقط</string>
+    <string name="tutorial_try_sample">جرب مثالا</string>
+    <string name="tutorial_use_my_settings">استخدم الإعدادات الخاصة بي</string>
+    <string name="tutorial_stage_compact">عرض مدمج</string>
+    <string name="tutorial_stage_line">معاينة الخط</string>
+    <string name="tutorial_stage_expanded">عرض موسع</string>
+    <string name="tutorial_collapse_action">طي</string>
+    <string name="tutorial_expand_action">قم بتوسيع المثال</string>
+    <string name="tutorial_receive_sample">تلقي إشعار عينة</string>
+    <string name="tutorial_temperature_value">%1$d درجة مئوية</string>
+    <string name="tutorial_cue_appearance">مظهر الجزيرة</string>
+    <string name="tutorial_cue_elements">عناصر الجزيرة</string>
+    <string name="tutorial_cue_test">اختبر العنصر</string>
+    <string name="tutorial_cue_apps">التطبيقات المتصلة</string>
+    <string name="tutorial_cue_actions">الإجراءات والأحداث</string>
+    <string name="tutorial_cue_screen">إبقاء الشاشة قيد التشغيل</string>
+    <string name="tutorial_cue_notifications">الإشعارات</string>
+    <string name="tutorial_cue_theme">الموضوع والألوان</string>
+    <string name="tutorial_cue_backup">النسخ الاحتياطي</string>
+    <string name="tutorial_zone_success">تم فتح اللوحة.</string>
+    <string name="tutorial_retry_sample">حاول مرة أخرى</string>
+    <string name="tutorial_creator_draft_hint">تغيير درجة الحرارة في المعاينة.</string>
+    <string name="tutorial_notification_demo_hint">تظهر هنا نماذج الرسائل فقط.</string>
+    <string name="tutorial_sample_time">12:00</string>
+    <string name="tutorial_sample_time_seconds">12:00:00</string>
+    <string name="tutorial_sample_battery">72%</string>
+
+    <!-- ux_welcome_migration.xml -->
+    <string name="welcome_nesland_title">مرحبًا بك في Nesland</string>
+    <string name="welcome_nesland_subtitle">اجعل الجزيرة خاصة بك. اختر الطريقة التي تريد أن تبدأ بها.</string>
+    <string name="welcome_migration_title">الانتقال من Essentials؟</string>
+    <string name="welcome_migration_description">قم بإحضار إعدادات الجزيرة المتوافقة.</string>
+    <string name="welcome_migration_action">إعدادات الاستيراد</string>
+    <string name="welcome_fresh_title">ابدأ من الصفر</string>
+    <string name="welcome_fresh_description">اكتشف الجزيرة وقم بإعدادها على طريقتك.</string>
+    <string name="welcome_start_tutorial">البرنامج التعليمي</string>
+    <string name="welcome_skip_tutorial">تخطّي الشرح</string>
+    <string name="migration_title">استيراد من Essentials</string>
+    <string name="migration_conflict_title">Essentials تم التثبيت</string>
+    <string name="migration_conflict_description">إذا كان كلا التطبيقين نشطين، فقد تتداخل الجزر والإيماءات ومعاينات الإشعارات الخاصة بهما.</string>
+    <string name="migration_conflict_active">Essentials يتمتع بالفعل بإمكانية الوصول أو الوصول إلى الإشعارات. قد تتداخل الجزر النشطة والإيماءات والمعاينات.</string>
+    <string name="migration_conflict_manual">اختر التطبيق الذي يتعامل مع هذه الميزات بنفسك. Nesland لا يتغير شيء تلقائيًا.</string>
+    <string name="migration_instructions">في Essentials، قم بتصدير إعداداتك من الإعدادات &gt; النسخ الاحتياطي. اختر هذا الملف JSON هنا.</string>
+    <string name="migration_privacy">سيتم استيراد الإعدادات المتوافقة فقط. تظل الأذونات والحسابات والمفاتيح وبيانات التطبيق الأخرى دون تغيير.</string>
+    <string name="migration_select_title">اختر الإعدادات للاستيراد</string>
+    <string name="migration_group_general">إعدادات أخرى</string>
+    <string name="migration_section_count">%1$s (%2$d)</string>
+    <string name="migration_ignored">تم تخطي الإعدادات غير المتوافقة أو الخاصة: %1$d.</string>
+    <string name="migration_choose_file">اختر ملف JSON</string>
+    <string name="migration_choose_another">اختر ملفًا آخر</string>
+    <string name="migration_apply">استيراد الإعدادات المحددة</string>
+    <string name="migration_confirm_title">هل ترغب في استيراد هذه الإعدادات؟</string>
+    <string name="migration_confirm_body">يؤدي هذا إلى استبدال الإعدادات المتوافقة المحددة فقط في Nesland. تبقى الإعدادات الأخرى دون تغيير.</string>
+    <string name="migration_cancel">إلغاء</string>
+    <string name="migration_back">رجوع</string>
+    <string name="migration_done">تم</string>
+    <string name="migration_success">الإعدادات المستوردة: %1$d</string>
+    <string name="migration_success_note">قم بمراجعة التخطيط والأذونات عند فتح الجزيرة. ولم يتم تعطيل أي شيء في Essentials.</string>
+    <string name="migration_no_changes">لم يتم استيراد أي إعدادات متوافقة.</string>
+    <string name="migration_apply_failed">تعذر استيراد الإعدادات المحددة. تحقق من الملف وحاول مرة أخرى.</string>
+    <string name="settings_tutorial_replay">تشغيل البرنامج التعليمي مرة أخرى</string>
+    <string name="settings_tutorial_replay_desc">استكشف الجزيرة والإيماءات والباني.</string>
+    <string name="settings_essentials_import_desc">قم باستيراد الإعدادات المتوافقة من نسخة احتياطية Essentials.</string>
+
+    <!-- whats_new_summary.xml -->
+    <string name="whats_new_summary_setting_desc">تعرف على ما تغير في التحديث الأخير.</string>
+    <string name="whats_new_summary_version">الإصدار %1$s</string>
+    <string name="update_apk_failed">تعذر تنزيل التحديث أو التحقق منه. تحقق من الإصدار GitHub.</string>
+    <string name="audit_trip_title">إنذارات الوصول</string>
+    <string name="audit_trip_body">قم بتبديل الوجهات دون ترحيل تقدم الرحلة السابقة. تستخدم البوصلة الموقع فقط عندما تكون مفتوحة.</string>
+    <string name="audit_controls_title">الإخطارات والترجمات</string>
+    <string name="audit_controls_body">تقوم الجزيرة بمسح قائمة الإشعارات الخاصة بها عند انتهاء الوصول. استمر في الضغط على إجراء الإرساء في وضع الترجمة لتحرير التسمية الخاصة به.</string>
+    <string name="locale_update_title">ترجمات إضافية</string>
+    <string name="locale_update_body">تتوفر الآن قوائم وإعدادات ونصائح إضافية باللغة العربية.</string>
+</resources>

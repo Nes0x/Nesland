@@ -35,7 +35,6 @@
   <string name="label_notify_new_updates">I-notify para sa mga bagong update</string>
   <string name="label_sort">Pagbukud-bukurin</string>
   <string name="setting_app_color_title">Kulay ng App</string>
-  <string name="setting_hidden_debugging_title">Nakatagong suporta sa pag-debug </string>
   <string name="setting_use_usage_access_title">Gamitin ang access sa paggamit </string>
   <string name="tile_usb_debugging">USB Debugging</string>
   <string name="wear_update_title">Update ng app sa relo</string>
