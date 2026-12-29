@@ -2564,7 +2564,7 @@
     <string name="ns_shizuku_help_title">Shizuku Auth Token</string>
     <string name="ns_shizuku_help_desc">I Shizuku åpne \"Kontroll Shizuku med automatiseringsapper\", trykk på \"Vis hensikter\" og kopier auth-token fra Extras. Nesland bruker den til å starte på nytt Shizuku når det trengs.</string>
     <string name="ns_about_description">Dynamisk øy, elementer og integrasjoner for Android.</string>
-    <string name="ns_about_built_on">Nesland er basert på Essentials av Sameera Sandakelum og bidragsytere (MIT License).</string>
+    <string name="ns_about_built_on">Nesland er basert på Essentials v23.2 av Sameera Sandakelum og bidragsytere (MIT License). Nesland er et uavhengig prosjekt og er ikke tilknyttet Essentials-teamet.</string>
     <string name="ns_about_licenses">Lisenser</string>
     <string name="ns_help_title">Hjelp og veiledning</string>
     <string name="ns_help_subtitle">Praktiske tips for å få mer ut av Nesland.</string>
@@ -2990,4 +2990,6 @@
     <string name="audit_controls_body">Øya rydder varslingslisten når tilgangen avsluttes. Hold en dock handling i oversettelsesmodus for å redigere etiketten.</string>
     <string name="locale_update_title">Flere oversettelser</string>
     <string name="locale_update_body">Flere menyer, innstillinger og tips er nå tilgjengelig på ditt språk.</string>
+    <string name="motion_update_title">Jevnere bevegelser</string>
+    <string name="motion_update_body">Øya og hurtigpanelet følger fingeren når du sveiper.</string>
 </resources>

@@ -45,7 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -96,6 +96,16 @@ fun LicensesBottomSheet(onDismissRequest: () -> Unit) {
 
     val customSections = remember(context) {
         listOf(
+            LicenseSection(
+                title = "Essentials",
+                description = context.getString(R.string.ns_about_built_on),
+                licenseType = context.getString(R.string.license_mit),
+                licenseColor = getLicenseColor("MIT"),
+                links = listOf(
+                    context.getString(R.string.action_source_code) to "https://github.com/sameerasw/essentials/tree/v23.2",
+                    context.getString(R.string.action_license) to "https://github.com/sameerasw/essentials/blob/v23.2/LICENSE",
+                ),
+            ),
             LicenseSection(
                 title = context.getString(R.string.license_emojis_title),
                 iconRes = R.drawable.rounded_emoji_language_24,
@@ -257,7 +267,7 @@ fun ExpandableLicenseSection(section: LicenseSection) {
                         } else {
                             stringResource(R.string.action_expand)
                         },
-                    modifier = Modifier.rotate(rotation),
+                    modifier = Modifier.graphicsLayer { rotationZ = rotation },
                 )
             }
 

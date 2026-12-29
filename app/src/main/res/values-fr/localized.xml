@@ -2489,7 +2489,7 @@
     <string name="ns_shizuku_help_title">Shizuku jeton d\'authentification</string>
     <string name="ns_shizuku_help_desc">Dans Shizuku, ouvrez « Contrôler Shizuku avec les applications d\'automatisation », appuyez sur « Afficher les intentions » et copiez le jeton d\'authentification depuis Extras. Nesland l\'utilise pour redémarrer Shizuku en cas de besoin.</string>
     <string name="ns_about_description">Ilôt dynamique, éléments et intégrations pour Android.</string>
-    <string name="ns_about_built_on">Nesland est basé sur Essentials de Sameera Sandakelum et ses contributeurs (licence MIT).</string>
+    <string name="ns_about_built_on">Nesland est basé sur Essentials v23.2 de Sameera Sandakelum et ses contributeurs (licence MIT). Nesland est un projet indépendant qui ne fait pas partie de l’équipe d’Essentials.</string>
     <string name="ns_about_licenses">Licences</string>
     <string name="ns_help_title">Aide et guides</string>
     <string name="ns_help_subtitle">Conseils pratiques pour tirer le meilleur parti de Nesland.</string>
@@ -2915,4 +2915,6 @@
     <string name="audit_controls_body">L\'île efface sa liste de notifications lorsque l\'accès se termine. Maintenez une action d\'ancrage en mode traduction pour modifier son étiquette.</string>
     <string name="locale_update_title">Plus de traductions</string>
     <string name="locale_update_body">Plus de menus, de réglages et de conseils sont disponibles dans votre langue.</string>
+    <string name="motion_update_title">Gestes plus fluides</string>
+    <string name="motion_update_body">L’îlot et le panneau rapide suivent le mouvement de votre doigt.</string>
 </resources>

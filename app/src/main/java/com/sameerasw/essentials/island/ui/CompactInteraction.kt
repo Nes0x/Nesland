@@ -2,11 +2,11 @@ package com.sameerasw.essentials.island.ui
 
 import android.content.Context
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputScope
@@ -19,6 +19,7 @@ import com.sameerasw.essentials.island.gestures.compactSlideFeedback
 import com.sameerasw.essentials.island.gestures.isCompactSlideCommit
 import com.sameerasw.essentials.island.gestures.isHorizontalGesture
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -28,8 +29,9 @@ import kotlin.math.sign
 
 class CompactJellyState {
     val press = Animatable(0f)
-    val stretchX = Animatable(0f)
-    val stretchY = Animatable(0f)
+    internal val stretchX = IslandDrag()
+    internal val stretchY = IslandDrag()
+    internal var clearFeedback: Job? = null
 
     suspend fun pressDown() = press.animateTo(1f, motionSpring(0.6f, 900f))
     suspend fun pressUp() = press.animateTo(0f, JellySpring)
@@ -43,7 +45,7 @@ class CompactJellyState {
         const val PRESS_SCALE = 0.035f
         const val MAX_STRETCH_X = 0.10f
         const val MAX_STRETCH_Y = 0.28f
-        val JellySpring = spring<Float>(dampingRatio = 0.42f, stiffness = 520f)
+        val JellySpring get() = motionSpring<Float>(dampingRatio = 0.72f, stiffness = 520f)
     }
 }
 
@@ -89,6 +91,7 @@ suspend fun PointerInputScope.detectCompactGestures(
     var crossed = false
     var startX = 0f
     var towardCamera = 0f
+    var stretchBase = 0f
 
     fun reset() {
         horizontal = null
@@ -111,15 +114,17 @@ suspend fun PointerInputScope.detectCompactGestures(
         onDrag = { change, amount ->
             if (isBlocked()) return@detectDragGestures
             change.consume()
-            tracker.addPosition(change.uptimeMillis, change.position)
             dx += amount.x
             dy += amount.y
+            tracker.addPosition(change.uptimeMillis, Offset(dx, dy))
             val isHorizontal = horizontal ?: isHorizontalGesture(dx, dy).also {
                 horizontal = it
                 val direction = cameraDirection(startX)
                 if (it && dx * direction > 0f) {
                     towardCamera = direction
                 } else {
+                    stretchBase = if (it) jelly.stretchX.value else jelly.stretchY.value
+                    jelly.clearFeedback?.cancel()
                     config.slideBegin()
                     lastBrightnessPercent = config.levelPercent()
                     if (!isolatedPreview) publish(config, mode, 0f, armed = false)
@@ -133,8 +138,7 @@ suspend fun PointerInputScope.detectCompactGestures(
                     if (now) IslandHaptics.thresholdReached(context) else IslandHaptics.thresholdLeft(context)
                 }
             } else if (isHorizontal) {
-                val active = mode != SlideMode.None
-                scope.launch { jelly.stretchX.snapTo(if (active) dx else dx * 0.35f) }
+                jelly.stretchX.snapTo(stretchBase + dx * stretchGain(mode))
                 when (mode) {
                     SlideMode.Brightness -> {
                         val percent = config.slideTo(dx, brightnessRange)
@@ -164,7 +168,7 @@ suspend fun PointerInputScope.detectCompactGestures(
                     SlideMode.None -> {}
                 }
             } else {
-                scope.launch { jelly.stretchY.snapTo(dy.coerceAtLeast(0f) * 0.35f) }
+                jelly.stretchY.snapTo((stretchBase + dy * PASSIVE_STRETCH).coerceAtLeast(0f))
             }
         },
         onDragEnd = {
@@ -181,11 +185,16 @@ suspend fun PointerInputScope.detectCompactGestures(
                 if (!isolatedPreview) publish(config, mode, dx, armed = mode == SlideMode.Track)
             }
             val settled = mode
-            scope.launch {
-                delay(if (settled == SlideMode.None) 0L else FEEDBACK_LINGER_MS)
-                if (!isolatedPreview) IslandSlideFeedback.publish(null)
+            if (!isolatedPreview) {
+                jelly.clearFeedback = scope.launch {
+                    if (settled != SlideMode.None) delay(FEEDBACK_LINGER_MS)
+                    IslandSlideFeedback.publish(null)
+                }
             }
-            scope.launch { jelly.releaseStretch(v.x, v.y) }
+            // Transfer momentum only along the captured axis, in stretch units.
+            val vx = if (horizontal == true) v.x * stretchGain(mode) else 0f
+            val vy = if (horizontal == false && jelly.stretchY.value > 0f) v.y * PASSIVE_STRETCH else 0f
+            scope.launch { jelly.releaseStretch(vx, vy) }
             reset()
         },
         onDragCancel = {
@@ -196,6 +205,9 @@ suspend fun PointerInputScope.detectCompactGestures(
         },
     )
 }
+
+private const val PASSIVE_STRETCH = 0.35f
+private fun stretchGain(mode: SlideMode) = if (mode == SlideMode.None) PASSIVE_STRETCH else 1f
 
 private const val FEEDBACK_LINGER_MS = 700L
 

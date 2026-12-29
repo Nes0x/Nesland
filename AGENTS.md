@@ -2,7 +2,7 @@
 
 ## Scope and identity
 
-- Standalone Android app named Nesland. App ID, Android namespace and generated R/BuildConfig: `pl.nes0x.nesland`. Deep links: `nesland://open`. Min SDK 26. English and Polish are complete primary locales; all 39 additional original Essentials selector languages use best-effort community translations and English fallback for missing keys. Current app version 1.0.0 (unreleased).
+- Standalone Android app named Nesland. App ID, Android namespace and generated R/BuildConfig: `pl.nes0x.nesland`. Deep links: `nesland://open`. Min SDK 26. English and Polish are complete primary locales; all 39 additional original Essentials selector languages use best-effort community translations and English fallback for missing keys. Current app version 1.0.1.
 - Work in this checkout only. Keep the separate Essentials fork and TaskerIslandIntegration app untouched. Shared Island Kit changes must be necessary, additive or host-gated so TaskerIslandIntegration remains compatible. Preserve existing SDK/AIDL namespace, authority, payload and provider contract (`com.sameerasw.island.sdk`, `com.sameerasw.island.PROVIDER`).
 - Nesland-specific internal and public APIs may be cleaned up when needed. Use `pl.nes0x`; do not reintroduce the retired package prefix or Nesland aliases. Original MIT attribution and licenses remain; user-visible Essentials attribution belongs only in About, except explicit first-run migration, backup import and coexistence warnings.
 - Do not add telemetry, Sentry, BetterStack, online help, beta update channels, or upstream synchronization. Updates check stable Nesland GitHub releases only.
@@ -94,3 +94,8 @@
 - For long runs redirect output to a log and check progress. Use --profile only for deliberate performance measurement; compare warm no-change and small-edit builds. Stop stale Gradle/Kotlin daemons only when verified necessary.
 - Verify all affected language resources, links, disabled states, supported UI routes, display rules, previews, gestures and integration compatibility. Distinguish unit tests, emulator checks and physical-device behavior. Build and unit-test success alone is not device verification.
 - Debug APKs may be shared privately when the owner requests them. For physical performance comparisons, use :app:assemblePerformance only at phase end or on request. This private variant uses release optimization and the local debug certificate; never publish it. Public distribution is GitHub Releases only. Release build/signing/publication require explicit approval; use Nesland's own protected signing key, never another app's key.
+
+
+## Owner-controlled CI and release
+
+CI only validates PRs; no automatic merge, APK assembly on PRs, or Build dispatch on main. Only the owner may request a manual Build, signed-test or published release. Keep signing isolated in android-release on main. Never change the existing production certificate.

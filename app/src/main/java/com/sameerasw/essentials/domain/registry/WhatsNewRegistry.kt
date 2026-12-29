@@ -121,13 +121,27 @@ object WhatsNewRegistry {
                 WhatsNewNote(KitR.drawable.rounded_translate_24, KitR.string.local_translation_github, KitR.string.local_translation_github_info),
             ),
         ),
+        WhatsNewBatch(
+            revision = 56,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_dismissible"),
+                WhatsNewItem(ISLAND, "island_swipe_switch_bubbles"),
+                WhatsNewItem(ISLAND, "island_notif_hub_panel"),
+                WhatsNewItem(ISLAND, "island_notification_hub_options_island_notif_dismiss_elasticity"),
+                WhatsNewItem(AppSettingsRegistry.FEATURE_KEY, AppSettingsRegistry.REDUCED_VISUAL_COST),
+                WhatsNewItem(SETTINGS),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_swipe_right_alt_24, R.string.motion_update_title, R.string.motion_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
 
     // Keep the guided launch comparison available throughout the first public version.
     val latestSummary: List<WhatsNewNote> get() =
-        if (latestRevision <= 55) batches.first().notes else latestNotes(batches)
+        if (latestRevision <= 56) batches.first().notes else latestNotes(batches)
 
     internal fun latestNotes(batches: List<WhatsNewBatch>): List<WhatsNewNote> =
         batches.filter { it.notes.isNotEmpty() }.maxByOrNull { it.revision }?.notes.orEmpty()

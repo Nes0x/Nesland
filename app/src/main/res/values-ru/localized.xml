@@ -2273,7 +2273,7 @@
     <string name="ns_shizuku_help_title">Shizuku Подлинный токен</string>
     <string name="ns_shizuku_help_desc">В Shizuku откройте «Управление Shizuku с помощью приложений автоматизации», нажмите «Просмотр намерений» и скопируйте токен-авида от Extras. Nesland использует его для перезапуска Shizuku при необходимости.</string>
     <string name="ns_about_description">Динамичный остров, элементы и интеграции для Android.</string>
-    <string name="ns_about_built_on">Nesland основан на Essentials Sameera Sandakelum и участников (MIT License).</string>
+    <string name="ns_about_built_on">Nesland основан на Essentials v23.2 Sameera Sandakelum и участников (MIT License). Nesland является независимым проектом и не связан с командой Essentials.</string>
     <string name="ns_about_licenses">Лицензии</string>
     <string name="ns_help_title">Помощь и гиды</string>
     <string name="ns_help_subtitle">Практические советы для получения большего от Nesland.</string>
@@ -2699,4 +2699,6 @@
     <string name="audit_controls_body">Остров очищает свой список уведомлений, когда доступ заканчивается. Проведите док-экскурсию в режиме перевода, чтобы отредактировать его ярлык.</string>
     <string name="locale_update_title">Новые переводы</string>
     <string name="locale_update_body">На русском языке доступно больше меню, настроек и подсказок.</string>
+    <string name="motion_update_title">Более плавные жесты</string>
+    <string name="motion_update_body">Островок и быстрая панель двигаются вслед за пальцем.</string>
 </resources>

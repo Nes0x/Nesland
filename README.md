@@ -37,6 +37,7 @@ A customizable Island for Android. See notifications, music, device status and y
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
+- Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
 - Customize what appears, when it appears and how it looks.
 - See a daily overview, media controls, timers and device information.
 - Create your own Island elements without writing code, then preview and test them.
@@ -71,4 +72,4 @@ Already using Tasker Island Integration? Export your existing Tasker profile, ta
 - [Build from source](docs/RELEASING.md) and [licenses](THIRD_PARTY_NOTICES.md)
 - [Report an issue](https://github.com/Nes0x/Nesland/issues)
 
-Nesland is based on [Essentials by Sameera Sandakelum](https://github.com/sameerasw/essentials) and uses the shared [Island Kit](https://github.com/Nes0x/nesland-island-kit). If you use original Essentials instead, install [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration) for its automation support.
+Nesland is an independent project based on [Essentials v23.2 by Sameera Sandakelum](https://github.com/sameerasw/essentials/tree/v23.2) and its [contributors](https://github.com/sameerasw/essentials/graphs/contributors). It is not affiliated with Essentials; please report Nesland issues in this repository. Nesland uses the shared [Island Kit](https://github.com/Nes0x/nesland-island-kit). If you use original Essentials instead, install [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration) for its automation support.

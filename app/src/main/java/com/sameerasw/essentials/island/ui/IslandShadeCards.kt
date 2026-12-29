@@ -3,6 +3,7 @@ package com.sameerasw.essentials.island.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -157,13 +158,16 @@ internal fun ShadeGroupCards(
 }
 
 @Composable
-private fun animatedShape(key: String, first: Boolean, last: Boolean): RoundedCornerShape {
+private fun Modifier.animatedShape(key: String, first: Boolean, last: Boolean): Modifier {
     val swipe = LocalShadeSwipe.current
     val top by animateDpAsState(if (first) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeTop")
     val bottom by animateDpAsState(if (last) OUTER_CORNER else INNER_CORNER, IslandMotion.expressiveDefaultSpatial(), label = "shadeBottom")
-    val upper = lerp(top.coerceAtLeast(0.dp), OUTER_CORNER, swipe?.roundTop(key) ?: 0f)
-    val lower = lerp(bottom.coerceAtLeast(0.dp), OUTER_CORNER, swipe?.roundBottom(key) ?: 0f)
-    return RoundedCornerShape(upper, upper, lower, lower)
+    return graphicsLayer {
+        val upper = lerp(top.coerceAtLeast(0.dp), OUTER_CORNER, swipe?.roundTop(key) ?: 0f)
+        val lower = lerp(bottom.coerceAtLeast(0.dp), OUTER_CORNER, swipe?.roundBottom(key) ?: 0f)
+        shape = RoundedCornerShape(upper, upper, lower, lower)
+        clip = true
+    }
 }
 
 @Composable
@@ -233,8 +237,11 @@ private fun Modifier.shadeSwipeToDismiss(
     val density = LocalDensity.current
     val thresholdPx = with(density) { DISMISS_DISTANCE.toPx() }
     val deadZonePx = with(density) { RUMBLE_DEAD_ZONE.toPx() }
-    val height = remember { Animatable(1f) }
-    val drag = rememberDraggableState { delta -> swipe?.drag(context, delta) }
+    val height = remember(key) { Animatable(1f) }
+    var outgoing by remember(key) { mutableStateOf<Animatable<Float, AnimationVector1D>?>(null) }
+    val drag = rememberDraggableState { delta ->
+        if (swipe?.activeKey == key) swipe.drag(context, delta)
+    }
     return this
         .layout { measurable, constraints ->
             val placeable = measurable.measure(constraints)
@@ -242,24 +249,36 @@ private fun Modifier.shadeSwipeToDismiss(
         }
         .onSizeChanged { widthPx = it.width }
         .graphicsLayer {
-            val shift = swipe?.offsetFor(key) ?: 0f
+            val shift = outgoing?.value ?: swipe?.offsetFor(key) ?: 0f
             translationX = shift
-            alpha = if (widthPx > 0 && swipe?.activeKey == key) 1f - (abs(shift) / widthPx).coerceIn(0f, 1f) else 1f
+            val fade = if (widthPx > 0 && (outgoing != null || swipe?.activeKey == key)) {
+                1f - (abs(shift) / widthPx).coerceIn(0f, 1f)
+            } else 1f
+            alpha = fade * height.value.coerceIn(0f, 1f)
         }
         .draggable(
             state = drag,
+            enabled = outgoing == null,
             orientation = Orientation.Horizontal,
             onDragStarted = { swipe?.start(key, dismissible, thresholdPx, deadZonePx) },
             onDragStopped = { velocity ->
-                val active = swipe ?: return@draggable
+                val active = swipe?.takeIf { it.activeKey == key } ?: return@draggable
                 if (!active.detached) active.stopRumble(context)
                 val flung = abs(velocity) > 2500f && velocity * active.raw > 0f
                 if (dismissible && (active.detached || flung)) {
                     if (!active.detached) IslandHaptics.swipeDetach(context, target = IslandHapticTarget.NOTIFICATION)
-                    active.flingOut(widthPx.toFloat())
+                    // A second swipe can start while this row is still leaving.
+                    val fling = Animatable(active.offset())
+                    outgoing = fling
+                    val direction = if (active.raw >= 0f) 1f else -1f
+                    fling.animateTo(direction * widthPx * 1.1f, IslandMotion.fling())
                     height.animateTo(0f, IslandMotion.collapseFloat())
-                    active.finish()
+                    if (active.activeKey == key) active.finish()
                     onDismiss()
+                    // A rejected request or a group with protected members can stay mounted.
+                    // A removed row leaves composition before the first return frame.
+                    outgoing = null
+                    height.animateTo(1f, IslandMotion.sizeFloat())
                 } else {
                     active.release()
                 }
@@ -283,7 +302,7 @@ private fun ShadeGroupHeader(group: ShadeGroup, first: Boolean, last: Boolean, e
                 IslandShade.host?.dismissGroup(group.entries.filter { it.dismissible }.map { it.key })
             }
             .roundAtListEdges()
-            .clip(animatedShape(group.key, first, last))
+            .animatedShape(group.key, first, last)
             .background(cardColor())
             .clickable { toggle() }
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -363,7 +382,7 @@ private fun SilentSectionHeader(group: ShadeGroup, first: Boolean, last: Boolean
                 IslandShade.host?.dismissGroup(group.entries.filter { it.dismissible }.map { it.key })
             }
             .roundAtListEdges()
-            .clip(animatedShape(group.key, first, last))
+            .animatedShape(group.key, first, last)
             .background(cardColor())
             .clickable { toggle() }
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -417,7 +436,7 @@ private fun ShadeCard(entry: ShadeEntry, first: Boolean, last: Boolean, startExp
                 IslandShade.host?.dismiss(entry.key)
             }
             .roundAtListEdges()
-            .clip(animatedShape(entry.key, first, last))
+            .animatedShape(entry.key, first, last)
             .background(cardColor())
             .combinedClickable(
                 onLongClick = {

@@ -22,4 +22,6 @@
     <string name="audit_controls_body">Po utracie dostępu wyspa czyści listę powiadomień. Aby przetłumaczyć nazwę przycisku na dolnym pasku, przytrzymaj go w trybie tłumaczenia.</string>
     <string name="locale_update_title">Więcej tłumaczeń</string>
     <string name="locale_update_body">Więcej ustawień, menu i wskazówek jest teraz dostępnych w Twoim języku.</string>
+    <string name="motion_update_title">Płynniejsze gesty</string>
+    <string name="motion_update_body">Wyspa i panel podręczny przesuwają się razem z palcem.</string>
 </resources>

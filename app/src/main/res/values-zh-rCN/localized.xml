@@ -2287,7 +2287,7 @@
     <string name="ns_shizuku_help_title">Shizuku 授权令牌</string>
     <string name="ns_shizuku_help_desc">在 Shizuku 中打开“使用自动化应用程序控制 Shizuku”，点击“查看意图”并从 Extras 复制身份验证令牌。 Nesland 在需要时使用它来重新启动 Shizuku。</string>
     <string name="ns_about_description">Android 的动态岛、元素和集成。</string>
-    <string name="ns_about_built_on">Nesland 基于 Sameera Sandakelum 和贡献者的 Essentials（MIT 许可）。</string>
+    <string name="ns_about_built_on">Nesland 基于 Sameera Sandakelum 和贡献者的 Essentials v23.2（MIT 许可）。 Nesland 是独立项目，与 Essentials 团队无关联。</string>
     <string name="ns_about_licenses">许可证</string>
     <string name="ns_help_title">帮助和指南</string>
     <string name="ns_help_subtitle">充分利用 Nesland 的实用技巧。</string>
@@ -2713,4 +2713,6 @@
     <string name="audit_controls_body">当访问结束时，Island 会清除其通知列表。在翻译模式下按住停靠操作以编辑其标签。</string>
     <string name="locale_update_title">新增翻译</string>
     <string name="locale_update_body">更多菜单、设置和提示已支持中文。</string>
+    <string name="motion_update_title">手势更流畅</string>
+    <string name="motion_update_body">滑动时，岛和快速面板会跟随手指移动。</string>
 </resources>

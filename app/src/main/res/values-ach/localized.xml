@@ -2639,7 +2639,7 @@
     <string name="ns_shizuku_help_title">Lagony me donyo i Shizuku</string>
     <string name="ns_shizuku_help_desc">I Shizuku yab \"Control Shizuku ki apps ma tiiyo piire kene\", dii \"Nen gin ma imito\" ki kwany lanyut me moko ki i Extras. Nesland tiyo kwede me cako Shizuku ka mitte.</string>
     <string name="ns_about_description">Dynamic island, jami ki jami ma ki keto kacel pi Android.</string>
-    <string name="ns_about_built_on">Nesland ki kwanyo ki i Essentials pa Sameera Sandakelum ki lutic (MIT License).</string>
+    <string name="ns_about_built_on">Nesland ki kwanyo ki i Essentials v23.2 pa Sameera Sandakelum ki lutic (MIT License). Nesland obedo purujek ma pire kene; pe tye i kin guru me Essentials.</string>
     <string name="ns_about_licenses">Lacenc</string>
     <string name="ns_help_title">Kony &amp; lanyut</string>
     <string name="ns_help_subtitle">Tam ma tiyo me nongo jami mapol ki Nesland.</string>
@@ -3065,4 +3065,6 @@
     <string name="audit_controls_body">Cula nam ni kwanyo lok ma ki miiyo bot gi ka donyo otum. Gwok gin ma ki lwongo ni dock i kit me loko leb me loko nying ne.</string>
     <string name="locale_update_title">Gony lok mapol</string>
     <string name="locale_update_body">I twero neno tera ki tam mapol i lebbi.</string>
+    <string name="motion_update_title">Yubu gin ki cing maber</string>
+    <string name="motion_update_body">Cula nam ki Quick panel lubo lweti ka ikwayo.</string>
 </resources>

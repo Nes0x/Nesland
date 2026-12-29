@@ -1806,7 +1806,7 @@
     <string name="ns_shizuku_help_title">Shizuku авторлық белгі</string>
     <string name="ns_shizuku_help_desc">Shizuku ашық \"Автоматтандыру қолданбаларымен басқару Shizuku\", \"Өнерді қарау\" дегенді батырмаңыз және Auth token-ті Extras-тен көшірмеңіз. Nesland қажет болған жағдайда қайта бастау үшін қолданылады Shizuku.</string>
     <string name="ns_about_description">Динамикалық арал, элементтер және интеграциялар Android.</string>
-    <string name="ns_about_built_on">Nesland негізін Essentials Самира Сандакелум және оның қатысушылары (MIT лицензиясы) алады.</string>
+    <string name="ns_about_built_on">Nesland негізін Essentials v23.2 Самира Сандакелум және оның қатысушылары (MIT лицензиясы) алады. Nesland тәуелсіз жоба және Essentials командасымен байланысты емес.</string>
     <string name="ns_about_licenses">Лицензиялар</string>
     <string name="ns_help_title">Көмек &amp; нұсқаулар</string>
     <string name="ns_help_subtitle">Nesland пайда алу үшін практикалық кеңестер.</string>
@@ -2232,4 +2232,6 @@
     <string name="audit_controls_body">Арал қол жеткізу аяқталған кезде хабарламалар тізімін тазартады. Тәрҗемә режиміне кіріп, оның таңбасын өңдеу үшін док әрекетін ұстаңыз.</string>
     <string name="locale_update_title">Көбірек аудармалар</string>
     <string name="locale_update_body">Енді көбірек мәзір, параметр мен кеңес қазақ тілінде қолжетімді.</string>
+    <string name="motion_update_title">Бірқалыпты қимылдар</string>
+    <string name="motion_update_body">Сырғытқанда арал мен жедел панель саусағыңызбен бірге қозғалады.</string>
 </resources>

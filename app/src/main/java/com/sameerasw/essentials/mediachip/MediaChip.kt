@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 sameerasw.com
+ * License: MIT License
+ * Modified for Nesland.
+ */
+
 package com.sameerasw.essentials.mediachip
 
 import android.content.Context

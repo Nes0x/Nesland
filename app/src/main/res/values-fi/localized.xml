@@ -2606,7 +2606,7 @@
     <string name="ns_shizuku_help_title">Palvelun Shizuku tunnistautumistunnus</string>
     <string name="ns_shizuku_help_desc">Avaa Shizuku \"Ohjaus Shizuku automaatiosovelluksilla\", napauta \"Näytä aikomukset\" ja kopioi auth-tunnus Extras-kohdasta. Nesland käyttää sitä uudelleenkäynnistämiseen Shizuku tarvittaessa.</string>
     <string name="ns_about_description">Dynaaminen saari, elementit ja integraatiot Android.</string>
-    <string name="ns_about_built_on">Nesland perustuu Essentials Sameera Sandakelumin ja avustajien (MIT-lisenssi).</string>
+    <string name="ns_about_built_on">Nesland perustuu Essentials v23.2 Sameera Sandakelumin ja avustajien (MIT-lisenssi). Nesland on itsenäinen projekti, eikä se ole sidoksissa Essentials-tiimiin.</string>
     <string name="ns_about_licenses">Lisenssit</string>
     <string name="ns_help_title">Ohje ja oppaat</string>
     <string name="ns_help_subtitle">Käytännön vinkkejä, joilla saat enemmän irti Nesland.</string>
@@ -3032,4 +3032,6 @@
     <string name="audit_controls_body">Saari tyhjentää ilmoitusluettelonsa, kun pääsy päättyy. Pidä telakkatoiminto painettuna muokataksesi sen tunnistetta.</string>
     <string name="locale_update_title">Lisää käännöksiä</string>
     <string name="locale_update_body">Lisää valikoita, asetuksia ja vinkkejä on nyt saatavilla omalla kielelläsi.</string>
+    <string name="motion_update_title">Sulavammat eleet</string>
+    <string name="motion_update_body">Saareke ja pikapaneeli seuraavat sormeasi, kun pyyhkäiset.</string>
 </resources>

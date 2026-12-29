@@ -2587,7 +2587,7 @@
     <string name="ns_shizuku_help_title">Shizuku ප් රභූ සංකේතය</string>
     <string name="ns_shizuku_help_desc">Shizuku විවෘත \"ආයතනික යෙදුම් සමඟ පාලනය Shizuku\", \"අවශ්යතා බලන්න\" ටැප් කරන්න සහ Extras වෙතින් auth token පිටපත් කරන්න. Nesland ඒක පාවිච්චි කරන්නේ අවශ් ය වෙලාවට Shizuku නැවත ආරම්භ කරන්න.</string>
     <string name="ns_about_description">Android සඳහා ගතික දූපත, මූලද් රව් ය සහ ඒකාබද්ධතා.</string>
-    <string name="ns_about_built_on">Nesland සමාර සන්ඩකලම් සහ දායකයින් විසින් Essentials මත පදනම් වේ (MIT බලපත් රය).</string>
+    <string name="ns_about_built_on">Nesland සමාර සන්ඩකලම් සහ දායකයින් විසින් Essentials v23.2 මත පදනම් වේ (MIT බලපත් රය). Nesland යනු ස්වාධීන ව්‍යාපෘතියක් වන අතර Essentials කණ්ඩායමට අනුබද්ධ නොවේ.</string>
     <string name="ns_about_licenses">බලපත්ර</string>
     <string name="ns_help_title">උපකාරය සහ මග පෙන්වීම</string>
     <string name="ns_help_subtitle">Nesland වලින් වැඩිපුර ලබාගන්න ප් රායෝගික උපදෙස්.</string>
@@ -3013,4 +3013,6 @@
     <string name="audit_controls_body">දූපතට ඇතුල්වීම අවසන් වූ විට දැනුම්දීමේ ලැයිස්තුව ඉවත් කරයි. එහි ලේබලය සංස්කරණය කිරීම සඳහා පරිවර්තන මාදිලියේ දොක් ක් රියාවලියක් තබා ගන්න</string>
     <string name="locale_update_title">තවත් පරිවර්තන</string>
     <string name="locale_update_body">තවත් මෙනු, සැකසුම් සහ උපදෙස් දැන් ඔබගේ භාෂාවෙන් ලබා ගත හැකිය.</string>
+    <string name="motion_update_title">වඩාත් සුමට ඉඟි</string>
+    <string name="motion_update_body">ඔබ ඇඟිල්ලෙන් ස්වයිප් කරන විට දූපත සහ ඉක්මන් පැනලය ඇඟිල්ල සමඟම ගමන් කරයි.</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.onNodeWithTag
@@ -13,6 +14,10 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.plugins.notifications.NotificationGroupedIcon
+import pl.nes0x.nesland.R
 import com.sameerasw.essentials.island.model.IslandExpandedScope
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.plugins.notifications.GroupNotificationRow
@@ -52,7 +57,12 @@ class NotificationGroupListTest {
                         onSelect = { error("A badge tap must not cycle") },
                         groupSize = 2,
                         onGroupTap = { browsing.value = true },
-                    ) {}),
+                    ) { size ->
+                        NotificationGroupedIcon(
+                            size, rows.size, SettingsRepository.ISLAND_NOTIF_GROUP_BADGE_CONTRAST,
+                            SettingsRepository.ISLAND_NOTIF_GROUP_BADGE_BOTTOM,
+                        ) {}
+                    }),
                     iconSize = 34.dp,
                     interactive = true,
                 )
@@ -62,7 +72,9 @@ class NotificationGroupListTest {
         }
 
         compose.onNodeWithText("Second offer").assertDoesNotExist()
-        compose.onNodeWithText("2").performTouchInput { click() }
+        val description = InstrumentationRegistry.getInstrumentation().targetContext.resources
+            .getQuantityString(R.plurals.island_notif_group_badge_count, rows.size, rows.size)
+        compose.onNodeWithContentDescription(description).performTouchInput { click() }
         compose.onNodeWithText("First offer").assertIsDisplayed()
         compose.onNodeWithText("Second offer").assertIsDisplayed().performTouchInput { click() }
         compose.runOnIdle { assertEquals(listOf("second"), selected) }

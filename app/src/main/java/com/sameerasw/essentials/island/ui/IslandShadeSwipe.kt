@@ -2,16 +2,14 @@ package com.sameerasw.essentials.island.ui
 
 import android.content.Context
 import android.os.SystemClock
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.util.lerp
 import com.sameerasw.essentials.island.model.IslandShade
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -28,15 +26,16 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
     var order by mutableStateOf(emptyList<String>())
     var activeKey by mutableStateOf<String?>(null)
         private set
-    var raw by mutableFloatStateOf(0f)
-        private set
+    private val travel = IslandDrag()
+    private var startPosition = 0f
+    val raw get() = travel.value - startPosition
     var detached = false
         private set
 
     private var frozen: List<String>? = null
-    private val follow = Animatable(0f)
-    private val pull: Animatable<Float, AnimationVector1D> = Animatable(0f)
-    private val rounding = Animatable(0f)
+    private val follow = IslandDrag()
+    private val pull = IslandDrag()
+    private val rounding = IslandDrag()
     private var dismissible = true
     private var threshold = 1f
     private var strength = 1f
@@ -46,46 +45,45 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
     private var idle: Job? = null
 
     fun start(key: String, canDismiss: Boolean, thresholdPx: Float, deadZonePx: Float) {
+        val resume = activeKey == key && frozen == null && !detached
         frozen = null
         activeKey = key
         dismissible = canDismiss
         strength = IslandShade.elasticity
         threshold = thresholdPx * strength.coerceAtLeast(MIN_BREAK_SCALE)
-        raw = 0f
+        startPosition = if (resume) travel.value else 0f
+        travel.snapTo(startPosition)
         lastRumble = 0L
         deadZone = deadZonePx
         felt = 0f
         detached = false
-        scope.launch {
-            follow.snapTo(0f)
-            pull.snapTo(0f)
-        }
+        follow.snapTo(0f)
+        pull.snapTo(if (resume) pull.value else 0f)
+        rounding.snapTo(if (resume) rounding.value else 0f)
     }
 
     fun drag(context: Context, delta: Float) {
         if (activeKey == null) return
-        raw += delta
+        travel.snapTo(travel.value + delta)
         val distance = abs(raw)
-        val attached = raw * friction()
+        val attached = travel.value * friction()
         if (dismissible && !detached && distance >= threshold) {
             detached = true
             stopRumble(context)
             IslandHaptics.swipeDetach(context)
-            scope.launch { follow.animateTo(1f, motionSpring(0.6f, 700f)) }
-            scope.launch { pull.animateTo(0f, motionSpring(0.55f, 500f)) }
-            scope.launch { rounding.animateTo(1f, IslandMotion.expressiveFastSpatial()) }
+            scope.launch(start = CoroutineStart.UNDISPATCHED) { follow.animateTo(1f, motionSpring(0.6f, 700f)) }
+            scope.launch(start = CoroutineStart.UNDISPATCHED) { pull.animateTo(0f, motionSpring(0.55f, 500f)) }
+            scope.launch(start = CoroutineStart.UNDISPATCHED) { rounding.animateTo(1f, IslandMotion.expressiveFastSpatial()) }
             return
         }
         if (detached && distance < threshold * REATTACH) {
             detached = false
             IslandHaptics.swipeAttach(context)
-            scope.launch { follow.animateTo(0f, motionSpring(0.7f, 700f)) }
+            scope.launch(start = CoroutineStart.UNDISPATCHED) { follow.animateTo(0f, motionSpring(0.7f, 700f)) }
         }
         if (!detached) {
-            scope.launch {
-                pull.snapTo(attached)
-                rounding.snapTo((distance / threshold).coerceIn(0f, 1f))
-            }
+            pull.snapTo(attached)
+            rounding.snapTo((distance / threshold).coerceIn(0f, 1f))
         }
         // Finger jitter stays inside the dead zone, so a resting finger goes quiet
         if (!detached && abs(raw - felt) >= deadZone) {
@@ -114,22 +112,12 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
         IslandHaptics.swipeRumbleStop(context)
     }
 
-    suspend fun flingOut(width: Float) {
-        val direction = if (raw >= 0f) 1f else -1f
-        val start = offset()
-        detached = true
-        follow.snapTo(1f)
-        raw = start
-        Animatable(start).animateTo(direction * width * 1.1f, IslandMotion.fling()) { raw = value }
-    }
-
     fun release() {
-        val from = raw
         detached = false
-        scope.launch { pull.animateTo(0f, motionSpring(0.6f, 500f)) }
-        scope.launch { rounding.animateTo(0f, IslandMotion.expressiveDefaultSpatial()) }
-        scope.launch {
-            Animatable(from).animateTo(0f, motionSpring(0.62f, 450f)) { raw = value }
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { pull.animateTo(0f, motionSpring(0.6f, 500f)) }
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { rounding.animateTo(0f, IslandMotion.expressiveDefaultSpatial()) }
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            travel.animateTo(0f, motionSpring(0.78f, 450f))
             follow.snapTo(0f)
             activeKey = null
         }
@@ -138,11 +126,11 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
     // Keeps the old order until the neighbours have settled, as the dragged card is about to leave it
     fun finish() {
         frozen = order
-        raw = 0f
+        travel.snapTo(0f)
         detached = false
-        scope.launch { follow.snapTo(0f) }
-        scope.launch { pull.animateTo(0f, motionSpring(0.6f, 500f)) }
-        scope.launch {
+        follow.snapTo(0f)
+        scope.launch(start = CoroutineStart.UNDISPATCHED) { pull.animateTo(0f, motionSpring(0.6f, 500f)) }
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
             rounding.animateTo(0f, IslandMotion.expressiveDefaultSpatial())
             activeKey = null
             frozen = null
@@ -156,7 +144,7 @@ internal class ShadeSwipe(private val scope: CoroutineScope) {
         else -> FRICTION / strength
     }
 
-    fun offset(): Float = lerp(raw * friction(), raw, follow.value)
+    fun offset(): Float = lerp(travel.value * friction(), travel.value, follow.value)
 
     private fun steps(key: String): Int? {
         val keys = frozen ?: order

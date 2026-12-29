@@ -2546,7 +2546,7 @@
     <string name="ns_shizuku_help_title">Shizuku auth 토큰</string>
     <string name="ns_shizuku_help_desc">Shizuku 열기 \"Control Shizuku with automation apps\"에서 \"인텐트 보기\"를 탭하고 Extras에서 auth 토큰을 복사합니다. Nesland 필요할 때 Shizuku를 다시 시작합니다.</string>
     <string name="ns_about_description">동적 아일랜드, 요소 및 통합 Android.</string>
-    <string name="ns_about_built_on">Nesland는 Sameera Sandakelum과 기여자 (MIT License)에 의해 Essentials를 기반으로합니다.</string>
+    <string name="ns_about_built_on">Nesland는 Sameera Sandakelum과 기여자 (MIT License)에 의해 Essentials v23.2를 기반으로합니다. Nesland는 독립 프로젝트이며 Essentials 개발팀과 제휴 관계가 없습니다.</string>
     <string name="ns_about_licenses">라이센스</string>
     <string name="ns_help_title">도움말 및 가이드</string>
     <string name="ns_help_subtitle">더 많은 것을 얻기위한 실용적인 팁 Nesland.</string>
@@ -2972,4 +2972,6 @@
     <string name="audit_controls_body">섬은 액세스가 종료될 때 알림 목록을 삭제합니다. 레이블을 편집하기 위해 번역 모드에서 도크 작업을 유지합니다.</string>
     <string name="locale_update_title">더 많은 번역</string>
     <string name="locale_update_body">더 많은 메뉴, 설정 및 팁은 이제 귀하의 언어로 제공됩니다.</string>
+    <string name="motion_update_title">더 부드러운 제스처</string>
+    <string name="motion_update_body">화면을 쓸어 넘기면 아일랜드와 빠른 패널이 손가락을 따라 움직입니다.</string>
 </resources>

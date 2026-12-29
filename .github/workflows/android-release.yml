@@ -1,0 +1,257 @@
+name: Android Release
+run-name: Android ${{ inputs.release_mode }} - ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_mode:
+        description: Build unsigned, sign privately, or create a release explicitly
+        type: choice
+        default: build
+        options: [build, signed-test, draft, prerelease, stable]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.repository == 'Nes0x/Nesland' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/android.yml
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.identity.outputs.version }}
+      code: ${{ steps.identity.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          path: project
+          persist-credentials: false
+      - name: Read pinned Island Kit revision
+        id: kit-pin
+        working-directory: project
+        run: echo "revision=$(python3 scripts/island_kit_revision.py)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Nes0x/nesland-island-kit
+          ref: ${{ steps.kit-pin.outputs.revision }}
+          path: nesland-island-kit
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
+      - &sdk-install
+        name: Install Android SDK tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          cli=$(mktemp -d)
+          trap 'rm -rf "$cli"' EXIT
+          archive="$cli/command-line-tools.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip -o "$archive"
+          printf '%s  %s\n' c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3 "$archive" | sha256sum --check
+          unzip -q "$archive" -d "$cli"
+          set +o pipefail
+          yes | "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses
+          set -o pipefail
+          "$cli/cmdline-tools/bin/sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.1' 'build-tools;36.0.0' 'platform-tools'
+      - name: Build unsigned release APK
+        working-directory: project
+        env:
+          ISLAND_KIT_REQUIRE_PIN: "1"
+          VERSION_CODE: ${{ vars.VERSION_CODE }}
+        run: |
+          python3 scripts/sync_island_kit.py
+          if [[ -z "$VERSION_CODE" ]]; then unset VERSION_CODE; fi
+          python3 scripts/ci_gradle.py bash gradlew --no-daemon --build-cache :app:assembleRelease
+          test -s app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Run manual Android 14 smoke checks
+        if: inputs.release_mode != 'build'
+        working-directory: project
+        timeout-minutes: 20
+        run: |
+          python3 scripts/ci_gradle.py bash gradlew --no-daemon --build-cache :app:assembleDebug
+          bash scripts/release_smoke.sh pl.nes0x.nesland com.sameerasw.essentials.MainActivity
+      - name: Verify version and package
+        id: identity
+        working-directory: project
+        env:
+          MODE: ${{ inputs.release_mode }}
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging app/build/outputs/apk/release/app-release-unsigned.apk > "$RUNNER_TEMP/identity.txt"
+          python3 - <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+          manifest = (Path(os.environ["RUNNER_TEMP"]) / "identity.txt").read_text()
+          match = re.search(r"^package: name='pl\.nes0x\.nesland' versionCode='(\d+)' versionName='([0-9]+(?:\.[0-9]+)*)'", manifest, re.M)
+          if not match or "application-debuggable" in manifest:
+              raise SystemExit("Unexpected release package or debug build")
+          code, version = int(match[1]), match[2]
+          if not 0 < code <= 2100000000:
+              raise SystemExit("Invalid Android version code")
+          if os.environ["MODE"] in {"draft", "prerelease", "stable"}:
+              for tag in subprocess.check_output(["git", "tag", "--list", "v*"], text=True).splitlines():
+                  if not re.fullmatch(r"v\d+(?:\.\d+)*(?:-build\.\d+)?", tag):
+                      continue
+                  try:
+                      old = subprocess.check_output(["git", "show", f"{tag}:app/build.gradle.kts"], text=True)
+                  except subprocess.CalledProcessError:
+                      raise SystemExit(f"Cannot verify prior release {tag}")
+                  previous = re.search(r"^\s*(?:val releaseCode|versionCode) = (\d+)\s*$", old, re.M)
+                  if not previous or code < int(previous[1]) or ("-build." not in tag and code <= int(previous[1])):
+                      raise SystemExit(f"Increase Android version code after {tag}")
+                  if "-build." not in tag and tuple(map(int,version.split("."))) <= tuple(map(int,tag[1:].split("."))):
+                      raise SystemExit(f"Increase version name after {tag}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"code={code}\nversion={version}", file=out)
+          PY
+      - name: Stage APK and corresponding source
+        run: |
+          set -euo pipefail
+          mkdir -p dist source-bundle
+          cp project/app/build/outputs/apk/release/app-release-unsigned.apk dist/
+          cp project/RELEASE_NOTES.md dist/release-notes.md
+          git -C project archive --format=zip --prefix=Nesland/ HEAD > source-bundle/Nesland-source.zip
+          git -C nesland-island-kit archive --format=zip --prefix=nesland-island-kit/ HEAD > source-bundle/nesland-island-kit-source.zip
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("project/gradle/libs.versions.toml", "rb"))["versions"]["taskerPlugin"])')
+          test "$version" = '0.4.10'
+          dependency_source="project/docs/third-party/TaskerPluginLibrary-$version-corresponding-source.zip"
+          printf '%s  %s\n' '9648e3c4d952b70520751c3107c229434b08f6fba32f7fd784f928cb71b1a4bb' "$dependency_source" | sha256sum -c -
+          unzip -tq "$dependency_source"
+          cp "$dependency_source" source-bundle/
+          (cd project && python3 scripts/ci_gradle.py bash ./gradlew --no-daemon :app:dependencies --configuration releaseRuntimeClasspath) > source-bundle/runtime-dependencies.txt
+          cp project/LICENSE source-bundle/
+          cp -r project/app/src/main/assets/licenses source-bundle/licenses
+          printf 'App: %s\nIsland Kit: %s\n' "$(git -C project rev-parse HEAD)" "$(git -C nesland-island-kit rev-parse HEAD)" > source-bundle/REVISIONS.txt
+          (cd source-bundle && zip -qr ../dist/source.zip .)
+          unzip -tq dist/source.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-release-unsigned
+          path: dist/*
+          retention-days: 7
+          if-no-files-found: error
+
+  sign:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Nes0x/Nesland' && github.ref == 'refs/heads/main' && inputs.release_mode != 'build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: android-release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: android-release-unsigned
+          path: dist
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - *sdk-install
+      - name: Sign and verify APK
+        shell: bash
+        env:
+          KS_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          EXPECTED_CERT_SHA256: '5631f98eed098be73c4cca5cdf2bcdd022ec07a38888ea74f050832f6cf6399f'
+          VERSION: ${{ needs.build.outputs.version }}
+          CODE: ${{ needs.build.outputs.code }}
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          test -s dist/app-release-unsigned.apk
+          "$tools/aapt" dump badging dist/app-release-unsigned.apk > "$RUNNER_TEMP/identity.txt"
+          grep -F "package: name='pl.nes0x.nesland' versionCode='$CODE' versionName='$VERSION'" "$RUNNER_TEMP/identity.txt"
+          ! grep -q '^application-debuggable' "$RUNNER_TEMP/identity.txt"
+          [[ -n "$KS_BASE64" && -n "$KS_PASS" ]]
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/android-keystore.XXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KS_BASE64" | base64 --decode > "$keystore"
+          unset KS_BASE64
+          "$tools/zipalign" -P 16 -f 4 dist/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$keystore" --ks-key-alias nesland --ks-pass env:KS_PASS --key-pass env:KS_PASS --out dist/app-release.apk "$RUNNER_TEMP/aligned.apk"
+          unset KS_PASS
+          "$tools/apksigner" verify --verbose --print-certs dist/app-release.apk > "$RUNNER_TEMP/cert.txt"
+          actual=$(awk '/^(Signer #[0-9]+ |V[0-9.]+ Signer: )certificate SHA-256 digest:/ {print tolower($NF)}' "$RUNNER_TEMP/cert.txt" | tr -d ':' | sort -u)
+          [[ "$actual" == "$EXPECTED_CERT_SHA256" ]] || { echo "Signing certificate mismatch" >&2; exit 1; }
+          "$tools/zipalign" -c -P 16 4 dist/app-release.apk
+          (cd dist && sha256sum app-release.apk source.zip > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-release-signed
+          path: |
+            dist/app-release.apk
+            dist/source.zip
+            dist/release-notes.md
+            dist/SHA256SUMS.txt
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: [build, sign]
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Nes0x/Nesland' && github.ref == 'refs/heads/main' && contains(fromJSON('["draft","prerelease","stable"]'), inputs.release_mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: android-release-signed
+          path: dist
+      - name: Create and verify draft before publication
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+          MODE: ${{ inputs.release_mode }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          [[ "$MODE" =~ ^(draft|prerelease|stable)$ ]]
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          tag="v$VERSION-build.$BUILD"
+          file="Nesland-$VERSION-build.$BUILD.apk"
+          title="Nesland $VERSION - Build $BUILD"
+          flags=(--prerelease)
+          if [[ "$MODE" == stable ]]; then
+            flags=()
+            tag="v$VERSION"
+            file="Nesland-$VERSION.apk"
+            title="Nesland $VERSION"
+          fi
+          source_file="$(basename "$file" .apk)-source.zip"
+          [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          if gh release view "$tag" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Release or tag already exists; refusing to replace assets." >&2
+            exit 1
+          fi
+          mv dist/app-release.apk "dist/$file"
+          mv dist/source.zip "dist/$source_file"
+          (cd dist && sha256sum "$file" "$source_file" > SHA256SUMS.txt)
+          test -s dist/release-notes.md
+          gh release create "$tag" "dist/$file" "dist/$source_file" dist/SHA256SUMS.txt \
+            --draft --target "$GITHUB_SHA" --title "$title" --notes-file dist/release-notes.md "${flags[@]}"
+          mkdir -p verify
+          for asset in "$file" "$source_file" SHA256SUMS.txt; do
+            gh release download "$tag" -p "$asset" -D verify
+            cmp "dist/$asset" "verify/$asset"
+          done
+          if [[ "$MODE" != draft ]]; then
+            gh release edit "$tag" --draft=false
+          fi

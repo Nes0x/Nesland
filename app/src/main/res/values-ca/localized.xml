@@ -2562,7 +2562,7 @@
     <string name="ns_shizuku_help_title">Shizuku Token d\'auth</string>
     <string name="ns_shizuku_help_desc">En Shizuku obrir \"Control Shizuku amb aplicacions d\'automatització\", toqueu \"Veure intencions\" i copieu el token auth d\'Extres. Nesland l\'utilitza per reiniciar Shizuku quan sigui necessari.</string>
     <string name="ns_about_description">Illa dinàmica, elements i integracions per Android.</string>
-    <string name="ns_about_built_on">Nesland es basa en Essentials per Sameera Sandakelum i col·laboradors (Llicència MIT).</string>
+    <string name="ns_about_built_on">Nesland es basa en Essentials v23.2 per Sameera Sandakelum i col·laboradors (Llicència MIT). Nesland és un projecte independent i no està afiliat a l’equip d’Essentials.</string>
     <string name="ns_about_licenses">Llicències</string>
     <string name="ns_help_title">Ajuda i guies</string>
     <string name="ns_help_subtitle">Consells pràctics per treure més de Nesland.</string>
@@ -2988,4 +2988,6 @@
     <string name="audit_controls_body">L\'illa esborra la seva llista de notificacions quan acaba l\'accés. Mantingueu una acció de moll en mode de traducció per editar la seva etiqueta.</string>
     <string name="locale_update_title">Més traduccions</string>
     <string name="locale_update_body">Ja hi ha més menús, configuracions i consells disponibles en el vostre idioma.</string>
+    <string name="motion_update_title">Gestos més fluids</string>
+    <string name="motion_update_body">L’illa i el panell ràpid segueixen el dit quan el fas lliscar.</string>
 </resources>

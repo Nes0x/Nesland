@@ -2458,7 +2458,7 @@
     <string name="ns_shizuku_help_title">Verificatietoken voor Shizuku</string>
     <string name="ns_shizuku_help_desc">In Shizuku open \"Control Shizuku met automatiseringsapps\", tik op \"Intenties weergeven\" en kopieer het auth-token van Extras. Nesland gebruikt het om opnieuw op te starten Shizuku wanneer dat nodig is.</string>
     <string name="ns_about_description">Dynamisch eiland, elementen en integraties voor Android.</string>
-    <string name="ns_about_built_on">Nesland is gebaseerd op Essentials van Sameera Sandakelum en bijdragers (MIT License).</string>
+    <string name="ns_about_built_on">Nesland is gebaseerd op Essentials v23.2 van Sameera Sandakelum en bijdragers (MIT License). Nesland is een onafhankelijk project en is niet verbonden aan het Essentials-team.</string>
     <string name="ns_about_licenses">Licenties</string>
     <string name="ns_help_title">Hulp &amp; gidsen</string>
     <string name="ns_help_subtitle">Praktische tips om meer uit Nesland te halen.</string>
@@ -2884,4 +2884,6 @@
     <string name="audit_controls_body">Het eiland ruimt zijn meldingslijst op wanneer de toegang eindigt. Houd een dock-actie in de vertaalmodus om het label te bewerken.</string>
     <string name="locale_update_title">Meer vertalingen</string>
     <string name="locale_update_body">Meer menu\'s, instellingen en tips zijn nu beschikbaar in uw taal.</string>
+    <string name="motion_update_title">Vloeiendere gebaren</string>
+    <string name="motion_update_body">Het eiland en het snelle paneel volgen je vinger als je veegt.</string>
 </resources>

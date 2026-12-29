@@ -118,6 +118,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -812,6 +813,9 @@ class MainActivity : AppCompatActivity() {
                                                         if (isDetail) splashLogoHandoff.targetBounds = null
                                                         onDispose { splashLogoHandoff.targetBounds = null }
                                                     }
+                                                    val dismissing by remember(bottomBarHost, barRoute) {
+                                                        derivedStateOf { bottomBarHost.dismissProgressFor(barRoute) >= AppNavTransitions.thresholdProgress }
+                                                    }
                                                     val pageAction = detailSpec?.fabAction ?: detailSpec?.onHelpClick
                                                     val actionIcon = detailSpec?.fabIconRes ?: R.drawable.rounded_help_24
                                                     val actionLabel = detailSpec?.fabContentDescriptionRes ?: R.string.action_help_guide
@@ -838,7 +842,7 @@ class MainActivity : AppCompatActivity() {
                                                         onBack = { if (isDetail) (detailSpec?.onBack ?: navViewModel::pop).invoke() },
                                                         onCopyLink = detailSpec?.onCopyLink ?: Destinations.linkTarget(barRoute)?.let { target -> { Destinations.copyLink(view.context, target) } },
                                                         modifier = morphBounds,
-                                                        collapsed = !isDetail || bottomBarHost.dismissProgressFor(barRoute) >= AppNavTransitions.thresholdProgress,
+                                                        collapsed = !isDetail || dismissing,
                                                         isBeta = detailSpec?.isBeta == true,
                                                         action = actionContent,
                                                     )

@@ -1,11 +1,9 @@
 package com.sameerasw.essentials.island.plugins.notifications
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -25,6 +23,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
+import com.sameerasw.essentials.island.ui.IslandDrag
 import com.sameerasw.essentials.island.ui.IslandMotion
 import kotlin.math.abs
 
@@ -91,52 +90,62 @@ internal fun Modifier.notificationRowSwipe(
     captureWhenDisabled: Boolean = false,
     onDismiss: (Float) -> Unit,
 ): Modifier {
-    var drag by remember(identity) { mutableFloatStateOf(0f) }
+    val offset = remember(identity) { IslandDrag() }
     var dragging by remember(identity) { mutableStateOf(false) }
+    var release by remember(identity) { mutableIntStateOf(0) }
     var width by remember { mutableIntStateOf(0) }
     val dismiss by rememberUpdatedState(onDismiss)
-    val translation by animateFloatAsState(
-        targetValue = pendingDirection?.let { it * width } ?: drag,
-        animationSpec = if (dragging) snap() else IslandMotion.release(),
-        label = "notificationRowDismiss",
-    )
+    val target = pendingDirection?.let { it * width } ?: 0f
+    // Resolve the request and its visual target together, including rejected requests.
+    LaunchedEffect(offset, target, release) {
+        if (!dragging || pendingDirection != null) offset.animateTo(target, IslandMotion.release())
+    }
     return this.onSizeChanged { width = it.width }
         .graphicsLayer {
-            translationX = translation
+            translationX = offset.value
             alpha = if (pendingDirection != null && width > 0) {
-                (1f - abs(translation) / width).coerceIn(0f, 1f)
+                (1f - abs(offset.value) / width).coerceIn(0f, 1f)
             } else 1f
         }
         .pointerInput(identity, enabled, pendingDirection != null, captureWhenDisabled) {
             val acceptsDismiss = enabled && pendingDirection == null
             if (!acceptsDismiss && !captureWhenDisabled) return@pointerInput
             var requestedDismiss: ((Float) -> Unit)? = null
+            var distance = 0f
+            fun finishDrag() {
+                dragging = false
+                if (requestedDismiss != null) release++
+                requestedDismiss = null
+            }
             try {
                 detectHorizontalDragGestures(
                     onDragStart = {
                         if (acceptsDismiss) {
                             dragging = true
+                            offset.stop()
+                            distance = 0f
                             // Capture what was touched, not new members delivered mid-gesture.
                             requestedDismiss = dismiss
                         }
                     },
-                    onDragCancel = { dragging = false; drag = 0f; requestedDismiss = null },
+                    onDragCancel = ::finishDrag,
                     onDragEnd = {
-                        val committed = abs(drag) >= minOf(size.width * 0.28f, 80.dp.toPx())
-                        val direction = if (drag < 0f) -1f else 1f
-                        dragging = false
-                        drag = 0f
-                        if (acceptsDismiss && committed) requestedDismiss?.invoke(direction)
-                        requestedDismiss = null
+                        // A partly returned row must still require a full new dismissal gesture.
+                        if (abs(distance) >= minOf(size.width * 0.28f, 80.dp.toPx())) {
+                            requestedDismiss?.invoke(if (distance < 0f) -1f else 1f)
+                        }
+                        finishDrag()
                     },
                 ) { change, dx ->
                     change.consume()
-                    if (acceptsDismiss) drag += dx
+                    if (acceptsDismiss) {
+                        distance += dx
+                        offset.snapTo(offset.value + dx)
+                    }
                 }
             } finally {
                 // Pointer input may restart when a group changes or its view loses focus.
-                dragging = false
-                drag = 0f
+                finishDrag()
             }
         }
 }

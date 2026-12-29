@@ -2818,7 +2818,7 @@
     <string name="ns_shizuku_help_title">Shizuku auuth டோக்கன்</string>
     <string name="ns_shizuku_help_desc">Shizuku திறந்த \"ஆட்டோமேஷன் பயன்பாடுகளுடன் கட்டுப்பாடு Shizuku\" இல், \"நோக்கங்களைக் காண்க\" என்பதைத் தட்டவும், கூடுதல்வற்றிலிருந்து ஆத் டோக்கனை நகலெடுக்கவும். Nesland தேவைப்படும்போது மறுதொடக்கம் செய்ய Shizuku இதைப் பயன்படுத்துகிறது.</string>
     <string name="ns_about_description">டைனமிக் தீவு, கூறுகள் மற்றும் ஒருங்கிணைப்புகள் Android.</string>
-    <string name="ns_about_built_on">Nesland சமீரா சந்தகெலம் மற்றும் பங்களிப்பாளர்கள் (எம்ஐடி உரிமம்) ஆகியோரால் Essentials அடிப்படையாகக் கொண்டது.</string>
+    <string name="ns_about_built_on">Nesland சமீரா சந்தகெலம் மற்றும் பங்களிப்பாளர்கள் (எம்ஐடி உரிமம்) ஆகியோரால் Essentials v23.2 அடிப்படையாகக் கொண்டது. Nesland ஒரு சுயாதீனத் திட்டமாகும்; Essentials குழுவுடன் இணைக்கப்படவில்லை.</string>
     <string name="ns_about_licenses">உரிமங்கள்</string>
     <string name="ns_help_title">உதவி &amp; வழிகாட்டிகள்</string>
     <string name="ns_help_subtitle">மேலும் பலவற்றைப் பெறுவதற்கான நடைமுறை உதவிக்குறிப்புகள் Nesland.</string>
@@ -3244,4 +3244,6 @@
     <string name="audit_controls_body">அணுகல் முடிவடையும் போது தீவு அதன் அறிவிப்பு பட்டியலை அழிக்கிறது. அதன் லேபிளைத் திருத்த மொழிபெயர்ப்பு பயன்முறையில் ஒரு கப்பல்துறை செயலை வைத்திருங்கள்.</string>
     <string name="locale_update_title">மேலும் மொழிபெயர்ப்புகள்</string>
     <string name="locale_update_body">மேலும் மெனுக்கள், அமைப்புகள் மற்றும் உதவிக்குறிப்புகள் இப்போது உங்கள் மொழியில் கிடைக்கின்றன.</string>
+    <string name="motion_update_title">மேலும் மென்மையான சைகைகள்</string>
+    <string name="motion_update_body">திரையில் ஸ்வைப் செய்யும்போது தீவும் விரைவுப் பலகையும் உங்கள் விரலுடன் நகரும்.</string>
 </resources>

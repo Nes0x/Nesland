@@ -37,6 +37,7 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
+- Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.
 - Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
 - Twórz własne elementy bez pisania kodu, a potem testuj je w podglądzie.
@@ -71,4 +72,4 @@ Korzystasz już z Tasker Island Integration? Wyeksportuj istniejący profil, zad
 - [Kompilacja ze źródeł (EN)](docs/RELEASING.md) i [licencje](THIRD_PARTY_NOTICES.md)
 - [Zgłoś błąd](https://github.com/Nes0x/Nesland/issues)
 
-Nesland powstał na podstawie [Essentials autorstwa Sameery Sandakeluma](https://github.com/sameerasw/essentials) i korzysta ze wspólnej biblioteki [Island Kit](https://github.com/Nes0x/nesland-island-kit). Jeśli używasz oryginalnego Essentials, do automatyzacji służy osobna aplikacja [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration).
+Nesland jest niezależnym projektem opartym na [Essentials v23.2 autorstwa Sameery Sandakeluma](https://github.com/sameerasw/essentials/tree/v23.2) oraz jego [współtwórców](https://github.com/sameerasw/essentials/graphs/contributors). Nie jest powiązany z zespołem Essentials; błędy Nesland zgłaszaj w tym repozytorium. Nesland korzysta ze wspólnej biblioteki [Island Kit](https://github.com/Nes0x/nesland-island-kit). Jeśli używasz oryginalnego Essentials, do automatyzacji służy osobna aplikacja [Tasker Island Integration](https://github.com/Nes0x/TaskerIslandIntegration).

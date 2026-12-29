@@ -2577,7 +2577,7 @@
     <string name="ns_shizuku_help_title">Διακριτικό ελέγχου ταυτότητας Shizuku</string>
     <string name="ns_shizuku_help_desc">Στο Shizuku open \"Ελέγχος Shizuku με εφαρμογές αυτοματισμού\", πατήστε \"Προς Προθέσεων Προβολής\" και αντιγράψτε το διακριτικό αυτόματης από το Extras. Nesland το χρησιμοποιεί για να επανεκκινήσει Shizuku όταν χρειάζεται.</string>
     <string name="ns_about_description">Δυναμικό νησί, στοιχεία και ενσωματώσεις για Android.</string>
-    <string name="ns_about_built_on">Nesland βασίζεται σε Essentials από την Sameera Sandakelum και τους συντελεστές (MIT License).</string>
+    <string name="ns_about_built_on">Nesland βασίζεται σε Essentials v23.2 από την Sameera Sandakelum και τους συντελεστές (MIT License). Το Nesland είναι ανεξάρτητο έργο και δεν συνδέεται με την ομάδα του Essentials.</string>
     <string name="ns_about_licenses">Άδειες</string>
     <string name="ns_help_title">Βοήθεια &amp; Οδηγοί</string>
     <string name="ns_help_subtitle">Πρακτικές συμβουλές για να πάρετε περισσότερα από Nesland.</string>
@@ -3003,4 +3003,6 @@
     <string name="audit_controls_body">Το νησί καθαρίζει τη λίστα ειδοποιήσεων του όταν τελειώνει η πρόσβαση. Κρατήστε μια πράξη σύνδεσης σε λειτουργία μετάφρασης για να επεξεργαστεί την ετικέτα της.</string>
     <string name="locale_update_title">Περισσότερες μεταφράσεις</string>
     <string name="locale_update_body">Περισσότερα μενού, ρυθμίσεις και συμβουλές είναι τώρα διαθέσιμα στη γλώσσα σας.</string>
+    <string name="motion_update_title">Πιο ομαλές χειρονομίες</string>
+    <string name="motion_update_body">Η νησίδα και το γρήγορο πάνελ ακολουθούν το δάχτυλό σας καθώς το σύρετε.</string>
 </resources>

@@ -2143,7 +2143,7 @@
     <string name="ns_shizuku_help_title">Shizuku 認証トークン</string>
     <string name="ns_shizuku_help_desc">Shizuku で「オートメーション アプリでコントロール Shizuku」を開き、「インテントを表示」をタップして、エクストラから認証トークンをコピーします。 Nesland は、必要に応じて Shizuku を再起動するためにそれを使用します。</string>
     <string name="ns_about_description">Android の動的アイランド、要素、および統合。</string>
-    <string name="ns_about_built_on">Nesland は、Sameera Sandakelum および寄稿者による Essentials に基づいています (MIT ライセンス)。</string>
+    <string name="ns_about_built_on">Nesland は、Sameera Sandakelum および寄稿者による Essentials v23.2 に基づいています (MIT ライセンス)。 Nesland は独立したプロジェクトで、Essentials の開発チームとは提携していません。</string>
     <string name="ns_about_licenses">ライセンス</string>
     <string name="ns_help_title">ヘルプとガイド</string>
     <string name="ns_help_subtitle">Nesland をさらに活用するための実践的なヒント。</string>
@@ -2569,4 +2569,6 @@
     <string name="audit_controls_body">アイランドは、アクセスが終了すると通知リストをクリアします。ラベルを編集するには、翻訳モードでドック アクションを押し続けます。</string>
     <string name="locale_update_title">翻訳の追加</string>
     <string name="locale_update_body">より多くのメニューや設定、ヒントが日本語で表示されます。</string>
+    <string name="motion_update_title">より滑らかなジェスチャー</string>
+    <string name="motion_update_body">スワイプすると、指の動きに合わせてアイランドとクイックパネルが動きます。</string>
 </resources>

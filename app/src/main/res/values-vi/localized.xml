@@ -2338,7 +2338,7 @@
     <string name="ns_shizuku_help_title">Shizuku mã thông báo auth</string>
     <string name="ns_shizuku_help_desc">Trong Shizuku mở \"Điều khiển Shizuku với các ứng dụng tự động hóa\", hãy nhấn vào \"Xem ý định\" và sao chép mã thông báo auth từ Extras. Nesland sử dụng nó để khởi động lại Shizuku khi cần thiết.</string>
     <string name="ns_about_description">Đảo năng động, các yếu tố và tích hợp cho Android.</string>
-    <string name="ns_about_built_on">Nesland được dựa trên Essentials bởi Sameera Sandakelum và những người đóng góp (MIT License).</string>
+    <string name="ns_about_built_on">Nesland được dựa trên Essentials v23.2 bởi Sameera Sandakelum và những người đóng góp (MIT License). Nesland là dự án độc lập và không liên kết với nhóm Essentials.</string>
     <string name="ns_about_licenses">Giấy phép</string>
     <string name="ns_help_title">Trợ giúp &amp; hướng dẫn</string>
     <string name="ns_help_subtitle">Lời khuyên thực tế để nhận được nhiều hơn từ Nesland.</string>
@@ -2764,4 +2764,6 @@
     <string name="audit_controls_body">Hòn đảo xóa danh sách thông báo của mình khi truy cập kết thúc. Giữ một hành động dock trong chế độ dịch để chỉnh sửa nhãn của nó.</string>
     <string name="locale_update_title">Thêm bản dịch</string>
     <string name="locale_update_body">Nhiều menu, cài đặt và mẹo hiện có sẵn bằng ngôn ngữ của bạn.</string>
+    <string name="motion_update_title">Cử chỉ mượt mà hơn</string>
+    <string name="motion_update_body">Đảo và bảng điều khiển nhanh di chuyển theo ngón tay khi bạn vuốt.</string>
 </resources>

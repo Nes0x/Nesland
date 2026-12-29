@@ -37,16 +37,22 @@ internal fun Modifier.notificationIconPull(enabled: Boolean): Modifier {
             val start = layout.localToScreen(down.position)
             if (!start.isSpecified || !action.accepts(start)) return@awaitEachGesture
             val distance = notificationEdgeOpenDistance(density, viewConfiguration.touchSlop, action.requiresLongPull())
+            var dragged = false
+            var cancelled = false
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val change = event.changes.singleOrNull { it.id == down.id } ?: break
-                if (!change.pressed || event.changes.any { it.id != down.id && it.pressed } ||
-                    change.isConsumed || !layout.isAttached
-                ) break
+                if (event.changes.any { it.id != down.id && it.pressed } || change.isConsumed || !layout.isAttached) break
+                if (!change.pressed) {
+                    // A rejected pull may end inside the icon. Do not turn it into a tap.
+                    if (dragged) change.consume()
+                    break
+                }
                 val position = layout.localToScreen(change.position)
                 if (!position.isSpecified) break
                 val delta = position - start
-                when (notificationEdgeDrag(delta.x, delta.y, distance)) {
+                if (delta.getDistance() > viewConfiguration.touchSlop) dragged = true
+                when (if (cancelled) EdgeDrag.WAIT else notificationEdgeDrag(delta.x, delta.y, distance)) {
                     EdgeDrag.OPEN -> {
                         if (action.accepts(start)) {
                             change.consume()
@@ -54,13 +60,12 @@ internal fun Modifier.notificationIconPull(enabled: Boolean): Modifier {
                         }
                         break
                     }
-                    EdgeDrag.CANCEL -> break
-                    EdgeDrag.WAIT -> {
-                        // A child or the existing horizontal recognizer can claim an earlier move.
-                        val final = awaitPointerEvent(PointerEventPass.Final)
-                        if (final.changes.any { it.id == down.id && it.isConsumed }) break
-                    }
+                    EdgeDrag.CANCEL -> cancelled = true
+                    EdgeDrag.WAIT -> Unit
                 }
+                // Yield completely if a child or the horizontal recognizer claims this drag.
+                val final = awaitPointerEvent(PointerEventPass.Final)
+                if (final.changes.any { it.id == down.id && it.isConsumed }) break
             }
         }
     }

@@ -2552,7 +2552,7 @@
     <string name="ns_shizuku_help_title">Hitelesítési token (Shizuku)</string>
     <string name="ns_shizuku_help_desc">A Shizuku megnyitáskor nyissa meg a „Vezérlés Shizuku automatizálási alkalmazásokkal” lehetőséget, koppintson a „Szándékok megtekintése” elemre, és másolja a hitelesítési jogkivonatot az Extrákból. Nesland szükség esetén a Shizuku újraindítására használja.</string>
     <string name="ns_about_description">Dinamikus sziget, elemek és integrációk Android számára.</string>
-    <string name="ns_about_built_on">A Nesland a Sameera Sandakelum és a közreműködők Essentials alapján készült (MIT licenc).</string>
+    <string name="ns_about_built_on">A Nesland a Sameera Sandakelum és a közreműködők Essentials v23.2 alapján készült (MIT licenc). A Nesland független projekt, nem tartozik az Essentials csapatához.</string>
     <string name="ns_about_licenses">Engedélyek</string>
     <string name="ns_help_title">Segítség és útmutatók</string>
     <string name="ns_help_subtitle">Gyakorlati tippek a Nesland-ből való további kijutáshoz.</string>
@@ -2978,4 +2978,6 @@
     <string name="audit_controls_body">A sziget törli az értesítési listáját, amikor a hozzáférés véget ér. Tartsa lenyomva a dokkolóműveletet fordítási módban a címke szerkesztéséhez.</string>
     <string name="locale_update_title">További fordítások</string>
     <string name="locale_update_body">Több menü, beállítás és tipp már elérhető az Ön nyelvén.</string>
+    <string name="motion_update_title">Gördülékenyebb kézmozdulatok</string>
+    <string name="motion_update_body">Húzáskor a sziget és a gyorspanel követi az ujjad mozgását.</string>
 </resources>

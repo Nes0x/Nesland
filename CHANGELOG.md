@@ -1,9 +1,16 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.1
 
+- Remove inherited developer registration and unused branding assets, restore original MIT headers, and clarify independent ownership and attribution.
+
+- The Island and quick panel follow your swipe. Reverse the gesture to keep the panel open, or preview closing it with Android’s Back gesture.
+- Refine the return motion of bubbles and notification rows, including consecutive swipes. Ease into Back transitions on regular and split screens.
 - Export edited strings to one contribution file and submit them through the shared Island Kit translation inbox.
 - Translate missing settings, setup steps, display rules and editor controls across the 41 supported languages. Simplify permission and setup instructions.
+
+## 1.0.0 (2026-12-28)
+
 - Keep arrival and stop actions with their original trip. Suspend compass requests while the activity is paused.
 - Clear private notification state on listener disconnect and reject stale text during extraction.
 - Support translation from the full touch area of dock buttons, tutorial controls, previews, permission actions, migration, settings and dialogs and localize shared translation actions across all supported languages.
