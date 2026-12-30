@@ -1,0 +1,12 @@
+<resources>
+    <string name="island_timer_action_failed">This control is unavailable. Try it in the source app.</string>
+    <string name="island_provider_compatibility_unknown">The app developer must support Nesland for pairing to work.</string>
+    <string name="island_provider_pair_unverified">Could not verify the app</string>
+    <string name="island_provider_pair_unverified_help">Check the source of the installed app and its signing certificate before trying again.</string>
+    <string name="island_timer_update_title">Timer controls</string>
+    <string name="island_timer_update_body">Use the current controls from the clock notification. Nesland lets you know if an action has expired.</string>
+    <string name="island_transfer_update_title">Downloads and installations</string>
+    <string name="island_transfer_update_body">The Island keeps up with frequent progress updates and shows ongoing installation notifications even without a percentage.</string>
+    <string name="island_interaction_update_title">Consistent Island gestures</string>
+    <string name="island_interaction_update_body">Changing the animation style keeps the same hold duration. Navigation previews wait for the Island to finish closing.</string>
+</resources>

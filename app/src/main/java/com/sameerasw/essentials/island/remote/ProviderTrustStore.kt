@@ -22,8 +22,9 @@ class ProviderTrustStore(private val settings: SettingsRepository) {
         return fingerprint(context, packageName) == pinned
     }
 
-    fun enable(context: Context, packageName: String): Boolean {
+    fun enable(context: Context, packageName: String, expected: String): Boolean {
         val fingerprint = fingerprint(context, packageName) ?: return false
+        if (fingerprint != expected) return false
         save(trusted() + (packageName to fingerprint))
         return true
     }

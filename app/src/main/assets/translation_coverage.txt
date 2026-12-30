@@ -89468,6 +89468,8 @@ pl|island_icon_colors_wallpaper_fallback
 pl|island_icon_material_you_title
 pl|island_inline_peek_info
 pl|island_inline_peek_title
+pl|island_interaction_update_body
+pl|island_interaction_update_title
 pl|island_keep_on_landscape_title
 pl|island_landscape_top_spacing_title
 pl|island_launcher_mode_hide
@@ -89704,6 +89706,7 @@ pl|island_provider_cap_open
 pl|island_provider_cap_show
 pl|island_provider_cap_views
 pl|island_provider_chip_title
+pl|island_provider_compatibility_unknown
 pl|island_provider_deny
 pl|island_provider_detail_key
 pl|island_provider_pair_compat_update_body
@@ -89715,6 +89718,8 @@ pl|island_provider_pair_refused_help
 pl|island_provider_pair_retry_help
 pl|island_provider_pair_subtitle
 pl|island_provider_pair_title
+pl|island_provider_pair_unverified
+pl|island_provider_pair_unverified_help
 pl|island_providers_new
 pl|island_providers_title
 pl|island_pulse_shadow_blur_title
@@ -90126,11 +90131,14 @@ pl|island_time_tap_opens_clock_title
 pl|island_timeout_after_marquee_title
 pl|island_timeout_infinity
 pl|island_timeout_title
+pl|island_timer_action_failed
 pl|island_timer_default
 pl|island_timer_diagnostic_copied
 pl|island_timer_diagnostic_desc
 pl|island_timer_diagnostic_title
 pl|island_timer_options_title
+pl|island_timer_update_body
+pl|island_timer_update_title
 pl|island_timers_filter_apps_title
 pl|island_timers_filtered
 pl|island_timers_peek_on_start_title
@@ -90142,6 +90150,8 @@ pl|island_timers_waiting
 pl|island_title
 pl|island_touch_pause
 pl|island_touch_pause_desc
+pl|island_transfer_update_body
+pl|island_transfer_update_title
 pl|island_transparency_intensity_title
 pl|island_transparency_title
 pl|island_travel_pause

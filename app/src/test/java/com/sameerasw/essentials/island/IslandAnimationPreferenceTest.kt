@@ -7,6 +7,8 @@ import com.sameerasw.essentials.domain.configshare.SharedSettingSchema
 import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.settingKey
+import com.sameerasw.essentials.island.ui.IslandMotion
+import pl.nes0x.nesland.integration.automation.app.AppAutomationCatalog
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,6 +19,21 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class IslandAnimationPreferenceTest {
+    @Test fun automationUpdatesTheSharedMotionSnapshotWithoutAnActivityResume() {
+        val app = RuntimeEnvironment.getApplication()
+        val settings = SettingsRepository(app)
+        IslandMotion.bind(settings)
+        val main = requireNotNull(AppAutomationCatalog.find(SettingsRepository.KEY_ISLAND_ANIMATION_STYLE))
+        val phase = requireNotNull(AppAutomationCatalog.find(IslandAnimationPhase.Collapse.settingKey))
+        main.write(app, "quick")
+        phase.write(app, "glide")
+        assertEquals(IslandAnimationStyle.Quick, IslandMotion.configuration.style)
+        assertEquals(IslandAnimationStyle.Glide, IslandMotion.styleFor(IslandAnimationPhase.Collapse))
+        phase.write(app, "inherit")
+        assertTrue(IslandMotion.configuration.phaseStyles.isEmpty())
+        assertEquals(IslandAnimationStyle.Quick, IslandMotion.styleFor(IslandAnimationPhase.Collapse))
+    }
+
     @Test fun oldSmoothSelectionIsRememberedWhenSwitchingFamilies() {
         val settings = SettingsRepository(RuntimeEnvironment.getApplication())
         // An existing 1.0.1 test build stored only the effective style.

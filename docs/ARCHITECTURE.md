@@ -39,6 +39,10 @@ Native dismissal batches selected children and their clearable group header only
 
 NotificationListener extracts the Android post time once for both live and snapshot paths. The original sourcePostTime remains the identity check for delayed OTP actions. NotificationAge updates labels at minute boundaries and does not invalidate the UI when the displayed unit and count stay the same.
 
+The notification listener coalesces progress updates at the first event’s 250 ms deadline. Numeric progress comes from Android extras. Ongoing progress notifications and recognized active Download Manager and Play Store transfer channels may use a spinner. A package name or a percentage in free text alone cannot promote a notification. Display rules, secret visibility, source toggles and disconnection remain authoritative. The notification listener has no visibility into a transfer that never publishes a notification.
+
+Timer controls use the current notification action and the shared PendingIntent sender. A replacement or removal invalidates the old controls. The source clock decides the resulting state. Custom RemoteViews retain their own visible, enabled action handlers.
+
 NotificationsPlugin separates edits, deferred alerts, visible replacements and new arrivals. PopupMode distinguishes previews, automatic cards and manual cards. PopupTimer uses Handler uptime and one cancellable task. Touch holds the remainder, quick reply arms a fresh interval while held, and manual expansion replaces any line deadline. The controller checks timer ownership after the manual expansion callback. Reading mode cancels the timer, preserves presentation for the selected entry and releases queued alerts when focus leaves. Retention and OTP copy feedback have separate deadlines.
 
 ## Shared entry and event flow

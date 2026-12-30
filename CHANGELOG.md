@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
+
+- Send the active clock notification action for timer controls and report expired actions.
+- Refresh the Island during rapid downloads. Recognize ongoing installation progress without inventing a percentage.
+- Wait for a successful navigation collapse before showing a preview. Keep the notification hold deadline independent of animation styles.
+- Apply automation changes to the open motion settings and restore the content color fallback after switching palettes. Refresh themed app icons across active media sessions.
+- Keep inactive tools in the source order editor. Show update notes on upgrades even when the previous welcome sheet was never dismissed.
+- Allow pairing cancellation and distinguish a local verification failure from a provider refusal. Include build details in the optional compatibility report.
 
 - Make wallpaper-based Island icon colors a direct choice alongside content-based and custom colors. Expose the selection and themed app icons to automation.
 - Show a persistent explanation and copyable compatibility details when a provider rejects pairing, without overriding its trust policy.

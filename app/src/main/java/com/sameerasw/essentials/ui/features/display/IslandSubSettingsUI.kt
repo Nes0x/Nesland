@@ -880,7 +880,7 @@ fun IslandVisualsSettingsUI(
         }
 
         IslandSettingsSection(R.string.settings_section_animations) {
-            val animationStyle = viewModel.islandAnimationStyle.value
+            val animationStyle = viewModel.islandAnimation.style
             val family = if (animationStyle.isSmoothVariant) IslandAnimationStyle.Smooth else animationStyle
             var animationOptions by rememberSaveable(highlightSetting) {
                 mutableStateOf(opensAnimationStyleSheet(highlightSetting))
@@ -907,7 +907,7 @@ fun IslandVisualsSettingsUI(
             }
             ConfigSliderItem(
                 titleRes = R.string.island_animation_speed_title,
-                value = viewModel.islandAnimationSpeed.floatValue,
+                value = viewModel.islandAnimation.speed,
                 onValueChange = {
                     HapticUtil.performUIHaptic(view)
                     viewModel.setIslandAnimationSpeed(it)

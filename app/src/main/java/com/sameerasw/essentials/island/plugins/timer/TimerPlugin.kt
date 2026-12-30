@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.island.plugins.timer
 
 import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -305,7 +306,11 @@ class TimerPlugin : BaseIslandPlugin() {
                                     val title = if (entry.isScreenRecording) {
                                         TimerLabels.recordingAction(action.title)?.let { strings.getString(it) }
                                     } else null
-                                    ConnectedItem({ action.perform(context) }) { ConnectedTextLabel(title ?: action.title) }
+                                    ConnectedItem({
+                                        if (!ChronometerRepository.performAction(context, action)) {
+                                            Toast.makeText(context, strings.getString(R.string.island_timer_action_failed), Toast.LENGTH_SHORT).show()
+                                        }
+                                    }) { ConnectedTextLabel(title ?: action.title) }
                                 },
                             )
                         }

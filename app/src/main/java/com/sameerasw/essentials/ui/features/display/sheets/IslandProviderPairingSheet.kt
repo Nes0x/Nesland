@@ -2,6 +2,9 @@ package com.sameerasw.essentials.ui.features.display.sheets
 
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
 import android.graphics.drawable.Drawable
+import android.content.Context
+import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import android.content.ClipData
 import android.content.ClipboardManager
 import com.sameerasw.essentials.island.remote.PairingResult
@@ -143,7 +146,11 @@ fun IslandProviderPairingSheet(
                 }
             }
             if (failure != null) {
-                val refused = failure == PairingResult.Refused
+                val (title, help) = when (failure) {
+                    PairingResult.Refused -> R.string.island_provider_pair_refused to R.string.island_provider_pair_refused_help
+                    PairingResult.Unverified -> R.string.island_provider_pair_unverified to R.string.island_provider_pair_unverified_help
+                    else -> R.string.island_provider_pair_failed to R.string.island_provider_pair_retry_help
+                }
                 Surface(
                     modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                     shape = MaterialTheme.shapes.large,
@@ -152,19 +159,19 @@ fun IslandProviderPairingSheet(
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         TranslatableText(
-                            stringResId = if (refused) R.string.island_provider_pair_refused else R.string.island_provider_pair_failed,
+                            stringResId = title,
                             style = MaterialTheme.typography.titleMedium,
                         )
                         TranslatableText(
-                            stringResId = if (refused) R.string.island_provider_pair_refused_help else R.string.island_provider_pair_retry_help,
+                            stringResId = help,
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         val hostFingerprint = remember(context.packageName) { IslandIdentity.fingerprint(context, context.packageName) }
-                        if (hostFingerprint != null) TextButton(
+                        TextButton(
                             onClick = {
                                 context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
                                     ClipData.newPlainText("Island provider compatibility",
-                                        "Host: ${context.packageName}\nCertificate SHA-256: $hostFingerprint\nProvider: ${provider.packageName}"),
+                                        compatibilityDetails(context, provider.packageName, hostFingerprint, failure)),
                                 )
                             },
                             modifier = Modifier.translationEditTarget(R.string.island_provider_pair_copy_details),
@@ -193,6 +200,20 @@ fun IslandProviderPairingSheet(
                 ) { Text(stringResource(R.string.island_provider_allow)) }
             }
         }
+    }
+}
+
+private fun compatibilityDetails(context: Context, provider: String, fingerprint: String?, result: PairingResult): String {
+    fun version(pkg: String): String = runCatching {
+        val info = context.packageManager.getPackageInfo(pkg, 0)
+        "${info.versionName.orEmpty().take(80).replace('\n', ' ').replace('\r', ' ')} (${PackageInfoCompat.getLongVersionCode(info)})"
+    }.getOrDefault("unknown")
+    return buildString {
+        appendLine("Host: ${context.packageName} ${version(context.packageName)}")
+        appendLine("Certificate SHA-256: ${fingerprint ?: "unavailable"}")
+        appendLine("Provider: $provider ${version(provider)}")
+        appendLine("Android API: ${Build.VERSION.SDK_INT}")
+        append("Result: $result")
     }
 }
 

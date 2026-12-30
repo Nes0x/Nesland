@@ -13,6 +13,8 @@ import com.sameerasw.essentials.utils.TemperatureUnit
 import com.sameerasw.essentials.utils.ClockAppPreference
 import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.IslandAnimationConfig
+import com.sameerasw.essentials.island.model.IslandIconColorMode
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
 import com.sameerasw.essentials.island.model.settingKey
 
@@ -711,6 +713,7 @@ class SettingsRepository(
         const val KEY_ISLAND_ICON_COLOR_MODE = "island_icon_color_mode"
         const val KEY_ISLAND_ICON_COLOR_CUSTOM = "island_icon_color_custom"
         const val KEY_ISLAND_ICON_MATERIAL_YOU = "island_icon_material_you"
+        const val KEY_ISLAND_ICON_COLOR_FALLBACK = "island_icon_color_fallback"
         const val ISLAND_ICON_COLOR_DYNAMIC = "dynamic"
         const val ISLAND_ICON_COLOR_CUSTOM = "custom"
         const val KEY_ISLAND_TIME_FORMAT = "island_time_format"
@@ -750,6 +753,8 @@ class SettingsRepository(
         const val KEY_ISLAND_ANIMATION_SPEED = "island_animation_speed"
         const val KEY_ISLAND_ANIMATION_STYLE = "island_animation_style"
         const val KEY_ISLAND_ANIMATION_SMOOTH_VARIANT = "island_animation_smooth_variant"
+        internal val ISLAND_MOTION_KEYS = setOf(KEY_ISLAND_ANIMATION_STYLE, KEY_ISLAND_ANIMATION_SPEED) +
+            IslandAnimationPhase.entries.map { it.settingKey }
         const val KEY_ISLAND_HIDE_IN_OWNER_APP = "island_hide_in_owner_app"
         const val KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP = "island_hide_media_in_owner_app"
         const val KEY_ISLAND_HIDE_ON_SHADE = "island_hide_on_shade"
@@ -4550,20 +4555,29 @@ class SettingsRepository(
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
 
     fun getIslandIconColorSelection(): String =
-        com.sameerasw.essentials.island.model.IslandIconColorMode.fromStored(
+        IslandIconColorMode.fromStored(
             getString(KEY_ISLAND_ICON_COLOR_MODE), getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true),
         ).wire
 
     fun setIslandIconColorSelection(value: String) {
-        val mode = com.sameerasw.essentials.island.model.IslandIconColorMode.fromWire(value)
+        val mode = IslandIconColorMode.fromWire(value)
+        val current = getIslandIconColorSelection()
+        if (mode.wire == current) return
         val editor = prefs.edit()
-        when (mode) {
-            com.sameerasw.essentials.island.model.IslandIconColorMode.Dynamic ->
-                editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_DYNAMIC)
-            com.sameerasw.essentials.island.model.IslandIconColorMode.Wallpaper ->
-                editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_CUSTOM).putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true)
-            com.sameerasw.essentials.island.model.IslandIconColorMode.Custom ->
-                editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_CUSTOM).putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, false)
+        // The legacy boolean encodes both the active palette and the content fallback.
+        // Save it only when leaving content so switching between fixed palettes cannot erase it.
+        if (current == IslandIconColorMode.Dynamic.wire) {
+            editor.putBoolean(KEY_ISLAND_ICON_COLOR_FALLBACK, getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true))
+        }
+        if (mode == IslandIconColorMode.Dynamic) {
+            editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_DYNAMIC)
+            if (prefs.contains(KEY_ISLAND_ICON_COLOR_FALLBACK)) {
+                editor.putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, getBoolean(KEY_ISLAND_ICON_COLOR_FALLBACK, true))
+                    .remove(KEY_ISLAND_ICON_COLOR_FALLBACK)
+            }
+        } else {
+            editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_CUSTOM)
+                .putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, mode == IslandIconColorMode.Wallpaper)
         }
         editor.apply()
     }
@@ -4587,8 +4601,13 @@ class SettingsRepository(
             .apply()
     }
 
+    private fun phaseOverride(phase: IslandAnimationPhase): IslandAnimationStyle? {
+        val key = getString(phase.settingKey) ?: return null
+        return IslandAnimationStyle.entries.firstOrNull { it.key == key }
+    }
+
     fun getIslandAnimationPhaseStyle(phase: IslandAnimationPhase): String =
-        IslandAnimationStyle.entries.firstOrNull { it.key == getString(phase.settingKey) }?.key ?: INHERIT_ANIMATION_STYLE
+        phaseOverride(phase)?.key ?: INHERIT_ANIMATION_STYLE
 
     fun setIslandAnimationPhaseStyle(phase: IslandAnimationPhase, key: String) {
         val style = IslandAnimationStyle.entries.firstOrNull { it.key == key }
@@ -4596,10 +4615,13 @@ class SettingsRepository(
     }
 
     fun getIslandAnimationPhaseStyles(): Map<IslandAnimationPhase, IslandAnimationStyle> =
-        IslandAnimationPhase.entries.mapNotNull { phase ->
-            IslandAnimationStyle.entries.firstOrNull { it.key == getIslandAnimationPhaseStyle(phase) }
-                ?.let { phase to it }
-        }.toMap()
+        IslandAnimationPhase.entries.mapNotNull { phase -> phaseOverride(phase)?.let { phase to it } }.toMap()
+
+    internal fun islandAnimationConfig() = IslandAnimationConfig(
+        style = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_STYLE)),
+        phaseStyles = getIslandAnimationPhaseStyles(),
+        speed = getIslandAnimationSpeed().coerceIn(0.5f, 1.5f),
+    )
 
     fun getIslandAnimationSpeed(): Float = getFloat(KEY_ISLAND_ANIMATION_SPEED, 1f)
     fun setIslandAnimationSpeed(value: Float) = putFloat(KEY_ISLAND_ANIMATION_SPEED, value)

@@ -246,6 +246,29 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_link_24, R.string.island_provider_pair_compat_update_title, R.string.island_provider_pair_compat_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 68,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, "island_show_timers"),
+                WhatsNewItem(ISLAND, "island_entry_live_updates"),
+                WhatsNewItem(ISLAND, "island_notif_keep_progress"),
+                WhatsNewItem(ISLAND, "island_entry_navigation"),
+                WhatsNewItem(ISLAND, "island_show_navigation"),
+                WhatsNewItem(ISLAND, "island_show_notifications"),
+                WhatsNewItem(ISLAND, "island_apps_section"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_color_mode"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_themed_app_icons_title"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_animation_style"),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.WHATS_NEW_SUMMARY),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_timer_update_title, R.string.island_timer_update_body),
+                WhatsNewNote(R.drawable.rounded_downloading_24, R.string.island_transfer_update_title, R.string.island_transfer_update_body),
+                WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_interaction_update_title, R.string.island_interaction_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

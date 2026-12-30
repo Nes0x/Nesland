@@ -530,6 +530,42 @@ class IslandControllerTest {
         assertEquals(IslandStage.Expanded, stage)
     }
 
+    @Test fun navigationPreviewWaitsForTheActualCollapseAndRechecksPolicy() {
+        lateinit var finish: (Boolean) -> Unit
+        controller.collapseAnimator = { finish = it; Cancellable {} }
+        controller.setItems("navigation", listOf(item("navigation")))
+        controller.expand("navigation")
+        val request = PluginRequest.Collapse("navigation") { 1500L }
+        controller.handle(request)
+        assertEquals(IslandStage.Expanded, stage)
+        finish(true)
+        assertEquals(IslandStage.Line, stage)
+        controller.expand("navigation")
+        controller.handle(request)
+        controller.presentation = { _, _ -> Presentation.HIDDEN }
+        finish(true)
+        assertTrue(stage != IslandStage.Line)
+    }
+
+    @Test fun interruptedOrSupersededNavigationCannotReopenAPreview() {
+        lateinit var finish: (Boolean) -> Unit
+        controller.collapseAnimator = { finish = it; Cancellable {} }
+        controller.setItems("navigation", listOf(item("navigation")))
+        controller.expand("navigation")
+        var followUps = 0
+        val request = PluginRequest.Collapse("navigation") { followUps++; 1500L }
+        controller.handle(request)
+        finish(false)
+        assertEquals(IslandStage.Expanded, stage)
+        controller.handle(request)
+        controller.expand("navigation")
+        finish(true)
+        assertEquals(0, followUps)
+        controller.handle(PluginRequest.Collapse("navigation") { null })
+        finish(true)
+        assertEquals(IslandStage.Compact, stage)
+    }
+
     @Test fun collapseWaitsForAnimator() {
         var pendingCommit: ((Boolean) -> Unit)? = null
         controller.collapseAnimator = { pendingCommit = it; Cancellable {} }

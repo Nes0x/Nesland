@@ -25,6 +25,7 @@ object WhatsNewState {
     private const val ACKNOWLEDGED_REVISION = "acknowledged_revision"
     private const val SUMMARY_READ_REVISION = "summary_read_revision"
     private const val SHOW_HIGHLIGHTS = "show_highlights"
+    private const val WELCOME_REVISION = "welcome_revision"
 
     private var acknowledgedThrough by mutableIntStateOf(Int.MAX_VALUE)
     private val highlights by derivedStateOf { WhatsNewRegistry.highlightsAfter(acknowledgedThrough) }
@@ -39,7 +40,10 @@ object WhatsNewState {
         val stored = prefs(context)
         // Establish a fresh install's baseline once, independently of summary dismissal.
         if (!stored.contains(ACKNOWLEDGED_REVISION) && !stored.contains(SUMMARY_READ_REVISION)) {
-            stored.edit().putInt(ACKNOWLEDGED_REVISION, WhatsNewRegistry.latestRevision).apply()
+            stored.edit()
+                .putInt(ACKNOWLEDGED_REVISION, WhatsNewRegistry.latestRevision)
+                .putInt(WELCOME_REVISION, WhatsNewRegistry.latestRevision)
+                .apply()
         }
         acknowledgedThrough = stored.getInt(ACKNOWLEDGED_REVISION, 0)
         showHighlights = stored.getBoolean(SHOW_HIGHLIGHTS, true)
@@ -61,10 +65,12 @@ object WhatsNewState {
     fun pendingSummary(context: Context): WhatsNewSummary {
         val stored = prefs(context)
         val readThrough = stored.getInt(SUMMARY_READ_REVISION, 0)
-        return if (readThrough == 0) {
-            WhatsNewSummary(WhatsNewSummaryKind.WELCOME, WhatsNewRegistry.launchSummary)
-        } else {
-            WhatsNewSummary(WhatsNewSummaryKind.UPDATE, WhatsNewRegistry.releaseSummaryForUpdate(readThrough))
+        val installed = stored.getInt(WELCOME_REVISION, 0)
+        return when {
+            readThrough > 0 -> WhatsNewSummary(WhatsNewSummaryKind.UPDATE, WhatsNewRegistry.releaseSummaryForUpdate(readThrough))
+            installed == WhatsNewRegistry.latestRevision -> WhatsNewSummary(WhatsNewSummaryKind.WELCOME, WhatsNewRegistry.launchSummary)
+            // An upgrade can arrive before the first sheet was dismissed. Keep its update readable.
+            else -> WhatsNewSummary(WhatsNewSummaryKind.UPDATE, WhatsNewRegistry.latestSummary)
         }
     }
 

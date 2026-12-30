@@ -7,6 +7,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -44,7 +46,12 @@ data class LiquidSpec(
 
 // Reads how fast a node resizes or travels and lets a damped spring wobble the stretch, so any pill turns liquid without per-animation code
 @Stable
-class LiquidBody(private val spec: LiquidSpec, private val field: LiquidField? = null, private val bond: LiquidBond? = null) {
+class LiquidBody(
+    private val spec: LiquidSpec,
+    private val field: LiquidField? = null,
+    private val bond: LiquidBond? = null,
+    private val style: () -> IslandAnimationStyle = { IslandMotion.style },
+) {
     private var stretchX by mutableFloatStateOf(0f)
     private var stretchY by mutableFloatStateOf(0f)
     private var velocityX = 0f
@@ -63,7 +70,7 @@ class LiquidBody(private val spec: LiquidSpec, private val field: LiquidField? =
         if (!position.x.isFinite() || !position.y.isFinite()) return
         if (field != null && bond != null) field.report(Rect(position, size.toSize()), bond)
         // Even styles with no stretch still need the exact bounds for bubble bridges.
-        if (IslandMotion.style.contentMovement == 0f) {
+        if (style().contentMovement == 0f) {
             if (lastSample != 0L) resetMotion()
             return
         }
@@ -125,7 +132,7 @@ class LiquidBody(private val spec: LiquidSpec, private val field: LiquidField? =
                     val frame = withFrameNanos { it }
                     val dt = if (last == 0L) FALLBACK_DT else ((frame - last) / NANOS).coerceAtMost(MAX_DT)
                     last = frame
-                } while (step(dt * IslandMotion.liquidSpeed))
+                } while (step(dt * IslandMotion.liquidSpeed(style())))
             } finally {
                 running = false
             }
@@ -165,7 +172,7 @@ class LiquidBody(private val spec: LiquidSpec, private val field: LiquidField? =
     }
 
     internal fun applyTo(scope: GraphicsLayerScope, origin: TransformOrigin) {
-        val movement = IslandMotion.style.contentMovement
+        val movement = style().contentMovement
         if ((stretchX == 0f && stretchY == 0f) || movement == 0f) return
         var sx = 1f + stretchX * movement
         var sy = 1f + stretchY * movement
@@ -194,8 +201,10 @@ fun rememberLiquidBody(
     spec: LiquidSpec = LiquidSpec.Surface,
     bond: LiquidBond? = null,
     field: LiquidField? = LocalLiquidField.current,
+    style: () -> IslandAnimationStyle = { IslandMotion.style },
 ): LiquidBody {
-    val body = remember(spec, field, bond) { LiquidBody(spec, field, bond) }
+    val currentStyle by rememberUpdatedState(style)
+    val body = remember(spec, field, bond) { LiquidBody(spec, field, bond) { currentStyle() } }
     LaunchedEffect(body) { body.run() }
     return body
 }

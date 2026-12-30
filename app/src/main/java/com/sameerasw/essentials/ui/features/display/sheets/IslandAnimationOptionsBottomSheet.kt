@@ -67,7 +67,7 @@ internal fun IslandAnimationOptionsBottomSheet(
             RoundedCardContainer {
                 var styleSheet by rememberSaveable { mutableStateOf(false) }
                 var variantSheet by rememberSaveable { mutableStateOf(false) }
-                val animationStyle = viewModel.islandAnimationStyle.value
+                val animationStyle = viewModel.islandAnimation.style
                 val family = if (animationStyle.isSmoothVariant) IslandAnimationStyle.Smooth else animationStyle
                 val variantTitleRes = if (animationStyle == IslandAnimationStyle.Smooth) R.string.island_animation_classic else animationStyle.titleRes
                 LaunchedEffect(family) { if (family != IslandAnimationStyle.Smooth) variantSheet = false }
@@ -149,7 +149,7 @@ internal fun IslandAnimationOptionsBottomSheet(
             )
             RoundedCardContainer {
                 IslandAnimationPhase.entries.forEach { phase ->
-                    val selected = viewModel.islandAnimationPhaseStyles.value[phase]
+                    val selected = viewModel.islandAnimation.phaseStyles[phase]
                     var open by rememberSaveable(phase.name) { mutableStateOf(false) }
                     val descriptionRes = when (selected) {
                         null -> R.string.island_animation_inherit

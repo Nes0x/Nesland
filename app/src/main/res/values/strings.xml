@@ -1367,7 +1367,7 @@
     <string name="island_status_shown">Shown on Island</string>
     <string name="island_status_detected_hidden">Detected, but currently hidden on Island. Check visibility and priority.</string>
     <string name="island_progress_notifications_title">Progress notifications</string>
-    <string name="island_progress_notifications_desc">Shows the progress shared by other apps, such as downloads. Works on Android 15.</string>
+    <string name="island_progress_notifications_desc">Show download and installation progress when the app shares it in a notification.</string>
     <string name="live_updates_android_version_desc">System Live Updates need Android 16 or later. Island can still show standard progress notifications.</string>
     <string name="live_updates_permissions_missing">Allow Nesland to read and send notifications to create Live Updates.</string>
     <string name="island_flashlight_device_blocked">Nesland cannot safely monitor the flashlight on this device because it could interfere with the camera.</string>

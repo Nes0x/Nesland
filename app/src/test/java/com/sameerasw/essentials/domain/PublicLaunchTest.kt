@@ -46,6 +46,19 @@ class PublicLaunchTest {
         assertTrue(WhatsNewState.pendingSummary(app).notes.isEmpty())
     }
 
+    @Test fun upgradingBeforeDismissingTheFirstSheetShowsTheCurrentRelease() {
+        val app = RuntimeEnvironment.getApplication()
+        val prefs = app.getSharedPreferences("nesland_whats_new", Context.MODE_PRIVATE)
+        prefs.edit().clear().putInt("acknowledged_revision", 56).commit()
+        WhatsNewState.init(app)
+        WhatsNewState.clearAll(app)
+        val update = WhatsNewState.pendingSummary(app)
+        assertEquals(WhatsNewSummaryKind.UPDATE, update.kind)
+        assertEquals(WhatsNewRegistry.latestSummary, update.notes)
+        WhatsNewState.markSummaryRead(app)
+        assertTrue(WhatsNewState.pendingSummary(app).notes.isEmpty())
+    }
+
     @Test fun upgradeFromBaselineKeepsHighlightsSeparateFromSummaryDismissal() {
         val app = RuntimeEnvironment.getApplication()
         val prefs = app.getSharedPreferences("nesland_whats_new", Context.MODE_PRIVATE)

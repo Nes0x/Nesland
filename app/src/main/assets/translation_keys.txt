@@ -1743,6 +1743,8 @@ island_icon_colors_wallpaper_fallback|app/src/main/res/values/provider_compat_co
 island_icon_material_you_title|app/src/main/res/values/strings.xml
 island_inline_peek_info|app/src/main/res/values/strings.xml
 island_inline_peek_title|app/src/main/res/values/strings.xml
+island_interaction_update_body|app/src/main/res/values/island_controls.xml
+island_interaction_update_title|app/src/main/res/values/island_controls.xml
 island_keep_on_landscape_title|app/src/main/res/values/strings.xml
 island_landscape_top_spacing_title|app/src/main/res/values/strings.xml
 island_launcher_mode_hide|app/src/main/res/values/strings.xml
@@ -1979,6 +1981,7 @@ island_provider_cap_open|app/src/main/res/values/strings.xml
 island_provider_cap_show|app/src/main/res/values/strings.xml
 island_provider_cap_views|app/src/main/res/values/strings.xml
 island_provider_chip_title|app/src/main/res/values/strings.xml
+island_provider_compatibility_unknown|app/src/main/res/values/island_controls.xml
 island_provider_deny|app/src/main/res/values/strings.xml
 island_provider_detail_key|app/src/main/res/values/strings.xml
 island_provider_pair_compat_update_body|app/src/main/res/values/provider_compat_colors.xml
@@ -1990,6 +1993,8 @@ island_provider_pair_refused_help|app/src/main/res/values/provider_compat_colors
 island_provider_pair_retry_help|app/src/main/res/values/provider_compat_colors.xml
 island_provider_pair_subtitle|app/src/main/res/values/strings.xml
 island_provider_pair_title|app/src/main/res/values/strings.xml
+island_provider_pair_unverified|app/src/main/res/values/island_controls.xml
+island_provider_pair_unverified_help|app/src/main/res/values/island_controls.xml
 island_providers_new|app/src/main/res/values/strings.xml
 island_providers_title|app/src/main/res/values/strings.xml
 island_pulse_shadow_blur_title|app/src/main/res/values/strings.xml
@@ -2401,11 +2406,14 @@ island_time_tap_opens_clock_title|app/src/main/res/values/strings.xml
 island_timeout_after_marquee_title|app/src/main/res/values/strings.xml
 island_timeout_infinity|app/src/main/res/values/strings.xml
 island_timeout_title|app/src/main/res/values/strings.xml
+island_timer_action_failed|app/src/main/res/values/island_controls.xml
 island_timer_default|app/src/main/res/values/strings.xml
 island_timer_diagnostic_copied|app/src/main/res/values/strings.xml
 island_timer_diagnostic_desc|app/src/main/res/values/strings.xml
 island_timer_diagnostic_title|app/src/main/res/values/strings.xml
 island_timer_options_title|app/src/main/res/values/strings.xml
+island_timer_update_body|app/src/main/res/values/island_controls.xml
+island_timer_update_title|app/src/main/res/values/island_controls.xml
 island_timers_filter_apps_title|app/src/main/res/values/strings.xml
 island_timers_filtered|app/src/main/res/values/strings.xml
 island_timers_peek_on_start_title|app/src/main/res/values/strings.xml
@@ -2417,6 +2425,8 @@ island_timers_waiting|app/src/main/res/values/strings.xml
 island_title|app/src/main/res/values/strings.xml
 island_touch_pause|app/src/main/res/values/strings.xml
 island_touch_pause_desc|app/src/main/res/values/strings.xml
+island_transfer_update_body|app/src/main/res/values/island_controls.xml
+island_transfer_update_title|app/src/main/res/values/island_controls.xml
 island_transparency_intensity_title|app/src/main/res/values/strings.xml
 island_transparency_title|app/src/main/res/values/strings.xml
 island_travel_pause|app/src/main/res/values/strings.xml

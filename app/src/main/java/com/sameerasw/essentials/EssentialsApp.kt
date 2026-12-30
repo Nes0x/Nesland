@@ -32,7 +32,9 @@ class EssentialsApp : Application() {
         context = applicationContext
         com.sameerasw.essentials.utils.LogManager.init(this)
         com.sameerasw.essentials.utils.OwnAppForeground.register(this)
-        com.sameerasw.essentials.data.repository.SettingsRepository(this).syncTorchRestriction()
+        val settings = com.sameerasw.essentials.data.repository.SettingsRepository(this)
+        settings.syncTorchRestriction()
+        com.sameerasw.essentials.island.ui.IslandMotion.bind(settings)
         UiDesignState.applyFirstRunDefaults(this)
         com.sameerasw.essentials.ui.theme.SystemFontState.init(this)
         MarqueeSpeed.init(this)

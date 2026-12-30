@@ -53,7 +53,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.domain.registry.FeatureDependencies
 import com.sameerasw.essentials.domain.registry.islandSourceLabels
 import com.sameerasw.essentials.island.model.IslandHardwareBlock
 import com.sameerasw.essentials.island.model.IslandHardwareSupport
@@ -182,9 +181,6 @@ fun IslandSettingsUI(
     }
     PredictiveBackAction(enabled = reorderMode) { cancelReorder() }
     var savedHidden by remember { mutableStateOf(prioritySettings.getIslandHiddenEntries()) }
-    val isEntryAvailable: (String) -> Boolean = { entryId ->
-        FeatureDependencies.isIslandEntryAvailable(entryId, viewModel)
-    }
     val setEntryEnabled: (String, Boolean) -> Unit = setEntry@{ id, enabled ->
         if (enabled && hardware.block(id) != null) {
             recordAttempt(id, true)
@@ -385,9 +381,8 @@ fun IslandSettingsUI(
             } else {
                 IslandSettingsSection(R.string.island_settings_priority_title) {
                     renderEntry("calls", null)
-                    val reorderOrder = workingOrder.filter {
-                        it == IslandPriorityEntries.HIDE_LINE || isEntryAvailable(it)
-                    }
+                    // Inactive tools stay configurable here, just as on the grouped source list.
+                    val reorderOrder = workingOrder
                     ReorderableColumn(
                         list = reorderOrder,
                         onSettle = { from, to ->
@@ -432,7 +427,7 @@ fun IslandSettingsUI(
                                     }
                                     return@ReorderableItem
                                 }
-                                val belowLine = reorderMode && index > workingOrder.indexOf(IslandPriorityEntries.HIDE_LINE)
+                                val belowLine = index > reorderOrder.indexOf(IslandPriorityEntries.HIDE_LINE)
                                 Box(modifier = Modifier.alpha(if (belowLine) 0.45f else 1f)) {
                                 renderEntry(
                                     entryId,

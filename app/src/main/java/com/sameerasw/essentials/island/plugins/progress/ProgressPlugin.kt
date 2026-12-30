@@ -70,6 +70,7 @@ class ProgressPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
         SettingsRepository.KEY_ISLAND_BUBBLE_PREFIX + "progress",
         SettingsRepository.KEY_ISLAND_NOTIF_KEEP_PROGRESS,
+        SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS,
         SettingsRepository.KEY_ISLAND_LIVE_UPDATES_COUNT,
     )
 
@@ -114,7 +115,7 @@ class ProgressPlugin : BaseIslandPlugin() {
     private fun update(incoming: List<ProgressNotificationData>) {
         if (ctx == null) return
         val skipSilent = settings.isIslandNotifSkipSilentEnabled()
-        val next = incoming.filter { visibleByRule(it) && (!skipSilent || !it.isSilent || !it.isIndeterminate) }
+        val next = incoming.filter { visibleByRule(it) && it.visibleWithSilentFilter(skipSilent) }
         val keys = next.mapTo(HashSet()) { it.key }
         order.retainAll(keys)
         next.asReversed().forEach { if (it.key !in order) order.add(it.key) }

@@ -1,0 +1,12 @@
+<resources>
+    <string name="island_timer_action_failed">Ta akcja jest niedostępna. Spróbuj w aplikacji źródłowej.</string>
+    <string name="island_provider_compatibility_unknown">Połączenie wymaga obsługi Nesland przez twórcę aplikacji.</string>
+    <string name="island_provider_pair_unverified">Nie udało się zweryfikować aplikacji</string>
+    <string name="island_provider_pair_unverified_help">Przed ponowną próbą sprawdź źródło zainstalowanej aplikacji i jej certyfikat podpisu.</string>
+    <string name="island_timer_update_title">Obsługa minutnika</string>
+    <string name="island_timer_update_body">Wyspa korzysta z aktualnych przycisków powiadomienia zegara. Gdy akcja wygaśnie, zobaczysz komunikat.</string>
+    <string name="island_transfer_update_title">Pobieranie i instalacja</string>
+    <string name="island_transfer_update_body">Wyspa nadąża za częstymi zmianami postępu i pokazuje powiadomienia o trwającej instalacji nawet bez wartości procentowej.</string>
+    <string name="island_interaction_update_title">Gesty i animacje wyspy</string>
+    <string name="island_interaction_update_body">Czas przytrzymania jest stały dla każdego stylu animacji. Podgląd nawigacji pojawia się po zakończeniu zwijania wyspy.</string>
+</resources>

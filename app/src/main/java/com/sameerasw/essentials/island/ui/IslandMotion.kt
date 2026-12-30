@@ -1,5 +1,11 @@
 package com.sameerasw.essentials.island.ui
 
+import android.content.SharedPreferences
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandAnimationConfig
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.AnimationVector
 import androidx.compose.animation.core.TwoWayConverter
@@ -31,16 +37,36 @@ fun <T> profileSpring(dampingRatio: Float = Spring.DampingRatioNoBouncy, stiffne
     else motionSpring(dampingRatio, stiffness, visibilityThreshold)
 
 object IslandMotion {
-    @Volatile
-    var speed = 1f
+    // One application-scoped observer also covers previews while the overlay is stopped.
+    internal var configuration by mutableStateOf(IslandAnimationConfig())
+        private set
 
-    @Volatile
-    var style = IslandAnimationStyle.Smooth
+    private var preferences: SettingsRepository? = null
+    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key in SettingsRepository.ISLAND_MOTION_KEYS) {
+            preferences?.let { configuration = it.islandAnimationConfig() }
+        }
+    }
 
-    @Volatile
-    var phaseStyles: Map<IslandAnimationPhase, IslandAnimationStyle> = emptyMap()
+    internal fun bind(settings: SettingsRepository) {
+        preferences?.unregisterOnSharedPreferenceChangeListener(listener)
+        preferences = settings
+        settings.registerOnSharedPreferenceChangeListener(listener)
+        configuration = settings.islandAnimationConfig()
+    }
 
-    fun styleFor(phase: IslandAnimationPhase): IslandAnimationStyle = phaseStyles[phase] ?: style
+    var speed: Float
+        get() = configuration.speed
+        internal set(value) { configuration = configuration.copy(speed = value) }
+    var style: IslandAnimationStyle
+        get() = configuration.style
+        internal set(value) { configuration = configuration.copy(style = value) }
+    var phaseStyles: Map<IslandAnimationPhase, IslandAnimationStyle>
+        get() = configuration.phaseStyles
+        internal set(value) { configuration = configuration.copy(phaseStyles = value) }
+
+    fun styleFor(phase: IslandAnimationPhase): IslandAnimationStyle =
+        configuration.let { it.phaseStyles[phase] ?: it.style }
 
     private val springEasing = CubicBezierEasing(0.24f, 0f, 0.16f, 1f)
     private val quickEasing = CubicBezierEasing(0.18f, 0f, 0.08f, 1f)
@@ -69,7 +95,8 @@ object IslandMotion {
     }
 
     private const val LIQUID_PACE = 1.35f
-    val liquidSpeed get() = effectiveSpeed * LIQUID_PACE
+    val liquidSpeed get() = liquidSpeed(style)
+    internal fun liquidSpeed(profile: IslandAnimationStyle) = speed / profile.durationScale * LIQUID_PACE
 
     @Volatile
     var systemScale = 1f
@@ -129,7 +156,7 @@ object IslandMotion {
     val BUBBLE_POP_DELAY_MS get() = wall(BUBBLE_POP_DELAY_MS_BASE, styleFor(IslandAnimationPhase.Appear))
 
     private const val SQUASH_MS_BASE = 560
-    val SQUASH_MS get() = wall(SQUASH_MS_BASE)
+    val SQUASH_MS get() = wall(SQUASH_MS_BASE, styleFor(IslandAnimationPhase.Disappear))
     fun squash(): FiniteAnimationSpec<Float> = phaseSpring(styleFor(IslandAnimationPhase.Disappear), Spring.DampingRatioNoBouncy, 380f)
 
     fun release(): FiniteAnimationSpec<Float> = motionSpring(Spring.DampingRatioNoBouncy, 380f)

@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.LocalView
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -106,6 +108,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
         NeslandDisclosure(expanded = expanded, topGap = 2.dp) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 providers.forEach { provider ->
+                    val canOpen = remember(provider, refresh) { ProviderDiscovery.canOpenSettings(context, provider) }
                     IconToggleItem(
                         leadingIcon = ProviderAppIcon(provider.packageName),
                         title = provider.label,
@@ -121,7 +124,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                             refresh++
                             onChanged()
                         },
-                        onSettingsClick = if (ProviderDiscovery.canOpenSettings(context, provider)) ({ ProviderDiscovery.openSettings(context, provider) }) else null,
+                        onSettingsClick = if (canOpen) ({ ProviderDiscovery.openSettings(context, provider) }) else null,
                         modifier = Modifier.whatsNewSetting("island_app_${provider.packageName}", "Island"),
                     )
                 }
@@ -129,6 +132,8 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                     IconToggleItem(
                         iconRes = known.iconRes,
                         title = stringResource(known.nameRes),
+                        description = stringResource(R.string.island_provider_compatibility_unknown),
+                        descriptionRes = R.string.island_provider_compatibility_unknown,
                         showToggle = false,
                         onClick = {
                             HapticUtil.performVirtualKeyHaptic(view)
@@ -157,28 +162,34 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
 fun ProviderPairingFlow(provider: ProviderInfo, onChanged: () -> Unit, onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val trust = remember { ProviderTrustStore(SettingsRepository(context)) }
-    var busy by remember(provider.packageName) { mutableStateOf(false) }
+    var attempt by remember(provider.packageName) { mutableStateOf<Job?>(null) }
     var failure by remember(provider.packageName) { mutableStateOf<PairingResult?>(null) }
     val scope = rememberCoroutineScope()
 
     IslandProviderPairingSheet(
         provider = provider,
-        busy = busy,
+        busy = attempt != null,
         failure = failure,
         onAllow = {
-            busy = true
             failure = null
-            scope.launch {
-                val result = ProviderPairing.grant(context, provider)
-                if (result == PairingResult.Granted && trust.enable(context, provider.packageName)) {
-                    onChanged()
-                    onDismissRequest()
-                } else {
-                    failure = if (result == PairingResult.Refused) PairingResult.Refused else PairingResult.Unreachable
+            attempt = scope.launch(start = CoroutineStart.LAZY) {
+                try {
+                    val result = ProviderPairing.grant(context, provider, trust)
+                    if (result == PairingResult.Granted) {
+                        onChanged()
+                        onDismissRequest()
+                    } else {
+                        failure = result
+                    }
+                } finally {
+                    attempt = null
                 }
-                busy = false
             }
+            attempt?.start()
         },
-        onDismissRequest = { if (!busy) onDismissRequest() },
+        onDismissRequest = {
+            attempt?.cancel()
+            onDismissRequest()
+        },
     )
 }

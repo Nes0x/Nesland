@@ -2,6 +2,12 @@ package com.sameerasw.essentials.island.model
 
 import pl.nes0x.nesland.R
 
+internal data class IslandAnimationConfig(
+    val style: IslandAnimationStyle = IslandAnimationStyle.Smooth,
+    val phaseStyles: Map<IslandAnimationPhase, IslandAnimationStyle> = emptyMap(),
+    val speed: Float = 1f,
+)
+
 internal const val INHERIT_ANIMATION_STYLE = "inherit"
 
 internal val IslandAnimationPhase.settingKey: String

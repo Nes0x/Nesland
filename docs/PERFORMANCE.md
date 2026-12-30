@@ -25,6 +25,8 @@ These Compose captures use synthetic notifications on an API 34 Robolectric wind
 
 ## Motion styles
 
+IslandMotion observes one application-scoped snapshot of the main style, phase overrides and speed. A phase reads its preference once. Changes from automation reach both settings and runtime without reopening the app. A notification hold uses a fixed 120 ms delay and 420 ms recognition window. Navigation requests its line preview on successful collapse completion and rechecks the current route and display rules. Test Quick with Glide collapse, cancellation and route replacement.
+
 The Smooth family includes Classic (the established default), Spring (bounded elastic rebound), Quick (short zoom pop), Glide (a gentle content slide) and Minimal (size and opacity). Unfold, Bloom, Fusion and Reveal are separate geometry/content presentations. Switching families preserves the most recently selected Smooth variant. Expansion, collapse, appearance and disappearance may independently override the main style; inherited phases continue to follow it. All are independent of the existing speed setting; shared animation deadlines, spring characteristics and gesture settle durations follow the same profile. Finger tracking, gesture thresholds and non-animation timeouts do not change. Check each style with the quick panel, bubble splitting, provider content, previews and reduced system animation scales.
 
 ## Island animation hot path

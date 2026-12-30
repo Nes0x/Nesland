@@ -91,7 +91,6 @@ class NotificationListener : NotificationListenerService() {
 
     companion object {
         private const val MAX_CONTENT_IMAGE_PX = 1080
-        private const val PROGRESS_REFRESH_DEBOUNCE_MS = 250L
         private const val DND_RERANK_DELAY_MS = 1000L
         const val FAKE_LIVE_UPDATE_TAG = "fake_live_update"
         private const val EXTRA_SHORT_CRITICAL_TEXT = "android.shortCriticalText"
@@ -301,7 +300,7 @@ class NotificationListener : NotificationListenerService() {
         alertDeliveries.clear()
         dismissedGroupSummaries.clear()
         alertHandler.removeCallbacks(dndRerankRunnable)
-        progressHandler.removeCallbacks(progressRefreshRunnable)
+        progressRefresh.cancel()
         activeGlanceNotifications.clear()
         unreadNotifications.clear()
         lastMediaStates.clear()
@@ -636,7 +635,7 @@ class NotificationListener : NotificationListenerService() {
         alertDeliveries.clear()
         dismissedGroupSummaries.clear()
         alertHandler.removeCallbacks(dndRerankRunnable)
-        progressHandler.removeCallbacks(progressRefreshRunnable)
+        progressRefresh.cancel()
         activeGlanceNotifications.clear()
         unreadNotifications.clear()
         lastMediaStates.clear()
@@ -1146,12 +1145,10 @@ class NotificationListener : NotificationListenerService() {
         if (ChronometerRepository.isCandidate(sbn)) ChronometerRepository.onPosted(applicationContext, sbn)
         handleRespectNotifications(sbn)
 
-        val extras = sbn.notification.extras
-        if (extras != null && (extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0) > 0 || extras.containsKey(Notification.EXTRA_PROGRESS_INDETERMINATE))) {
-            scheduleProgressRefresh()
-        } else if (sbn.isOngoing && isNavigationNotification(sbn)) {
-            scheduleProgressRefresh()
-        }
+        // A final repost may clear progress or change visibility without removing the key.
+        if (NotificationProgress.read(sbn) != null || latestProgress.any { it.key == sbn.key } ||
+            (sbn.isOngoing && isNavigationNotification(sbn))
+        ) scheduleProgressRefresh()
 
         // Both the hub and manual panels track native keys independently of popup eligibility.
         if ((IslandShade.isOpen || isHubEnabled()) && update != NotificationRepostFilter.Update.REPOST) {
@@ -1673,18 +1670,7 @@ class NotificationListener : NotificationListenerService() {
     fun extractProgressNotification(sbn: StatusBarNotification): ProgressNotificationData? {
         val notif = sbn.notification ?: return null
         val extras = notif.extras ?: return null
-        val max = extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0)
-        val current = extras.getInt(Notification.EXTRA_PROGRESS, 0)
-        val indeterminate = extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
-
-        val hasProgress = max > 0 || (indeterminate && extras.containsKey(Notification.EXTRA_PROGRESS_INDETERMINATE))
-        if (!hasProgress) return null
-
-        val progressPct = if (max > 0) {
-            (current.toFloat() / max.toFloat() * 100f).coerceIn(0f, 100f)
-        } else {
-            50f
-        }
+        val progress = NotificationProgress.read(sbn) ?: return null
 
         var bitmap: Bitmap? = null
         var iconIsGlyph = false
@@ -1721,8 +1707,9 @@ class NotificationListener : NotificationListenerService() {
         return ProgressNotificationData(
             key = sbn.key,
             packageName = sbn.packageName,
-            progress = progressPct,
-            isIndeterminate = indeterminate,
+            progress = progress.percent,
+            isIndeterminate = progress.indeterminate,
+            isOngoing = sbn.isOngoing,
             icon = bitmap,
             postTime = postTime,
             title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
@@ -1793,10 +1780,11 @@ class NotificationListener : NotificationListenerService() {
             }
         }
 
+    private val progressRefresh = ProgressRefresh(progressHandler, progressRefreshRunnable)
+
     private fun scheduleProgressRefresh() {
         if (progressDestroyed || compatibilityPaused()) return
-        progressHandler.removeCallbacks(progressRefreshRunnable)
-        progressHandler.postDelayed(progressRefreshRunnable, PROGRESS_REFRESH_DEBOUNCE_MS)
+        progressRefresh.request()
     }
 
     private fun hasReadableExtras(sbn: StatusBarNotification): Boolean =
@@ -1846,10 +1834,15 @@ class NotificationListener : NotificationListenerService() {
     fun extractProgressNotifications(): List<ProgressNotificationData> {
         val active = (safeActiveNotifications() ?: return emptyList()).toList() + LiveUpdateSnoozer.snoozedNotifications()
         return active.mapNotNull { sbn ->
-            if ((sbn.packageName == packageName && !isFakeLiveUpdate(sbn)) || isMediaNotification(sbn) ||
-                sbn.notification.visibility == Notification.VISIBILITY_SECRET || excludesLiveUpdates(sbn.packageName)) return@mapNotNull null
-            if (islandShowsNavigation && sbn.isOngoing && isNavigationNotification(sbn)) return@mapNotNull null
-            extractProgressNotification(sbn)
+            try {
+                if ((sbn.packageName == packageName && !isFakeLiveUpdate(sbn)) || isMediaNotification(sbn) ||
+                    sbn.notification.visibility == Notification.VISIBILITY_SECRET || excludesLiveUpdates(sbn.packageName)) return@mapNotNull null
+                if (islandShowsNavigation && sbn.isOngoing && isNavigationNotification(sbn)) return@mapNotNull null
+                extractProgressNotification(sbn)
+            } catch (_: RuntimeException) {
+                // A malformed notification must not discard other apps' active transfers.
+                null
+            }
         }.distinctBy { it.key }.sortedByDescending { it.postTime }
     }
 
@@ -2067,9 +2060,7 @@ class NotificationListener : NotificationListenerService() {
 
     private fun isHandledAsProgress(sbn: StatusBarNotification): Boolean {
         if (!SettingsRepository(applicationContext).isIslandNotifKeepProgressEnabled() || excludesLiveUpdates(sbn.packageName)) return false
-        val extras = sbn.notification?.extras ?: return false
-        return extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0) > 0 ||
-            extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
+        return NotificationProgress.read(sbn) != null
     }
 
     fun hubAlertsAsync(onResult: (List<ActiveNotificationAlert>?) -> Unit) {

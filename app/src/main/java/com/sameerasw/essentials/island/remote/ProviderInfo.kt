@@ -41,13 +41,14 @@ object ProviderDiscovery {
     private fun settingsIntent(context: Context, info: ProviderInfo): Intent? {
         val pm = context.packageManager
         val explicit = info.settingsActivity?.let { Intent().setComponent(ComponentName(info.packageName, it)) }
-        val candidates = listOfNotNull(explicit, runCatching { pm.getLaunchIntentForPackage(info.packageName) }.getOrNull())
-        return candidates.firstOrNull { candidate ->
+        fun available(candidate: Intent): Boolean {
             val activity = runCatching { pm.resolveActivity(candidate, 0)?.activityInfo }.getOrNull()
             val permission = activity?.permission
-            activity != null && activity.enabled && activity.exported && activity.packageName == info.packageName &&
+            return activity != null && activity.enabled && activity.exported && activity.packageName == info.packageName &&
                 (permission.isNullOrEmpty() || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED)
         }
+        return explicit?.takeIf(::available)
+            ?: runCatching { pm.getLaunchIntentForPackage(info.packageName) }.getOrNull()?.takeIf(::available)
     }
 
     fun canOpenSettings(context: Context, info: ProviderInfo): Boolean = settingsIntent(context, info) != null

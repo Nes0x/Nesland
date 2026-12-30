@@ -15,6 +15,23 @@ import pl.nes0x.nesland.integration.automation.app.AppAutomationCatalog
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class IslandIconColorSelectionTest {
+    @Test fun bothContentFallbacksSurviveAutomationAndReopeningBetweenFixedPalettes() {
+        val app = RuntimeEnvironment.getApplication()
+        val repo = SettingsRepository(app)
+        val setting = requireNotNull(AppAutomationCatalog.find(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE))
+        for (fallback in listOf(false, true)) {
+            app.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+            repo.putBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, fallback)
+            setting.write(app, if (fallback) "wallpaper" else "custom")
+            setting.write(app, if (fallback) "custom" else "wallpaper")
+            val reopened = SettingsRepository(app)
+            assertEquals(fallback, reopened.getBoolean(SettingsRepository.KEY_ISLAND_ICON_COLOR_FALLBACK, !fallback))
+            setting.write(app, "dynamic")
+            assertEquals(fallback, reopened.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, !fallback))
+        }
+        assertTrue(SettingsRepository.isBackupKey(SettingsRepository.KEY_ISLAND_ICON_COLOR_FALLBACK))
+    }
+
     @Test fun legacyChoicesRemainIntactAndWallpaperSelectionWritesBothFields() {
         val app = RuntimeEnvironment.getApplication()
         app.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()

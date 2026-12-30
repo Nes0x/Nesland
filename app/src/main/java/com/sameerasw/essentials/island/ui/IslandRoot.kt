@@ -1365,7 +1365,13 @@ private fun IslandRootContent(
             },
         )
     }
-    val surfaceLiquid = rememberLiquidBody(bond = surfaceBond, field = liquidField)
+    val surfaceLiquid = rememberLiquidBody(bond = surfaceBond, field = liquidField) {
+        collapse.surfaceCollapseStyle ?: when {
+            squash.isRunning || vanish.isRunning -> shellTransitionStyle
+            contentMotion.isRunning || growProgress.floatValue != NO_SURFACE_GROWTH -> transitionStyle
+            else -> IslandMotion.style
+        }
+    }
     LaunchedEffect(stage == IslandStage.Hidden) {
         if (inspection) return@LaunchedEffect
         if (stage != IslandStage.Hidden) {
@@ -2175,7 +2181,9 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         }
                     })
                 }
-                val bubbleLiquid = rememberLiquidBody(LiquidSpec.Droplet, bubbleBond, liquidField)
+                val bubbleLiquid = rememberLiquidBody(LiquidSpec.Droplet, bubbleBond, liquidField) {
+                    IslandMotion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear)
+                }
                 val towardCamera = if (slot.right) -1f else 1f
                 val maxDrag = with(density) { 56.dp.toPx() }
                 val threshold = with(density) { 28.dp.toPx() }
@@ -2267,9 +2275,10 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                     }
                                     var opened = false
                                     val holding = scope.launch {
-                                        delay(HOLD_DELAY_MS)
-                                        IslandHaptics.holdRumbleStart(context, HOLD_MS.toLong(), target = IslandHapticTarget.HOLD)
-                                        hold.animateTo(1f, motionTween(HOLD_MS, easing = FastOutSlowInEasing))
+                                        awaitNotificationHold(
+                                            onRumble = { IslandHaptics.holdRumbleStart(context, it, target = IslandHapticTarget.HOLD) },
+                                            animate = { hold.animateTo(1f, tween(HOLD_MS, easing = FastOutSlowInEasing)) },
+                                        )
                                         opened = true
                                         IslandHaptics.holdRumbleStop(context)
                                         IslandHaptics.longPress(context, target = IslandHapticTarget.NOTIFICATION)
@@ -3303,6 +3312,20 @@ private const val BOND_DELAY_MS = 3000L
 private const val GULP_AT = 0.86f
 private const val HOLD_DELAY_MS = 120L
 private const val HOLD_MS = 420
+
+/** Recognition follows elapsed time even if the system skips or stretches animation frames. */
+internal suspend fun awaitNotificationHold(onRumble: (Long) -> Unit, animate: suspend () -> Unit) {
+    delay(HOLD_DELAY_MS)
+    coroutineScope {
+        onRumble(HOLD_MS.toLong())
+        val progress = launch { animate() }
+        try {
+            delay(HOLD_MS.toLong())
+        } finally {
+            progress.cancel()
+        }
+    }
+}
 private const val GULP_VELOCITY = 13f
 private const val ANIMATION_STEPS = 12
 

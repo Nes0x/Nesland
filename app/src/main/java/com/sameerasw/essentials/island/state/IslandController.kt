@@ -322,7 +322,14 @@ class IslandController(
 
     fun handle(request: PluginRequest) {
         if (request is PluginRequest.Collapse) {
-            if (expandedKey == request.itemKey || peekKey == request.itemKey) collapse()
+            if (expandedKey == request.itemKey || peekKey == request.itemKey) {
+                collapseThen {
+                    val duration = request.peekAfter?.invoke()
+                    if (duration != null && expandedKey == null && peekKey == null) {
+                        handle(PluginRequest.Peek(request.itemKey, duration))
+                    }
+                }
+            }
             return
         }
         if (request is PluginRequest.Expand && request.manual) {
@@ -443,11 +450,14 @@ class IslandController(
         return true
     }
 
-    fun collapse() {
+    fun collapse() = collapseThen {}
+
+    private fun collapseThen(onCommitted: () -> Unit) {
         val animator = collapseAnimator
         val stage = _state.value.stage
         if (animator == null || isDismissed || (stage != IslandStage.Expanded && stage != IslandStage.Line)) {
             collapseNow()
+            onCommitted()
             return
         }
         if (pendingCollapse != null) return
@@ -456,7 +466,10 @@ class IslandController(
         collapse.animation = animator { completed ->
             if (pendingCollapse === collapse) {
                 pendingCollapse = null
-                if (completed) collapseNow()
+                if (completed) {
+                    collapseNow()
+                    onCommitted()
+                }
             }
         }
     }

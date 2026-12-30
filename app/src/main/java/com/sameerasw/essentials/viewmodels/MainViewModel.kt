@@ -227,9 +227,7 @@ class MainViewModel : ViewModel() {
     val islandExpandedWidth = mutableFloatStateOf(360f)
     val islandExpandedRoundness = mutableFloatStateOf(24f)
     val islandFontScale = mutableFloatStateOf(1f)
-    val islandAnimationStyle = mutableStateOf(IslandAnimationStyle.Smooth)
-    val islandAnimationPhaseStyles = mutableStateOf<Map<IslandAnimationPhase, IslandAnimationStyle>>(emptyMap())
-    val islandAnimationSpeed = mutableFloatStateOf(1f)
+    internal val islandAnimation get() = IslandMotion.configuration
     val isIslandHideInOwnerApp = mutableStateOf(false)
     val isIslandHideMediaInOwnerApp = mutableStateOf(false)
     val isIslandHideOnShade = mutableStateOf(false)
@@ -2267,11 +2265,6 @@ class MainViewModel : ViewModel() {
         islandExpandedWidth.floatValue = settingsRepository.getIslandExpandedWidth()
         islandExpandedRoundness.floatValue = settingsRepository.getIslandExpandedRoundness()
         islandFontScale.floatValue = settingsRepository.getIslandFontScale()
-        islandAnimationStyle.value = IslandAnimationStyle.fromKey(settingsRepository.getIslandAnimationStyle())
-        IslandMotion.style = islandAnimationStyle.value
-        islandAnimationPhaseStyles.value = settingsRepository.getIslandAnimationPhaseStyles()
-        IslandMotion.phaseStyles = islandAnimationPhaseStyles.value
-        islandAnimationSpeed.floatValue = settingsRepository.getIslandAnimationSpeed()
         isIslandHideInOwnerApp.value = settingsRepository.isIslandHideInOwnerAppEnabled()
         isIslandHideMediaInOwnerApp.value = settingsRepository.isIslandHideMediaInOwnerAppEnabled()
         isIslandHideOnShade.value = settingsRepository.isIslandHideOnShadeEnabled()
@@ -5413,19 +5406,14 @@ class MainViewModel : ViewModel() {
     }
 
     fun setIslandAnimationStyle(value: IslandAnimationStyle) {
-        islandAnimationStyle.value = value
-        IslandMotion.style = value
         settingsRepository.setIslandAnimationStyle(value.key)
     }
 
     fun setIslandAnimationPhaseStyle(phase: IslandAnimationPhase, key: String) {
         settingsRepository.setIslandAnimationPhaseStyle(phase, key)
-        islandAnimationPhaseStyles.value = settingsRepository.getIslandAnimationPhaseStyles()
-        IslandMotion.phaseStyles = islandAnimationPhaseStyles.value
     }
 
     fun setIslandAnimationSpeed(value: Float) {
-        islandAnimationSpeed.floatValue = value
         settingsRepository.setIslandAnimationSpeed(value)
     }
 

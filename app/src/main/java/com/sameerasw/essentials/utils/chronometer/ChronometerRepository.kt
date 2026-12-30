@@ -1,5 +1,6 @@
 package com.sameerasw.essentials.utils.chronometer
 
+import com.sameerasw.essentials.island.plugins.sendPendingIntent
 import com.sameerasw.essentials.utils.AppIconUtil
 import com.sameerasw.essentials.utils.call.CallNotificationParser
 import android.os.SystemClock
@@ -24,10 +25,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlin.math.abs
 
-class ChronometerAction(val title: String, val intent: PendingIntent?, val click: (() -> Unit)? = null) {
-    fun perform(context: Context) {
-        click?.invoke() ?: intent?.let { runCatching { it.send() } }
-    }
+class ChronometerAction(val title: String, val intent: PendingIntent?, val click: (() -> Boolean)? = null) {
+    // The clock owns the action and confirms any state change in its next notification.
+    fun perform(context: Context): Boolean =
+        click?.let { runCatching { it() }.getOrDefault(false) } ?: sendPendingIntent(context, intent)
 }
 
 data class ChronometerTimer(
@@ -158,6 +159,10 @@ object ChronometerRepository {
     val entries: StateFlow<List<ChronometerEntry>> = _entries.asStateFlow()
 
     private val tracked = LinkedHashMap<String, ChronometerEntry>()
+
+    // Split timer rows share their source notification’s action objects. A repost replaces them.
+    fun performAction(context: Context, action: ChronometerAction): Boolean =
+        entries.value.any { action in it.actions } && action.perform(context)
 
     // Google Recorder posts a custom media-style view with no chronometer extras; `when` is the recording start.
     private const val RECORDER_PACKAGE = "com.google.android.apps.recorder"
@@ -489,7 +494,8 @@ object ChronometerRepository {
         )
         val found = ArrayList<ChronometerAction>()
         fun walk(view: View) {
-            if (view.id != View.NO_ID && view.hasOnClickListeners() && view.visibility == View.VISIBLE) {
+            if (view.visibility != View.VISIBLE || !view.isEnabled) return
+            if (view.id != View.NO_ID && view.hasOnClickListeners()) {
                 val name = runCatching { view.resources.getResourceEntryName(view.id) }.getOrNull()
                 titles[name]?.let { title -> found += ChronometerAction(context.getString(title), null) { view.performClick() } }
             }
@@ -502,7 +508,8 @@ object ChronometerRepository {
     private fun customViewActions(root: View): List<ChronometerAction> {
         val found = ArrayList<ChronometerAction>()
         fun walk(v: View) {
-            if (v !== root && v.isClickable && v.hasOnClickListeners() && v.visibility == View.VISIBLE) {
+            if (v.visibility != View.VISIBLE || !v.isEnabled) return
+            if (v !== root && v.isClickable && v.hasOnClickListeners()) {
                 val label = v.contentDescription?.toString()?.takeIf { it.isNotBlank() }
                     ?: (v as? TextView)?.text?.toString()?.takeIf { it.isNotBlank() }
                 if (label != null) found += ChronometerAction(label, null) { v.performClick() }

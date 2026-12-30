@@ -1215,7 +1215,7 @@
     <string name="island_status_shown">Widoczne na wyspie</string>
     <string name="island_status_detected_hidden">Wyspa wykryła ten element, ale go teraz nie pokazuje. Sprawdź jego widoczność i kolejność na liście.</string>
     <string name="island_progress_notifications_title">Powiadomienia z paskiem postępu</string>
-    <string name="island_progress_notifications_desc">Pokazuje postęp udostępniony przez inne aplikacje, np. pobieranie pliku. Działa na Androidzie 15.</string>
+    <string name="island_progress_notifications_desc">Pokazuj postęp pobierania i instalacji, gdy aplikacja udostępnia go w powiadomieniu.</string>
     <string name="live_updates_android_version_desc">Systemowe aktualizacje na żywo działają od Androida 16. Na starszym systemie wyspa nadal może pokazywać zwykłe powiadomienia z paskiem postępu.</string>
     <string name="live_updates_permissions_missing">Zezwól Nesland na odczyt i wysyłanie powiadomień, aby widzieć postęp na żywo.</string>
     <string name="island_flashlight_device_blocked">Nesland nie może bezpiecznie monitorować latarki na tym telefonie, ponieważ mogłoby to powodować problemy z aparatem.</string>
