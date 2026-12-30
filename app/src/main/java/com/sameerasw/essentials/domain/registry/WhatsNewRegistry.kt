@@ -299,6 +299,31 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_clock_motion_update_title, R.string.island_clock_motion_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 71,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, "island_entry_conscious_gate"),
+                WhatsNewItem(ISLAND, "island_entry_caffeinate"),
+                WhatsNewItem(ISLAND, "island_entry_travel"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_nfc_24, R.string.island_source_interaction_fix_title, R.string.island_source_interaction_fix_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 72,
+            items = listOf(
+                WhatsNewItem(BUILDER),
+                WhatsNewItem(BUILDER, BUILDER_OPTIONS),
+                WhatsNewItem(BUILDER, "nesland_expanded_image_size"),
+                WhatsNewItem(BUILDER, "nesland_brief_image_size"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_edit_note_24, R.string.island_creator_image_size_update_title, R.string.island_creator_image_size_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

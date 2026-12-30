@@ -6,7 +6,7 @@ import pl.nes0x.islandkit.cards.ui.renderEntryIcon
 
 /** Turns an emoji or embedded image into a bitmap that Island cells and brief cards can draw. */
 object CardIcons {
-    private data class IconKey(val emoji: String, val image: String)
+    private data class IconKey(val emoji: String, val image: String, val size: Int)
     private data class CachedIcon(val bitmap: Bitmap?)
 
     // Publication now resolves icons before layout. Reuse unchanged icons across frequent updates.
@@ -18,11 +18,11 @@ object CardIcons {
         }
     }
 
-    fun bitmap(emoji: String, base64Image: String): Bitmap? {
+    fun bitmap(emoji: String, base64Image: String, size: Int = 64): Bitmap? {
         if (emoji.isBlank() && base64Image.isBlank()) return null
-        val key = IconKey(emoji, base64Image)
+        val key = IconKey(emoji, base64Image, size.coerceIn(64, 256))
         cache.get(key)?.let { return it.bitmap }
-        val result = renderEntryIcon(emoji, base64Image)
+        val result = renderEntryIcon(emoji, base64Image, key.size)
         cache.put(key, CachedIcon(result))
         return result
     }

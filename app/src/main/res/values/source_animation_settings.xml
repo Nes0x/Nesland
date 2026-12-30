@@ -5,6 +5,6 @@
     <string name="island_animation_per_phase_title">Individual animations</string>
     <string name="island_animation_styles_note">Animation styles now live in a single panel, with the default style separate from individual animations.</string>
     <string name="island_source_configure_inactive_title">Configure inactive sources</string>
-    <string name="island_source_configure_inactive_note">Open source settings without turning the source on.</string>
+    <string name="island_source_configure_inactive_note">Open source settings without turning the source on, when its controlling tool is enabled.</string>
     <string name="island_animation_variant_select_smooth">Choose Smooth as the default style to change its variant.</string>
 </resources>

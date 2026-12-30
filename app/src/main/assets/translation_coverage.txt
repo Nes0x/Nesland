@@ -89328,6 +89328,8 @@ pl|island_clock_app_title
 pl|island_clock_app_unavailable
 pl|island_clock_motion_update_body
 pl|island_clock_motion_update_title
+pl|island_creator_image_size_update_body
+pl|island_creator_image_size_update_title
 pl|island_cutout_gap_title
 pl|island_defaults_brief_desc
 pl|island_defaults_bubbles_desc
@@ -90044,6 +90046,8 @@ pl|island_source_configure_inactive_note
 pl|island_source_configure_inactive_title
 pl|island_source_custom_items
 pl|island_source_custom_items_desc
+pl|island_source_interaction_fix_body
+pl|island_source_interaction_fix_title
 pl|island_source_no_bluetooth
 pl|island_source_no_nfc
 pl|island_source_notifications_bubble_hint
@@ -90443,9 +90447,16 @@ pl|msg_feature_not_supported
 pl|msg_flashbang
 pl|msg_missing_accessibility_permission
 pl|msg_shizuku_root_required_lock
+pl|native_brief_image_size
+pl|native_brief_image_size_help
 pl|native_element_bubble
 pl|native_element_capsule
 pl|native_element_presentation_help
+pl|native_expanded_image_size
+pl|native_expanded_image_size_help
+pl|native_image_size_extra_large
+pl|native_image_size_large
+pl|native_image_size_unchanged
 pl|nesland_tab_builder
 pl|nesland_tab_integrations
 pl|nesland_tab_island

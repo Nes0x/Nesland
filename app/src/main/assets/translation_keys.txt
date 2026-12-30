@@ -1603,6 +1603,8 @@ island_clock_app_title|app/src/main/res/values/clock_app.xml
 island_clock_app_unavailable|app/src/main/res/values/clock_app.xml
 island_clock_motion_update_body|app/src/main/res/values/island_controls.xml
 island_clock_motion_update_title|app/src/main/res/values/island_controls.xml
+island_creator_image_size_update_body|app/src/main/res/values/island_controls.xml
+island_creator_image_size_update_title|app/src/main/res/values/island_controls.xml
 island_cutout_gap_title|app/src/main/res/values/strings.xml
 island_defaults_brief_desc|app/src/main/res/values/island_rules.xml
 island_defaults_bubbles_desc|app/src/main/res/values/island_rules.xml
@@ -2319,6 +2321,8 @@ island_source_configure_inactive_note|app/src/main/res/values/source_animation_s
 island_source_configure_inactive_title|app/src/main/res/values/source_animation_settings.xml
 island_source_custom_items|app/src/main/res/values/ux_source_items.xml
 island_source_custom_items_desc|app/src/main/res/values/ux_source_items.xml
+island_source_interaction_fix_body|app/src/main/res/values/island_controls.xml
+island_source_interaction_fix_title|app/src/main/res/values/island_controls.xml
 island_source_no_bluetooth|app/src/main/res/values/ux_source_activation.xml
 island_source_no_nfc|app/src/main/res/values/island_controls.xml
 island_source_notifications_bubble_hint|app/src/main/res/values/ux_source_items.xml
@@ -2718,9 +2722,16 @@ msg_feature_not_supported|app/src/main/res/values/strings.xml
 msg_flashbang|app/src/main/res/values/strings.xml
 msg_missing_accessibility_permission|app/src/main/res/values/strings.xml
 msg_shizuku_root_required_lock|app/src/main/res/values/strings.xml
+native_brief_image_size|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
+native_brief_image_size_help|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
 native_element_bubble|nesland-island-kit/island-cards-core/src/main/res/values/native_presentation.xml
 native_element_capsule|nesland-island-kit/island-cards-core/src/main/res/values/native_presentation.xml
 native_element_presentation_help|nesland-island-kit/island-cards-core/src/main/res/values/native_presentation.xml
+native_expanded_image_size|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
+native_expanded_image_size_help|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
+native_image_size_extra_large|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
+native_image_size_large|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
+native_image_size_unchanged|nesland-island-kit/island-cards-core/src/main/res/values/native_image_sizes.xml
 nesland_tab_builder|app/src/main/res/values/strings.xml
 nesland_tab_integrations|app/src/main/res/values/strings.xml
 nesland_tab_island|app/src/main/res/values/strings.xml

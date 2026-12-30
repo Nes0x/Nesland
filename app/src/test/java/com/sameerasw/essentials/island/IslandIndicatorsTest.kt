@@ -72,6 +72,7 @@ class IslandIndicatorsTest {
             shadowOf(adapter).setEnabled(true)
             broadcast()
             assertNotNull(plugin.items.value.single().onOpen)
+            assertTrue(plugin.items.value.single().interactions.openOnTap)
             prefs.setIslandShowNfcEnabled(false)
             plugin.refresh()
             broadcast()

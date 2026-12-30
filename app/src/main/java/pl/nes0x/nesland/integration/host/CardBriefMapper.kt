@@ -19,6 +19,7 @@ import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.CardGesture
 import pl.nes0x.islandkit.cards.configuration.CardKinds
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.NativeImageSize
 import pl.nes0x.islandkit.cards.configuration.briefTap
 import pl.nes0x.islandkit.cards.configuration.targetKey
 import pl.nes0x.islandkit.cards.model.BriefCard
@@ -32,8 +33,9 @@ object CardBriefMapper {
         val fields = configuration + ("key" to key)
         val card = BriefCard(fields)
         val assets = HashMap<String, Bitmap>()
+        val imageSize = NativeImageSize.fromWire(fields[NativeImageSize.BRIEF_FIELD])
         fun addIcon(prefix: String, icon: EntryIcon): String? {
-            val bitmap = CardIcons.bitmap(icon.emoji, icon.image) ?: return null
+            val bitmap = CardIcons.bitmap(icon.emoji, icon.image, imageSize.scaled(64)) ?: return null
             val id = "$prefix.$key"
             assets[id] = bitmap
             return id
@@ -133,6 +135,7 @@ object CardBriefMapper {
             cardContent = cardContent,
             haptic = configuration.cardHapticOverrides().card,
             shapePolicy = BriefCardShapePolicy.native(configuration["shape"]),
+            imageSize = imageSize,
         )
     }
 

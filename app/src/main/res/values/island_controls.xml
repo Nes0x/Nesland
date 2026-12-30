@@ -11,7 +11,7 @@
     <string name="island_interaction_update_body">Changing the animation style keeps the same hold duration. Navigation previews wait for the Island to finish closing.</string>
     <string name="island_show_nfc_title">NFC</string>
     <string name="island_nfc_active">NFC is on</string>
-    <string name="island_nfc_desc">Show the NFC icon while NFC is on. Use the open action to go to Android NFC settings.</string>
+    <string name="island_nfc_desc">Show the NFC icon while NFC is on. Tap the icon to open Android NFC settings.</string>
     <string name="island_source_no_nfc">This device does not support NFC.</string>
     <string name="island_show_other_profile_title">App from another profile</string>
     <string name="island_other_profile_desc">Show a briefcase when the foreground app is only available in another active profile, such as a work profile. The icon stays hidden if the same app is also installed in your current profile.</string>
@@ -22,4 +22,8 @@
     <string name="island_sports_update_body">Turn on Google Sports in Elements to follow scores shared in Google app notifications.</string>
     <string name="island_clock_motion_update_title">Smoother clock and timer digits</string>
     <string name="island_clock_motion_update_body">Clock and timer digits change smoothly while keeping their positions stable.</string>
+    <string name="island_source_interaction_fix_title">NFC and tool sources</string>
+    <string name="island_source_interaction_fix_body">Tap NFC to open its settings. Sources for disabled tools stay hidden without changing your Island preferences.</string>
+    <string name="island_creator_image_size_update_title">Larger Creator images</string>
+    <string name="island_creator_image_size_update_body">Choose the image size separately for expanded views and brief cards. Existing elements keep their current size.</string>
 </resources>

@@ -5,12 +5,13 @@
 - Choose from five animation families and nine profiles. Set different styles for opening, closing, appearing and disappearing.
 - Match Island icons to your wallpaper on Android 12 or later. Themed app icons have a separate switch on Android 13 or later.
 - Choose the clock app to open and the temperature unit to display.
-- Configure and reorder inactive sources before enabling them.
+- Customize images in Creator expanded views and brief cards independently, with three sizes and the existing size as the default.
+- Configure and reorder inactive sources before enabling them. Sources for disabled tools stay hidden without losing their Island settings.
 - Explore the welcome guide on first launch and replay release notes in Settings. You can turn off change highlights independently.
 
 ## Three optional Island elements
 
-- **NFC** shows an icon while NFC is on. The open action takes you to Android settings.
+- **NFC** shows an icon while NFC is on. Tap the icon to open Android NFC settings.
 - **App from another profile** shows a briefcase for an app available only in another active profile. Android cannot distinguish two copies of the same app from a package name alone.
 - **Google Sports** shows scores from Google app notifications. Expand to see more matches. Scores drawn only in a system overlay or image are unavailable.
 

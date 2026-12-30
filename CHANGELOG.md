@@ -2,6 +2,10 @@
 
 ## 1.1.0
 
+- Choose standard, large or extra large images independently for native expanded views and overview cards, with matching Creator and Tasker configuration and previews.
+
+- Open Android NFC settings when tapping its Island indicator. Hide the break-before-opening, keep-screen-on and destination alarm sources while their controlling tools are off, preserving source settings and order.
+
 - Keep clock and duration digits in stable columns and synchronize their rolling transitions.
 
 - Add optional NFC and other-profile indicators and a Google Sports scoreboard from readable Google app notifications ([#13](https://github.com/Nes0x/Nesland/issues/13)). All three start off.

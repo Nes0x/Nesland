@@ -37,7 +37,7 @@ import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandStage
 import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.remote.BriefSquareNaturalSize
-import com.sameerasw.essentials.island.remote.BriefWideHeight
+import com.sameerasw.essentials.island.remote.briefWideHeight
 import com.sameerasw.essentials.island.state.CompactArrangement
 import com.sameerasw.essentials.island.state.IslandUiState
 import com.sameerasw.essentials.island.ui.CompactTemplate
@@ -49,6 +49,8 @@ import kotlin.math.roundToInt
 import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.Gesture
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.NativeImageSize
+import pl.nes0x.islandkit.cards.configuration.booleanValue
 import pl.nes0x.islandkit.cards.configuration.isDisabled
 import pl.nes0x.islandkit.cards.configuration.targetKey
 import pl.nes0x.islandkit.cards.model.MediaAttachment
@@ -88,7 +90,9 @@ fun NeslandCompactPreview(
                     CompactMiniature(
                         modifier = Modifier.fillMaxWidth().then(if (onOtherTap != null) Modifier.combinedClickable(onClick = onOtherTap) else Modifier),
                         baseWidth = if (square) BriefSquareNaturalSize else 400.dp,
-                        baseHeight = if (square) BriefSquareNaturalSize else BriefWideHeight,
+                        baseHeight = if (square) BriefSquareNaturalSize else briefWideHeight(
+                            NativeImageSize.fromWire(configuration[NativeImageSize.BRIEF_FIELD]), configuration.booleanValue("draws_content"),
+                        ),
                         background = Color.Transparent,
                     ) {
                         BriefPreview(configuration, null, compact = true)

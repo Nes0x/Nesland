@@ -40,11 +40,11 @@ A customizable Island for Android. See notifications, music, device status and y
 - In Island → Elements, show when NFC is on, identify apps exclusive to another active profile and follow scores from Google app notifications.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
-- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when they are switched off.
+- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.
 - See which settings changed after an update, or switch off the highlights in Settings.
 - See a daily overview, media controls, timers and device information, with smooth clock and timer digits.
 - Use timer controls from your clock notification and follow downloads and installations when apps share their progress with Android.
-- Create Island elements without writing code. Test them in a preview that runs independently of live playback.
+- Create Island elements without writing code. Choose image sizes independently for expanded views and overview cards, and test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
 - Choose icon colors from content, your Android wallpaper palette or a fixed color.
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings.

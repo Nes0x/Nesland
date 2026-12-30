@@ -33,6 +33,7 @@ import com.sameerasw.essentials.translation.TranslatableText
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -53,6 +54,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.registry.FeatureDependencies
 import com.sameerasw.essentials.domain.registry.islandSourceLabels
 import com.sameerasw.essentials.island.model.IslandHardwareBlock
 import com.sameerasw.essentials.island.model.IslandHardwareSupport
@@ -180,6 +182,9 @@ fun IslandSettingsUI(
     }
     PredictiveBackAction(enabled = reorderMode) { cancelReorder() }
     var savedHidden by remember { mutableStateOf(prioritySettings.getIslandHiddenEntries()) }
+    val isEntryAvailable: (String) -> Boolean = { entryId ->
+        FeatureDependencies.isIslandEntryAvailable(entryId, viewModel)
+    }
     val setEntryEnabled: (String, Boolean) -> Unit = setEntry@{ id, enabled ->
         if (enabled && hardware.block(id) != null) {
             recordAttempt(id, true)
@@ -227,9 +232,8 @@ fun IslandSettingsUI(
                 reorderMode = true
             },
             onSave = {
-                val lineIndex = workingOrder.indexOf(IslandPriorityEntries.HIDE_LINE)
                 val order = workingOrder - IslandPriorityEntries.HIDE_LINE
-                val hidden = workingOrder.drop(lineIndex + 1).toSet()
+                val hidden = IslandSourceGroups.hiddenAfterEdit(workingOrder, savedHidden, isEntryAvailable)
                 (hidden - savedHidden).forEach { setEntryEnabled(it, false) }
                 (savedHidden - hidden).forEach { setEntryEnabled(it, true) }
                 prioritySettings.setIslandHiddenEntries(hidden)
@@ -366,7 +370,7 @@ fun IslandSettingsUI(
                 }
             }
             if (!reorderMode) {
-                IslandSourceGroups.visible(savedOrder, savedHidden).forEach { (group, entries) ->
+                IslandSourceGroups.visible(savedOrder, savedHidden, isEntryAvailable).forEach { (group, entries) ->
                     val titleRes = when (group) {
                         IslandSourceGroup.COMMUNICATION -> R.string.island_settings_group_communication
                         IslandSourceGroup.DAILY -> R.string.island_settings_group_daily
@@ -384,8 +388,8 @@ fun IslandSettingsUI(
             } else {
                 IslandSettingsSection(R.string.island_settings_priority_title) {
                     renderEntry("calls", null)
-                    // Inactive tools stay configurable here, just as on the grouped source list.
-                    val reorderOrder = workingOrder
+                    // Hide disabled controlling tools, while keeping their saved priority and flags.
+                    val reorderOrder = IslandSourceGroups.visibleDraft(workingOrder, isEntryAvailable)
                     ReorderableColumn(
                         list = reorderOrder,
                         onSettle = { from, to ->
@@ -465,12 +469,16 @@ fun IslandSettingsUI(
         Spacer(modifier = Modifier.height(32.dp))
     }
 
-    val blockedOptions = optionsFor?.let { hardware.block(it) }
+    val optionsAvailable = optionsFor?.let(isEntryAvailable) != false
+    LaunchedEffect(optionsFor, optionsAvailable) {
+        if (!optionsAvailable) optionsFor = null
+    }
+    val blockedOptions = optionsFor?.takeIf { optionsAvailable }?.let { hardware.block(it) }
     if (blockedOptions != null) {
         val message = hardwareBlockMessage(blockedOptions)
         MessageDialog(message.text, message.severity) { optionsFor = null }
     }
-    optionsFor?.takeUnless { blockedOptions != null }?.let { id ->
+    optionsFor?.takeIf { optionsAvailable && blockedOptions == null }?.let { id ->
         val dismiss = { optionsFor = null }
         when (id) {
             "live_updates" -> IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = dismiss)

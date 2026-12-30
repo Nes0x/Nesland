@@ -11,7 +11,7 @@
     <string name="island_interaction_update_body">Czas przytrzymania jest stały dla każdego stylu animacji. Podgląd nawigacji pojawia się po zakończeniu zwijania wyspy.</string>
     <string name="island_show_nfc_title">NFC</string>
     <string name="island_nfc_active">NFC jest włączone</string>
-    <string name="island_nfc_desc">Pokazuj ikonę NFC, gdy NFC jest włączone. Akcja otwierania prowadzi do ustawień NFC w Androidzie.</string>
+    <string name="island_nfc_desc">Pokazuj ikonę NFC, gdy NFC jest włączone. Dotknij ikony, aby otworzyć ustawienia NFC w Androidzie.</string>
     <string name="island_source_no_nfc">To urządzenie nie obsługuje NFC.</string>
     <string name="island_show_other_profile_title">Aplikacja z innego profilu</string>
     <string name="island_other_profile_desc">Pokazuj teczkę, gdy używasz aplikacji dostępnej wyłącznie w innym aktywnym profilu, np. służbowym. Ikona pozostanie ukryta, jeśli ta sama aplikacja jest też zainstalowana w bieżącym profilu.</string>
@@ -22,4 +22,8 @@
     <string name="island_sports_update_body">Włącz Google Sports w sekcji Elementy, aby śledzić wyniki meczów z powiadomień aplikacji Google.</string>
     <string name="island_clock_motion_update_title">Płynniejszy zegar i minutnik</string>
     <string name="island_clock_motion_update_body">Cyfry zegara i minutnika zmieniają się płynnie, bez przeskakiwania i zmiany ich położenia.</string>
+    <string name="island_source_interaction_fix_title">NFC i źródła narzędzi</string>
+    <string name="island_source_interaction_fix_body">Dotknięcie NFC otwiera jego ustawienia. Źródła wyłączonych narzędzi pozostają ukryte bez zmiany ustawień wyspy.</string>
+    <string name="island_creator_image_size_update_title">Większe obrazy w Kreatorze</string>
+    <string name="island_creator_image_size_update_body">Wybierz osobno rozmiar obrazów w widoku rozwiniętym i kartach podsumowania. Istniejące elementy zachowują dotychczasowy rozmiar.</string>
 </resources>

@@ -32,6 +32,18 @@ internal object IslandSourceGroups {
         }
     }
 
+    fun visibleDraft(order: List<String>, isEntryAvailable: (String) -> Boolean): List<String> =
+        order.filter { it == IslandPriorityEntries.HIDE_LINE || isEntryAvailable(it) }
+
+    /** Moving the separator cannot toggle a source omitted because its controlling tool is off. */
+    fun hiddenAfterEdit(
+        draft: List<String>,
+        previouslyHidden: Set<String>,
+        isEntryAvailable: (String) -> Boolean,
+    ): Set<String> = draft.drop(draft.indexOf(IslandPriorityEntries.HIDE_LINE) + 1)
+        .filterTo(mutableSetOf()) { it != IslandPriorityEntries.HIDE_LINE && isEntryAvailable(it) }
+        .apply { addAll(previouslyHidden.filterNot(isEntryAvailable)) }
+
     fun priorityDraft(order: List<String>, hidden: Set<String>): List<String> =
         order.filter { it !in hidden } + IslandPriorityEntries.HIDE_LINE + order.filter { it in hidden }
 }

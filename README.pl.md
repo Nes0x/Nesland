@@ -6,7 +6,7 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 [Pobierz](https://github.com/Nes0x/Nesland/releases) · [Historia zmian](CHANGELOG.md)
 
-Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje → Style animacji. W tym samym panelu ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
+Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje → Style animacji. W tym samym panelu ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone na wyspie. Źródła wyłączonych narzędzi pojawią się dopiero po ich włączeniu. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
 
 ## Zrzuty ekranu
 
@@ -45,7 +45,7 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.
 - Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie. Cyfry zegara i minutników zmieniają się płynnie.
 - Steruj minutnikiem przyciskami z powiadomienia zegara i śledź postęp pobierania lub instalacji, jeśli aplikacja udostępnia go w powiadomieniu.
-- Twórz własne elementy bez pisania kodu i testuj je w podglądzie niezależnym od odtwarzanej muzyki.
+- Twórz własne elementy bez pisania kodu. Wybierz rozmiar obrazów osobno w widoku rozwiniętym i kartach podsumowania, a następnie przetestuj je w podglądzie niezależnym od odtwarzanej muzyki.
 - Steruj wyspą i ustawieniami przez Taskera, MacroDroid, Automate lub [zewnętrzne API](docs/EXTERNAL_CONTROL.md).
 - Wybierz jednostkę temperatury: systemową, Celsjusza lub Fahrenheita.
 - W ustawieniach źródła zegara wybierz aplikację otwieraną przez godzinę na wyspie i podsumowaniu.

@@ -401,13 +401,19 @@ class IslandController(
                 if (handled) IslandTapOutcome.Handled else IslandTapOutcome.Collapsed
             }
             IslandStage.Line -> current.focusedKey?.let {
-                if (current.focused?.interactions?.onLineTap?.invoke() == true) return IslandTapOutcome.Handled
+                val focused = current.focused
+                if (focused?.interactions?.onLineTap?.invoke() == true) return IslandTapOutcome.Handled
+                if (focused != null && openIndicatorOnTap(focused)) {
+                    collapse()
+                    return IslandTapOutcome.Handled
+                }
                 expand(it, manual = true)
                 if (_state.value.stage == IslandStage.Expanded) IslandTapOutcome.Expanded else IslandTapOutcome.Handled
             } ?: IslandTapOutcome.Rejected
             IslandStage.Compact -> {
                 val tapped = itemKey?.let { current.items[it] }
                 if (tapped?.expanded == null && tapped?.interactions?.onTap?.invoke() == true) return IslandTapOutcome.Handled
+                if (tapped != null && openIndicatorOnTap(tapped)) return IslandTapOutcome.Handled
                 val target = tapped?.takeIf { it.expanded != null }
                     ?: fallbackTapKey?.invoke()?.let { current.items[it] }?.takeIf { it.expanded != null }
                     ?: return IslandTapOutcome.Rejected
@@ -417,6 +423,9 @@ class IslandController(
             }
         }
     }
+
+    private fun openIndicatorOnTap(item: IslandItem): Boolean =
+        item.expanded == null && item.interactions.openOnTap && requestOpen(item)
 
     fun onLongPress(itemKey: String?) {
         val current = _state.value

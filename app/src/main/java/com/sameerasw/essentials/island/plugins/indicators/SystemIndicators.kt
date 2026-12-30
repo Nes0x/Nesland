@@ -18,6 +18,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.islandTextContext
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
+import com.sameerasw.essentials.island.model.InteractionOverrides
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.LineContent
@@ -86,6 +87,7 @@ internal abstract class SystemIndicator(
                     end = "",
                     condensed = true,
                 ),
+                interactions = if (onOpen != null) InteractionOverrides(openOnTap = true) else InteractionOverrides.Default,
                 onOpen = onOpen,
             ),
         )

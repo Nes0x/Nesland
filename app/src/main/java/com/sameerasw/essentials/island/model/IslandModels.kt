@@ -112,6 +112,8 @@ class InteractionOverrides(
     val onLineTap: (() -> Boolean)? = null,
     val haptics: IslandHapticOverrides = IslandHapticOverrides.Empty,
     val hapticTarget: IslandHapticTarget = IslandHapticTarget.PILL,
+    // Opt in for indicators with an opening action but no expanded view.
+    val openOnTap: Boolean = false,
 ) {
     companion object {
         val Default = InteractionOverrides()

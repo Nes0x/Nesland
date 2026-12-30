@@ -276,6 +276,49 @@ class IslandControllerTest {
         assertEquals(IslandStage.Compact, stage)
     }
 
+    @Test fun openingIndicatorTapWinsOverOverviewFallback() {
+        var opens = 0
+        val openedKeys = mutableListOf<String>()
+        val indicator = IslandItem(
+            key = "nfc",
+            priority = 30,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("nfc.icon") {}),
+            line = LineContent(icon = {}, start = "NFC", end = ""),
+            interactions = InteractionOverrides(openOnTap = true),
+            onOpen = { opens++ },
+        )
+        controller.onOpenRequested = { openedKeys += it }
+        controller.fallbackTapKey = { "brief" }
+        controller.setItems("brief", listOf(item("brief")))
+        controller.setItems("nfc", listOf(indicator))
+        assertTrue(controller.onTap("nfc"))
+        assertEquals(IslandStage.Compact, stage)
+        assertEquals(1, opens)
+        assertEquals(listOf("nfc"), openedKeys)
+        assertTrue(controller.onTap(null))
+        assertEquals(IslandStage.Expanded, stage)
+        assertEquals("brief", controller.state.value.focusedKey)
+    }
+
+    @Test fun ordinaryCompactOnlySourceKeepsOverviewFallback() {
+        var opens = 0
+        val indicator = IslandItem(
+            key = "ordinary",
+            priority = 30,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("ordinary.icon") {}),
+            onOpen = { opens++ },
+        )
+        controller.fallbackTapKey = { "brief" }
+        controller.setItems("brief", listOf(item("brief")))
+        controller.setItems("ordinary", listOf(indicator))
+        assertTrue(controller.onTap("ordinary"))
+        assertEquals(IslandStage.Expanded, stage)
+        assertEquals("brief", controller.state.value.focusedKey)
+        assertEquals(0, opens)
+    }
+
     @Test fun peekReturnsToCompact() {
         controller.setItems("media", listOf(item("media")))
         controller.peek("media", 3000)
