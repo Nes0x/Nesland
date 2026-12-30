@@ -5,10 +5,13 @@ import android.app.Notification
 import android.os.Process
 import android.os.UserHandle
 import android.service.notification.StatusBarNotification
+import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.GoogleSports
+import com.sameerasw.essentials.services.NotificationListener
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -60,9 +63,36 @@ class GoogleSportsTest {
         assertEquals("Boston · Chicago", active(rows).single().teams)
     }
 
+    @Test fun aScoreInTheFixtureTitleDoesNotRepeatInTheTeamLabel() {
+        val inline = post("City vs United 3-2 • 72'", "Premier League") { setProgress(90, 72, false) }
+        val match = requireNotNull(GoogleSports.match(inline, locked = false))
+        assertEquals("3-2", match.score)
+        assertEquals("City vs United", match.teams)
+    }
+
+    @Test fun scoreWithGameTimeUsesOnlyTheDedicatedElementWhenEnabled() {
+        val service = Robolectric.buildService(NotificationListener::class.java).create()
+        val settings = SettingsRepository(RuntimeEnvironment.getApplication())
+        val score = post { setProgress(90, 68, false) }
+        val download = post("Downloading", "68%", "downloads") { setProgress(100, 68, false) }
+        try {
+            assertNotNull(service.get().extractProgressNotification(score))
+            settings.setIslandShowGoogleSportsEnabled(true)
+            assertNull(service.get().extractProgressNotification(score))
+            assertNotNull(service.get().extractProgressNotification(download))
+            settings.setIslandShowGoogleSportsEnabled(false)
+            assertNotNull(service.get().extractProgressNotification(score))
+        } finally {
+            service.destroy()
+        }
+    }
+
     @Test fun ignoresFixturesOtherGoogleUpdatesAndFinishedMatches() {
         listOf(
             post("City vs United", "Today 19:45"),
+            post("City vs United", "Today 7-9 PM") { setOngoing(true) },
+            post("News", "Election 10-20 live results", "news") { setOngoing(true) },
+            post(text = "Final • Premier League"),
             post("City vs United", "2026-12-30"),
             post("Local weather 12-14 C", "Partly cloudy", "weather") { setOngoing(true) },
             post("Route 20-30 minutes", "Heavy traffic", "navigation") { setOngoing(true) },

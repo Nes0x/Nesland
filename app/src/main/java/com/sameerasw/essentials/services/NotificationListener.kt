@@ -1688,6 +1688,10 @@ class NotificationListener : NotificationListenerService() {
         val notif = sbn.notification ?: return null
         val extras = notif.extras ?: return null
         val progress = NotificationProgress.read(sbn) ?: return null
+        // Some live matches also publish a progress bar for the elapsed game time.
+        if (sbn.packageName == GoogleSports.PACKAGE && SettingsRepository(applicationContext).isIslandShowGoogleSportsEnabled() &&
+            GoogleSports.match(sbn, locked = false) != null
+        ) return null
 
         var bitmap: Bitmap? = null
         var iconIsGlyph = false
