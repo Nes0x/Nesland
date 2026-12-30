@@ -89326,6 +89326,8 @@ pl|island_clock_app_summary
 pl|island_clock_app_system
 pl|island_clock_app_title
 pl|island_clock_app_unavailable
+pl|island_clock_motion_update_body
+pl|island_clock_motion_update_title
 pl|island_cutout_gap_title
 pl|island_defaults_brief_desc
 pl|island_defaults_bubbles_desc

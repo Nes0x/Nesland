@@ -2,6 +2,8 @@
 
 ## 1.1.0
 
+- Keep clock and duration digits in stable columns and synchronize their rolling transitions.
+
 - Add optional NFC and other-profile indicators and a Google Sports scoreboard from readable Google app notifications ([#13](https://github.com/Nes0x/Nesland/issues/13)). All three start off.
 
 - Send the active clock notification action for timer controls and report expired actions.

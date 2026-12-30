@@ -50,6 +50,7 @@ import com.sameerasw.essentials.island.ui.components.BatteryRing
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.MarqueeText
 import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.island.ui.components.stableClockWidth
 import com.sameerasw.essentials.island.ui.morphTag
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -209,7 +210,7 @@ private fun BriefClock(time: String, size: Float, wide: Boolean) {
         val measurer = rememberTextMeasurer()
         val title = IslandTextStyles.title
         val base = title.copy(fontSize = size.sp, lineHeight = size.sp, fontFamily = if (wide) WideClockFont else title.fontFamily, fontWeight = if (wide) FontWeight.ExtraLight else title.fontWeight)
-        val natural = measurer.measure(time, base, maxLines = 1, softWrap = false).size.width
+        val natural = stableClockWidth(time, base, measurer)
         val scale = if (natural > constraints.maxWidth && natural > 0) constraints.maxWidth.toFloat() / natural else 1f
         RollingText(time, style = base.copy(fontSize = (size * scale).sp, lineHeight = (size * scale).sp))
     }

@@ -20,4 +20,6 @@
     <string name="island_indicators_update_title">NFC i inne profile</string>
     <string name="island_indicators_update_body">W sekcji Elementy możesz włączyć ikonę aktywnego NFC i oznaczenie aplikacji dostępnych wyłącznie w innym profilu.</string>
     <string name="island_sports_update_body">Włącz Google Sports w sekcji Elementy, aby śledzić wyniki meczów z powiadomień aplikacji Google.</string>
+    <string name="island_clock_motion_update_title">Płynniejszy zegar i minutnik</string>
+    <string name="island_clock_motion_update_body">Cyfry zegara i minutnika zmieniają się płynnie, bez przeskakiwania i zmiany ich położenia.</string>
 </resources>

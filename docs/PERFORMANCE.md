@@ -50,3 +50,7 @@ A change passes the performance gate only after measured improvement or no regre
 For lightweight progressive blur, compare strength 0%, 85%, and 100% and reach 6, 18, and 32 dp in the local preview. Confirm the preview and real layered card soften visibly, the silhouette and camera clearance return to normal at rest, and switching to exact blur hides the light controls. On device, compare the light pulse with blur off and exact blur; no pixel-identical equivalence is expected.
 
 For the December 26 upstream adaptation, also compare idle and expanded memory with same notification fixtures, bounded icon cache usage, rich-picture decoding, provider reconnect and split-bubble motion on center/corner cameras. Upstream reported a memory reduction; Nesland has not measured it on a physical device. Resting-window shrink and new GPU motion blur were deferred until dedicated window/gesture and frame timing verification.
+
+### Clock and timer digits
+
+Clock-formatted counters share finite, synchronized per-digit transitions in compact, line, bubble and expanded views. Stable numeral columns prevent changing digit widths from resizing the Island every tick. Separators do not animate, the duration is bounded before the next normal tick, and the selected motion style still governs the easing and travel distance.

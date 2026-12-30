@@ -1601,6 +1601,8 @@ island_clock_app_summary|app/src/main/res/values/clock_app.xml
 island_clock_app_system|app/src/main/res/values/clock_app.xml
 island_clock_app_title|app/src/main/res/values/clock_app.xml
 island_clock_app_unavailable|app/src/main/res/values/clock_app.xml
+island_clock_motion_update_body|app/src/main/res/values/island_controls.xml
+island_clock_motion_update_title|app/src/main/res/values/island_controls.xml
 island_cutout_gap_title|app/src/main/res/values/strings.xml
 island_defaults_brief_desc|app/src/main/res/values/island_rules.xml
 island_defaults_bubbles_desc|app/src/main/res/values/island_rules.xml

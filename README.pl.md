@@ -43,7 +43,7 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 - Gdy wyspa zacznie się zwijać, możesz przejąć kontrolę nad animacją, przeciągając ją palcem.
 - Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.
-- Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
+- Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie. Cyfry zegara i minutników zmieniają się płynnie.
 - Steruj minutnikiem przyciskami z powiadomienia zegara i śledź postęp pobierania lub instalacji, jeśli aplikacja udostępnia go w powiadomieniu.
 - Twórz własne elementy bez pisania kodu i testuj je w podglądzie niezależnym od odtwarzanej muzyki.
 - Steruj wyspą i ustawieniami przez Taskera, MacroDroid, Automate lub [zewnętrzne API](docs/EXTERNAL_CONTROL.md).

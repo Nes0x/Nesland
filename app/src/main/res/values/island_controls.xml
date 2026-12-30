@@ -20,4 +20,6 @@
     <string name="island_indicators_update_title">NFC and other profiles</string>
     <string name="island_indicators_update_body">In Elements, choose whether to show an icon when NFC is on or when you use an app available only in another profile.</string>
     <string name="island_sports_update_body">Turn on Google Sports in Elements to follow scores shared in Google app notifications.</string>
+    <string name="island_clock_motion_update_title">Smoother clock and timer digits</string>
+    <string name="island_clock_motion_update_body">Clock and timer digits change smoothly while keeping their positions stable.</string>
 </resources>

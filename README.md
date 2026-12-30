@@ -42,7 +42,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
 - Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when they are switched off.
 - See which settings changed after an update, or switch off the highlights in Settings.
-- See a daily overview, media controls, timers and device information.
+- See a daily overview, media controls, timers and device information, with smooth clock and timer digits.
 - Use timer controls from your clock notification and follow downloads and installations when apps share their progress with Android.
 - Create Island elements without writing code. Test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
