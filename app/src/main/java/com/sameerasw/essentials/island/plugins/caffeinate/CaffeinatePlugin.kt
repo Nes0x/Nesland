@@ -4,6 +4,7 @@ import com.sameerasw.essentials.island.state.IslandStillness
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
 import android.content.Intent
+import com.sameerasw.essentials.utils.chronometer.timerSeconds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -78,14 +79,20 @@ class CaffeinatePlugin : BaseIslandPlugin() {
         ticker?.cancel()
     }
 
-    override fun refresh() = render()
+    override fun refresh() {
+        render()
+        restartTicker()
+    }
 
     private fun restartTicker() {
         ticker?.cancel()
-        if (!CaffeinateController.isActive.value || CaffeinateController.endTime.value <= 0L) return
+        if (ctx == null || !settings.isIslandShowCaffeinateEnabled() ||
+            !CaffeinateController.isActive.value || CaffeinateController.endTime.value <= 0L
+        ) return
         ticker = ctx?.scope?.launch {
             while (isActive) {
                 val remaining = CaffeinateController.endTime.value - System.currentTimeMillis()
+                if (remaining <= 0L) break
                 val secondTick = (remaining % 1000L).let { if (it <= 0L) 1000L else it } + 2L
                 if (remaining < 60_000L) delay(secondTick) else IslandStillness.awaitTick(secondTick, IslandStillness.msToMinuteChange(remaining, true))
                 render()
@@ -95,7 +102,7 @@ class CaffeinatePlugin : BaseIslandPlugin() {
 
     private fun format(ms: Long): String {
         if (IslandStillness.isStill && ms >= 60_000L) return IslandStillness.coarse(context, ms, true)
-        val total = (ms.coerceAtLeast(0L) + 999L) / 1000L
+        val total = timerSeconds(ms, countDown = true)
         val h = total / 3600
         val m = (total % 3600) / 60
         val s = total % 60

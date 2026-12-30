@@ -87,7 +87,10 @@ class ProgressPlugin : BaseIslandPlugin() {
         override fun onProgressNotificationUpdated(data: ProgressNotificationData?) {}
 
         override fun onProgressNotificationsUpdated(all: List<ProgressNotificationData>) {
-            ctx?.mainHandler?.post { update(all) }
+            val owner = ctx ?: return
+            owner.mainHandler.post {
+                if (ctx === owner && all === NotificationListener.getProgressNotifications()) update(all)
+            }
         }
     }
 
@@ -115,7 +118,9 @@ class ProgressPlugin : BaseIslandPlugin() {
     private fun update(incoming: List<ProgressNotificationData>) {
         if (ctx == null) return
         val skipSilent = settings.isIslandNotifSkipSilentEnabled()
-        val next = incoming.filter { visibleByRule(it) && it.visibleWithSilentFilter(skipSilent) }
+        val next = if (settings.isIslandNotifKeepProgressEnabled()) {
+            incoming.filter { visibleByRule(it) && it.visibleWithSilentFilter(skipSilent) }
+        } else emptyList()
         val keys = next.mapTo(HashSet()) { it.key }
         order.retainAll(keys)
         next.asReversed().forEach { if (it.key !in order) order.add(it.key) }
@@ -124,13 +129,12 @@ class ProgressPlugin : BaseIslandPlugin() {
         icons.keys.retainAll(keys)
         themed.keys.retainAll(next.mapTo(HashSet()) { it.packageName })
         next.forEach { d ->
-            if (d.packageName !in themed) {
+            if (!d.iconIsGlyph && d.packageName !in themed) {
                 themed[d.packageName] = runCatching { AppIconUtil.monochromeAppIcon(context, d.packageName)?.asImageBitmap() }.getOrNull()
             }
             val cached = icons[d.key]
             val fresh = d.icon
-            val same = cached != null && (cached.first === fresh || (fresh != null && cached.first?.sameAs(fresh) == true))
-            if (!same) icons[d.key] = fresh to fresh?.asImageBitmap()
+            if (cached == null || cached.first !== fresh) icons[d.key] = fresh to fresh?.asImageBitmap()
         }
         if (selectedKey !in keys) selectedKey = null
         data = all.firstOrNull { it.key == selectedKey } ?: all.firstOrNull()
@@ -180,8 +184,10 @@ class ProgressPlugin : BaseIslandPlugin() {
                         accent = islandAccent(),
                         actions = d.actions,
                         onAction = { action ->
-                            IslandHaptics.button(context)
-                            NotificationListener.instance?.performNotificationAction(action)
+                            if (!scope.isolatedPreview && isCurrent(d)) {
+                                IslandHaptics.button(context)
+                                NotificationListener.instance?.performNotificationAction(action)
+                            }
                         },
                         onOpen = { open(d) },
                         scope = scope,
@@ -235,7 +241,11 @@ class ProgressPlugin : BaseIslandPlugin() {
         )
     }
 
+    private fun isCurrent(entry: ProgressNotificationData) =
+        ctx != null && data === entry && NotificationListener.getProgressNotifications().any { it === entry }
+
     private fun open(d: ProgressNotificationData) {
+        if (!isCurrent(d)) return
         if (!sendPendingIntent(context, d.contentIntent)) launchPackage(context, d.packageName)
     }
 

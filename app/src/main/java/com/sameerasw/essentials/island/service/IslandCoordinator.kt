@@ -270,6 +270,7 @@ class IslandCoordinator(
     private var foregroundPackage: String? = null
     private val otherProfile = OtherProfilePlugin { foregroundPackage }
     private val progress = ProgressPlugin()
+    private val googleSports = GoogleSportsPlugin()
     private val remoteProviders = RemoteProvidersPlugin().also { plugin ->
         plugin.canOpenForRule = { providerArrivalRequest(it) != null }
     }
@@ -294,7 +295,7 @@ class IslandCoordinator(
         HotspotPlugin(),
         NfcPlugin(),
         otherProfile,
-        GoogleSportsPlugin(),
+        googleSports,
         DeviceStatePlugin(),
         StarlinkPlugin(),
         DevicesPlugin(),
@@ -637,7 +638,10 @@ class IslandCoordinator(
                 Intent.ACTION_SCREEN_OFF -> isScreenOff = true
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> isScreenOff = false
                 Intent.ACTION_TIME_CHANGED -> {
-                    if (running) NeslandInProcessHostAdapter.refreshExpiry(service)
+                    if (running) {
+                        NeslandInProcessHostAdapter.refreshExpiry(service)
+                        googleSports.onTimeChanged()
+                    }
                     return
                 }
                 else -> return
@@ -1832,12 +1836,21 @@ class IslandCoordinator(
                 key == SettingsRepository.KEY_ISLAND_TIMEOUT_MS ||
                 key == ForkNotificationSettings.DURATIONS || key == SettingsRepository.KEY_ISLAND_OTP_TIMEOUT_MS
             ) notifications.onTimingChanged()
-            plugins.filter { key in it.settingKeys }.forEach { it.refresh() }
-            NotificationListener.instance?.refreshProgressNow()
+            plugins.forEach { if (key in it.settingKeys) it.refresh() }
+            if (baseKey in PROGRESS_INPUTS) NotificationListener.instance?.refreshProgressNow()
         }
     }
 
     private companion object {
+        // Presentation-only changes reuse the last snapshot. A rules edit refreshes it above.
+        val PROGRESS_INPUTS = setOf(
+            SettingsRepository.KEY_ISLAND_ENABLED,
+            SettingsRepository.KEY_ISLAND_SHOW_NAVIGATION,
+            SettingsRepository.KEY_ISLAND_SHOW_GOOGLE_SPORTS,
+            SettingsRepository.KEY_ISLAND_NOTIF_KEEP_PROGRESS,
+            SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS,
+            SettingsRepository.KEY_ISLAND_HIDE_LIVE_UPDATES,
+        )
         const val REVEAL_DELAY_MS = 160L
         const val OUTSIDE_DISMISS_GRACE_MS = 1000L
         const val HIDE_SETTLE_MS = 700L

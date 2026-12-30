@@ -1368,7 +1368,7 @@ private fun IslandRootContent(
     val surfaceLiquid = rememberLiquidBody(bond = surfaceBond, field = liquidField) {
         collapse.surfaceCollapseStyle ?: when {
             squash.isRunning || vanish.isRunning -> shellTransitionStyle
-            contentMotion.isRunning || growProgress.floatValue != NO_SURFACE_GROWTH -> transitionStyle
+            contentMotion.isRunning || growProgress.floatValue.let { it >= 0f && it < 1f } -> transitionStyle
             else -> IslandMotion.style
         }
     }

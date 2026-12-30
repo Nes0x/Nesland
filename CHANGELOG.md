@@ -4,7 +4,10 @@
 
 - Choose standard, large or extra large images independently for native expanded views and overview cards, with matching Creator and Tasker configuration and previews.
 
-- Open Android NFC settings when tapping its Island indicator. Hide the break-before-opening, keep-screen-on and destination alarm sources while their controlling tools are off, preserving source settings and order.
+- Open Android NFC settings by default, or use an authorized Shizuku or Porter connection to switch NFC off on tap. Keep this choice local to the device.
+- Filter Google scores by team name, choose visible details, set the final score window and choose between expanding and opening the notification.
+- Round remaining time up to the deadline, stop idle timer work, invalidate obsolete actions and exclude duplicate transfer summaries. Bound icon caches by memory use and decode native body images off the main thread.
+- Hide the break-before-opening, keep-screen-on and destination alarm sources while their controlling tools are off, preserving source settings and order.
 
 - Keep clock and duration digits in stable columns and synchronize their rolling transitions.
 

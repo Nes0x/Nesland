@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.domain.registry
 
+import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.SportsOptions
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.nesland.R
 import androidx.annotation.DrawableRes
@@ -322,6 +324,32 @@ object WhatsNewRegistry {
             ),
             notes = listOf(
                 WhatsNewNote(R.drawable.rounded_edit_note_24, R.string.island_creator_image_size_update_title, R.string.island_creator_image_size_update_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 73,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, "island_entry_live_updates"),
+                WhatsNewItem(ISLAND, "island_entry_time"),
+                WhatsNewItem(ISLAND, "island_entry_other_profile"),
+                WhatsNewItem(ISLAND, "island_entry_conscious_gate"),
+                WhatsNewItem(ISLAND, "island_entry_travel"),
+                WhatsNewItem(ISLAND, "island_entry_caffeinate"),
+                WhatsNewItem(BUILDER),
+                WhatsNewItem(BUILDER, BUILDER_OPTIONS),
+                WhatsNewItem(BUILDER, "nesland_expanded_image_size"),
+                WhatsNewItem(BUILDER, "nesland_brief_image_size"),
+            ) + SportsOptions.keys.map { WhatsNewItem(ISLAND, it) },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_nfc_24, R.string.nfc_options_note, R.string.nfc_options_body),
+                WhatsNewNote(R.drawable.rounded_sports_score_24, R.string.sports_options_note, R.string.sports_options_body),
+                WhatsNewNote(R.drawable.rounded_edit_note_24, R.string.island_audit_note, R.string.island_audit_body),
             ),
         ),
     )

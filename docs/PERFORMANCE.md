@@ -15,6 +15,9 @@ Use the same signed APK, device, refresh rate, brightness, battery saver, temper
 9. Select Unfold for expansion and Reveal for collapse. Check that width leads height on opening. Interrupt an automatic close by dragging, then expand the same item again during another close. Confirm the item remains usable and a subsequent close completes once.
 10. Let a layered item finish opening while its pulse continues. Compare traces with blur and particles on and off, including a static playback attachment with no beat or moving lights. After collapse, keep the player in the compact Island and check for background drawing.
 
+11. Alternate two transfers and update one faster than four times per second. Repost it as a silent install, then as a normal alert. Check that the spinner disappears, the second transfer stays usable and stale buttons cannot fire.
+12. Compare a running countdown with its clock notification across 1:00, 0:01 and overtime. Pause every timer and check for idle wakeups. Rotate during a large Creator image load, replace its page and check for stale images and retained bitmaps.
+
 ## Quick panel reference frames
 
 These Compose captures use synthetic notifications on an API 34 Robolectric window. During an upward swipe, the panel and its contents should shrink together. Reversing the gesture before release should restore the first frame. The figures show geometry and opacity only.

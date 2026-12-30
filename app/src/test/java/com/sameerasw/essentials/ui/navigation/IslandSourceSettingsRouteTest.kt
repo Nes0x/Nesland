@@ -37,6 +37,8 @@ class IslandSourceSettingsRouteTest {
             "battery_color_options_legacy" to "battery",
             "island_device_state_options_keep_until_dismiss" to "device_state",
             "island_live_updates_options_count" to "live_updates",
+            com.sameerasw.essentials.domain.model.NfcTap.KEY to "nfc",
+            com.sameerasw.essentials.domain.model.FinalWindow.KEY to "google_sports",
         )) {
             val nav = AppNavigationViewModel()
             nav.navigate(AppRoute.FeatureSettings("Island", key))

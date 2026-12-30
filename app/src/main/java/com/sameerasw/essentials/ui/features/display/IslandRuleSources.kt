@@ -106,8 +106,8 @@ internal fun IslandRuleSourceList(
     val context = LocalContext.current
     val view = LocalView.current
     val resources = context.resources
-    val builtIn = islandSourceLabels.map { (id, label) -> id to resources.getString(label.title) }
     val availability = rememberIslandSourceSelection(settings)
+    val builtIn = (islandSourceLabels - availability.disabledTools).map { (id, label) -> id to resources.getString(label.title) }
     val providers = availability.providers
     val sources = remember(builtIn, providers) {
         (builtIn + providers.orEmpty().map { it.id to it.label })

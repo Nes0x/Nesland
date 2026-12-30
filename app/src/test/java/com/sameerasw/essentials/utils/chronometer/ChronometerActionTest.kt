@@ -33,6 +33,21 @@ class ChronometerActionTest {
         return timers.entries.value.single().actions.single()
     }
 
+    @Test fun stackedTimersDropExpiredRowsAndKeepPausedSiblings() {
+        post("Reset", 1)
+        val old = ChronometerTimer("Old", true, 1_000L, true, 0)
+        val paused = ChronometerTimer("Paused", true, 500L, false, 721L)
+        val next = ChronometerTimer("Next", true, 5_000L, true, 0)
+        val group = timers.entries.value.single().copy(timers = listOf(old, paused, next))
+        val active = group.focused(expiredGraceMs = 100L, now = 1_101L)
+        assertEquals(listOf(paused, next), active.timers)
+        assertEquals("Next", active.title)
+        val last = active.focused(expiredGraceMs = 100L, now = 5_101L)
+        assertEquals(listOf(paused), last.timers)
+        assertFalse(last.running)
+        assertEquals(721L, last.displayMillis())
+    }
+
     @Test fun onlyTheCurrentClockButtonIsSentAndCancelledActionsReportFailure() {
         val reset = post("Reset", 1)
         assertTrue(timers.performAction(app, reset))
@@ -45,6 +60,21 @@ class ChronometerActionTest {
         val removed = post("Stop", 3)
         timers.clear()
         assertFalse(timers.performAction(app, removed))
+    }
+
+    @Test fun secretOrRepurposedNotificationsInvalidateThePriorActions() {
+        for (replacement in listOf(
+            Notification.Builder(app, "timer").setVisibility(Notification.VISIBILITY_SECRET),
+            Notification.Builder(app, "music").setCategory(Notification.CATEGORY_TRANSPORT),
+        )) {
+            val old = post("Reset", 1)
+            val sbn = StatusBarNotification("com.android.deskclock", "com.android.deskclock",
+                1, null, 1000, 0, 0, replacement.setOngoing(true).build(), Process.myUserHandle(), 11L)
+            assertTrue(timers.isCandidate(sbn))
+            timers.onPosted(app, sbn)
+            assertFalse(timers.performAction(app, old))
+            assertTrue(timers.entries.value.isEmpty())
+        }
     }
 
     @Test fun customButtonsReportFailureAndNeverDispatchTheSameActionTwice() {

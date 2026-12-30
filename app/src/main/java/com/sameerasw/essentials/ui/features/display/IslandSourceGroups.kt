@@ -44,6 +44,14 @@ internal object IslandSourceGroups {
         .filterTo(mutableSetOf()) { it != IslandPriorityEntries.HIDE_LINE && isEntryAvailable(it) }
         .apply { addAll(previouslyHidden.filterNot(isEntryAvailable)) }
 
+    /** Reordering or resetting visible rows must not move omitted tools in the saved order. */
+    fun orderAfterEdit(draft: List<String>, saved: List<String>, available: (String) -> Boolean): List<String> {
+        val edited = visibleDraft(draft, available) - IslandPriorityEntries.HIDE_LINE
+        if (edited.toSet() != saved.filter(available).toSet()) return saved
+        val rows = edited.iterator()
+        return saved.map { if (available(it)) rows.next() else it }
+    }
+
     fun priorityDraft(order: List<String>, hidden: Set<String>): List<String> =
         order.filter { it !in hidden } + IslandPriorityEntries.HIDE_LINE + order.filter { it in hidden }
 }

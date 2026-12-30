@@ -25,6 +25,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlin.math.abs
 
+/** Countdowns reach zero at the deadline. Elapsed and overtime values count completed seconds. */
+internal fun timerSeconds(millis: Long, countDown: Boolean): Long {
+    val ms = millis.coerceAtLeast(0L)
+    return ms / 1_000L + if (countDown && ms % 1_000L != 0L) 1L else 0L
+}
+
 class ChronometerAction(val title: String, val intent: PendingIntent?, val click: (() -> Boolean)? = null) {
     // The clock owns the action and confirms any state change in its next notification.
     fun perform(context: Context): Boolean =
@@ -86,11 +92,19 @@ data class ChronometerEntry(
 
     // One notification can carry several timers, so the entry follows whichever finishes next
     fun focused(expiredGraceMs: Long, now: Long = System.currentTimeMillis()): ChronometerEntry {
+        if (timers.isEmpty()) return this
         val live = timers.filterNot { !ringing && it.running && it.countDown && now - it.base > expiredGraceMs }
         val next = live.filter { it.running }.minByOrNull { if (it.countDown) it.base else Long.MAX_VALUE }
             ?: live.firstOrNull()
             ?: return this
-        return copy(title = next.label ?: title, countDown = next.countDown, base = next.base, running = next.running, frozenMillis = next.frozenMillis)
+        return copy(
+            title = next.label ?: title,
+            countDown = next.countDown,
+            base = next.base,
+            running = next.running,
+            frozenMillis = next.frozenMillis,
+            timers = live,
+        )
     }
 
     fun displayMillis(now: Long = System.currentTimeMillis()): Long = when {
@@ -203,7 +217,10 @@ object ChronometerRepository {
         }
 
     fun isCandidate(sbn: StatusBarNotification): Boolean {
+        // A changed category or privacy level must invalidate the previous controls.
+        if (synchronized(this) { tracked.containsKey(sbn.key) }) return true
         val n = sbn.notification
+        if (n.visibility == Notification.VISIBILITY_SECRET) return false
         if (isRecorderSession(sbn) || sbn.isScreenRecordingSession()) return true
         if (CallNotificationParser.isCall(sbn) || n.category == Notification.CATEGORY_TRANSPORT) return false
         if (n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return false
@@ -214,8 +231,7 @@ object ChronometerRepository {
         val chronometer = n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) ||
             timeMetric(n.extras) != null || hasCustomClock(sbn, kind) || activeClock ||
             (kind != null && displayedClockMillis(n.extras) != null)
-        return (chronometer && (sbn.isOngoing || activeClock || hasCustomClock(sbn, kind)) && (!hasProgress(n.extras) || kind != null)) ||
-            synchronized(this) { tracked.containsKey(sbn.key) }
+        return (chronometer && (sbn.isOngoing || activeClock || hasCustomClock(sbn, kind)) && (!hasProgress(n.extras) || kind != null))
     }
 
     internal fun describeClockNotifications(active: Array<StatusBarNotification>): String = buildString {
@@ -256,6 +272,10 @@ object ChronometerRepository {
         val extras = n.extras
         val previous = tracked[sbn.key]
         val screenRecording = sbn.isScreenRecordingSession()
+        if (n.visibility == Notification.VISIBILITY_SECRET ||
+            (!screenRecording && !isRecorderSession(sbn) && (n.category == Notification.CATEGORY_TRANSPORT ||
+                extras.containsKey(Notification.EXTRA_MEDIA_SESSION) || CallNotificationParser.isCall(sbn)))
+        ) return remove(sbn.key)
         val labels = n.actions.orEmpty().map { it.title?.toString().orEmpty() }
         val clockKind = clockKind(sbn, labels)
         val activeClock = clockKind != null && ClockNotification.hasCounterAction(labels)
@@ -314,7 +334,7 @@ object ChronometerRepository {
             base = previous?.base ?: n.`when`
             frozen = previous?.frozenMillis ?: 0L
         } else if (metric != null) {
-            running = metric.zeroEpochMillis != null
+            running = metric.pausedMillis == null && metric.zeroEpochMillis != null
             countDown = metric.countDown
             base = metric.zeroEpochMillis ?: previous?.base ?: now
             frozen = metric.pausedMillis ?: 0L
@@ -361,7 +381,7 @@ object ChronometerRepository {
             }
         }
         
-        if (running && !countDown && abs(now - base) > MAX_CLOCK_AGE_MS) return
+        if (running && !countDown && abs(now - base) > MAX_CLOCK_AGE_MS) return remove(sbn.key)
 
         val appName = extras.getCharSequence("android.substName")?.toString()?.takeIf { motoRecorder && it.isNotBlank() }
             ?: previous?.appName ?: try {
@@ -389,7 +409,7 @@ object ChronometerRepository {
                 label = it.label?.takeIf { label -> label.isNotBlank() },
                 countDown = it.countDown,
                 base = it.zeroEpochMillis ?: now,
-                running = it.zeroEpochMillis != null,
+                running = it.pausedMillis == null && it.zeroEpochMillis != null,
                 frozenMillis = it.pausedMillis ?: 0L,
             )
         }

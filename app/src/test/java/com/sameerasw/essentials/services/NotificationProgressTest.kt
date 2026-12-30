@@ -43,6 +43,7 @@ class NotificationProgressTest {
         assertNull(NotificationProgress.read(post { setProgress(0, 0, false) }))
         assertNull(NotificationProgress.read(post { setProgress(10, 2, false).setVisibility(Notification.VISIBILITY_SECRET) }))
         assertNull(NotificationProgress.read(post { setGroup("downloads").setGroupSummary(true).setCategory(Notification.CATEGORY_PROGRESS) }))
+        assertNull(NotificationProgress.read(post { setGroup("downloads").setGroupSummary(true).setProgress(100, 25, false) }))
     }
 
     @Test fun silentOngoingTransferSurvivesTheSwitchFromPercentToSpinner() {

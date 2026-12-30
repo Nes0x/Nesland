@@ -59,6 +59,7 @@ import com.sameerasw.essentials.domain.model.NavigationNotificationData
 import com.sameerasw.essentials.domain.model.NavigationParser
 import com.sameerasw.essentials.domain.model.GoogleMatch
 import com.sameerasw.essentials.domain.model.GoogleSports
+import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.ProgressNotificationData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -1132,6 +1133,8 @@ class NotificationListener : NotificationListenerService() {
         }
         if (!hasReadableExtras(sbn)) {
             invalidateScores(sbn)
+            ChronometerRepository.onRemoved(sbn.key)
+            if (latestProgress.any { it.key == sbn.key }) scheduleProgressRefresh()
             alertDeliveries.invalidate(sbn.key)
             NotificationRepostFilter.forget(sbn.key)
             notifyAlertRemoved(sbn.key)
@@ -1684,13 +1687,15 @@ class NotificationListener : NotificationListenerService() {
         }
     }
 
-    fun extractProgressNotification(sbn: StatusBarNotification): ProgressNotificationData? {
-        val notif = sbn.notification ?: return null
+    fun extractProgressNotification(sbn: StatusBarNotification): ProgressNotificationData? =
+        NotificationProgress.read(sbn)?.let { extractProgressNotification(sbn, it) }
+
+    private fun extractProgressNotification(sbn: StatusBarNotification, progress: NotificationProgress): ProgressNotificationData? {
+        val notif = sbn.notification
         val extras = notif.extras ?: return null
-        val progress = NotificationProgress.read(sbn) ?: return null
         // Some live matches also publish a progress bar for the elapsed game time.
         if (sbn.packageName == GoogleSports.PACKAGE && SettingsRepository(applicationContext).isIslandShowGoogleSportsEnabled() &&
-            GoogleSports.match(sbn, locked = false) != null
+            GoogleSports.match(sbn, locked = false, includeFinished = true) != null
         ) return null
 
         var bitmap: Bitmap? = null
@@ -1772,12 +1777,16 @@ class NotificationListener : NotificationListenerService() {
     private val alertExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val progressHandler = Handler(Looper.getMainLooper())
     private val progressExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
+    // Keep at most one waiting scan behind an in-flight Binder read.
+    private val scanQueued = java.util.concurrent.atomic.AtomicBoolean()
     private val progressRefreshRunnable =
         Runnable {
             if (progressDestroyed || progressExecutor.isShutdown || compatibilityPaused()) return@Runnable
             val epoch = listenerEpoch()
+            if (!scanQueued.compareAndSet(false, true)) return@Runnable
             try {
                 progressExecutor.execute {
+                    scanQueued.set(false)
                     if (!acceptsCompatibilityEpoch(epoch)) return@execute
                     val navigation =
                         try {
@@ -1798,6 +1807,7 @@ class NotificationListener : NotificationListenerService() {
                     progressHandler.post { if (acceptsCompatibilityEpoch(epoch)) notifyProgressListeners(all) }
                 }
             } catch (_: java.util.concurrent.RejectedExecutionException) {
+                scanQueued.set(false)
             }
         }
 
@@ -1856,27 +1866,36 @@ class NotificationListener : NotificationListenerService() {
         if (sbn.packageName == GoogleSports.PACKAGE) scoreChanges.update { it + 1 }
     }
 
-    internal fun googleMatches(locked: Boolean): List<GoogleMatch> {
+    internal fun googleMatches(locked: Boolean, options: SportsOptions): List<GoogleMatch> {
         val epoch = listenerEpoch()
         if (!acceptsCompatibilityEpoch(epoch)) return emptyList()
         val active = safeActiveNotifications() ?: return emptyList()
-        val matches = GoogleSports.active(active.toList() + LiveUpdateSnoozer.snoozedNotifications(), locked)
+        val matches = GoogleSports.active(active.toList() + LiveUpdateSnoozer.snoozedNotifications(), locked, options)
         return if (acceptsCompatibilityEpoch(epoch)) matches else emptyList()
     }
 
     fun extractProgressNotifications(): List<ProgressNotificationData> {
         val active = (safeActiveNotifications() ?: return emptyList()).toList() + LiveUpdateSnoozer.snoozedNotifications()
-        return active.mapNotNull { sbn ->
+        val policy = liveUpdatePolicy()
+        val navigation = islandShowsNavigation
+        val previous = latestProgress.associateBy { it.key }
+        return active.distinctBy { it.key }.mapNotNull { sbn ->
             try {
+                val progress = NotificationProgress.read(sbn) ?: return@mapNotNull null
                 if ((sbn.packageName == packageName && !isFakeLiveUpdate(sbn)) || isMediaNotification(sbn) ||
-                    sbn.notification.visibility == Notification.VISIBILITY_SECRET || excludesLiveUpdates(sbn.packageName)) return@mapNotNull null
-                if (islandShowsNavigation && sbn.isOngoing && isNavigationNotification(sbn)) return@mapNotNull null
-                extractProgressNotification(sbn)
+                    policy.excludesLiveUpdates(sbn.packageName)) return@mapNotNull null
+                if (navigation && sbn.isOngoing && isNavigationNotification(sbn)) return@mapNotNull null
+                val entry = extractProgressNotification(sbn, progress) ?: return@mapNotNull null
+                // Compare on the worker, never in the Island's main-thread callback.
+                val old = previous[sbn.key]?.icon
+                if (old != null && old !== entry.icon && !old.isRecycled &&
+                    entry.icon != null && runCatching { old.sameAs(entry.icon) }.getOrDefault(false)
+                ) entry.copy(icon = old) else entry
             } catch (_: RuntimeException) {
                 // A malformed notification must not discard other apps' active transfers.
                 null
             }
-        }.distinctBy { it.key }.sortedByDescending { it.postTime }
+        }.sortedByDescending { it.postTime }
     }
 
     private val islandShowsNavigation: Boolean

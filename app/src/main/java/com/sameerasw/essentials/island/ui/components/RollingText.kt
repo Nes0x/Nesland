@@ -147,7 +147,7 @@ private fun ClockRollingText(text: String, modifier: Modifier, style: TextStyle,
 
 @Composable
 private fun rememberClockDigitWidths(text: String, style: TextStyle, measurer: TextMeasurer): Map<Char, Int> {
-    val scripts = text.mapNotNull(::clockDigitZero).distinct()
+    val scripts = remember(text) { text.mapNotNull(::clockDigitZero).distinct() }
     return remember(measurer, style, scripts) {
         scripts.associateWith { zero ->
             (0..9).maxOf { digit ->
@@ -182,10 +182,17 @@ internal fun clockRollDisplacement(profileMovement: Float): Float =
 internal fun clockSeconds(text: String): Long? {
     if (!text.isClockTime) return null
     val negative = text.startsWith('-')
-    val value = text.removePrefix("-").split(':').fold(0L) { total, part ->
-        total * 60L + part.fold(0L) { n, digit -> n * 10L + Character.digit(digit, 10) }
+    var seconds = 0L
+    var component = 0L
+    for (index in (if (negative) 1 else 0) until text.length) {
+        val char = text[index]
+        if (char == ':') {
+            seconds = (seconds + component) * 60L
+            component = 0L
+        } else component = component * 10L + Character.digit(char, 10)
     }
-    return if (negative) -value else value
+    val total = seconds + component
+    return if (negative) -total else total
 }
 
 private val CLOCK = Regex("""-?\p{Nd}{1,3}(:\p{Nd}{2}){1,2}""")

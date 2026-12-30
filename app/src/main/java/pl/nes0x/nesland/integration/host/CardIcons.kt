@@ -21,7 +21,7 @@ object CardIcons {
     fun bitmap(emoji: String, base64Image: String, size: Int = 64): Bitmap? {
         if (emoji.isBlank() && base64Image.isBlank()) return null
         val key = IconKey(emoji, base64Image, size.coerceIn(64, 256))
-        cache.get(key)?.let { return it.bitmap }
+        cache.get(key)?.let { if (it.bitmap?.isRecycled != true) return it.bitmap }
         val result = renderEntryIcon(emoji, base64Image, key.size)
         cache.put(key, CachedIcon(result))
         return result

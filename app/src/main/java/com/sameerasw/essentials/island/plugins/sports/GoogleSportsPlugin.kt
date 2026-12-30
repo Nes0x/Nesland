@@ -2,6 +2,7 @@ package com.sameerasw.essentials.island.plugins.sports
 
 import android.app.KeyguardManager
 import android.os.PowerManager
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,10 +12,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -24,9 +27,14 @@ import androidx.compose.ui.unit.sp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.GoogleMatch
 import com.sameerasw.essentials.domain.model.GoogleSports
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
+import com.sameerasw.essentials.island.islandTextContext
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.ExpandedContent
+import com.sameerasw.essentials.island.model.InteractionOverrides
 import com.sameerasw.essentials.island.model.IslandExpandedScope
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandPriority
@@ -42,6 +50,7 @@ import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -49,10 +58,12 @@ import pl.nes0x.nesland.R
 
 internal class GoogleSportsPlugin : BaseIslandPlugin() {
     override val id = "google_sports"
-    override val settingKeys = setOf(SettingsRepository.KEY_ISLAND_SHOW_GOOGLE_SPORTS)
+    override val settingKeys = SportsOptions.keys + SettingsRepository.KEY_ISLAND_SHOW_GOOGLE_SPORTS
 
     private var observer: Job? = null
     private var observingLocked = false
+    private var options = SportsOptions()
+    private var renderedRevision = -1L
     private var current = emptyList<GoogleMatch>()
 
     private fun locked() = context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != false
@@ -63,30 +74,55 @@ internal class GoogleSportsPlugin : BaseIslandPlugin() {
         current = emptyList()
     }
 
+    fun onTimeChanged() {
+        if (observer != null && options.showFinished) {
+            observer?.cancel()
+            refresh()
+        }
+    }
+
     override fun refresh() {
         val owner = ctx ?: return
         val observe = settings.isIslandShowGoogleSportsEnabled() &&
             context.getSystemService(PowerManager::class.java)?.isInteractive == true
-        if (observe && observer?.isActive == true && observingLocked == locked()) return
+        val requested = if (observe) settings.sportsOptions() else null
+        if (requested == options && observer?.isActive == true && observingLocked == locked()) return
         onStop()
         publish(null)
-        if (!observe) return
+        options = requested ?: return
         observingLocked = locked()
         observer = owner.scope.launch {
             NotificationListener.googleScoreChanges.collectLatest { revision ->
                 val keyguard = locked()
                 val matches = withContext(Dispatchers.IO) {
-                    runCatching { NotificationListener.instance?.googleMatches(keyguard) }.getOrNull().orEmpty()
+                    runCatching { NotificationListener.instance?.googleMatches(keyguard, requested) }.getOrNull().orEmpty()
                 }
-                if (revision != NotificationListener.googleScoreChanges.value || ctx !== owner) return@collectLatest
-                render(if (keyguard == locked() && settings.isIslandShowGoogleSportsEnabled()) matches else emptyList())
+                // One deadline for the next visible final. A repost, removal or stop cancels it.
+                while (ctx === owner && revision == NotificationListener.googleScoreChanges.value) {
+                    if (keyguard != locked() || !settings.isIslandShowGoogleSportsEnabled()) {
+                        render(emptyList())
+                        break
+                    }
+                    val now = System.currentTimeMillis()
+                    val visible = matches.filter { !it.finished || requested.visible(it, now) }
+                    renderedRevision = revision
+                    render(visible)
+                    val remaining = visible.asSequence().filter { it.finished }
+                        .minOfOrNull { requested.window.millis - (now - it.postTime) } ?: break
+                    delay(remaining)
+                }
             }
         }
     }
 
     private fun open(match: GoogleMatch) {
-        if (ctx != null && !locked() && current.any { it === match } && NotificationListener.instance != null) {
-            sendPendingIntent(context, match.open)
+        val owner = ctx ?: return
+        if (locked() || owner.isContentSuppressed() || current.none { it === match } ||
+            !settings.isIslandShowGoogleSportsEnabled()) return
+        if (NotificationListener.instance == null || renderedRevision != NotificationListener.googleScoreChanges.value ||
+            !options.visible(match, System.currentTimeMillis()) || !sendPendingIntent(context, match.open)
+        ) {
+            Toast.makeText(context, context.islandTextContext().getString(R.string.sports_action_failed), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -94,6 +130,12 @@ internal class GoogleSportsPlugin : BaseIslandPlugin() {
         if (matches == current) return
         current = matches
         val first = matches.firstOrNull() ?: return publish(null)
+        val fields = options.fields
+        val score = first.score.takeIf { ScoreField.SCORE in fields }
+        val teams = first.teams.takeIf { ScoreField.TEAMS in fields }
+        val status = first.status.takeIf { ScoreField.STATUS in fields }
+        val label = score ?: teams ?: status.orEmpty()
+        val openOnTap = options.tap == SportsTap.OPEN && first.open != null && !observingLocked
         publish(
             IslandItem(
                 key = id,
@@ -104,13 +146,17 @@ internal class GoogleSportsPlugin : BaseIslandPlugin() {
                     CompactCell("google_sports.score", edgePadded = true) {
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                             ScoreIcon()
-                            RollingText(first.score)
+                            if (score != null) RollingText(score)
+                            else Text(label, Modifier.widthIn(max = 96.dp), style = IslandTextStyles.compact,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     },
                 ),
-                line = LineContent(icon = { ScoreIcon() }, start = first.teams, end = first.score),
-                expanded = ExpandedContent { scope -> ScorePanel(scope, matches, ::open) },
-                chipLabel = first.score,
+                line = LineContent(icon = { ScoreIcon() }, start = teams ?: status ?: label,
+                    end = if (teams != null || status != null) score.orEmpty() else ""),
+                expanded = ExpandedContent { scope -> ScorePanel(scope, matches, fields, ::open) },
+                chipLabel = label,
+                interactions = InteractionOverrides(openOnTap = openOnTap),
                 onOpen = first.open?.let { { open(first) } },
             ),
         )
@@ -121,14 +167,14 @@ internal class GoogleSportsPlugin : BaseIslandPlugin() {
 private fun ScoreIcon() = IslandIcon(R.drawable.rounded_sports_score_24, tint = islandAccent())
 
 @Composable
-private fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, open: (GoogleMatch) -> Unit) {
+private fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, fields: Set<ScoreField>, open: (GoogleMatch) -> Unit) {
     val spec = scope.spec
     val side = spec.expandedPadding + spec.expandedCorner * 0.35f
     Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
         Spacer(Modifier.height(spec.expandedTopPadding))
         scope.CameraRow(title = stringResource(R.string.island_show_google_sports_title), start = { ScoreIcon() })
         Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState())) {
-            matches.forEach { match ->
+            for (match in matches) key(match.key) {
                 Row(
                     Modifier.fillMaxWidth()
                         .clickable(enabled = match.open != null && !scope.isolatedPreview, role = Role.Button) { open(match) }
@@ -138,10 +184,10 @@ private fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, o
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(match.teams, style = IslandTextStyles.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        match.status?.let { Text(it, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        if (ScoreField.TEAMS in fields) Text(match.teams, style = IslandTextStyles.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (ScoreField.STATUS in fields) match.status?.let { Text(it, style = IslandTextStyles.body, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     }
-                    RollingText(match.score, style = IslandTextStyles.compact.copy(fontSize = 21.sp))
+                    if (ScoreField.SCORE in fields) RollingText(match.score, style = IslandTextStyles.compact.copy(fontSize = 21.sp))
                 }
             }
         }

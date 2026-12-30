@@ -79,6 +79,8 @@ import com.sameerasw.essentials.ui.core.cards.MessageSeverity
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.consciousgate.CONSCIOUS_GATE_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAlarmOptionsBottomSheet
+import com.sameerasw.essentials.ui.features.display.sheets.NfcOptions
+import com.sameerasw.essentials.ui.features.display.sheets.SportsOptionsSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAppOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBatteryOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandCaffeinateOptionsBottomSheet
@@ -232,7 +234,7 @@ fun IslandSettingsUI(
                 reorderMode = true
             },
             onSave = {
-                val order = workingOrder - IslandPriorityEntries.HIDE_LINE
+                val order = IslandSourceGroups.orderAfterEdit(workingOrder, savedOrder, isEntryAvailable)
                 val hidden = IslandSourceGroups.hiddenAfterEdit(workingOrder, savedHidden, isEntryAvailable)
                 (hidden - savedHidden).forEach { setEntryEnabled(it, false) }
                 (savedHidden - hidden).forEach { setEntryEnabled(it, true) }
@@ -295,7 +297,7 @@ fun IslandSettingsUI(
                         else -> null
                     }
                     val openOptions: (() -> Unit)? = when (entryId) {
-                        "flashlight", "hotspot", "travel", "nfc", "other_profile", "google_sports" -> null
+                        "flashlight", "hotspot", "travel", "other_profile" -> null
                         "notifications" -> ({ Destinations.openFeature(context, ISLAND_NOTIFICATIONS_FEATURE_ID) })
                         "media" -> ({ Destinations.openFeature(context, ISLAND_MEDIA_FEATURE_ID) })
                         "conscious_gate" -> ({ Destinations.openFeature(context, CONSCIOUS_GATE_FEATURE_ID) })
@@ -481,6 +483,8 @@ fun IslandSettingsUI(
     optionsFor?.takeIf { optionsAvailable && blockedOptions == null }?.let { id ->
         val dismiss = { optionsFor = null }
         when (id) {
+            "nfc" -> NfcOptions(prioritySettings, dismiss)
+            "google_sports" -> SportsOptionsSheet(prioritySettings, dismiss)
             "live_updates" -> IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = dismiss)
             "sound_mode" -> IslandSoundModeOptionsBottomSheet(viewModel = viewModel, onDismissRequest = dismiss)
             "navigation" -> IslandNavigationOptionsBottomSheet(viewModel = viewModel, onDismissRequest = dismiss)
@@ -543,7 +547,7 @@ internal fun sourceOptionsForHighlight(key: String?): String? = when {
     key.startsWith("battery_color_options_") -> "battery"
     key.startsWith("island_call_options_") -> "calls"
     key.startsWith("island_signal_options_") -> "network"
-    else -> listOf("sound_mode", "time", "starlink", "battery", "timer", "caffeinate", "alarm", "navigation", "device_state", "live_updates")
+    else -> listOf("sound_mode", "time", "starlink", "battery", "timer", "caffeinate", "alarm", "navigation", "device_state", "live_updates", "nfc", "google_sports")
         .firstOrNull { key.startsWith("island_${it}_options_") }
 }
 

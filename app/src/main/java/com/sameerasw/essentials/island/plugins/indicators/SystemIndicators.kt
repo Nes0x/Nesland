@@ -13,8 +13,10 @@ import android.os.PowerManager
 import android.os.Process
 import android.os.UserManager
 import android.provider.Settings
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.model.NfcTap
 import com.sameerasw.essentials.island.islandTextContext
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
@@ -22,11 +24,18 @@ import com.sameerasw.essentials.island.model.InteractionOverrides
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.LineContent
+import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.islandAccent
+import com.sameerasw.essentials.shizuku.ShizukuProcessHelper
+import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.ShizukuUtils
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.nes0x.nesland.R
@@ -40,7 +49,7 @@ internal abstract class SystemIndicator(
     private val label: Int,
     private val filter: IntentFilter,
 ) : BaseIslandPlugin() {
-    final override val settingKeys = setOf(preference)
+    override val settingKeys = setOf(preference)
     private var registered = false
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -74,7 +83,10 @@ internal abstract class SystemIndicator(
         registered = false
     }
 
-    protected fun show(onOpen: (() -> Unit)? = null) {
+    protected fun show(
+        interactions: InteractionOverrides = InteractionOverrides.Default,
+        onOpen: (() -> Unit)? = null,
+    ) {
         publish(
             IslandItem(
                 key = id,
@@ -87,7 +99,7 @@ internal abstract class SystemIndicator(
                     end = "",
                     condensed = true,
                 ),
-                interactions = if (onOpen != null) InteractionOverrides(openOnTap = true) else InteractionOverrides.Default,
+                interactions = interactions,
                 onOpen = onOpen,
             ),
         )
@@ -98,16 +110,90 @@ internal class NfcPlugin : SystemIndicator(
     "nfc", SettingsRepository.KEY_ISLAND_SHOW_NFC, IslandPriority.NFC,
     R.drawable.rounded_nfc_24, R.string.island_nfc_active, IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED),
 ) {
+    override val settingKeys = super.settingKeys + NfcTap.KEY
+    private var action: Job? = null
+
     override fun enabled() = settings.isIslandShowNfcEnabled()
 
+    override fun cancel() {
+        action?.cancel()
+        action = null
+    }
+
+    private fun active() = runCatching {
+        context.getSystemService(NfcManager::class.java)?.defaultAdapter?.isEnabled
+    }.getOrNull()
+
     override fun update() {
-        val active = runCatching { context.getSystemService(NfcManager::class.java)?.defaultAdapter?.isEnabled }.getOrNull()
-        if (active != true) return publish(null)
-        show {
-            for (action in listOf(Settings.ACTION_NFC_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS)) {
-                if (runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) break
+        if (active() != true) return publish(null)
+        val owner = ctx ?: return
+        val interactions = when (settings.nfcTap()) {
+            NfcTap.SETTINGS -> InteractionOverrides(openOnTap = true)
+            NfcTap.DISABLE -> InteractionOverrides(
+                onTap = {
+                    if (ctx === owner) disable()
+                    true
+                },
+                onLineTap = {
+                    if (ctx === owner) {
+                        disable()
+                        owner.request(PluginRequest.Collapse(id))
+                    }
+                    true
+                },
+            )
+        }
+        // Holds and general open commands always keep the safe settings route.
+        show(interactions) {
+            if (ctx === owner && enabled() && !owner.isContentSuppressed()) openSettings()
+        }
+    }
+
+    private fun unlocked() = context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false &&
+        context.getSystemService(PowerManager::class.java)?.isInteractive == true
+
+    private fun disable() {
+        val owner = ctx ?: return
+        if (action?.isActive == true || !enabled() || owner.isContentSuppressed()) return
+        if (!unlocked()) return explain(R.string.nfc_unlock)
+        if (settings.nfcTap() != NfcTap.DISABLE) return openSettings()
+        action = owner.scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                val access = runCatching {
+                    ShellUtils.usesShizukuBinder(context) && ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission()
+                }.getOrDefault(false)
+                if (!access) return@withContext R.string.nfc_access_missing
+                ensureActive()
+                if (ctx !== owner || owner.isContentSuppressed() || !unlocked() || !enabled() ||
+                    settings.nfcTap() != NfcTap.DISABLE || active() != true
+                ) return@withContext null
+                // Keep this request on the authorized binder even if the preferred backend changes.
+                val process = ShizukuProcessHelper.newProcess(arrayOf("svc", "nfc", "disable"))
+                    ?: return@withContext R.string.nfc_disable_failed
+                runCatching { process.waitFor(5, TimeUnit.SECONDS) }
+                runCatching { process.destroy() }
+                // A successful shell exit does not confirm the asynchronous adapter transition.
+                delay(1_500)
+                if (active() == false) null else R.string.nfc_disable_failed
+            }
+            if (ctx !== owner || !enabled() || owner.isContentSuppressed() || !unlocked()) return@launch
+            update()
+            if (result != null && settings.nfcTap() == NfcTap.DISABLE) {
+                explain(result)
+                openSettings()
             }
         }
+    }
+
+    private fun explain(message: Int) {
+        Toast.makeText(context, context.islandTextContext().getString(message), Toast.LENGTH_LONG).show()
+    }
+
+    private fun openSettings() {
+        for (action in listOf(Settings.ACTION_NFC_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS, Settings.ACTION_SETTINGS)) {
+            if (runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+        }
+        explain(R.string.nfc_settings_missing)
     }
 }
 

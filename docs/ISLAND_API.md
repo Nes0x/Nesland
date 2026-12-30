@@ -17,6 +17,8 @@ The public Android broadcast action is `pl.nes0x.nesland.action.ISLAND_EVENT`. I
 
 In Tasker the output variables use the `%nesland_` prefix, for example `%nesland_value`. Keep the same element identifier when updating an existing element.
 
+Native items and overview pages accept `nesland_expanded_image_size`. Overview cards independently accept `nesland_brief_image_size`. The values are `standard`, `large` and `extra_large`. Existing drafts retain their sizes. For a merge, omit a field to retain its current value or send `standard` to reset it. These choices also work in batch entries and Tasker variables. Square cards keep their footprint. Wide custom surfaces use 64, 128 or 192 dp.
+
 The separate TaskerIslandIntegration provider SDK remains supported. Its provider discovery, AIDL and wire contract have not changed. The previous Nesland-specific raw command provider and broadcast API are not part of this current contract.
 
 The plugin keeps the last 32 event payloads for up to 60 seconds. Multiple profiles may read the same event. The broadcast fields and variable prefix stay the same.

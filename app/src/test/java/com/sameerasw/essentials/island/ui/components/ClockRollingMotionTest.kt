@@ -1,11 +1,18 @@
 package com.sameerasw.essentials.island.ui.components
 
+import com.sameerasw.essentials.utils.chronometer.timerSeconds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ClockRollingMotionTest {
+    @Test fun countdownDoesNotReachZeroBeforeItsDeadline() {
+        val samples = listOf(-1L, 0L, 1L, 999L, 1000L, 1001L, 59_999L, 60_000L)
+        assertEquals(listOf(0L, 0L, 1L, 1L, 1L, 2L, 60L, 60L), samples.map { timerSeconds(it, true) })
+        assertEquals(listOf(0L, 0L, 0L, 0L, 1L, 1L, 59L, 60L), samples.map { timerSeconds(it, false) })
+    }
+
     @Test
     fun clockValuesPreserveDirectionAtRolloverAndWhenRinging() {
         assertEquals(3599L, clockSeconds("59:59"))

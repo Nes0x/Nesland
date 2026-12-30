@@ -112,7 +112,7 @@ class InteractionOverrides(
     val onLineTap: (() -> Boolean)? = null,
     val haptics: IslandHapticOverrides = IslandHapticOverrides.Empty,
     val hapticTarget: IslandHapticTarget = IslandHapticTarget.PILL,
-    // Opt in for indicators with an opening action but no expanded view.
+    // Opt in only when tapping should open the source before the ordinary expansion path.
     val openOnTap: Boolean = false,
 ) {
     companion object {

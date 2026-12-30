@@ -5,8 +5,14 @@ import android.app.Notification
 import android.os.Process
 import android.os.UserHandle
 import android.service.notification.StatusBarNotification
+import com.google.gson.JsonPrimitive
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.domain.configshare.SharedSettingSchema
+import com.sameerasw.essentials.domain.model.FinalWindow
 import com.sameerasw.essentials.domain.model.GoogleSports
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import com.sameerasw.essentials.services.NotificationListener
 import org.junit.Assert.*
 import org.junit.Test
@@ -15,6 +21,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import pl.nes0x.nesland.integration.automation.app.AppAutomationCatalog
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
@@ -70,6 +77,14 @@ class GoogleSportsTest {
         assertEquals("City vs United", match.teams)
     }
 
+    @Test fun teamLabelsExcludeSurroundingMetadataAndInlineMatchTime() {
+        val named = post("Premier League | City vs United • Live", "3-1")
+        assertEquals("City vs United", active(named).single().teams)
+        assertTrue(GoogleSports.active(listOf(named), false, SportsOptions("Premier League")).isEmpty())
+        val inline = post("Live • City 3-1 United (72')", "Premier League")
+        assertEquals("City · United", active(inline).single().teams)
+    }
+
     @Test fun scoreWithGameTimeUsesOnlyTheDedicatedElementWhenEnabled() {
         val service = Robolectric.buildService(NotificationListener::class.java).create()
         val settings = SettingsRepository(RuntimeEnvironment.getApplication())
@@ -105,6 +120,50 @@ class GoogleSportsTest {
             post { setGroup("group").setGroupSummary(true) },
             post("Google Sports", "Check the match"),
         ).forEach { assertTrue(it.notification.channelId, active(it).isEmpty()) }
+    }
+
+    @Test fun finalResultsExpireFromPostTimeAndNeverOutliveTheNotification() {
+        val final = post(text = "Koniec meczu", time = 2_000)
+        val options = SportsOptions(showFinished = true, window = FinalWindow.FIVE)
+        fun results(now: Long, vararg posts: StatusBarNotification) = GoogleSports.active(posts.toList(), false, options, now)
+        assertTrue(results(1_999, final).isEmpty())
+        assertEquals("Koniec meczu", results(2_000, final).single().status)
+        assertEquals(listOf("3-1", "2-1"), results(2_001, final, post("A 3-1 B", id = 2)).map { it.score })
+        assertTrue(results(2_001).isEmpty())
+        assertTrue(results(301_999, final).single().finished)
+        assertTrue(results(302_000, final).isEmpty())
+        assertTrue(results(2_000, post(text = "FT", time = 2_000) { setVisibility(Notification.VISIBILITY_SECRET) }).isEmpty())
+    }
+
+    @Test fun filtersUseOnlyTeamTextAndStatusOnlyRequiresARealMarker() {
+        val score = post("Łódź 2-1 Poznań", "Ekstraklasa • 67'")
+        fun filtered(filter: String) = GoogleSports.active(listOf(score), false, SportsOptions(filter))
+        assertEquals("67'", filtered("Warszawa,  łódź").single().status)
+        assertTrue(filtered("Ekstraklasa").isEmpty())
+        assertTrue(filtered(".*").isEmpty())
+        val status = SportsOptions(fields = setOf(ScoreField.STATUS))
+        assertTrue(GoogleSports.active(listOf(post(text = "Premier League")), false, status).isEmpty())
+        assertEquals("105-98", active(post("Boston 105:98 Chicago", "Q4")).single().score)
+        assertTrue(active(post("City vs United", "Tomorrow 18:30")).isEmpty())
+    }
+
+    @Test fun settingsAreBoundedPortableAndCannotHideEveryField() {
+        val context = RuntimeEnvironment.getApplication()
+        val settings = SettingsRepository(context)
+        assertEquals(SportsOptions(), settings.sportsOptions())
+        assertNull(SharedSettingSchema.clean(SportsOptions.FILTER, JsonPrimitive("a".repeat(241))))
+        assertEquals("Lech", SharedSettingSchema.clean(SportsOptions.FILTER, JsonPrimitive("Lech")))
+        assertNull(SharedSettingSchema.clean(FinalWindow.KEY, JsonPrimitive("999")))
+        assertNull(AppAutomationCatalog.find(SportsOptions.FILTER))
+        settings.setSportsFilter("Lech")
+        settings.setSportsField(ScoreField.TEAMS, false)
+        settings.setSportsField(ScoreField.STATUS, false)
+        settings.setSportsField(ScoreField.SCORE, false)
+        requireNotNull(AppAutomationCatalog.find(FinalWindow.KEY)).write(context, "30")
+        requireNotNull(AppAutomationCatalog.find(SportsTap.KEY)).write(context, "open")
+        val expected = SportsOptions("Lech", setOf(ScoreField.SCORE), window = FinalWindow.THIRTY, tap = SportsTap.OPEN)
+        assertEquals(expected, SettingsRepository(context).sportsOptions())
+        assertTrue(SportsOptions.keys.all { SharedSettingSchema.specOf(it) != null })
     }
 
     @Test fun requiresGoogleAndRespectsProfileAndVisibility() {

@@ -9,6 +9,11 @@
 
 package com.sameerasw.essentials.domain.registry
 
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import com.sameerasw.essentials.domain.StatusBarIconBlacklistPolicy
 import com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
@@ -292,6 +297,12 @@ object FeatureRegistry {
                             R.string.island_google_sports_desc,
                             "island_show_google_sports",
                         ),
+                        SearchSetting(R.string.nfc_tap, R.string.nfc_access_help, NfcTap.KEY),
+                        SearchSetting(R.string.sports_filter, R.string.sports_filter_help, SportsOptions.FILTER),
+                        SearchSetting(R.string.sports_finished, R.string.sports_finished_help, SportsOptions.FINISHED),
+                        SearchSetting(R.string.sports_duration, R.string.sports_finished_help, FinalWindow.KEY),
+                        SearchSetting(R.string.sports_tap, R.string.sports_tap_help, SportsTap.KEY),
+                        *ScoreField.entries.map { SearchSetting(it.label, R.string.island_show_google_sports_title, it.key) }.toTypedArray(),
                         SearchSetting(
                             R.string.island_show_hotspot_title,
                             R.string.island_hotspot_desc,

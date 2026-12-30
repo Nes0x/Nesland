@@ -86,6 +86,8 @@ private val elementGroups = mapOf(
     R.string.tasker_picker_communication to setOf(
         R.string.island_show_calls_title, R.string.island_notification_source_title,
         R.string.island_progress_notifications_title, R.string.island_show_google_sports_title,
+        R.string.sports_score, R.string.sports_teams, R.string.sports_status,
+        R.string.sports_finished, R.string.sports_duration, R.string.sports_tap,
     ),
     R.string.island_brief_live_activities_title to setOf(
         R.string.island_show_timers_title, R.string.duo_show_media_title,

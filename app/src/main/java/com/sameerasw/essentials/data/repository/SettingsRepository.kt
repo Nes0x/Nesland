@@ -18,6 +18,11 @@ import com.sameerasw.essentials.island.model.IslandIconColorMode
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
 import com.sameerasw.essentials.island.model.settingKey
 
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
@@ -1248,6 +1253,7 @@ class SettingsRepository(
             "whats_new_defaulted_release", "whats_new_last_shown_counter",
         )
         private val LOCAL_ONLY_KEYS = setOf(
+            NfcTap.KEY,
             KEY_GITHUB_ACCESS_TOKEN, KEY_GITHUB_WORKFLOW_TOKEN, KEY_SHIZUKU_AUTH_TOKEN,
             KEY_EXTERNAL_CONTROL_TOKEN, KEY_UNSPLASH_ACCESS_KEY, KEY_SNOOZE_DISCOVERED_CHANNELS,
             KEY_MAPS_DISCOVERED_CHANNELS, KEY_SHUT_UP_ORIGINAL_SETTINGS, "airsync_mac_connected", "battery_history_points",
@@ -4285,6 +4291,41 @@ class SettingsRepository(
 
     fun getIslandNavigationExpandDistance(): Int = getInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, 200)
     fun setIslandNavigationExpandDistance(meters: Int) = putInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, meters)
+
+    internal fun nfcTap(): NfcTap {
+        val raw = getString(NfcTap.KEY)
+        return NfcTap.entries.firstOrNull { it.wire == raw } ?: NfcTap.SETTINGS
+    }
+
+    internal fun setNfcTap(tap: NfcTap) = putString(NfcTap.KEY, tap.wire)
+
+    internal fun sportsOptions(): SportsOptions {
+        val duration = getString(FinalWindow.KEY)
+        val tap = getString(SportsTap.KEY)
+        val fields = ScoreField.entries.filterTo(mutableSetOf()) { getBoolean(it.key, true) }
+        return SportsOptions(
+            filter = getString(SportsOptions.FILTER).orEmpty().takeIf(SportsOptions::validFilter).orEmpty(),
+            fields = fields.ifEmpty { setOf(ScoreField.SCORE) },
+            showFinished = getBoolean(SportsOptions.FINISHED, false),
+            window = FinalWindow.entries.firstOrNull { it.wire == duration } ?: FinalWindow.FIFTEEN,
+            tap = SportsTap.entries.firstOrNull { it.wire == tap } ?: SportsTap.EXPAND,
+        )
+    }
+
+    internal fun setSportsFilter(text: String) {
+        require(SportsOptions.validFilter(text))
+        putString(SportsOptions.FILTER, text)
+    }
+
+    internal fun setSportsField(field: ScoreField, enabled: Boolean) {
+        val fields = sportsOptions().fields
+        if (!enabled && fields == setOf(field)) return
+        putBoolean(field.key, enabled)
+    }
+
+    internal fun setSportsFinished(enabled: Boolean) = putBoolean(SportsOptions.FINISHED, enabled)
+    internal fun setSportsWindow(window: FinalWindow) = putString(FinalWindow.KEY, window.wire)
+    internal fun setSportsTap(tap: SportsTap) = putString(SportsTap.KEY, tap.wire)
 
     fun isIslandShowNfcEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("nfc", getBoolean(KEY_ISLAND_SHOW_NFC, false))
     fun setIslandShowNfcEnabled(enabled: Boolean) {

@@ -11,6 +11,13 @@ import org.junit.Test
 import pl.nes0x.nesland.ui.shell.NeslandTab
 
 class WhatsNewRevisionTest {
+    @Test fun indicatorOptionsAreAnAppendOnlyUpdateAfterImageSizing() {
+        val fresh = WhatsNewRegistry.highlightsAfter(72)
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_nfc_options_tap"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_google_sports_options_filter"))
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.island_creator_image_size_update_title })
+    }
+
     private val first = WhatsNewItem("leaf", "first")
     private val second = WhatsNewItem("leaf", "second")
     private val batches = listOf(WhatsNewBatch(1, listOf(first)), WhatsNewBatch(2, listOf(second)))

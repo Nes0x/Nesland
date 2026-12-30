@@ -2,6 +2,7 @@ package com.sameerasw.essentials.island
 
 import android.accessibilityservice.AccessibilityService
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
@@ -15,6 +16,7 @@ import android.view.accessibility.AccessibilityEvent
 import com.google.gson.JsonPrimitive
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.configshare.SharedSettingSchema
+import com.sameerasw.essentials.domain.model.NfcTap
 import com.sameerasw.essentials.island.model.IslandPluginContext
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.model.IslandStage
@@ -73,6 +75,22 @@ class IslandIndicatorsTest {
             broadcast()
             assertNotNull(plugin.items.value.single().onOpen)
             assertTrue(plugin.items.value.single().interactions.openOnTap)
+            assertEquals(NfcTap.SETTINGS, prefs.nfcTap())
+            prefs.setNfcTap(NfcTap.DISABLE)
+            plugin.refresh()
+            val item = plugin.items.value.single()
+            assertFalse(item.interactions.openOnTap)
+            val keyguard = shadowOf(requireNotNull(app.getSystemService(KeyguardManager::class.java)))
+            keyguard.setKeyguardLocked(true)
+            assertEquals(true, item.interactions.onTap?.invoke())
+            assertNull(shadowOf(app).nextStartedActivity)
+            assertTrue(adapter.isEnabled)
+            keyguard.setKeyguardLocked(false)
+            item.onOpen?.invoke()
+            assertEquals(android.provider.Settings.ACTION_NFC_SETTINGS, shadowOf(app).nextStartedActivity.action)
+            assertTrue(adapter.isEnabled)
+            assertFalse(SettingsRepository.isBackupKey(NfcTap.KEY))
+            assertNull(AppAutomationCatalog.find(NfcTap.KEY))
             prefs.setIslandShowNfcEnabled(false)
             plugin.refresh()
             broadcast()

@@ -41,6 +41,9 @@ class IslandSourceGroupsTest {
         val draft = listOf("time", "conscious_gate", divider, "caffeinate", "travel", "battery")
         val available: (String) -> Boolean = { FeatureDependencies.featureIdForIslandEntry(it) == null }
         assertEquals(listOf("time", divider, "battery"), IslandSourceGroups.visibleDraft(draft, available))
+        val saved = listOf("travel", "time", "conscious_gate", "battery", "caffeinate")
+        assertEquals(listOf("travel", "battery", "conscious_gate", "time", "caffeinate"),
+            IslandSourceGroups.orderAfterEdit(draft.reversed(), saved, available))
         assertEquals(
             setOf("battery", "conscious_gate"),
             IslandSourceGroups.hiddenAfterEdit(draft, setOf("conscious_gate"), available),

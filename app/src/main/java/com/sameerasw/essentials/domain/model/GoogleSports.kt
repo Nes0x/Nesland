@@ -11,6 +11,8 @@ internal data class GoogleMatch(
     val teams: String,
     val status: String?,
     val open: PendingIntent?,
+    val finished: Boolean = false,
+    val postTime: Long = 0L,
 )
 
 /** Read only Google app notifications. A score needs match context, not just two numbers. */
@@ -31,15 +33,22 @@ internal object GoogleSports {
     private val whitespace = Regex("""[\s\u00a0\u2007\u202f]+""")
     private val directionMarks = Regex("""[\u200e\u200f\u202a-\u202e\u2066-\u2069]""")
 
-    fun active(notifications: List<StatusBarNotification>, locked: Boolean): List<GoogleMatch> =
+    fun active(
+        notifications: List<StatusBarNotification>,
+        locked: Boolean,
+        options: SportsOptions = SportsOptions(),
+        now: Long = System.currentTimeMillis(),
+    ): List<GoogleMatch> =
         notifications.asSequence().filter { it.packageName == PACKAGE }
-            .distinctBy { it.key }.sortedByDescending { it.postTime }
-            .mapNotNull { sbn -> match(sbn, locked) }
+            .distinctBy { it.key } // Active entries precede snoozed copies of the same key.
+            .mapNotNull { sbn -> match(sbn, locked, options.showFinished) }
+            .filter { options.visible(it, now) }
+            .sortedWith(compareBy<GoogleMatch> { it.finished }.thenByDescending { it.postTime })
             .toList()
 
-    fun match(sbn: StatusBarNotification, locked: Boolean): GoogleMatch? {
+    fun match(sbn: StatusBarNotification, locked: Boolean, includeFinished: Boolean = false): GoogleMatch? {
         if (sbn.packageName != PACKAGE || sbn.user != Process.myUserHandle()) return null
-        return runCatching { read(sbn, locked) }.getOrNull()
+        return runCatching { read(sbn, locked) }.getOrNull()?.takeIf { includeFinished || !it.finished }
     }
 
     private fun read(sbn: StatusBarNotification, locked: Boolean): GoogleMatch? {
@@ -64,15 +73,35 @@ internal object GoogleSports {
             addText(e.getCharSequence(Notification.EXTRA_SUMMARY_TEXT))
             addText(e.getCharSequence("android.shortCriticalText"))
         }.distinct()
-        if (lines.isEmpty() || lines.any(finished::containsMatchIn)) return null
+        if (lines.isEmpty()) return null
+        val finalStatus = lines.firstNotNullOfOrNull { finished.find(it)?.value?.trim(' ', '•', '·', '|', ',', '(') }
         val sportHint = sports.containsMatchIn(n.channelId.orEmpty()) || sports.containsMatchIn(sbn.tag.orEmpty()) ||
             lines.any(sports::containsMatchIn)
-        val liveHint = lines.any(live::containsMatchIn)
+        val liveHint = lines.any(live::containsMatchIn) || finalStatus != null
         val ongoing = sbn.isOngoing || e.getBoolean("android.requestPromotedOngoing")
+        return parseScore(lines, sportHint, liveHint, ongoing, finalStatus)?.let { (score, teams, status) ->
+            GoogleMatch(sbn.key, score, teams, status, n.contentIntent, finalStatus != null, sbn.postTime)
+        }
+    }
+
+    private data class Score(val value: String, val teams: String, val status: String?)
+
+    // A status after the team name belongs to the clock, never to the team filter.
+    private fun teamText(text: String): String {
+        val raw = text.trim()
+        val marker = live.find(raw) ?: finished.find(raw) ?: return raw
+        if (raw.substring(marker.range.last + 1).trim(' ', ')').isNotEmpty()) return ""
+        return raw.substring(0, marker.range.first).trimEnd(' ', '(', ',')
+    }
+
+    private fun parseScore(
+        lines: List<String>, sportHint: Boolean, liveHint: Boolean, ongoing: Boolean, finalStatus: String?,
+    ): Score? {
         val match = lines.firstNotNullOfOrNull { line ->
             pair.findAll(line).firstOrNull { candidate ->
                 // Keep fixture times and ranges such as 19:45 and 7-9 PM out of the pill.
-                val time = candidate.groupValues[2] == ":" && candidate.groupValues[3].length == 2
+                val time = candidate.groupValues[2] == ":" && candidate.groupValues[3].length == 2 &&
+                    candidate.groupValues[1].toInt() <= 23 && candidate.groupValues[3].toInt() < 60
                 !time && !rangeUnit.containsMatchIn(line.substring(candidate.range.last + 1))
             }?.let { line to it }
         }
@@ -80,22 +109,20 @@ internal object GoogleSports {
         val teams: String
         if (match != null) {
             val (line, result) = match
-            val left = line.substring(0, result.range.first).substringAfterLast('•').substringAfterLast('·').trim()
-            val right = line.substring(result.range.last + 1).substringBefore('•').substringBefore('·').trim()
-            val paired = left.any(Char::isLetter) && right.any(Char::isLetter) &&
-                !live.containsMatchIn(left) && !live.containsMatchIn(right)
-            val named = lines.firstOrNull(versus::containsMatchIn)?.let {
-                if (it == line) listOf(left, right).firstOrNull(versus::containsMatchIn) else it
-            }
+            val left = teamText(line.substring(0, result.range.first).split('•', '·', '|').last())
+            val right = teamText(line.substring(result.range.last + 1).split('•', '·', '|', limit = 2).first())
+            val paired = left.any(Char::isLetter) && right.any(Char::isLetter)
+            val named = (sequenceOf(left, right) + lines.asSequence().filter { it != line }
+                .flatMap { it.splitToSequence('•', '·', '|') }.map(::teamText))
+                .firstOrNull(versus::containsMatchIn)
             // On generic Google channels require a named fixture or two teams plus a live marker.
             val liveMatch = (liveHint && paired) || (named != null && (liveHint || ongoing))
             if (!sportHint && !liveMatch) return null
-            if (!ongoing && !liveHint && !paired && named == null) return null
             score = result.groupValues[1] + "-" + result.groupValues[3]
             teams = when {
                 named != null -> named
                 paired -> "$left · $right"
-                else -> lines.firstOrNull { it.any(Char::isLetter) && it != line } ?: return null
+                else -> return null
             }
         } else {
             // InboxStyle can put one team and its points on each row.
@@ -105,7 +132,8 @@ internal object GoogleSports {
             score = rows[0][2] + "-" + rows[1][2]
             teams = rows[0][1] + " · " + rows[1][1]
         }
-        val status = lines.firstOrNull { it != teams && live.containsMatchIn(it) && !pair.containsMatchIn(it) }
-        return GoogleMatch(sbn.key, score, teams, status, n.contentIntent)
+        // Never expose team names or the score again through a status-only presentation.
+        val status = finalStatus ?: lines.firstNotNullOfOrNull { live.find(it)?.value }
+        return Score(score, teams, status)
     }
 }

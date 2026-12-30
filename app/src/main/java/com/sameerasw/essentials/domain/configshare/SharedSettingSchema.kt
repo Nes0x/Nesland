@@ -1,5 +1,9 @@
 package com.sameerasw.essentials.domain.configshare
 
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import com.google.gson.JsonElement
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.TemperatureUnit
@@ -248,7 +252,13 @@ object SharedSettingSchema {
 
     internal val specs: Map<String, SharedSettingSpec> =
         island.mapKeys { "island_${it.key}" } + duo.mapKeys { "duo_${it.key}" } + statusBar +
-            (TemperatureUnit.KEY to Choice(TemperatureUnit.entries.map { it.wire }.toSet()))
+            (TemperatureUnit.KEY to Choice(TemperatureUnit.entries.map { it.wire }.toSet())) +
+            ScoreField.entries.associate { it.key to Bool } + mapOf(
+                SportsOptions.FILTER to SharedSettingSpec.SportsFilter,
+                SportsOptions.FINISHED to Bool,
+                SportsTap.KEY to Choice(SportsTap.entries.map { it.wire }.toSet()),
+                FinalWindow.KEY to Choice(FinalWindow.entries.map { it.wire }.toSet()),
+            )
 
     fun specOf(key: String): SharedSettingSpec? {
         val base = key.substringBefore('@')

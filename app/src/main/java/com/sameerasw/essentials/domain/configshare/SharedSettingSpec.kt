@@ -46,6 +46,11 @@ sealed interface SharedSettingSpec {
             (value as? JsonArray)?.mapNotNull { it.text() }?.filter { it in options }?.toSet()
     }
 
+    data object SportsFilter : SharedSettingSpec {
+        override fun clean(value: JsonElement): Any? =
+            value.text()?.takeIf(com.sameerasw.essentials.domain.model.SportsOptions::validFilter)
+    }
+
     data object ClockApp : SharedSettingSpec {
         override fun clean(value: JsonElement): Any? =
             value.text()?.takeIf(com.sameerasw.essentials.utils.ClockAppPreference::isValid)

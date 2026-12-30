@@ -11,9 +11,9 @@
 
 ## Three optional Island elements
 
-- **NFC** shows an icon while NFC is on. Tap the icon to open Android NFC settings.
+- **NFC** shows an icon while NFC is on. Tap the icon to open Android settings. Use its gear to opt into turning NFC off with an authorized Shizuku or Porter connection on a supported phone.
 - **App from another profile** shows a briefcase for an app available only in another active profile. Android cannot distinguish two copies of the same app from a package name alone.
-- **Google Sports** shows scores from Google app notifications. Expand to see more matches. Scores drawn only in a system overlay or image are unavailable.
+- **Google Sports** shows scores from Google app notifications. Use its gear to filter teams, choose visible details, set a time limit for final results and choose a tap action. Removing a notification removes its score. Scores drawn only in a system overlay or image are unavailable.
 
 Turn these on separately in Island → Elements. Google Sports needs notification access and sports notifications from Google.
 

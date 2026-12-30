@@ -11,7 +11,9 @@ internal data class NotificationProgress(val percent: Float, val indeterminate: 
 
         fun read(sbn: StatusBarNotification): NotificationProgress? {
             val notification = sbn.notification
-            if (notification.visibility == Notification.VISIBILITY_SECRET) return null
+            if (notification.visibility == Notification.VISIBILITY_SECRET ||
+                notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
+            ) return null
             val extras = notification.extras ?: return null
             val max = extras.getInt(Notification.EXTRA_PROGRESS_MAX)
             if (extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE)) return NotificationProgress(0f, true)
@@ -20,7 +22,7 @@ internal data class NotificationProgress(val percent: Float, val indeterminate: 
                 return NotificationProgress(value.toFloat() / max * 100f, false)
             }
             // Some download and installation phases have no numeric range. Never infer one from text.
-            if (!sbn.isOngoing || notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return null
+            if (!sbn.isOngoing) return null
             val channel = notification.channelId.orEmpty().substringAfterLast('.').lowercase()
             val active = notification.category == Notification.CATEGORY_PROGRESS ||
                 (sbn.packageName == "com.android.providers.downloads" && channel == "active") ||

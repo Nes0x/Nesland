@@ -301,6 +301,26 @@ class IslandControllerTest {
         assertEquals("brief", controller.state.value.focusedKey)
     }
 
+    @Test fun scoreTapCanOpenGoogleAndFallsBackToExpansionWithoutAnAction() {
+        var opens = 0
+        fun score(open: (() -> Unit)?) = IslandItem(
+            key = "google_sports",
+            priority = 24,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("score") {}),
+            expanded = ExpandedContent {},
+            interactions = InteractionOverrides(openOnTap = true),
+            onOpen = open,
+        )
+        controller.setItems("google_sports", listOf(score { opens++ }))
+        assertTrue(controller.onTap("google_sports"))
+        assertEquals(1, opens)
+        assertEquals(IslandStage.Compact, stage)
+        controller.setItems("google_sports", listOf(score(null)))
+        assertTrue(controller.onTap("google_sports"))
+        assertEquals(IslandStage.Expanded, stage)
+    }
+
     @Test fun ordinaryCompactOnlySourceKeepsOverviewFallback() {
         var opens = 0
         val indicator = IslandItem(
