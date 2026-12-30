@@ -40,6 +40,8 @@ class SharedSchemaExportTest {
         when (spec) {
             SharedSettingSpec.Bool -> mapOf("type" to "Boolean")
             SharedSettingSpec.GestureAction -> mapOf("type" to "String", "kind" to "action")
+            SharedSettingSpec.SportsFilter -> mapOf("type" to "String", "kind" to "sports_filter")
+            SharedSettingSpec.ClockApp -> mapOf("type" to "String", "kind" to "clock_app")
             is SharedSettingSpec.IntRange -> mapOf("type" to "Int", "min" to spec.min, "max" to spec.max)
             is SharedSettingSpec.LongRange -> mapOf("type" to "Long", "min" to spec.min, "max" to spec.max)
             is SharedSettingSpec.FloatRange -> mapOf("type" to "Float", "min" to spec.min, "max" to spec.max, "zeroIsAuto" to spec.zeroIsAuto)

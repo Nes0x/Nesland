@@ -20,12 +20,18 @@ import com.sameerasw.essentials.ui.state.WhatsNewState
 @Composable
 fun ClearWhatsNewItem(modifier: Modifier = Modifier, pastelIcon: Boolean = false) {
     val context = LocalContext.current
+    val descriptionRes = when {
+        !WhatsNewState.showHighlights -> R.string.whats_new_highlights_off
+        WhatsNewState.enabled -> R.string.whats_new_clear_summary
+        else -> R.string.whats_new_clear_empty
+    }
     IconToggleItem(
         pastelIcon = pastelIcon,
         iconRes = R.drawable.rounded_celebration_24,
         title = stringResource(R.string.whats_new_clear_title),
         titleRes = R.string.whats_new_clear_title,
-        description = stringResource(if (WhatsNewState.enabled) R.string.whats_new_clear_summary else R.string.whats_new_clear_empty),
+        description = stringResource(descriptionRes),
+        descriptionRes = descriptionRes,
         showToggle = false,
         enabled = WhatsNewState.enabled,
         onClick = { WhatsNewState.clearAll(context) },

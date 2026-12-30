@@ -31,11 +31,14 @@ class IslandSourceSettingsRouteTest {
     @Test fun exactElementLinksOpenOneOptionsSheetAndCapsulesStayInDisplay() {
         for ((key, id) in mapOf(
             "island_time_options_island_time_tap_opens_clock_title" to "time",
+            com.sameerasw.essentials.utils.ClockAppPreference.HIGHLIGHT to "time",
             "island_alarm_options_island_alarm_show_remaining_title" to "alarm",
             "island_visibility_devices_alerts_new" to "devices",
             "battery_color_options_legacy" to "battery",
             "island_device_state_options_keep_until_dismiss" to "device_state",
             "island_live_updates_options_count" to "live_updates",
+            com.sameerasw.essentials.domain.model.NfcTap.KEY to "nfc",
+            com.sameerasw.essentials.domain.model.FinalWindow.KEY to "google_sports",
         )) {
             val nav = AppNavigationViewModel()
             nav.navigate(AppRoute.FeatureSettings("Island", key))

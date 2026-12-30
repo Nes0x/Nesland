@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="temperature_unit_title">Temperature unit</string>
+    <string name="temperature_unit_system">System default</string>
+    <string name="temperature_unit_celsius">Celsius (°C)</string>
+    <string name="temperature_unit_fahrenheit">Fahrenheit (°F)</string>
+    <string name="temperature_unit_note">Choose Celsius or Fahrenheit for battery and device temperatures.</string>
+</resources>

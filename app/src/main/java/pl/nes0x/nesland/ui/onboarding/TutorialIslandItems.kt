@@ -38,6 +38,7 @@ import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import pl.nes0x.nesland.R
+import pl.nes0x.nesland.ui.design.rememberTemperatureFormatter
 import pl.nes0x.nesland.integration.host.CardItemMapper
 import pl.nes0x.nesland.integration.host.IslandEntryActionHandler
 
@@ -57,7 +58,9 @@ internal fun tutorialIslandItems(
         else null
     }
     val track = media?.title
-    return remember(example, settings, revision, context, onExpand, track) {
+    val creatorTemperature = if (example is TutorialIslandExample.Creator)
+        rememberTemperatureFormatter().format(example.temperature.toDouble(), decimalPlaces = 0) else null
+    return remember(example, settings, revision, context, onExpand, track, creatorTemperature) {
         when (example) {
             is TutorialIslandExample.Elements -> tutorialElementItems(
                 example, settings, requireNotNull(media), onExpand = onExpand,
@@ -108,7 +111,7 @@ internal fun tutorialIslandItems(
                 CardItemMapper.item(
                     tutorialCreatorFields(
                         example,
-                        context.getString(R.string.tutorial_temperature_value, example.temperature),
+                        requireNotNull(creatorTemperature),
                         context.getString(R.string.tutorial_sample_temperature_title),
                     ),
                     IslandEntryActionHandler { _, _, _, _, _, _ -> },

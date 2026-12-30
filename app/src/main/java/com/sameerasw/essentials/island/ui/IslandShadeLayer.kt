@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
@@ -219,9 +218,6 @@ fun IslandShadeLayer(spec: IslandLayoutSpec, windowTop: Dp, anchor: () -> Rect, 
                             bounds = Rect(0f, top, size.width.toFloat(), bottom),
                             cornerRadius = 0f,
                             alpha = presence() * (1f - amount()),
-                            pulse = 0f,
-                            cameraCenter = Offset.Zero,
-                            cameraRadius = 0f,
                         )
                     },
                     radiusPx = blurRadiusPx * strength,

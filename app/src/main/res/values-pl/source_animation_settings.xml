@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_animation_styles_title">Style animacji</string>
+    <string name="island_animation_default_title">Styl domyślny</string>
+    <string name="island_animation_per_phase_title">Poszczególne animacje</string>
+    <string name="island_animation_styles_note">Style animacji są w jednym panelu. Styl domyślny oddzielono od ustawień poszczególnych animacji.</string>
+    <string name="island_source_configure_inactive_title">Konfiguracja wyłączonych źródeł</string>
+    <string name="island_source_configure_inactive_note">Otwieraj ustawienia źródła bez jego włączania, jeśli odpowiadające mu narzędzie jest aktywne.</string>
+    <string name="island_animation_variant_select_smooth">Wybierz Płynną jako styl domyślny, aby zmienić jej wariant.</string>
+</resources>

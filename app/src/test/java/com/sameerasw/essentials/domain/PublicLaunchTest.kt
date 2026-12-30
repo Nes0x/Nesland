@@ -8,6 +8,8 @@ import org.xmlpull.v1.XmlPullParser
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.ui.state.WhatsNewState
+import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
+import com.sameerasw.essentials.domain.registry.WhatsNewSummaryKind
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,13 +26,37 @@ class PublicLaunchTest {
         prefs.edit().clear().commit()
         WhatsNewState.init(app)
         assertFalse(WhatsNewState.enabled)
-        val notes = WhatsNewState.pendingSummary(app)
-        assertEquals(6, notes.size)
+        val welcome = WhatsNewState.pendingSummary(app)
+        assertEquals(WhatsNewSummaryKind.WELCOME, welcome.kind)
+        assertEquals(WhatsNewRegistry.launchSummary, welcome.notes)
+        assertTrue(welcome.notes.any { it.title == R.string.welcome_customization_title })
+        assertTrue(welcome.notes.any { it.title == R.string.welcome_feature_migration_title })
+        assertTrue(welcome.notes.any { it.title == R.string.launch_automation_title })
+        assertFalse(welcome.notes.any { it.title == R.string.welcome_update_title })
         WhatsNewState.clearAll(app)
-        assertEquals(notes, WhatsNewState.pendingSummary(app))
+        WhatsNewState.init(app)
+        assertEquals(welcome, WhatsNewState.pendingSummary(app))
+        val replay = WhatsNewState.replaySummary(app)
+        assertEquals(WhatsNewSummaryKind.UPDATE, replay.kind)
+        assertEquals(WhatsNewRegistry.latestSummary, replay.notes)
+        assertEquals(welcome, WhatsNewState.pendingSummary(app))
         WhatsNewState.markSummaryRead(app)
         WhatsNewState.init(app)
-        assertTrue(WhatsNewState.pendingSummary(app).isEmpty())
+        assertEquals(WhatsNewSummaryKind.UPDATE, WhatsNewState.pendingSummary(app).kind)
+        assertTrue(WhatsNewState.pendingSummary(app).notes.isEmpty())
+    }
+
+    @Test fun upgradingBeforeDismissingTheFirstSheetShowsTheCurrentRelease() {
+        val app = RuntimeEnvironment.getApplication()
+        val prefs = app.getSharedPreferences("nesland_whats_new", Context.MODE_PRIVATE)
+        prefs.edit().clear().putInt("acknowledged_revision", 56).commit()
+        WhatsNewState.init(app)
+        WhatsNewState.clearAll(app)
+        val update = WhatsNewState.pendingSummary(app)
+        assertEquals(WhatsNewSummaryKind.UPDATE, update.kind)
+        assertEquals(WhatsNewRegistry.latestSummary, update.notes)
+        WhatsNewState.markSummaryRead(app)
+        assertTrue(WhatsNewState.pendingSummary(app).notes.isEmpty())
     }
 
     @Test fun upgradeFromBaselineKeepsHighlightsSeparateFromSummaryDismissal() {
@@ -40,8 +66,33 @@ class PublicLaunchTest {
         WhatsNewState.init(app)
         assertTrue(WhatsNewState.isNewSetting("Island", "island_show_notifications"))
         assertTrue(WhatsNewState.isNewFeature("Tools"))
+        val update = WhatsNewState.pendingSummary(app)
+        assertEquals(WhatsNewSummaryKind.UPDATE, update.kind)
+        assertTrue(update.notes.any { it.title == R.string.welcome_update_title })
+        assertFalse(update.notes.any { it.title == R.string.welcome_customization_title })
         WhatsNewState.markSummaryRead(app)
         assertTrue(WhatsNewState.enabled)
+        WhatsNewState.clearAll(app)
+        assertFalse(WhatsNewState.enabled)
+    }
+
+    @Test fun showHighlightsPreferenceHidesDockAndRowsWithoutAcknowledgingChanges() {
+        val app = RuntimeEnvironment.getApplication()
+        val prefs = app.getSharedPreferences("nesland_whats_new", Context.MODE_PRIVATE)
+        prefs.edit().clear().putInt("acknowledged_revision", 57).putInt("summary_read_revision", 57).commit()
+        WhatsNewState.init(app)
+        val unread = WhatsNewState.pendingSummary(app)
+        assertTrue(WhatsNewState.isNewFeature("Island"))
+        assertTrue(WhatsNewState.isNewSetting("Island visuals", "island_animation_style"))
+        WhatsNewState.setShowHighlights(app, false)
+        assertFalse(WhatsNewState.enabled)
+        assertFalse(WhatsNewState.isNewFeature("Island"))
+        assertFalse(WhatsNewState.isNewSetting("Island visuals", "island_animation_style"))
+        assertEquals(unread, WhatsNewState.pendingSummary(app))
+        WhatsNewState.init(app)
+        assertFalse(WhatsNewState.showHighlights)
+        WhatsNewState.setShowHighlights(app, true)
+        assertTrue(WhatsNewState.isNewFeature("Island"))
         WhatsNewState.clearAll(app)
         assertFalse(WhatsNewState.enabled)
     }

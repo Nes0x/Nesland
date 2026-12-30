@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.island.ui
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntRect
 import org.junit.Assert.assertEquals
@@ -12,9 +11,6 @@ class BackdropBlurFrameTest {
         bounds = Rect(10.1f, 20.1f, 110.1f, 60.1f),
         cornerRadius = 12f,
         alpha = 1f,
-        pulse = 0f,
-        cameraCenter = Offset.Zero,
-        cameraRadius = 0f,
         bottomCornerRadius = 8f,
     )
 
@@ -22,7 +18,7 @@ class BackdropBlurFrameTest {
     fun unrelatedAnimationAndSubpixelMovementDoNotChangeDrawableState() {
         val original = BackdropBlurFrame.from(frame, 40.1f)
         val next = BackdropBlurFrame.from(
-            frame.copy(bounds = Rect(10.2f, 20.2f, 110.2f, 60.2f), pulse = 1f, alpha = 0.5f),
+            frame.copy(bounds = Rect(10.2f, 20.2f, 110.2f, 60.2f), alpha = 0.5f),
             40.2f,
         )
         assertEquals(original, next)

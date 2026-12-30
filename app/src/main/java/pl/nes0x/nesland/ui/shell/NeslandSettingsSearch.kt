@@ -1,5 +1,6 @@
 package pl.nes0x.nesland.ui.shell
 
+import com.sameerasw.essentials.domain.registry.FeatureDependencies
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
 import android.content.Context
 import androidx.annotation.StringRes
@@ -210,7 +211,16 @@ internal fun NeslandSettingsSearch(
     val index by produceState<List<SettingSearchEntry>?>(null, context, permissions) {
         value = withContext(Dispatchers.Default) { settingsIndex(context, permissions) }
     }
-    val results = remember(query, index) { searchSettings(index.orEmpty(), query) }
+    val disabled = FeatureDependencies.islandEntryToFeature.keys.filterNot { FeatureDependencies.isIslandEntryAvailable(it, viewModel) }
+    val results = remember(query, index, disabled) {
+        searchSettings(index.orEmpty(), query).filterNot { entry ->
+            val key = entry.item.targetSettingHighlightKey.orEmpty()
+            disabled.any { id ->
+                key == "island_show_$id" || key.startsWith("island_${id}_options_") ||
+                    key == "island_source_page:$id" || key.startsWith("island_visibility_${id}_")
+            }
+        }
+    }
     EssentialsBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier.fillMaxWidth().fillMaxHeight(0.82f).padding(horizontal = NeslandTokens.ScreenPadding),

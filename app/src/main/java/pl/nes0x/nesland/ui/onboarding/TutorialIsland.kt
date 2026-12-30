@@ -14,6 +14,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Slider
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
+import pl.nes0x.nesland.ui.design.rememberTemperatureFormatter
 import com.sameerasw.essentials.translation.TranslatableText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -106,6 +107,7 @@ internal fun TutorialNotifications(viewModel: MainViewModel) {
 @Composable
 internal fun TutorialCreator() {
     var temperature by rememberSaveable { mutableStateOf(21) }
+    val temperatureFormatter = rememberTemperatureFormatter()
     var showLine by rememberSaveable { mutableStateOf(false) }
     TutorialRuntimeIsland(TutorialIslandExample.Creator(temperature, showLine))
     Surface(
@@ -116,7 +118,7 @@ internal fun TutorialCreator() {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 TranslatableText(stringResId = R.string.tutorial_sample_temperature_title, style = MaterialTheme.typography.titleSmall)
-                TranslatableText(stringResId = R.string.tutorial_temperature_value, formatArgs = listOf(temperature), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                Text(temperatureFormatter.format(temperature.toDouble(), decimalPlaces = 0), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
             }
             Slider(value = temperature.toFloat(), onValueChange = { temperature = it.toInt() }, valueRange = 16f..28f, steps = 11)
             FilterChip(modifier = Modifier.translationEditTarget(R.string.tutorial_sample_show_line), selected = showLine, onClick = { showLine = !showLine }, label = { Text(stringResource(R.string.tutorial_sample_show_line)) })

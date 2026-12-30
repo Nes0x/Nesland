@@ -38,7 +38,7 @@ import com.sameerasw.essentials.island.plugins.brief.briefCardColor
 import com.sameerasw.essentials.island.remote.SquareTemplate
 import com.sameerasw.essentials.island.remote.WideTemplate
 import com.sameerasw.essentials.island.remote.BriefCardShape
-import com.sameerasw.essentials.island.remote.BriefWideHeight
+import com.sameerasw.essentials.island.remote.wideHeight
 import com.sameerasw.essentials.island.remote.briefSquareSide
 import com.sameerasw.essentials.island.remote.withSourceShape
 import com.sameerasw.essentials.island.ui.LineTemplate
@@ -314,8 +314,8 @@ internal fun BriefPreview(
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val shape = when {
                 square -> Modifier.size(if (compact) minOf(maxWidth, maxHeight) else briefSquareSide(maxWidth))
-                card.payload.drawsContent -> Modifier.fillMaxWidth().height(BriefWideHeight)
-                else -> Modifier.fillMaxWidth().heightIn(min = BriefWideHeight)
+                card.payload.drawsContent -> Modifier.fillMaxWidth().height(card.wideHeight)
+                else -> Modifier.fillMaxWidth().heightIn(min = card.wideHeight)
             }
             Box(
                 shape.testTag("native_brief_preview_card")

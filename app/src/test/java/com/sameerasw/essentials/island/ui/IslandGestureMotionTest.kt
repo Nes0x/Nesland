@@ -6,9 +6,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.onSizeChanged
+import com.sameerasw.essentials.island.model.IslandStage
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -21,16 +26,32 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.domain.model.NotificationActionItem
+import com.sameerasw.essentials.island.model.CompactCell
+import com.sameerasw.essentials.island.model.CompactPlacement
+import com.sameerasw.essentials.island.model.ExpandedContent
+import com.sameerasw.essentials.island.model.ExpandedSurfaceStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAttachment
+import com.sameerasw.essentials.island.model.IslandBeat
+import com.sameerasw.essentials.island.model.IslandItem
+import com.sameerasw.essentials.island.model.IslandTapOutcome
+import com.sameerasw.essentials.island.state.Cancellable
+import com.sameerasw.essentials.island.state.DelayScheduler
+import com.sameerasw.essentials.island.state.IslandController
 import com.sameerasw.essentials.island.model.IslandShade
 import com.sameerasw.essentials.island.model.IslandShadeHost
 import com.sameerasw.essentials.island.model.ShadeEntry
 import com.sameerasw.essentials.island.model.ShadeGroup
 import com.sameerasw.essentials.island.model.ShadeSection
+import com.sameerasw.island.sdk.IslandAnchor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -90,6 +111,137 @@ class IslandGestureMotionTest {
             }
         }
         compose.runOnIdle { assertEquals(1f, opacity(), 0.001f) }
+    }
+
+    @Test fun islandOpeningHasIntermediateMeasuredFramesBeforeSettling() {
+        val expanded = mutableStateOf(false)
+        var width = 0
+        var targetWidth = 0
+        compose.setContent {
+            Box(
+                Modifier.onSizeChanged { width = it.width }
+                    .animateIslandSurfaceSize(
+                        stage = if (expanded.value) IslandStage.Expanded else IslandStage.Compact,
+                        alignment = Alignment.TopCenter,
+                        opening = expanded.value,
+                    )
+                    .size(if (expanded.value) 240.dp else 56.dp, if (expanded.value) 180.dp else 32.dp)
+                    .onSizeChanged { targetWidth = it.width },
+            )
+        }
+        val compactWidth = compose.runOnIdle { width }
+        assertTrue(compactWidth > 0)
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle { expanded.value = true }
+        // Robolectric's layout pass happens on idle, after the Compose clock advanced.
+        // Sample actual layout on each frame so the animator gets its initial measured target.
+        var intermediate = false
+        repeat(30) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.runOnIdle {
+                if (width > compactWidth && width < targetWidth) intermediate = true
+            }
+        }
+        assertTrue("No intermediate size: compact=$compactWidth, live=$width, target=$targetWidth", intermediate)
+        compose.mainClock.advanceTimeBy(700)
+        compose.runOnIdle { assertEquals(targetWidth, width) }
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun liveRendererUsesTheOpeningOverrideFromItsFirstMeasureAndReturnsToCompact() {
+        val previous = IslandMotion.phaseStyles
+        val originalStyle = IslandMotion.style
+        val controller = IslandController(DelayScheduler { _, _ -> Cancellable {} }, publishGlobalItems = false)
+        val item = IslandItem(
+            key = "test", priority = 10, placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("test.icon") { Box(Modifier.size(20.dp)) }),
+            expanded = ExpandedContent { Box(Modifier.size(240.dp, 160.dp)) },
+            expandedSurfaceStyle = ExpandedSurfaceStyle.Layered,
+        )
+        val actions = object : IslandActions {
+            override val isolatedPreview = true
+            override fun onTap(itemKey: String?) = IslandTapOutcome.Rejected
+            override fun onLongPress(itemKey: String?) = Unit
+            override fun onCollapse() = controller.collapse()
+            override fun onDismiss() = false
+            override fun onOpenFocused() = Unit
+            override fun onInteraction() = Unit
+            override fun onTextInputChanged(active: Boolean) = Unit
+            override fun onAdvance() = false
+        }
+        try {
+            IslandMotion.style = IslandAnimationStyle.Minimal
+            IslandMotion.phaseStyles = mapOf(
+                IslandAnimationPhase.Expand to IslandAnimationStyle.Unfold,
+                IslandAnimationPhase.Collapse to IslandAnimationStyle.Reveal,
+            )
+            controller.setItems("test", listOf(item))
+            compose.setContent {
+                IslandRoot(
+                    controller.state.collectAsState().value, IslandLayoutSpec(expandedWidth = 240.dp),
+                    actions, {}, registerCollapseAnimator = { controller.collapseAnimator = it },
+                )
+            }
+            val surface = compose.onNodeWithTag("isolated_preview_surface", useUnmergedTree = true)
+            val compact = surface.fetchSemanticsNode().size
+            compose.mainClock.autoAdvance = false
+            compose.runOnIdle { controller.expand(item.key) }
+            repeat(8) {
+                compose.mainClock.advanceTimeByFrame()
+                compose.waitForIdle()
+            }
+            val first = surface.fetchSemanticsNode().size
+            assertTrue("Expected horizontal expansion, got $compact to $first", first.width > compact.width)
+            assertEquals(compact.height, first.height)
+            compose.mainClock.autoAdvance = true
+            assertTrue(surface.fetchSemanticsNode().size.height > first.height)
+            compose.runOnIdle { controller.collapse() }
+            assertEquals(compact, surface.fetchSemanticsNode().size)
+            assertEquals(IslandStage.Compact, controller.state.value.stage)
+        } finally {
+            compose.mainClock.autoAdvance = true
+            IslandMotion.phaseStyles = previous
+            IslandMotion.style = originalStyle
+        }
+    }
+
+    @Test fun attachmentAndHostShareOnePlaybackSampleWithoutDrivingAnotherPreview() {
+        val attachment = IslandAttachment("player", IslandAnchor.MEDIA, null, IslandBeat(500f, 0f)) { _, _, _ -> }
+        val active = mutableStateOf(true)
+        var reads = 0
+        val position = { reads++; 500L }
+        var live: MovingGlowSource? = null
+        var preview: MovingGlowSource? = null
+        compose.mainClock.autoAdvance = false
+        try {
+            compose.setContent {
+                val spec = IslandLayoutSpec()
+                val source = rememberMovingGlowSource(attachment, position, active.value, spec)
+                val isolated = rememberMovingGlowSource(null, position, true, spec)
+                SideEffect {
+                    live = source
+                    preview = isolated
+                }
+            }
+            compose.mainClock.advanceTimeBy(64)
+            compose.runOnIdle {
+                assertNull(preview)
+                val frame = checkNotNull(live).frame
+                assertSame(frame.value, frame.value)
+                assertEquals(1, reads)
+            }
+            compose.mainClock.advanceTimeByFrame()
+            compose.runOnIdle {
+                val frame = checkNotNull(live).frame
+                assertSame(frame.value, frame.value)
+                assertEquals(2, reads)
+                active.value = false
+            }
+            compose.mainClock.advanceTimeByFrame()
+            compose.runOnIdle { assertNull(live) }
+        } finally {
+            compose.mainClock.autoAdvance = true
+        }
     }
 
     @Test fun panelTracksFingerBeforeUpAndCanReverseOrCancel() {
@@ -190,6 +342,60 @@ class IslandGestureMotionTest {
         compose.runOnIdle {
             assertEquals(0f, drag.value, 0f)
             assertEquals(1, commits)
+        }
+    }
+
+    @Test fun interruptedAutomaticCloseKeepsFocusAndTheNextCloseCanFinish() {
+        val controller = IslandController(DelayScheduler { _, _ -> Cancellable {} }, publishGlobalItems = false)
+        val item = IslandItem(
+            key = "test", priority = 10, placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("test.icon") {}), expanded = ExpandedContent {},
+        )
+        val drag = IslandDrag()
+        val offset = IslandDrag()
+        var commits = 0
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            val animator = remember { scope.islandCollapseAnimator(drag, offset) { commits++ } }
+            SideEffect { controller.collapseAnimator = animator }
+        }
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle {
+            controller.setItems("test", listOf(item))
+            controller.expand(item.key)
+            controller.collapse()
+        }
+        compose.mainClock.advanceTimeBy(128)
+        compose.runOnIdle {
+            assertTrue(drag.value > 0f && drag.value < 1f)
+            drag.stop()
+            drag.snapTo(0.15f)
+        }
+        compose.mainClock.advanceTimeBy(800)
+        compose.runOnIdle {
+            assertEquals(0.15f, drag.value, 0f)
+            assertEquals(0, commits)
+            assertEquals(IslandStage.Expanded, controller.state.value.stage)
+            drag.snapTo(0f)
+            controller.collapse()
+        }
+        compose.mainClock.advanceTimeBy(128)
+        compose.runOnIdle {
+            assertTrue(drag.value > 0f && drag.value < 1f)
+            controller.expand(item.key)
+        }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.runOnIdle {
+            assertEquals(0f, drag.value, 0f)
+            assertEquals(0, commits)
+            assertEquals(IslandStage.Expanded, controller.state.value.stage)
+            controller.collapse()
+            controller.collapse()
+        }
+        compose.mainClock.autoAdvance = true
+        compose.runOnIdle {
+            assertEquals(1, commits)
+            assertEquals(IslandStage.Compact, controller.state.value.stage)
         }
     }
 

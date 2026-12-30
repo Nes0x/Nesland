@@ -276,6 +276,69 @@ class IslandControllerTest {
         assertEquals(IslandStage.Compact, stage)
     }
 
+    @Test fun openingIndicatorTapWinsOverOverviewFallback() {
+        var opens = 0
+        val openedKeys = mutableListOf<String>()
+        val indicator = IslandItem(
+            key = "nfc",
+            priority = 30,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("nfc.icon") {}),
+            line = LineContent(icon = {}, start = "NFC", end = ""),
+            interactions = InteractionOverrides(openOnTap = true),
+            onOpen = { opens++ },
+        )
+        controller.onOpenRequested = { openedKeys += it }
+        controller.fallbackTapKey = { "brief" }
+        controller.setItems("brief", listOf(item("brief")))
+        controller.setItems("nfc", listOf(indicator))
+        assertTrue(controller.onTap("nfc"))
+        assertEquals(IslandStage.Compact, stage)
+        assertEquals(1, opens)
+        assertEquals(listOf("nfc"), openedKeys)
+        assertTrue(controller.onTap(null))
+        assertEquals(IslandStage.Expanded, stage)
+        assertEquals("brief", controller.state.value.focusedKey)
+    }
+
+    @Test fun scoreTapCanOpenGoogleAndFallsBackToExpansionWithoutAnAction() {
+        var opens = 0
+        fun score(open: (() -> Unit)?) = IslandItem(
+            key = "google_sports",
+            priority = 24,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("score") {}),
+            expanded = ExpandedContent {},
+            interactions = InteractionOverrides(openOnTap = true),
+            onOpen = open,
+        )
+        controller.setItems("google_sports", listOf(score { opens++ }))
+        assertTrue(controller.onTap("google_sports"))
+        assertEquals(1, opens)
+        assertEquals(IslandStage.Compact, stage)
+        controller.setItems("google_sports", listOf(score(null)))
+        assertTrue(controller.onTap("google_sports"))
+        assertEquals(IslandStage.Expanded, stage)
+    }
+
+    @Test fun ordinaryCompactOnlySourceKeepsOverviewFallback() {
+        var opens = 0
+        val indicator = IslandItem(
+            key = "ordinary",
+            priority = 30,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("ordinary.icon") {}),
+            onOpen = { opens++ },
+        )
+        controller.fallbackTapKey = { "brief" }
+        controller.setItems("brief", listOf(item("brief")))
+        controller.setItems("ordinary", listOf(indicator))
+        assertTrue(controller.onTap("ordinary"))
+        assertEquals(IslandStage.Expanded, stage)
+        assertEquals("brief", controller.state.value.focusedKey)
+        assertEquals(0, opens)
+    }
+
     @Test fun peekReturnsToCompact() {
         controller.setItems("media", listOf(item("media")))
         controller.peek("media", 3000)
@@ -425,20 +488,26 @@ class IslandControllerTest {
     }
 
     @Test fun oldCollapseAnimationCannotCloseNewlyExpandedNotification() {
-        val commits = mutableListOf<() -> Unit>()
-        controller.collapseAnimator = { commits += it }
+        val commits = mutableListOf<(Boolean) -> Unit>()
+        var cancelled = 0
+        controller.collapseAnimator = {
+            commits += it
+            Cancellable { cancelled++ }
+        }
         controller.setItems("notif", listOf(item("notif")))
         controller.expand("notif")
         controller.collapse()
 
         controller.expand("notif")
-        commits.single().invoke()
+        assertEquals(1, cancelled)
+        commits.single().invoke(true)
 
         assertEquals(IslandStage.Expanded, stage)
         assertEquals("notif", controller.state.value.focusedKey)
         controller.collapse()
-        commits.last().invoke()
+        commits.last().invoke(true)
         assertEquals(IslandStage.Compact, stage)
+        assertEquals(1, cancelled)
     }
 
     @Test fun focusedItemRemovedFallsBack() {
@@ -524,14 +593,50 @@ class IslandControllerTest {
         assertEquals(IslandStage.Expanded, stage)
     }
 
+    @Test fun navigationPreviewWaitsForTheActualCollapseAndRechecksPolicy() {
+        lateinit var finish: (Boolean) -> Unit
+        controller.collapseAnimator = { finish = it; Cancellable {} }
+        controller.setItems("navigation", listOf(item("navigation")))
+        controller.expand("navigation")
+        val request = PluginRequest.Collapse("navigation") { 1500L }
+        controller.handle(request)
+        assertEquals(IslandStage.Expanded, stage)
+        finish(true)
+        assertEquals(IslandStage.Line, stage)
+        controller.expand("navigation")
+        controller.handle(request)
+        controller.presentation = { _, _ -> Presentation.HIDDEN }
+        finish(true)
+        assertTrue(stage != IslandStage.Line)
+    }
+
+    @Test fun interruptedOrSupersededNavigationCannotReopenAPreview() {
+        lateinit var finish: (Boolean) -> Unit
+        controller.collapseAnimator = { finish = it; Cancellable {} }
+        controller.setItems("navigation", listOf(item("navigation")))
+        controller.expand("navigation")
+        var followUps = 0
+        val request = PluginRequest.Collapse("navigation") { followUps++; 1500L }
+        controller.handle(request)
+        finish(false)
+        assertEquals(IslandStage.Expanded, stage)
+        controller.handle(request)
+        controller.expand("navigation")
+        finish(true)
+        assertEquals(0, followUps)
+        controller.handle(PluginRequest.Collapse("navigation") { null })
+        finish(true)
+        assertEquals(IslandStage.Compact, stage)
+    }
+
     @Test fun collapseWaitsForAnimator() {
-        var pendingCommit: (() -> Unit)? = null
-        controller.collapseAnimator = { pendingCommit = it }
+        var pendingCommit: ((Boolean) -> Unit)? = null
+        controller.collapseAnimator = { pendingCommit = it; Cancellable {} }
         controller.setItems("media", listOf(item("media")))
         controller.expand("media")
         controller.collapse()
         assertEquals(IslandStage.Expanded, stage)
-        pendingCommit!!.invoke()
+        pendingCommit!!.invoke(true)
         assertEquals(IslandStage.Compact, stage)
     }
 

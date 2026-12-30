@@ -1,10 +1,24 @@
 package pl.nes0x.nesland.integration.automation.app
 
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.PermissionUtils
+import com.sameerasw.essentials.utils.ClockAppPreference
+import com.sameerasw.essentials.utils.ClockLauncher
 import pl.nes0x.nesland.R
 
 internal fun islandContentOptions(): List<AppAutomationSetting> = buildList {
+    add(AppAutomationSetting(
+        ClockAppPreference.KEY, R.string.island_clock_app_title, R.string.island_tab_section_elements,
+        setOf(ClockAppPreference.KEY),
+        AppAutomationValue.Text(ClockAppPreference.MAX_LENGTH, ClockAppPreference::isValid),
+        { SettingsRepository(it).getIslandClockApp() },
+        { context, raw -> SettingsRepository(context).setIslandClockApp(raw) },
+        available = ClockLauncher::isAvailable,
+    ))
     with(AutomationGroup(R.string.island_tab_section_elements)) {
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_CALLS, R.string.island_show_calls_title, SettingsRepository::isIslandShowCallsEnabled, SettingsRepository::setIslandShowCallsEnabled, canEnable = PermissionUtils::hasCallPermissions))
         add(toggle(SettingsRepository.KEY_ISLAND_NOTIF_KEEP_PROGRESS, R.string.island_progress_notifications_title, SettingsRepository::isIslandNotifKeepProgressEnabled, SettingsRepository::setIslandNotifKeepProgressEnabled, canEnable = PermissionUtils::hasNotificationListenerPermission))
@@ -22,6 +36,23 @@ internal fun islandContentOptions(): List<AppAutomationSetting> = buildList {
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_NETWORK, R.string.island_show_network_title, SettingsRepository::isIslandShowNetworkEnabled, SettingsRepository::setIslandShowNetworkEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_ALARM, R.string.island_show_alarm_title, SettingsRepository::isIslandShowAlarmEnabled, SettingsRepository::setIslandShowAlarmEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_NAVIGATION, R.string.island_show_navigation_title, SettingsRepository::isIslandShowNavigationEnabled, SettingsRepository::setIslandShowNavigationEnabled, canEnable = PermissionUtils::hasNotificationListenerPermission))
+        add(toggle(SettingsRepository.KEY_ISLAND_SHOW_NFC, R.string.island_show_nfc_title, SettingsRepository::isIslandShowNfcEnabled, SettingsRepository::setIslandShowNfcEnabled, canEnable = AppAutomationGuards::nfc))
+        add(toggle(SettingsRepository.KEY_ISLAND_SHOW_OTHER_PROFILE, R.string.island_show_other_profile_title, SettingsRepository::isIslandShowOtherProfileEnabled, SettingsRepository::setIslandShowOtherProfileEnabled))
+        ScoreField.entries.forEach { field ->
+            add(toggle(field.key, field.label, { field in it.sportsOptions().fields },
+                { repo, enabled -> repo.setSportsField(field, enabled) },
+                dependencies = ScoreField.entries.map { it.key }.toSet(),
+                canDisable = { SettingsRepository(it).sportsOptions().fields != setOf(field) }))
+        }
+        add(toggle(SportsOptions.FINISHED, R.string.sports_finished,
+            { it.sportsOptions().showFinished }, SettingsRepository::setSportsFinished))
+        add(choice(SportsTap.KEY, R.string.sports_tap, { it.sportsOptions().tap.wire },
+            { repo, raw -> repo.setSportsTap(SportsTap.entries.first { it.wire == raw }) },
+            SportsTap.entries.map { AppAutomationChoice(it.wire, it.label) }))
+        add(choice(FinalWindow.KEY, R.string.sports_duration, { it.sportsOptions().window.wire },
+            { repo, raw -> repo.setSportsWindow(FinalWindow.entries.first { it.wire == raw }) },
+            FinalWindow.entries.map { AppAutomationChoice(it.wire, it.label) }))
+        add(toggle(SettingsRepository.KEY_ISLAND_SHOW_GOOGLE_SPORTS, R.string.island_show_google_sports_title, SettingsRepository::isIslandShowGoogleSportsEnabled, SettingsRepository::setIslandShowGoogleSportsEnabled, canEnable = PermissionUtils::hasNotificationListenerPermission))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_HOTSPOT, R.string.island_show_hotspot_title, SettingsRepository::isIslandShowHotspotEnabled, SettingsRepository::setIslandShowHotspotEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_DEVICE_STATE, R.string.island_show_device_state_title, SettingsRepository::isIslandShowDeviceStateEnabled, SettingsRepository::setIslandShowDeviceStateEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_STARLINK, R.string.island_show_starlink_title, SettingsRepository::isIslandShowStarlinkEnabled, SettingsRepository::setIslandShowStarlinkEnabled))

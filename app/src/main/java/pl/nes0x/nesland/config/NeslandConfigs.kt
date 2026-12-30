@@ -32,6 +32,7 @@ object NeslandConfigs {
     private val builtInSources = setOf(
         "media", "calendar", "conscious_gate", "flashlight", "calls", "timers",
         "network", "signal", "sound_mode", "alarm", "travel", "caffeinate",
+        "nfc", "other_profile", "google_sports",
         "devices", "navigation", "hotspot", "device_state", "starlink",
     )
 

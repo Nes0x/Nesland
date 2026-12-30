@@ -57,6 +57,7 @@ class MediaPlugin : BaseIslandPlugin() {
 
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_SHOW_MEDIA,
+        SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS,
         SettingsRepository.KEY_ISLAND_MEDIA_EXCLUDED_APPS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_PREVIOUS,
         SettingsRepository.KEY_ISLAND_MEDIA_SHOW_LIKE,
@@ -93,7 +94,6 @@ class MediaPlugin : BaseIslandPlugin() {
     private var lastController: MediaController? = null
     private var selectedToken: MediaSession.Token? = null
     private var sessions: List<MediaController> = emptyList()
-    private val appIcons = HashMap<String, Bitmap?>()
     private var lastTrack: Track? = null
     private val pausedGrace = Runnable {
         active = null
@@ -256,7 +256,7 @@ class MediaPlugin : BaseIslandPlugin() {
         if (sessions.size < 2) return emptyList()
         return sessions.map { controller ->
             val pkg = controller.packageName
-            val icon = appIcons.getOrPut(pkg) { MediaSessionSource.appIcon(context, pkg) }
+            val icon = MediaSessionSource.appIcon(context, pkg)
             val sessionPlaying = controller.playbackState?.state == PlaybackState.STATE_PLAYING
             val token = controller.sessionToken
             StackIcon(

@@ -11,6 +11,13 @@ import org.junit.Test
 import pl.nes0x.nesland.ui.shell.NeslandTab
 
 class WhatsNewRevisionTest {
+    @Test fun indicatorOptionsAreAnAppendOnlyUpdateAfterImageSizing() {
+        val fresh = WhatsNewRegistry.highlightsAfter(72)
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_nfc_options_tap"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_google_sports_options_filter"))
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.island_creator_image_size_update_title })
+    }
+
     private val first = WhatsNewItem("leaf", "first")
     private val second = WhatsNewItem("leaf", "second")
     private val batches = listOf(WhatsNewBatch(1, listOf(first)), WhatsNewBatch(2, listOf(second)))
@@ -22,12 +29,41 @@ class WhatsNewRevisionTest {
         assertEquals(setOf("leaf" to "first", "leaf" to "second"), active.settings)
     }
 
+    @Test fun ancestorRegistrationFindsTheExactOwningPageWithoutMarkingSiblings() {
+        val rootParents = mapOf("visuals" to "island", "interactions" to "island", "visual-sheet" to "visuals")
+        val updates = listOf(WhatsNewBatch(1, listOf(WhatsNewItem("island", "animation"))))
+        val active = WhatsNewRegistry.highlightsAfter(0, updates, rootParents, mapOf("animation" to setOf("visuals")))
+        assertEquals(setOf("island", "visuals"), active.features)
+        assertTrue(WhatsNewRegistry.matchesSetting(active, "visuals", "animation", rootParents))
+        assertTrue(WhatsNewRegistry.matchesSetting(active, "visual-sheet", "animation", rootParents))
+        assertFalse(WhatsNewRegistry.matchesSetting(active, "interactions", "animation", rootParents))
+        assertFalse(WhatsNewRegistry.matchesSetting(active, "visuals", "other", rootParents))
+    }
+
+    @Test fun actualAnimationChangeMarksVisualPageAndIslandDock() {
+        val active = WhatsNewRegistry.highlightsAfter(57)
+        assertTrue("Island visuals" in active.features)
+        assertTrue(WhatsNewRegistry.ISLAND in active.features)
+        assertTrue(WhatsNewRegistry.matchesSetting(active, "Island visuals", "island_animation_style"))
+        assertFalse(WhatsNewRegistry.matchesSetting(active, "Island interactions", "island_animation_style"))
+    }
+
     @Test fun dismissingARevisionDoesNotSuppressAnUnseenRevision() {
         val active = WhatsNewRegistry.highlightsAfter(1, batches, parents)
         assertEquals(setOf("leaf" to "second"), active.settings)
         assertTrue(active.hasChanges)
         assertFalse(WhatsNewRegistry.highlightsAfter(2, batches, parents).hasChanges)
         assertFalse(WhatsNewRegistry.highlightsAfter(3, batches, parents).hasChanges)
+    }
+
+    @Test fun bubbleAndAttachmentChangesReachTheirSettingsAndTheIslandTab() {
+        val changes = WhatsNewRegistry.highlightsAfter(61)
+        assertTrue(WhatsNewRegistry.ISLAND in changes.features)
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island behavior", "island_secondary_bubble"))
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island behavior", "island_attachments"))
+        assertTrue(WhatsNewRegistry.releaseSummaryForUpdate(61).any {
+            it.title == pl.nes0x.nesland.R.string.island_effects_update_title
+        })
     }
 
     @Test fun reChangingTheSameControlMarksItAgainAfterClear() {
@@ -50,6 +86,14 @@ class WhatsNewRevisionTest {
         assertEquals(listOf(newNote), WhatsNewRegistry.latestNotes(notes))
         assertTrue(WhatsNewRegistry.highlightsAfter(1, notes, parents).hasChanges)
         assertEquals(listOf(newNote), WhatsNewRegistry.summaryForUpdate(1, notes))
+    }
+
+    @Test fun consecutiveTestUpdatesKeepAllCurrentReleaseChanges() {
+        val notes = WhatsNewRegistry.releaseSummaryForUpdate(59)
+        assertTrue(notes.any { it.title == pl.nes0x.nesland.R.string.whats_new_highlights_title })
+        assertTrue(notes.any { it.title == pl.nes0x.nesland.R.string.island_animation_phases_title })
+        assertEquals(WhatsNewRegistry.latestSummary, notes)
+        assertTrue(WhatsNewRegistry.releaseSummaryForUpdate(WhatsNewRegistry.latestRevision).isEmpty())
     }
 
     @Test fun currentBatchesHaveIncreasingUniqueRevisionsAndNoDuplicateEntries() {

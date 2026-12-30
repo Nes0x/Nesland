@@ -44,6 +44,8 @@ import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.utils.ClockAppPreference
+import pl.nes0x.nesland.ui.design.ClockAppPicker
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import androidx.compose.foundation.rememberScrollState
 
@@ -161,6 +163,10 @@ fun IslandTimeOptionsBottomSheet(
                     title = stringResource(R.string.island_time_tap_opens_clock_title),
                     modifier = Modifier.highlight("island_time_options_island_time_tap_opens_clock_title"),
                     defaultValue = false,
+                )
+                ClockAppPicker(
+                    settings,
+                    modifier = Modifier.highlight(ClockAppPreference.HIGHLIGHT),
                 )
             }
         }

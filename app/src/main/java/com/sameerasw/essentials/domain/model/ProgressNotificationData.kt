@@ -27,4 +27,9 @@ data class ProgressNotificationData(
     val shortText: String? = null,
     val iconIsGlyph: Boolean = false,
     val isSilent: Boolean = false,
-)
+    val isOngoing: Boolean = false,
+) {
+    // Ongoing transfers are a dedicated source, including the silent installation phase.
+    fun visibleWithSilentFilter(skipSilent: Boolean): Boolean =
+        isOngoing || !isIndeterminate || !skipSilent || !isSilent
+}

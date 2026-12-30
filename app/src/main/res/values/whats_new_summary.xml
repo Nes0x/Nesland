@@ -24,4 +24,25 @@
     <string name="locale_update_body">More menus, settings and tips are now available in your language.</string>
     <string name="motion_update_title">Smoother gestures</string>
     <string name="motion_update_body">The Island and quick panel follow your finger as you swipe.</string>
+    <string name="welcome_summary_title">Welcome to Nesland</string>
+    <string name="welcome_summary_intro">Make the Island yours. Here is what you can do with Nesland.</string>
+    <string name="welcome_summary_done">Get started</string>
+    <string name="welcome_customization_title">Your Island, your way</string>
+    <string name="welcome_customization_body">Choose your elements, layouts, colors, gestures and vibrations. Set up inactive sources without turning them on.</string>
+    <string name="welcome_motion_title">Motion that suits you</string>
+    <string name="welcome_motion_body">Choose separate animation styles for opening, collapsing, appearing and disappearing.</string>
+    <string name="welcome_notifications_title">Notifications at your fingertips</string>
+    <string name="welcome_notifications_body">Read, group, reply to and dismiss supported notifications directly from the Island.</string>
+    <string name="welcome_creator_body">Build and test your own elements without writing code, then save them or use them in automations.</string>
+    <string name="welcome_rules_body">Set exceptions for specific apps, notification categories and channels, without changing your defaults.</string>
+    <string name="welcome_overview_title">Everything at a glance</string>
+    <string name="welcome_overview_body">See media, timers, device status and your daily overview without switching apps.</string>
+    <string name="welcome_compatibility_title">Compatibility mode</string>
+    <string name="welcome_compatibility_body">Pause Nesland in selected apps when needed. Some apps may still restrict access.</string>
+    <string name="welcome_languages_title">41 languages and your own translations</string>
+    <string name="welcome_languages_body">Edit labels and descriptions in the app, and optionally share your translations with the community.</string>
+    <string name="welcome_feature_migration_title">An easier move to Nesland</string>
+    <string name="welcome_feature_migration_body">Import compatible Essentials settings or convert exported Tasker Island Integration profiles, tasks and projects.</string>
+    <string name="welcome_update_title">A welcome for new users</string>
+    <string name="welcome_update_body">First-time users see a guide to Nesland’s features instead of release notes. Updates still show what changed.</string>
 </resources>

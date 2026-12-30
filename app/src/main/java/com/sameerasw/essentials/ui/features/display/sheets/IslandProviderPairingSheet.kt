@@ -2,6 +2,12 @@ package com.sameerasw.essentials.ui.features.display.sheets
 
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
 import android.graphics.drawable.Drawable
+import android.content.Context
+import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
+import android.content.ClipData
+import android.content.ClipboardManager
+import com.sameerasw.essentials.island.remote.PairingResult
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +27,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -48,6 +56,7 @@ import com.sameerasw.island.sdk.IslandIdentity
 fun IslandProviderPairingSheet(
     provider: ProviderInfo,
     busy: Boolean,
+    failure: PairingResult?,
     onAllow: () -> Unit,
     onDismissRequest: () -> Unit,
 ) {
@@ -136,6 +145,40 @@ fun IslandProviderPairingSheet(
                     )
                 }
             }
+            if (failure != null) {
+                val (title, help) = when (failure) {
+                    PairingResult.Refused -> R.string.island_provider_pair_refused to R.string.island_provider_pair_refused_help
+                    PairingResult.Unverified -> R.string.island_provider_pair_unverified to R.string.island_provider_pair_unverified_help
+                    else -> R.string.island_provider_pair_failed to R.string.island_provider_pair_retry_help
+                }
+                Surface(
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TranslatableText(
+                            stringResId = title,
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        TranslatableText(
+                            stringResId = help,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        val hostFingerprint = remember(context.packageName) { IslandIdentity.fingerprint(context, context.packageName) }
+                        TextButton(
+                            onClick = {
+                                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
+                                    ClipData.newPlainText("Island provider compatibility",
+                                        compatibilityDetails(context, provider.packageName, hostFingerprint, failure)),
+                                )
+                            },
+                            modifier = Modifier.translationEditTarget(R.string.island_provider_pair_copy_details),
+                        ) { Text(stringResource(R.string.island_provider_pair_copy_details)) }
+                    }
+                }
+            }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -157,6 +200,20 @@ fun IslandProviderPairingSheet(
                 ) { Text(stringResource(R.string.island_provider_allow)) }
             }
         }
+    }
+}
+
+private fun compatibilityDetails(context: Context, provider: String, fingerprint: String?, result: PairingResult): String {
+    fun version(pkg: String): String = runCatching {
+        val info = context.packageManager.getPackageInfo(pkg, 0)
+        "${info.versionName.orEmpty().take(80).replace('\n', ' ').replace('\r', ' ')} (${PackageInfoCompat.getLongVersionCode(info)})"
+    }.getOrDefault("unknown")
+    return buildString {
+        appendLine("Host: ${context.packageName} ${version(context.packageName)}")
+        appendLine("Certificate SHA-256: ${fingerprint ?: "unavailable"}")
+        appendLine("Provider: $provider ${version(provider)}")
+        appendLine("Android API: ${Build.VERSION.SDK_INT}")
+        append("Result: $result")
     }
 }
 

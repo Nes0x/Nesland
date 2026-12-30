@@ -76,6 +76,8 @@ internal object NeslandBackupFiles {
         is SharedSettingSpec.LongRange -> value as? Long
         is SharedSettingSpec.FloatRange -> if (value is Int) value.toFloat() else value as? Float
         is SharedSettingSpec.NameSet -> value as? Set<*>
+        SharedSettingSpec.SportsFilter -> (value as? String)?.takeIf(com.sameerasw.essentials.domain.model.SportsOptions::validFilter)
+        SharedSettingSpec.ClockApp -> (value as? String)?.takeIf(com.sameerasw.essentials.utils.ClockAppPreference::isValid)
         is SharedSettingSpec.Choice, is SharedSettingSpec.HexColor,
         is SharedSettingSpec.CsvList, SharedSettingSpec.GestureAction -> value as? String
         null -> value

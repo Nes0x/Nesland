@@ -1,6 +1,12 @@
 package pl.nes0x.nesland.integration.automation.app
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandIconColorMode
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
+import com.sameerasw.essentials.island.model.settingKey
+import com.sameerasw.essentials.island.model.titleRes
 import com.sameerasw.essentials.utils.PermissionUtils
 import pl.nes0x.nesland.R
 
@@ -38,6 +44,14 @@ internal fun islandLayoutOptions(): List<AppAutomationSetting> = buildList {
         )))
     }
     with(AutomationGroup(R.string.island_section_visuals)) {
+        add(choice(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, R.string.island_section_icon_color,
+            SettingsRepository::getIslandIconColorSelection, SettingsRepository::setIslandIconColorSelection,
+            IslandIconColorMode.entries.map { AppAutomationChoice(it.wire, it.titleRes) },
+            dependencies = setOf(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU)))
+        add(toggle(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, R.string.island_themed_app_icons_title,
+            { it.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false) },
+            { repo, value -> repo.putBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, value) },
+            canEnable = { android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU }))
         add(toggle(SettingsRepository.KEY_ISLAND_BALANCE_COMPACT, R.string.island_balance_compact_title, SettingsRepository::isIslandBalanceCompactEnabled, SettingsRepository::setIslandBalanceCompactEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_PERSISTENT_ORDER, R.string.island_persistent_order_title, SettingsRepository::isIslandPersistentOrderEnabled, SettingsRepository::setIslandPersistentOrderEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_GLOW, R.string.island_show_glow_title, SettingsRepository::isIslandShowGlowEnabled, SettingsRepository::setIslandShowGlowEnabled))
@@ -53,6 +67,13 @@ internal fun islandLayoutOptions(): List<AppAutomationSetting> = buildList {
         add(toggle(SettingsRepository.KEY_ISLAND_STILL_HIDE_MEDIA_ICON, R.string.island_still_hide_media_icon_title, SettingsRepository::isIslandStillHideMediaIconEnabled, SettingsRepository::setIslandStillHideMediaIconEnabled))
         add(float(SettingsRepository.KEY_ISLAND_FONT_SCALE, R.string.island_font_scale_title, SettingsRepository::getIslandFontScale, SettingsRepository::setIslandFontScale))
         add(float(SettingsRepository.KEY_ISLAND_TRANSPARENCY_INTENSITY, R.string.island_transparency_intensity_title, SettingsRepository::getIslandTransparencyIntensity, SettingsRepository::setIslandTransparencyIntensity))
+        add(choice(SettingsRepository.KEY_ISLAND_ANIMATION_STYLE, R.string.island_animation_style_title, SettingsRepository::getIslandAnimationStyle, SettingsRepository::setIslandAnimationStyle, IslandAnimationStyle.entries.map { AppAutomationChoice(it.key, it.titleRes) }))
+        IslandAnimationPhase.entries.forEach { phase ->
+            add(choice(phase.settingKey, phase.titleRes,
+                { it.getIslandAnimationPhaseStyle(phase) }, { repository, value -> repository.setIslandAnimationPhaseStyle(phase, value) },
+                listOf(AppAutomationChoice(INHERIT_ANIMATION_STYLE, R.string.island_animation_inherit)) +
+                    IslandAnimationStyle.entries.map { AppAutomationChoice(it.key, it.titleRes) }))
+        }
         add(float(SettingsRepository.KEY_ISLAND_ANIMATION_SPEED, R.string.island_animation_speed_title, SettingsRepository::getIslandAnimationSpeed, SettingsRepository::setIslandAnimationSpeed))
         add(float(SettingsRepository.KEY_ISLAND_PROGRESSIVE_BLUR_STRENGTH, R.string.island_progressive_blur_strength_title, SettingsRepository::getIslandProgressiveBlurStrength, SettingsRepository::setIslandProgressiveBlurStrength))
         add(float(SettingsRepository.KEY_ISLAND_PROGRESSIVE_BLUR_REACH, R.string.island_progressive_blur_reach_title, SettingsRepository::getIslandProgressiveBlurReach, SettingsRepository::setIslandProgressiveBlurReach))

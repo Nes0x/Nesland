@@ -32,7 +32,7 @@ object IslandPresentationSources {
 
     // Definitively unsupported view types are omitted from the editor; dynamically absent
     // presentation types are still detected from the actual current IslandItem.
-    private val noExpanded = setOf("time", "battery", "devices", "device_state", "hotspot", "network", "sound_mode")
+    private val noExpanded = setOf("time", "battery", "devices", "device_state", "nfc", "other_profile", "hotspot", "network", "sound_mode")
     private val noLine = setOf("time", "brief", "live_updates")
 
     fun supports(target: String, action: IslandPresentationAction): Boolean =

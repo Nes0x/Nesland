@@ -52,6 +52,9 @@ import pl.nes0x.nesland.R
 import com.sameerasw.essentials.island.service.CameraGeometryResolver
 import com.sameerasw.essentials.data.repository.CalendarRepository
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.domain.model.UpdateInfo
 import com.sameerasw.essentials.data.repository.UpdateRepository
 import com.sameerasw.essentials.utils.LogManager
@@ -224,7 +227,7 @@ class MainViewModel : ViewModel() {
     val islandExpandedWidth = mutableFloatStateOf(360f)
     val islandExpandedRoundness = mutableFloatStateOf(24f)
     val islandFontScale = mutableFloatStateOf(1f)
-    val islandAnimationSpeed = mutableFloatStateOf(1f)
+    internal val islandAnimation get() = IslandMotion.configuration
     val isIslandHideInOwnerApp = mutableStateOf(false)
     val isIslandHideMediaInOwnerApp = mutableStateOf(false)
     val isIslandHideOnShade = mutableStateOf(false)
@@ -285,6 +288,9 @@ class MainViewModel : ViewModel() {
     val isIslandNavigationPeekAfterExpand = mutableStateOf(false)
     val isIslandNavigationHideWhileDriving = mutableStateOf(false)
     val isIslandNavigationHideInApp = mutableStateOf(false)
+    val isIslandShowNfc = mutableStateOf(false)
+    val isIslandShowOtherProfile = mutableStateOf(false)
+    val isIslandShowGoogleSports = mutableStateOf(false)
     val isIslandShowHotspot = mutableStateOf(false)
     val isIslandShowDeviceState = mutableStateOf(false)
     val isIslandShowStarlink = mutableStateOf(false)
@@ -2096,7 +2102,7 @@ class MainViewModel : ViewModel() {
             settingsRepository.getBoolean(SettingsRepository.KEY_ONBOARDING_COMPLETED, false)
 
         isWhatsNewVisible.value = isOnboardingCompleted.value &&
-            WhatsNewState.pendingSummary(context).isNotEmpty()
+            WhatsNewState.pendingSummary(context).notes.isNotEmpty()
 
         isAodEnabled.value = settingsRepository.isAodEnabled()
 
@@ -2262,7 +2268,6 @@ class MainViewModel : ViewModel() {
         islandExpandedWidth.floatValue = settingsRepository.getIslandExpandedWidth()
         islandExpandedRoundness.floatValue = settingsRepository.getIslandExpandedRoundness()
         islandFontScale.floatValue = settingsRepository.getIslandFontScale()
-        islandAnimationSpeed.floatValue = settingsRepository.getIslandAnimationSpeed()
         isIslandHideInOwnerApp.value = settingsRepository.isIslandHideInOwnerAppEnabled()
         isIslandHideMediaInOwnerApp.value = settingsRepository.isIslandHideMediaInOwnerAppEnabled()
         isIslandHideOnShade.value = settingsRepository.isIslandHideOnShadeEnabled()
@@ -2330,6 +2335,9 @@ class MainViewModel : ViewModel() {
         isIslandNavigationPeekAfterExpand.value = settingsRepository.isIslandNavigationPeekAfterExpandEnabled()
         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
         isIslandNavigationHideInApp.value = settingsRepository.isIslandNavigationHideInAppEnabled()
+        isIslandShowNfc.value = settingsRepository.isIslandShowNfcEnabled()
+        isIslandShowOtherProfile.value = settingsRepository.isIslandShowOtherProfileEnabled()
+        isIslandShowGoogleSports.value = settingsRepository.isIslandShowGoogleSportsEnabled()
         isIslandShowHotspot.value = settingsRepository.isIslandShowHotspotEnabled()
         isIslandShowDeviceState.value = settingsRepository.isIslandShowDeviceStateEnabled()
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
@@ -5084,6 +5092,21 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandShowStarlinkEnabled(enabled)
     }
 
+    fun setIslandShowNfc(enabled: Boolean) {
+        settingsRepository.setIslandShowNfcEnabled(enabled)
+        isIslandShowNfc.value = settingsRepository.isIslandShowNfcEnabled()
+    }
+
+    fun setIslandShowOtherProfile(enabled: Boolean) {
+        settingsRepository.setIslandShowOtherProfileEnabled(enabled)
+        isIslandShowOtherProfile.value = settingsRepository.isIslandShowOtherProfileEnabled()
+    }
+
+    fun setIslandShowGoogleSports(enabled: Boolean) {
+        settingsRepository.setIslandShowGoogleSportsEnabled(enabled)
+        isIslandShowGoogleSports.value = settingsRepository.isIslandShowGoogleSportsEnabled()
+    }
+
     fun setIslandShowHotspot(enabled: Boolean) {
         isIslandShowHotspot.value = enabled
         settingsRepository.setIslandShowHotspotEnabled(enabled)
@@ -5397,8 +5420,21 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandHideOnShadeEnabled(enabled)
     }
 
+    fun selectIslandAnimationFamily(value: IslandAnimationStyle) {
+        setIslandAnimationStyle(if (value == IslandAnimationStyle.Smooth) {
+            IslandAnimationStyle.fromKey(settingsRepository.getIslandAnimationSmoothVariant())
+        } else value)
+    }
+
+    fun setIslandAnimationStyle(value: IslandAnimationStyle) {
+        settingsRepository.setIslandAnimationStyle(value.key)
+    }
+
+    fun setIslandAnimationPhaseStyle(phase: IslandAnimationPhase, key: String) {
+        settingsRepository.setIslandAnimationPhaseStyle(phase, key)
+    }
+
     fun setIslandAnimationSpeed(value: Float) {
-        islandAnimationSpeed.floatValue = value
         settingsRepository.setIslandAnimationSpeed(value)
     }
 
@@ -8285,7 +8321,7 @@ class MainViewModel : ViewModel() {
     ) {
         isOnboardingCompleted.value = completed
         settingsRepository.putBoolean(SettingsRepository.KEY_ONBOARDING_COMPLETED, completed)
-        isWhatsNewVisible.value = completed && WhatsNewState.pendingSummary(context).isNotEmpty()
+        isWhatsNewVisible.value = completed && WhatsNewState.pendingSummary(context).notes.isNotEmpty()
     }
 
     /**

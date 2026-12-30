@@ -37,11 +37,18 @@ A customizable Island for Android. See notifications, music, device status and y
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
+- In Island → Elements, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
+- Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
-- Customize what appears, when it appears and how it looks.
-- See a daily overview, media controls, timers and device information.
-- Create your own Island elements without writing code, then preview and test them.
+- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.
+- See which settings changed after an update, or switch off the highlights in Settings.
+- See a daily overview, media controls, timers and device information, with smooth clock and timer digits.
+- Use timer controls from your clock notification and follow downloads and installations when apps share their progress with Android.
+- Create Island elements without writing code. Choose image sizes independently for expanded views and overview cards, and test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
+- Choose icon colors from content, your Android wallpaper palette or a fixed color.
+- Choose Celsius, Fahrenheit or the system temperature unit in Settings.
+- Choose the clock app opened by the Island time and daily overview in the clock source options.
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.
 - Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.
@@ -50,7 +57,9 @@ A customizable Island for Android. See notifications, music, device status and y
 
 1. Install Nesland on Android 8 or later.
 2. Follow the optional tutorial or import your Essentials settings.
-3. Enable the Island, grant the permissions you need and make it your own.
+3. Explore the Welcome to Nesland guide, then enable the Island, grant the permissions you need and make it your own.
+
+External Island add-ons must explicitly support Nesland. Discovery alone does not confirm compatibility. See [provider compatibility](docs/ISLAND_PROVIDERS.md#security-model).
 
 Some advanced features need additional permissions or Shizuku. Compatibility mode can pause Nesland in selected apps, but cannot guarantee access to them.
 

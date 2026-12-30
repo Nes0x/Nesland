@@ -9,6 +9,11 @@
 
 package com.sameerasw.essentials.domain.registry
 
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import com.sameerasw.essentials.domain.StatusBarIconBlacklistPolicy
 import com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
@@ -48,7 +53,8 @@ object FeatureRegistry {
         val supportCache = mutableMapOf<String, Boolean>()
 
         fun isVisible(feature: Feature): Boolean {
-            supportCache[feature.id]?.let { return it }            val supported = includeUnsupported || feature.isDeviceSupported(context)
+            supportCache[feature.id]?.let { return it }
+            val supported = includeUnsupported || feature.isDeviceSupported(context)
             val visible =
                 supported &&
                     (includeLegacy || !feature.isLegacy) &&
@@ -251,6 +257,11 @@ object FeatureRegistry {
                             "island_time_options_island_time_tap_opens_clock_title",
                         ),
                         SearchSetting(
+                            R.string.island_clock_app_title,
+                            R.string.island_show_time_title,
+                            com.sameerasw.essentials.utils.ClockAppPreference.HIGHLIGHT,
+                        ),
+                        SearchSetting(
                             R.string.island_show_battery_title,
                             R.string.island_battery_style_title,
                             "island_show_battery",
@@ -271,6 +282,27 @@ object FeatureRegistry {
                             R.string.island_navigation_desc,
                             "island_show_navigation",
                         ),
+                        SearchSetting(
+                            R.string.island_show_nfc_title,
+                            R.string.island_nfc_desc,
+                            "island_show_nfc",
+                        ),
+                        SearchSetting(
+                            R.string.island_show_other_profile_title,
+                            R.string.island_other_profile_desc,
+                            "island_show_other_profile",
+                        ),
+                        SearchSetting(
+                            R.string.island_show_google_sports_title,
+                            R.string.island_google_sports_desc,
+                            "island_show_google_sports",
+                        ),
+                        SearchSetting(R.string.nfc_tap, R.string.nfc_access_help, NfcTap.KEY),
+                        SearchSetting(R.string.sports_filter, R.string.sports_filter_help, SportsOptions.FILTER),
+                        SearchSetting(R.string.sports_finished, R.string.sports_finished_help, SportsOptions.FINISHED),
+                        SearchSetting(R.string.sports_duration, R.string.sports_finished_help, FinalWindow.KEY),
+                        SearchSetting(R.string.sports_tap, R.string.sports_tap_help, SportsTap.KEY),
+                        *ScoreField.entries.map { SearchSetting(it.label, R.string.island_show_google_sports_title, it.key) }.toTypedArray(),
                         SearchSetting(
                             R.string.island_show_hotspot_title,
                             R.string.island_hotspot_desc,
@@ -461,6 +493,15 @@ object FeatureRegistry {
                             R.string.island_other_pulse_description,
                             "island_pulse_shadow_on_notification",
                         ),
+                        SearchSetting(R.string.island_section_icon_color, R.string.island_icon_colors_from_wallpaper_desc, "island_icon_color_mode"),
+                        SearchSetting(R.string.island_themed_app_icons_title, R.string.island_icon_colors_themed_apps_desc, "island_themed_app_icons_title"),
+                        SearchSetting(R.string.island_animation_styles_title, R.string.island_animation_style_help, "island_animation_styles"),
+                        SearchSetting(R.string.island_animation_default_title, R.string.island_animation_style_help, "island_animation_style"),
+                        SearchSetting(R.string.island_animation_variant_title, R.string.island_animation_variant_help, "island_animation_smooth_variant"),
+                        SearchSetting(R.string.island_animation_expand_title, R.string.island_animation_phase_help, "island_animation_expand"),
+                        SearchSetting(R.string.island_animation_collapse_title, R.string.island_animation_phase_help, "island_animation_collapse"),
+                        SearchSetting(R.string.island_animation_appear_title, R.string.island_animation_phase_help, "island_animation_appear"),
+                        SearchSetting(R.string.island_animation_disappear_title, R.string.island_animation_phase_help, "island_animation_disappear"),
                         SearchSetting(R.string.island_progressive_blur_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur"),
                         SearchSetting(R.string.island_progressive_blur_exact_title, R.string.island_progressive_blur_exact_desc, "island_progressive_blur_exact"),
                         SearchSetting(R.string.island_progressive_blur_strength_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur_strength"),

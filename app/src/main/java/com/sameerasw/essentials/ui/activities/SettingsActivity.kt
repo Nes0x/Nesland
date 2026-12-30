@@ -64,6 +64,7 @@ import com.sameerasw.essentials.domain.registry.WhatsNewRegistry
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.ui.components.ForceMobileLayoutToggleItem
 import com.sameerasw.essentials.ui.components.ClearWhatsNewItem
+import com.sameerasw.essentials.ui.state.WhatsNewState
 import com.sameerasw.essentials.ui.components.dialogs.AboutSection
 import com.sameerasw.essentials.ui.components.menus.SegmentedDropdownMenuItem
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
@@ -94,6 +95,7 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.ShizukuUtils
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
+import pl.nes0x.nesland.ui.design.TemperatureUnitPicker
 import pl.nes0x.nesland.ui.design.NeslandRootContent
 import pl.nes0x.nesland.ui.design.NeslandWhatsNewSheet
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
@@ -231,7 +233,7 @@ fun SettingsContent(
     }
     if (showWhatsNewSheet) {
         NeslandWhatsNewSheet(
-            notes = WhatsNewRegistry.latestSummary,
+            summary = remember(showWhatsNewSheet) { WhatsNewState.replaySummary(context) },
             onDismiss = {
                 viewModel.completeWhatsNew(context)
                 showWhatsNewSheet = false
@@ -410,6 +412,7 @@ fun SettingsContent(
                     onLanguageSelected = { viewModel.setAppLanguage(it) },
                     modifier = Modifier.settingRow(AppSettingsRegistry.LANGUAGE, highlightSetting),
                 )
+                TemperatureUnitPicker(Modifier.settingRow(AppSettingsRegistry.TEMPERATURE_UNIT, highlightSetting))
                 NeslandNavRow(
                     title = stringResource(KitR.string.local_translation_title),
                     titleRes = KitR.string.local_translation_title,
@@ -535,6 +538,17 @@ fun SettingsContent(
                     modifier = Modifier.settingRow(AppSettingsRegistry.WHATS_NEW_SUMMARY, highlightSetting),
                     showToggle = false,
                     onClick = { showWhatsNewSheet = true },
+                )
+                IconToggleItem(
+                    pastelIcon = true,
+                    iconRes = R.drawable.rounded_auto_awesome_24,
+                    title = stringResource(R.string.whats_new_highlights_title),
+                    titleRes = R.string.whats_new_highlights_title,
+                    description = stringResource(R.string.whats_new_highlights_desc),
+                    descriptionRes = R.string.whats_new_highlights_desc,
+                    modifier = Modifier.settingRow(AppSettingsRegistry.SHOW_WHATS_NEW_HIGHLIGHTS, highlightSetting),
+                    isChecked = WhatsNewState.showHighlights,
+                    onCheckedChange = { WhatsNewState.setShowHighlights(context, it) },
                 )
                 ClearWhatsNewItem(
                     pastelIcon = true,

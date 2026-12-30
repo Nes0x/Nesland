@@ -3,7 +3,6 @@ package com.sameerasw.essentials.island.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntSize
@@ -12,9 +11,6 @@ internal data class IslandVisualFrame(
     val bounds: Rect,
     val cornerRadius: Float,
     val alpha: Float,
-    val pulse: Float,
-    val cameraCenter: Offset,
-    val cameraRadius: Float,
     val bottomCornerRadius: Float = cornerRadius,
 )
 

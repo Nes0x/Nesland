@@ -3,7 +3,7 @@ package com.sameerasw.essentials.island.plugins.brief.search
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import com.sameerasw.essentials.island.ui.profileTween
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -121,7 +121,7 @@ private fun PullSearchIndicator(progress: () -> Float, morphModifier: Modifier, 
     LaunchedEffect(ready) {
         if (ready) {
             pulse.snapTo(0f)
-            pulse.animateTo(1f, tween(480))
+            pulse.animateTo(1f, profileTween(480))
         } else {
             pulse.snapTo(0f)
         }

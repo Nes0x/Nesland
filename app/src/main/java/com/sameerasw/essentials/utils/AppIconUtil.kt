@@ -26,11 +26,14 @@ object AppIconUtil {
         context.packageManager.getLaunchIntentForPackage(context.packageName)
             ?: android.content.Intent(context, com.sameerasw.essentials.MainActivity::class.java)
 
-    private const val ICON_CACHE_ENTRIES = 48
+    private const val ICON_CACHE_BYTES = 2 * 1024 * 1024
     private const val MAX_ICON_PX = 192
     private data class IconKey(val packageName: String, val installPath: String, val density: Int, val uiMode: Int, val themed: Boolean)
-    private val iconCache = android.util.LruCache<IconKey, Bitmap>(ICON_CACHE_ENTRIES)
-    private val monochromeCache = android.util.LruCache<IconKey, Bitmap>(ICON_CACHE_ENTRIES)
+    private class IconCache : android.util.LruCache<IconKey, Bitmap>(ICON_CACHE_BYTES) {
+        override fun sizeOf(key: IconKey, value: Bitmap): Int = value.allocationByteCount.coerceAtLeast(1)
+    }
+    private val iconCache = IconCache()
+    private val monochromeCache = IconCache()
 
     private fun iconKey(context: Context, packageName: String, themed: Boolean): IconKey {
         val info = context.packageManager.getApplicationInfo(packageName, 0)

@@ -6,6 +6,8 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 [Pobierz](https://github.com/Nes0x/Nesland/releases) · [Historia zmian](CHANGELOG.md)
 
+Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje → Style animacji. W tym samym panelu ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone na wyspie. Źródła wyłączonych narzędzi pojawią się dopiero po ich włączeniu. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
+
 ## Zrzuty ekranu
 
 <p align="center">
@@ -37,20 +39,29 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
+- W sekcji Wyspa → Elementy użyj zębatki obok NFC, aby wybrać otwieranie ustawień lub wyłączanie NFC po uzyskaniu dostępu. Przy Google Sports wybierz drużyny, informacje o meczu i czas wyświetlania wyników końcowych. Osobna ikona oznacza aplikacje dostępne tylko w innym profilu.
+- Gdy wyspa zacznie się zwijać, możesz przejąć kontrolę nad animacją, przeciągając ją palcem.
 - Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.
-- Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie.
-- Twórz własne elementy bez pisania kodu, a potem testuj je w podglądzie.
+- Wyświetlaj podsumowanie dnia, sterowanie muzyką, minutniki i informacje o telefonie. Cyfry zegara i minutników zmieniają się płynnie.
+- Steruj minutnikiem przyciskami z powiadomienia zegara i śledź postęp pobierania lub instalacji, jeśli aplikacja udostępnia go w powiadomieniu.
+- Twórz własne elementy bez pisania kodu. Wybierz rozmiar obrazów osobno w widoku rozwiniętym i kartach podsumowania, a następnie przetestuj je w podglądzie niezależnym od odtwarzanej muzyki.
 - Steruj wyspą i ustawieniami przez Taskera, MacroDroid, Automate lub [zewnętrzne API](docs/EXTERNAL_CONTROL.md).
+- Wybierz jednostkę temperatury: systemową, Celsjusza lub Fahrenheita.
+- W ustawieniach źródła zegara wybierz aplikację otwieraną przez godzinę na wyspie i podsumowaniu.
 - Wybierz jeden z 41 języków. W trybie tłumaczenia przytrzymaj element, aby zmienić jego nazwę na telefonie. Zmiany możesz zgłosić w [jednym PR](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Przenieś zgodne ustawienia z Essentials.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
+
+- Wybierz kolory ikon z zawartości, tapety Androida lub własny kolor.
 
 ## Jak zacząć?
 
 1. Zainstaluj Nesland na Androidzie 8 lub nowszym.
 2. Przejdź samouczek lub wczytaj ustawienia z Essentials.
-3. Włącz wyspę, nadaj potrzebne uprawnienia i dostosuj ją do siebie.
+3. Poznaj możliwości na ekranie „Witamy w Nesland”, a następnie włącz wyspę, nadaj potrzebne uprawnienia i dostosuj ją do siebie.
+
+Zewnętrzne dodatki muszą obsługiwać Nesland. Samo wykrycie aplikacji nie potwierdza zgodności.
 
 Niektóre dodatkowe funkcje wymagają uprawnień lub Shizuku. Tryb zgodności może wstrzymać Nesland w wybranych aplikacjach, ale nie gwarantuje dostępu do nich.
 

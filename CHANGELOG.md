@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.1.0
+
+- Choose standard, large or extra large images independently for native expanded views and overview cards, with matching Creator and Tasker configuration and previews.
+
+- Open Android NFC settings by default, or use an authorized Shizuku or Porter connection to switch NFC off on tap. Keep this choice local to the device.
+- Filter Google scores by team name, choose visible details, set the final score window and choose between expanding and opening the notification.
+- Round remaining time up to the deadline, stop idle timer work, invalidate obsolete actions and exclude duplicate transfer summaries. Bound icon caches by memory use and decode native body images off the main thread.
+- Hide the break-before-opening, keep-screen-on and destination alarm sources while their controlling tools are off, preserving source settings and order.
+
+- Keep clock and duration digits in stable columns and synchronize their rolling transitions.
+
+- Add optional NFC and other-profile indicators and a Google Sports scoreboard from readable Google app notifications ([#13](https://github.com/Nes0x/Nesland/issues/13)). All three start off.
+
+- Send the active clock notification action for timer controls and report expired actions.
+- Refresh the Island during rapid downloads. Recognize ongoing installation progress without inventing a percentage.
+- Wait for a successful navigation collapse before showing a preview. Keep the notification hold deadline independent of animation styles.
+- Apply automation changes to the open motion settings and restore the content color fallback after switching palettes. Refresh themed app icons across active media sessions.
+- Keep inactive tools in the source order editor. Show update notes on upgrades even when the previous welcome sheet was never dismissed.
+- Allow pairing cancellation and distinguish a local verification failure from a provider refusal. Include build details in the optional compatibility report.
+
+- Make wallpaper-based Island icon colors a direct choice alongside content-based and custom colors. Expose the selection and themed app icons to automation.
+- Show a persistent explanation and copyable compatibility details when a provider rejects pairing, without overriding its trust policy.
+
+- Show a dedicated Welcome to Nesland guide after first-time setup, with an evergreen overview of the app’s capabilities. Keep release notes and highlight acknowledgments independent.
+
+- Configure inactive sources and other configurable switches without enabling them first; retain unavailable hardware warnings. Organize the default and individual Island animation styles in a single swipe-to-dismiss bottom sheet.
+
+- Choose an installed clock app or the Android default for the Island time, overview and clock Live Update. Stop preferring Samsung unconditionally. Actual alarm items still open their originating app.
+
+- Choose Celsius, Fahrenheit or the system temperature unit in Settings. Battery and device temperatures use the same setting.
+
+- Share the playback glow between the player and its attachment, isolate previews, and skip animation frames for disconnected bubbles.
+- Apply the selected opening style from the first frame and let a new drag or renewed focus interrupt automatic collapse.
+- Keep media backgrounds and camera masks cached during pulses. Stop idle glow and stretch animations and preserve bubble connections when replacing content.
+- Reduce unnecessary Island recomposition, geometry allocations and idle liquid-bridge animation work while preserving existing gestures and visual effects.
+- Smooth the automatic Island collapse using a coordinated full-duration size transition and compact/expanded crossfade.
+- Synchronize Island opening with measured geometry, avoid stacked opacity ramps and use a bounded opening transition.
+- Choose one of five motion families: Smooth (with Classic, Spring, Quick, Glide and Minimal variants), Unfold, Bloom, Fusion and Reveal. Each uses distinct geometry or content choreography, independently of animation speed.
+- Restore visible highlights on the exact updated settings and their navigation pages. Turn them off independently of release notes and hide the Dock badges.
+- Set independent animation styles for opening, collapsing, appearing and disappearing, with the main style as the fallback.
+- Keep the entire current release summary across consecutive test updates rather than replacing it with the latest batch.
+
 ## 1.0.1
 
 - Remove inherited developer registration and unused branding assets, restore original MIT headers, and clarify independent ownership and attribution.

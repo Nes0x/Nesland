@@ -2,11 +2,15 @@ package pl.nes0x.nesland.integration.automation.app
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import pl.nes0x.nesland.R
+import com.sameerasw.essentials.utils.TemperatureUnit
 
 import com.sameerasw.essentials.ui.state.MarqueeSpeed
 
 internal fun appInterfaceOptions() = buildList {
     with(AutomationGroup(R.string.cat_interface)) {
+        add(choice(TemperatureUnit.KEY, R.string.temperature_unit_title,
+            { it.getTemperatureUnit().wire }, { repo, raw -> repo.setTemperatureUnit(TemperatureUnit.fromWire(raw)) },
+            TemperatureUnit.entries.map { AppAutomationChoice(it.wire, it.titleRes) }))
         add(toggle(SettingsRepository.KEY_SHOW_TOOLS, R.string.setting_show_tools_title, SettingsRepository::isShowToolsEnabled, SettingsRepository::setShowToolsEnabled, id = "show_tools"))
         add(toggle(SettingsRepository.KEY_SWIPE_TABS, R.string.setting_app_navigation_swipe_title, SettingsRepository::isAppNavigationSwipeEnabled, SettingsRepository::setAppNavigationSwipeEnabled))
         add(toggle(SettingsRepository.KEY_BUILDER_STEP_SWIPE, R.string.setting_builder_step_swipe_title, SettingsRepository::isBuilderStepSwipeEnabled, SettingsRepository::setBuilderStepSwipeEnabled))

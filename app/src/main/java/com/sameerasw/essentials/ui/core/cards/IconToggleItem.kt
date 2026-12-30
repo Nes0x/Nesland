@@ -93,7 +93,6 @@ fun IconToggleItem(
     dragHandle: (@Composable () -> Unit)? = null,
     leadingIcon: (@Composable () -> Unit)? = null,
     statusMessage: FeatureMessage? = null,
-    showSettingsWhenOff: Boolean = false,
     helpText: String? = null,
     pastelIcon: Boolean = false,
     unavailableReason: String? = null,
@@ -134,6 +133,34 @@ fun IconToggleItem(
             }
             explanation.details?.takeUnless { it == status?.text || it == infoText }?.let {
                 MessageIcon(message = it, messageRes = detailRes)
+            }
+        }
+    }
+
+    // A source being switched off does not make its configuration unavailable.
+    // The enabled/unavailable contract and the presence of a real settings callback are authoritative.
+    val hasSettings = available && onSettingsClick != null
+    val renderSettings: @Composable (Boolean) -> Unit = { withDivider ->
+        if (hasSettings) {
+            IconButton(
+                onClick = {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    onSettingsClick?.invoke()
+                },
+                modifier = Modifier.size(48.dp),
+            ) {
+                Icon(
+                    painter = painterResource(id = settingsIconRes),
+                    contentDescription = stringResource(R.string.content_desc_feature_settings, title),
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (withDivider) {
+                VerticalDivider(
+                    modifier = Modifier.height(28.dp).width(1.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
             }
         }
     }
@@ -244,6 +271,7 @@ fun IconToggleItem(
                         ) {
                             renderMessage()
                             if (unavailableReason == null) trailingContent?.invoke()
+                            renderSettings(false)
                             VerticalDivider(
                                 modifier =
                                     Modifier
@@ -334,29 +362,7 @@ fun IconToggleItem(
                         ) {
                             renderMessage()
                             if (unavailableReason == null && statusMessage == null) LocalIconToggleStatus.current?.invoke()
-                            if (onSettingsClick != null && available && (finalIsChecked || showSettingsWhenOff)) {
-                                IconButton(
-                                    onClick = {
-                                        HapticUtil.performVirtualKeyHaptic(view)
-                                        onSettingsClick()
-                                    },
-                                    modifier = Modifier.size(48.dp),
-                                ) {
-                                    Icon(
-                                        painter = painterResource(id = settingsIconRes),
-                                        contentDescription = stringResource(R.string.content_desc_feature_settings, title),
-                                        modifier = Modifier.size(20.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                VerticalDivider(
-                                    modifier =
-                                        Modifier
-                                            .height(28.dp)
-                                            .width(1.dp),
-                                    color = MaterialTheme.colorScheme.outlineVariant,
-                                )
-                            }
+                            renderSettings(true)
                             Switch(
                                 checked = finalIsChecked,
                                 onCheckedChange = null,
@@ -414,11 +420,12 @@ fun IconToggleItem(
                     } else {
                         null
                     },
-                trailingContent = if (hasMessage) {
+                trailingContent = if (hasMessage || hasSettings) {
                     {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             renderMessage()
                             if (unavailableReason == null) trailingContent?.invoke()
+                            renderSettings(false)
                         }
                     }
                 } else {

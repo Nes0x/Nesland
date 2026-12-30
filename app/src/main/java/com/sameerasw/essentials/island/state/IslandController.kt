@@ -47,6 +47,9 @@ fun interface Cancellable {
     fun cancel()
 }
 
+/** A gesture can interrupt the animation without committing a pending close. */
+typealias IslandCollapseAnimator = (finish: (completed: Boolean) -> Unit) -> Cancellable
+
 fun interface DelayScheduler {
     fun schedule(delayMs: Long, action: () -> Unit): Cancellable
 }
@@ -122,8 +125,21 @@ class IslandController(
     var isDismissed = false
         private set
 
-    var collapseAnimator: ((commit: () -> Unit) -> Unit)? = null
-    private var pendingCollapse: Any? = null
+    var collapseAnimator: IslandCollapseAnimator? = null
+        set(value) {
+            if (field !== value) cancelPendingCollapse()
+            field = value
+        }
+    private class PendingCollapse {
+        var animation: Cancellable? = null
+    }
+    private var pendingCollapse: PendingCollapse? = null
+
+    private fun cancelPendingCollapse() {
+        val previous = pendingCollapse ?: return
+        pendingCollapse = null
+        previous.animation?.cancel()
+    }
 
     private val itemsBySource = LinkedHashMap<String, List<IslandItem>>()
 
@@ -306,7 +322,14 @@ class IslandController(
 
     fun handle(request: PluginRequest) {
         if (request is PluginRequest.Collapse) {
-            if (expandedKey == request.itemKey || peekKey == request.itemKey) collapse()
+            if (expandedKey == request.itemKey || peekKey == request.itemKey) {
+                collapseThen {
+                    val duration = request.peekAfter?.invoke()
+                    if (duration != null && expandedKey == null && peekKey == null) {
+                        handle(PluginRequest.Peek(request.itemKey, duration))
+                    }
+                }
+            }
             return
         }
         if (request is PluginRequest.Expand && request.manual) {
@@ -378,13 +401,19 @@ class IslandController(
                 if (handled) IslandTapOutcome.Handled else IslandTapOutcome.Collapsed
             }
             IslandStage.Line -> current.focusedKey?.let {
-                if (current.focused?.interactions?.onLineTap?.invoke() == true) return IslandTapOutcome.Handled
+                val focused = current.focused
+                if (focused?.interactions?.onLineTap?.invoke() == true) return IslandTapOutcome.Handled
+                if (focused != null && openSourceOnTap(focused)) {
+                    collapse()
+                    return IslandTapOutcome.Handled
+                }
                 expand(it, manual = true)
                 if (_state.value.stage == IslandStage.Expanded) IslandTapOutcome.Expanded else IslandTapOutcome.Handled
             } ?: IslandTapOutcome.Rejected
             IslandStage.Compact -> {
                 val tapped = itemKey?.let { current.items[it] }
                 if (tapped?.expanded == null && tapped?.interactions?.onTap?.invoke() == true) return IslandTapOutcome.Handled
+                if (tapped != null && openSourceOnTap(tapped)) return IslandTapOutcome.Handled
                 val target = tapped?.takeIf { it.expanded != null }
                     ?: fallbackTapKey?.invoke()?.let { current.items[it] }?.takeIf { it.expanded != null }
                     ?: return IslandTapOutcome.Rejected
@@ -394,6 +423,9 @@ class IslandController(
             }
         }
     }
+
+    private fun openSourceOnTap(item: IslandItem): Boolean =
+        item.interactions.openOnTap && requestOpen(item)
 
     fun onLongPress(itemKey: String?) {
         val current = _state.value
@@ -427,17 +459,28 @@ class IslandController(
         return true
     }
 
-    fun collapse() {
+    fun collapse() = collapseThen {}
+
+    private fun collapseThen(onCommitted: () -> Unit) {
         val animator = collapseAnimator
         val stage = _state.value.stage
         if (animator == null || isDismissed || (stage != IslandStage.Expanded && stage != IslandStage.Line)) {
             collapseNow()
+            onCommitted()
             return
         }
         if (pendingCollapse != null) return
-        val collapse = Any()
+        val collapse = PendingCollapse()
         pendingCollapse = collapse
-        animator { if (pendingCollapse === collapse) collapseNow() }
+        collapse.animation = animator { completed ->
+            if (pendingCollapse === collapse) {
+                pendingCollapse = null
+                if (completed) {
+                    collapseNow()
+                    onCommitted()
+                }
+            }
+        }
     }
 
     fun collapseImmediately() = collapseNow()
@@ -455,7 +498,7 @@ class IslandController(
         val item = allItems(includeBriefOnly = true)[itemKey] ?: return
         if (item.expanded == null || suppressed) return
         if (manual) onManualExpand?.invoke(itemKey)
-        pendingCollapse = null
+        cancelPendingCollapse()
         cancelPeek()
         expandedKey = itemKey
         automaticFocus = automatic
@@ -474,7 +517,7 @@ class IslandController(
 
     private fun startPeek(item: IslandItem, durationMs: Long, sticky: Boolean, automatic: Boolean) {
         val itemKey = item.key
-        pendingCollapse = null
+        cancelPendingCollapse()
         cancelPeek()
         if (item.inlinePeek && inlinePeekEnabled) {
             inlineKey = itemKey
@@ -556,7 +599,7 @@ class IslandController(
 
     private fun clearFocus() {
         automaticFocus = false
-        pendingCollapse = null
+        cancelPendingCollapse()
         cancelPeek()
         expandedTimer?.cancel()
         expandedTimer = null
@@ -642,12 +685,12 @@ class IslandController(
     private fun recompute() {
         val items = if (suppressed) emptyMap() else allItems()
         if (expandedKey != null && items[expandedKey]?.expanded == null) {
-            pendingCollapse = null
+            cancelPendingCollapse()
             expandedTimer?.cancel()
             expandedKey = null
         }
         if (peekKey != null && items[peekKey]?.line == null) {
-            pendingCollapse = null
+            cancelPendingCollapse()
             cancelPeek()
         }
         val inline = inlineKey?.let { items[it] }?.takeIf { it.line != null && it.inlinePeek }

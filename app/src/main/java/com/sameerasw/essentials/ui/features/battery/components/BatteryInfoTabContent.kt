@@ -38,7 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLocale
+import pl.nes0x.nesland.ui.design.rememberTemperatureFormatter
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
@@ -66,6 +66,7 @@ fun BatteryInfoTabContent(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
+    val temperatureFormatter = rememberTemperatureFormatter()
 
     // State of Health Dial
     batteryDetails.stateOfHealth?.let { soh ->
@@ -128,12 +129,7 @@ fun BatteryInfoTabContent(
         )
         InfoDetailRow(
             title = R.string.label_battery_temperature,
-            value =
-                String.format(
-                    LocalLocale.current.platformLocale,
-                    "%.1f °C",
-                    batteryDetails.temperature / 10.0f,
-                ),
+            value = temperatureFormatter.format(batteryDetails.temperature / 10.0),
             iconRes = R.drawable.rounded_device_thermostat_24,
         )
 
@@ -377,7 +373,7 @@ fun BatteryInfoTabContent(
             thermal.maxCpuTemp?.let { cpu ->
                 InfoDetailRow(
                     title = R.string.label_thermal_cpu,
-                    value = "${"%.1f".format(Locale.US, cpu)} °C",
+                    value = temperatureFormatter.format(cpu.toDouble()),
                     iconRes = R.drawable.rounded_memory_alt_24,
                 )
             }
@@ -385,7 +381,7 @@ fun BatteryInfoTabContent(
             thermal.maxGpuTemp?.let { gpu ->
                 InfoDetailRow(
                     title = R.string.label_thermal_gpu,
-                    value = "${"%.1f".format(Locale.US, gpu)} °C",
+                    value = temperatureFormatter.format(gpu.toDouble()),
                     iconRes = R.drawable.rounded_memory_alt_24,
                 )
             }
@@ -393,7 +389,7 @@ fun BatteryInfoTabContent(
             thermal.skinTemp?.let { skin ->
                 InfoDetailRow(
                     title = R.string.label_thermal_skin,
-                    value = "${"%.1f".format(Locale.US, skin)} °C",
+                    value = temperatureFormatter.format(skin.toDouble()),
                     iconRes = R.drawable.rounded_device_thermostat_24,
                 )
             }

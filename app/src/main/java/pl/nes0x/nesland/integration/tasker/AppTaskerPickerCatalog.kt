@@ -62,7 +62,7 @@ private val placementGroups = mapOf(
 private val visualGroups = mapOf(
     R.string.tasker_picker_layout_text to setOf(
         R.string.island_balance_compact_title, R.string.island_persistent_order_title,
-        R.string.island_font_scale_title,
+        R.string.island_font_scale_title, R.string.island_section_icon_color, R.string.island_themed_app_icons_title,
     ),
     R.string.tasker_picker_effects to setOf(
         R.string.island_show_glow_title, R.string.island_transparency_title,
@@ -74,14 +74,20 @@ private val visualGroups = mapOf(
     R.string.settings_section_animations to setOf(
         R.string.island_neural_expressive_title, R.string.island_neural_expressive_always_title,
         R.string.island_prefer_still_title, R.string.island_still_hide_media_icon_title,
-        R.string.island_animation_speed_title,
+        R.string.island_animation_style_title, R.string.island_animation_speed_title,
+        R.string.island_animation_expand_title,
+        R.string.island_animation_collapse_title,
+        R.string.island_animation_appear_title,
+        R.string.island_animation_disappear_title,
     ),
 )
 
 private val elementGroups = mapOf(
     R.string.tasker_picker_communication to setOf(
         R.string.island_show_calls_title, R.string.island_notification_source_title,
-        R.string.island_progress_notifications_title,
+        R.string.island_progress_notifications_title, R.string.island_show_google_sports_title,
+        R.string.sports_score, R.string.sports_teams, R.string.sports_status,
+        R.string.sports_finished, R.string.sports_duration, R.string.sports_tap,
     ),
     R.string.island_brief_live_activities_title to setOf(
         R.string.island_show_timers_title, R.string.duo_show_media_title,
@@ -89,12 +95,13 @@ private val elementGroups = mapOf(
         R.string.feat_location_reached_title, R.string.island_show_navigation_title,
     ),
     R.string.tasker_picker_time_calendar to setOf(
-        R.string.island_show_time_title, R.string.status_glance_show_calendar_title,
+        R.string.island_show_time_title, R.string.island_clock_app_title, R.string.status_glance_show_calendar_title,
         R.string.island_show_alarm_title,
     ),
     R.string.tasker_picker_device_connections to setOf(
         R.string.island_show_battery_title, R.string.feat_flashlight_title,
         R.string.island_show_sound_mode_title, R.string.island_show_network_title,
+        R.string.island_show_nfc_title, R.string.island_show_other_profile_title,
         R.string.island_show_hotspot_title, R.string.island_show_device_state_title,
         R.string.island_show_starlink_title, R.string.island_show_devices_title,
     ),

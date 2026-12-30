@@ -4,6 +4,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class IslandHardwareSupportTest {
+    @Test fun nfcOnlyBlocksConfirmedAbsence() {
+        val absent = IslandHardwareSupport(false, true, true, nfcAvailable = false)
+        assertEquals(IslandHardwareBlock.NoNfc, absent.block("nfc"))
+        assertFalse(absent.effectiveEnabled("nfc", true))
+        assertTrue(absent.copy(nfcAvailable = null).effectiveEnabled("nfc", true))
+        assertTrue(absent.copy(nfcAvailable = true).effectiveEnabled("nfc", true))
+    }
+
     @Test fun restrictedFlashlightCannotBeEnabledEvenWithFlash() {
         val support = IslandHardwareSupport(true, true, true)
         assertEquals(IslandHardwareBlock.FlashlightSafetyRestriction, support.block("flashlight"))

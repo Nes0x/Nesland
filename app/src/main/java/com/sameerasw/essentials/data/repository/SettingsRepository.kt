@@ -9,6 +9,20 @@
 
 package com.sameerasw.essentials.data.repository
 
+import com.sameerasw.essentials.utils.TemperatureUnit
+import com.sameerasw.essentials.utils.ClockAppPreference
+import com.sameerasw.essentials.island.model.IslandAnimationStyle
+import com.sameerasw.essentials.island.model.IslandAnimationPhase
+import com.sameerasw.essentials.island.model.IslandAnimationConfig
+import com.sameerasw.essentials.island.model.IslandIconColorMode
+import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
+import com.sameerasw.essentials.island.model.settingKey
+
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import android.content.Context
 import android.content.SharedPreferences
 import android.provider.Settings
@@ -704,6 +718,7 @@ class SettingsRepository(
         const val KEY_ISLAND_ICON_COLOR_MODE = "island_icon_color_mode"
         const val KEY_ISLAND_ICON_COLOR_CUSTOM = "island_icon_color_custom"
         const val KEY_ISLAND_ICON_MATERIAL_YOU = "island_icon_material_you"
+        const val KEY_ISLAND_ICON_COLOR_FALLBACK = "island_icon_color_fallback"
         const val ISLAND_ICON_COLOR_DYNAMIC = "dynamic"
         const val ISLAND_ICON_COLOR_CUSTOM = "custom"
         const val KEY_ISLAND_TIME_FORMAT = "island_time_format"
@@ -711,6 +726,7 @@ class SettingsRepository(
         const val KEY_ISLAND_TIME_LEADING_ZERO = "island_time_leading_zero"
         const val KEY_ISLAND_TIME_DAY_SUFFIX = "island_time_day_suffix"
         const val KEY_ISLAND_TIME_TAP_OPENS_CLOCK = "island_time_tap_opens_clock"
+        const val KEY_ISLAND_TIME_CLOCK_APP = ClockAppPreference.KEY
         const val ISLAND_TIME_FORMAT_SYSTEM = "system"
         const val ISLAND_TIME_FORMAT_12H = "12h"
         const val ISLAND_TIME_FORMAT_24H = "24h"
@@ -740,6 +756,10 @@ class SettingsRepository(
         const val KEY_ISLAND_CALENDAR_MAX_HEIGHT = "island_calendar_max_height"
         const val KEY_ISLAND_FONT_SCALE = "island_font_scale"
         const val KEY_ISLAND_ANIMATION_SPEED = "island_animation_speed"
+        const val KEY_ISLAND_ANIMATION_STYLE = "island_animation_style"
+        const val KEY_ISLAND_ANIMATION_SMOOTH_VARIANT = "island_animation_smooth_variant"
+        internal val ISLAND_MOTION_KEYS = setOf(KEY_ISLAND_ANIMATION_STYLE, KEY_ISLAND_ANIMATION_SPEED) +
+            IslandAnimationPhase.entries.map { it.settingKey }
         const val KEY_ISLAND_HIDE_IN_OWNER_APP = "island_hide_in_owner_app"
         const val KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP = "island_hide_media_in_owner_app"
         const val KEY_ISLAND_HIDE_ON_SHADE = "island_hide_on_shade"
@@ -863,6 +883,9 @@ class SettingsRepository(
         const val ISLAND_NAVIGATION_ON_NEW_PEEK = "peek"
         const val ISLAND_NAVIGATION_ON_NEW_OFF = "off"
         const val KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE = "island_navigation_expand_distance"
+        const val KEY_ISLAND_SHOW_NFC = "island_show_nfc"
+        const val KEY_ISLAND_SHOW_OTHER_PROFILE = "island_show_other_profile"
+        const val KEY_ISLAND_SHOW_GOOGLE_SPORTS = "island_show_google_sports"
         const val KEY_ISLAND_SHOW_HOTSPOT = "island_show_hotspot"
         const val KEY_ISLAND_SHOW_DEVICE_STATE = "island_show_device_state"
         const val KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS = "island_device_state_keep_until_dismiss"
@@ -1230,6 +1253,7 @@ class SettingsRepository(
             "whats_new_defaulted_release", "whats_new_last_shown_counter",
         )
         private val LOCAL_ONLY_KEYS = setOf(
+            NfcTap.KEY,
             KEY_GITHUB_ACCESS_TOKEN, KEY_GITHUB_WORKFLOW_TOKEN, KEY_SHIZUKU_AUTH_TOKEN,
             KEY_EXTERNAL_CONTROL_TOKEN, KEY_UNSPLASH_ACCESS_KEY, KEY_SNOOZE_DISCOVERED_CHANNELS,
             KEY_MAPS_DISCOVERED_CHANNELS, KEY_SHUT_UP_ORIGINAL_SETTINGS, "airsync_mac_connected", "battery_history_points",
@@ -3805,6 +3829,7 @@ class SettingsRepository(
                 "battery" -> getBoolean(KEY_ISLAND_BATTERY_HIDE_LOCKED, false)
                 "calendar" -> getBoolean(KEY_ISLAND_CALENDAR_HIDE_LOCKED, false)
                 "notifications" -> getBoolean(KEY_ISLAND_NOTIF_DISABLE_LOCKED, true)
+                "google_sports", "other_profile" -> true
                 else ->
                     IslandPriorityEntries.isProvider(entryId) &&
                         IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).hideWhenLocked()
@@ -4267,6 +4292,52 @@ class SettingsRepository(
     fun getIslandNavigationExpandDistance(): Int = getInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, 200)
     fun setIslandNavigationExpandDistance(meters: Int) = putInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, meters)
 
+    internal fun nfcTap(): NfcTap {
+        val raw = getString(NfcTap.KEY)
+        return NfcTap.entries.firstOrNull { it.wire == raw } ?: NfcTap.SETTINGS
+    }
+
+    internal fun setNfcTap(tap: NfcTap) = putString(NfcTap.KEY, tap.wire)
+
+    internal fun sportsOptions(): SportsOptions {
+        val duration = getString(FinalWindow.KEY)
+        val tap = getString(SportsTap.KEY)
+        val fields = ScoreField.entries.filterTo(mutableSetOf()) { getBoolean(it.key, true) }
+        return SportsOptions(
+            filter = getString(SportsOptions.FILTER).orEmpty().takeIf(SportsOptions::validFilter).orEmpty(),
+            fields = fields.ifEmpty { setOf(ScoreField.SCORE) },
+            showFinished = getBoolean(SportsOptions.FINISHED, false),
+            window = FinalWindow.entries.firstOrNull { it.wire == duration } ?: FinalWindow.FIFTEEN,
+            tap = SportsTap.entries.firstOrNull { it.wire == tap } ?: SportsTap.EXPAND,
+        )
+    }
+
+    internal fun setSportsFilter(text: String) {
+        require(SportsOptions.validFilter(text))
+        putString(SportsOptions.FILTER, text)
+    }
+
+    internal fun setSportsField(field: ScoreField, enabled: Boolean) {
+        val fields = sportsOptions().fields
+        if (!enabled && fields == setOf(field)) return
+        putBoolean(field.key, enabled)
+    }
+
+    internal fun setSportsFinished(enabled: Boolean) = putBoolean(SportsOptions.FINISHED, enabled)
+    internal fun setSportsWindow(window: FinalWindow) = putString(FinalWindow.KEY, window.wire)
+    internal fun setSportsTap(tap: SportsTap) = putString(SportsTap.KEY, tap.wire)
+
+    fun isIslandShowNfcEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("nfc", getBoolean(KEY_ISLAND_SHOW_NFC, false))
+    fun setIslandShowNfcEnabled(enabled: Boolean) {
+        if (!enabled || islandHardwareSupport.block("nfc") == null) putBoolean(KEY_ISLAND_SHOW_NFC, enabled)
+    }
+
+    fun isIslandShowOtherProfileEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_OTHER_PROFILE, false)
+    fun setIslandShowOtherProfileEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_OTHER_PROFILE, enabled)
+
+    fun isIslandShowGoogleSportsEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_GOOGLE_SPORTS, false)
+    fun setIslandShowGoogleSportsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_GOOGLE_SPORTS, enabled)
+
     fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
     fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)
 
@@ -4292,6 +4363,20 @@ class SettingsRepository(
 
     fun isShowToolsEnabled(): Boolean = getBoolean(KEY_SHOW_TOOLS, false)
     fun setShowToolsEnabled(enabled: Boolean) = putBoolean(KEY_SHOW_TOOLS, enabled)
+
+    internal fun getIslandClockApp(): String =
+        ClockAppPreference.normalize(getString(KEY_ISLAND_TIME_CLOCK_APP))
+
+    internal fun setIslandClockApp(value: String) {
+        require(ClockAppPreference.isValid(value))
+        putString(KEY_ISLAND_TIME_CLOCK_APP, value)
+    }
+
+    internal fun getTemperatureUnit(): TemperatureUnit =
+        TemperatureUnit.fromWire(getString(TemperatureUnit.KEY))
+
+    internal fun setTemperatureUnit(unit: TemperatureUnit) =
+        putString(TemperatureUnit.KEY, unit.wire)
 
     fun isAppNavigationSwipeEnabled(): Boolean = getBoolean(KEY_SWIPE_TABS, true)
     fun setAppNavigationSwipeEnabled(enabled: Boolean) = putBoolean(KEY_SWIPE_TABS, enabled)
@@ -4524,6 +4609,75 @@ class SettingsRepository(
     fun isIslandHideOnShadeEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_ON_SHADE, false)
 
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
+
+    fun getIslandIconColorSelection(): String =
+        IslandIconColorMode.fromStored(
+            getString(KEY_ISLAND_ICON_COLOR_MODE), getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true),
+        ).wire
+
+    fun setIslandIconColorSelection(value: String) {
+        val mode = IslandIconColorMode.fromWire(value)
+        val current = getIslandIconColorSelection()
+        if (mode.wire == current) return
+        val editor = prefs.edit()
+        // The legacy boolean encodes both the active palette and the content fallback.
+        // Save it only when leaving content so switching between fixed palettes cannot erase it.
+        if (current == IslandIconColorMode.Dynamic.wire) {
+            editor.putBoolean(KEY_ISLAND_ICON_COLOR_FALLBACK, getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true))
+        }
+        if (mode == IslandIconColorMode.Dynamic) {
+            editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_DYNAMIC)
+            if (prefs.contains(KEY_ISLAND_ICON_COLOR_FALLBACK)) {
+                editor.putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, getBoolean(KEY_ISLAND_ICON_COLOR_FALLBACK, true))
+                    .remove(KEY_ISLAND_ICON_COLOR_FALLBACK)
+            }
+        } else {
+            editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_CUSTOM)
+                .putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, mode == IslandIconColorMode.Wallpaper)
+        }
+        editor.apply()
+    }
+
+    fun getIslandAnimationStyle(): String = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_STYLE)).key
+
+    /** Keep the user's last Smooth-family variant even while another motion family is active. */
+    fun getIslandAnimationSmoothVariant(): String {
+        val current = IslandAnimationStyle.fromKey(getIslandAnimationStyle())
+        if (current.isSmoothVariant) return current.key
+        val remembered = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_SMOOTH_VARIANT))
+        return if (remembered.isSmoothVariant) remembered.key else IslandAnimationStyle.Smooth.key
+    }
+
+    fun setIslandAnimationStyle(value: String) {
+        val chosen = IslandAnimationStyle.fromKey(value)
+        val remembered = if (chosen.isSmoothVariant) chosen.key else getIslandAnimationSmoothVariant()
+        prefs.edit()
+            .putString(KEY_ISLAND_ANIMATION_STYLE, chosen.key)
+            .putString(KEY_ISLAND_ANIMATION_SMOOTH_VARIANT, remembered)
+            .apply()
+    }
+
+    private fun phaseOverride(phase: IslandAnimationPhase): IslandAnimationStyle? {
+        val key = getString(phase.settingKey) ?: return null
+        return IslandAnimationStyle.entries.firstOrNull { it.key == key }
+    }
+
+    fun getIslandAnimationPhaseStyle(phase: IslandAnimationPhase): String =
+        phaseOverride(phase)?.key ?: INHERIT_ANIMATION_STYLE
+
+    fun setIslandAnimationPhaseStyle(phase: IslandAnimationPhase, key: String) {
+        val style = IslandAnimationStyle.entries.firstOrNull { it.key == key }
+        putString(phase.settingKey, style?.key ?: INHERIT_ANIMATION_STYLE)
+    }
+
+    fun getIslandAnimationPhaseStyles(): Map<IslandAnimationPhase, IslandAnimationStyle> =
+        IslandAnimationPhase.entries.mapNotNull { phase -> phaseOverride(phase)?.let { phase to it } }.toMap()
+
+    internal fun islandAnimationConfig() = IslandAnimationConfig(
+        style = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_STYLE)),
+        phaseStyles = getIslandAnimationPhaseStyles(),
+        speed = getIslandAnimationSpeed().coerceIn(0.5f, 1.5f),
+    )
 
     fun getIslandAnimationSpeed(): Float = getFloat(KEY_ISLAND_ANIMATION_SPEED, 1f)
     fun setIslandAnimationSpeed(value: Float) = putFloat(KEY_ISLAND_ANIMATION_SPEED, value)

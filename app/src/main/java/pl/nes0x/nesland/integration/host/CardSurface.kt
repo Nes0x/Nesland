@@ -49,6 +49,7 @@ import com.sameerasw.essentials.island.ui.components.expandedCameraClearance
 import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.nesland.haptics.IslandHapticTarget
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
+import pl.nes0x.islandkit.cards.configuration.NativeImageSize
 import pl.nes0x.islandkit.cards.configuration.expandedPages
 import pl.nes0x.islandkit.cards.configuration.withPageDetails
 import pl.nes0x.islandkit.cards.model.SurfaceContent
@@ -168,7 +169,7 @@ fun CardSurfaceView(
             }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SurfaceDetails(details, foreground, accent)
+            SurfaceDetails(details, foreground, accent, NativeImageSize.fromWire(configuration[NativeImageSize.EXPANDED_FIELD]))
         }
         latest.inputHint?.let { hint ->
             var value by remember(configuration) { mutableStateOf("") }
@@ -252,6 +253,6 @@ fun CardBriefContentView(
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        SurfaceDetails(content, foreground, accent)
+        SurfaceDetails(content, foreground, accent, NativeImageSize.fromWire(configuration[NativeImageSize.BRIEF_FIELD]))
     }
 }

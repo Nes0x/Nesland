@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.island.plugins.timer
 
 import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import com.sameerasw.essentials.island.model.IslandLiveCard
@@ -53,6 +52,7 @@ import com.sameerasw.essentials.island.ui.components.MarqueeText
 import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.utils.chronometer.ChronometerEntry
 import com.sameerasw.essentials.utils.chronometer.ChronometerRepository
+import com.sameerasw.essentials.utils.chronometer.timerSeconds
 import com.sameerasw.essentials.utils.chronometer.ChronometerTimer
 import com.sameerasw.essentials.utils.chronometer.TimerLabels
 import kotlinx.coroutines.Job
@@ -87,19 +87,29 @@ class TimerPlugin : BaseIslandPlugin() {
     private var observer: Job? = null
     private var ticker: Job? = null
 
-    override fun onStart() {
-        val c = ctx!!
-        observer = c.scope.launch {
+    override fun refresh() {
+        val owner = ctx ?: return
+        if (!settings.isIslandShowTimersEnabled()) {
+            onStop()
+            publish(null)
+            return
+        }
+        if (observer?.isActive == true) {
+            entries = visible(allEntries)
+            render()
+            restartTicker()
+            return
+        }
+        observer = owner.scope.launch {
             ChronometerRepository.entries.collect { all ->
                 allEntries = all
-                val next = visible(all)
-                entries = next
-                val fresh = next.firstOrNull { it.key !in seen && it.running }
-                seen.retainAll(next.map { it.key }.toSet())
-                next.forEach { seen += it.key }
+                entries = visible(all)
+                val fresh = entries.firstOrNull { it.key !in seen && it.running }
+                seen.clear()
+                entries.mapTo(seen) { it.key }
                 render()
-                if (fresh != null && settings.isIslandShowTimersEnabled() && settings.getBoolean(SettingsRepository.KEY_ISLAND_TIMERS_PEEK_ON_START, true)) {
-                    c.request(PluginRequest.Peek(itemKey(fresh), settings.getIslandPeekDurationMs()))
+                if (fresh != null && !fresh.ringing && settings.getBoolean(SettingsRepository.KEY_ISLAND_TIMERS_PEEK_ON_START, true)) {
+                    owner.request(PluginRequest.Peek(itemKey(fresh), settings.getIslandPeekDurationMs()))
                 }
                 restartTicker()
             }
@@ -108,18 +118,15 @@ class TimerPlugin : BaseIslandPlugin() {
 
     override fun onStop() {
         observer?.cancel()
+        observer = null
         ticker?.cancel()
+        ticker = null
+        seen.clear()
+        openedFor.clear()
         localized = null
         entries = emptyList()
         allEntries = emptyList()
         status.value = IslandTimerStatus.Idle
-    }
-
-    override fun refresh() {
-        if (ctx == null) return
-        entries = visible(allEntries)
-        render()
-        restartTicker()
     }
 
     private fun visible(all: List<ChronometerEntry>): List<ChronometerEntry> {
@@ -146,13 +153,16 @@ class TimerPlugin : BaseIslandPlugin() {
         if (entries.none { it.running }) return
         ticker = ctx?.scope?.launch {
             while (isActive) {
-                val entry = primary()?.takeIf { it.running }
-                if (entry == null || isUrgent(entry)) {
-                    delay(msUntilNextTick())
+                val clocks = ticking()
+                if (clocks.isEmpty()) break
+                val next = clocks.minOf { msUntilNextTick(it) }
+                if (clocks.any(::isUrgent)) {
+                    delay(next)
                 } else {
-                    val minuteChange = ticking().minOf { IslandStillness.msToMinuteChange(it.displayMillis(), it.countDown) }
-                    IslandStillness.awaitTick(msUntilNextTick(), minuteChange)
+                    val minuteChange = clocks.minOf { IslandStillness.msToMinuteChange(it.displayMillis(), it.countDown) }
+                    IslandStillness.awaitTick(next, minuteChange)
                 }
+                if (entries.any(::isExpired)) entries = visible(allEntries)
                 render()
             }
         }
@@ -168,10 +178,9 @@ class TimerPlugin : BaseIslandPlugin() {
     private fun ticking(): List<ChronometerEntry> =
         if (individual()) entries.filter { it.running } else listOfNotNull(primary()?.takeIf { it.running })
 
-    private fun msUntilNextTick(): Long = ticking().minOfOrNull { msUntilNextTick(it) } ?: 1000L
-
     private fun msUntilNextTick(entry: ChronometerEntry): Long =
-        entry.timers.filter { it.running }
+        if (entry.ringing) msUntilNextSecond((System.currentTimeMillis() - entry.base).coerceAtLeast(0L), false)
+        else entry.timers.asSequence().filter { it.running }
             .minOfOrNull { msUntilNextSecond(it.displayMillis(), it.countDown) }
             ?: msUntilNextSecond(entry.displayMillis(), entry.countDown)
 
@@ -195,7 +204,6 @@ class TimerPlugin : BaseIslandPlugin() {
         !entry.ringing && entry.running && entry.countDown && System.currentTimeMillis() - entry.base > EXPIRED_GRACE_MS
 
     private fun render() {
-        entries = visible(allEntries)
         closeSilenced()
         val main = primary()
         if (ctx == null || main == null || !settings.isIslandShowTimersEnabled()) {
@@ -214,7 +222,7 @@ class TimerPlugin : BaseIslandPlugin() {
         val ringing = entries.firstOrNull { it.ringing && it.key !in openedFor } ?: return
         val key = itemKey(ringing)
         ctx?.request?.invoke(PluginRequest.Expand(key, sticky = true))
-        if (ctx?.focusedKey?.invoke() == key) openedFor[ringing.key] = key
+        openedFor[ringing.key] = key
     }
 
     private fun closeSilenced() {
@@ -237,12 +245,13 @@ class TimerPlugin : BaseIslandPlugin() {
     private fun itemFor(entry: ChronometerEntry, more: Int): IslandItem {
         val key = itemKey(entry)
         val strings = textContext()
+        val now = System.currentTimeMillis()
         val time = if (entry.ringing) {
-            "-" + format((System.currentTimeMillis() - entry.base).coerceAtLeast(0L))
+            "-" + format((now - entry.base).coerceAtLeast(0L))
         } else if (IslandStillness.isStill && !isUrgent(entry)) {
-            IslandStillness.coarse(strings, entry.displayMillis(), entry.countDown)
+            IslandStillness.coarse(strings, entry.displayMillis(now), entry.countDown)
         } else {
-            format(entry.displayMillis())
+            format(entry.displayMillis(now), entry.countDown)
         }
         val icon = if (entry.countDown) R.drawable.rounded_timer_24 else R.drawable.rounded_av_timer_24
         val label = TimerLabels.title(entry.isScreenRecording, entry.countDown, entry.title)
@@ -293,7 +302,7 @@ class TimerPlugin : BaseIslandPlugin() {
                                 modifier = Modifier.padding(horizontal = side),
                             )
                         } else {
-                            TimerList(entry.timers, label.takeIf { entry.isScreenRecording }, Modifier.padding(horizontal = side))
+                            TimerList(entry.timers, now, label.takeIf { entry.isScreenRecording }, Modifier.padding(horizontal = side))
                         }
                         if (entry.actions.isNotEmpty()) {
                             Spacer(Modifier.height(14.dp))
@@ -305,7 +314,12 @@ class TimerPlugin : BaseIslandPlugin() {
                                     val title = if (entry.isScreenRecording) {
                                         TimerLabels.recordingAction(action.title)?.let { strings.getString(it) }
                                     } else null
-                                    ConnectedItem({ action.perform(context) }) { ConnectedTextLabel(title ?: action.title) }
+                                    ConnectedItem({
+                                        if (!scope.isolatedPreview && ctx != null && settings.isIslandShowTimersEnabled() &&
+                                            !ChronometerRepository.performAction(context, action)) {
+                                            Toast.makeText(context, strings.getString(R.string.island_timer_action_failed), Toast.LENGTH_SHORT).show()
+                                        }
+                                    }) { ConnectedTextLabel(title ?: action.title) }
                                 },
                             )
                         }
@@ -321,7 +335,7 @@ class TimerPlugin : BaseIslandPlugin() {
                 IslandLiveCard(
                     key = "$key#$index",
                     icon = { TimerGlyph(entry, icon, 36.dp, islandAccent()) },
-                    value = format(timer.displayMillis()),
+                    value = format(timer.displayMillis(now), timer.countDown),
                     label = if (entry.isScreenRecording) label else timer.label ?: label,
                 )
             },
@@ -331,13 +345,7 @@ class TimerPlugin : BaseIslandPlugin() {
     }
 
     @androidx.compose.runtime.Composable
-    private fun TimerList(timers: List<ChronometerTimer>, recordingLabel: String?, modifier: Modifier) {
-        val now by produceState(System.currentTimeMillis(), timers) {
-            while (true) {
-                value = System.currentTimeMillis()
-                delay(timers.filter { it.running }.minOfOrNull { msUntilNextSecond(it.displayMillis(value), it.countDown) } ?: 1000L)
-            }
-        }
+    private fun TimerList(timers: List<ChronometerTimer>, now: Long, recordingLabel: String?, modifier: Modifier) {
         Column(modifier.heightIn(max = TIMER_LIST_MAX_HEIGHT).verticalScroll(rememberScrollState())) {
             timers.forEach { timer ->
                 val millis = timer.displayMillis(now)
@@ -348,7 +356,7 @@ class TimerPlugin : BaseIslandPlugin() {
                         Modifier.weight(1f),
                     )
                     RollingText(
-                        text = format(millis),
+                        text = format(millis, timer.countDown),
                         style = IslandTextStyles.compact.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
                         modifier = Modifier.alpha(if (timer.running) 1f else 0.6f),
                     )
@@ -363,8 +371,8 @@ class TimerPlugin : BaseIslandPlugin() {
         else IslandIcon(fallback, size = size, tint = tint)
     }
 
-    private fun format(millis: Long): String {
-        val total = millis / 1000L
+    private fun format(millis: Long, countDown: Boolean = false): String {
+        val total = timerSeconds(millis, countDown)
         val h = total / 3600
         val m = (total % 3600) / 60
         val s = total % 60

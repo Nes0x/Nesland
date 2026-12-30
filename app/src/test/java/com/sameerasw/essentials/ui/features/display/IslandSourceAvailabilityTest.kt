@@ -33,6 +33,8 @@ class IslandSourceAvailabilityTest {
         val idle = ready.copy(travelEnabled = false, consciousGateEnabled = false, caffeinateRunning = false)
         assertEquals(setOf("media", "notifications"), IslandSourceAvailability.active(configured, idle))
         assertEquals(configured, IslandSourceAvailability.active(configured, ready))
+        assertEquals(setOf("travel", "caffeinate", "conscious_gate"), idle.disabledTools)
+        assertTrue(ready.disabledTools.isEmpty())
     }
 
     @Test fun providerRuleGroupReflectsActualVisibleVerifiedProviders() {

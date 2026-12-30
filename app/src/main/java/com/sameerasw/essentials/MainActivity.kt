@@ -1068,7 +1068,7 @@ class MainActivity : AppCompatActivity() {
                             }
                         } else if (isWhatsNewVisible && !showUpdateSheet && !showInstructionsSheet) {
                             NeslandWhatsNewSheet(
-                                notes = remember(isWhatsNewVisible) { WhatsNewState.pendingSummary(context) },
+                                summary = remember(isWhatsNewVisible) { WhatsNewState.pendingSummary(context) },
                                 onDismiss = { viewModel.completeWhatsNew(context) },
                             )
                         }

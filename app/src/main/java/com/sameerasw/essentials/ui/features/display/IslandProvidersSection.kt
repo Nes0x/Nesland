@@ -1,7 +1,6 @@
 package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
-import android.widget.Toast
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
 import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +27,8 @@ import androidx.compose.ui.platform.LocalView
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -107,6 +108,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
         NeslandDisclosure(expanded = expanded, topGap = 2.dp) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 providers.forEach { provider ->
+                    val canOpen = remember(provider, refresh) { ProviderDiscovery.canOpenSettings(context, provider) }
                     IconToggleItem(
                         leadingIcon = ProviderAppIcon(provider.packageName),
                         title = provider.label,
@@ -122,7 +124,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                             refresh++
                             onChanged()
                         },
-                        onSettingsClick = { ProviderDiscovery.openSettings(context, provider) },
+                        onSettingsClick = if (canOpen) ({ ProviderDiscovery.openSettings(context, provider) }) else null,
                         modifier = Modifier.whatsNewSetting("island_app_${provider.packageName}", "Island"),
                     )
                 }
@@ -130,6 +132,8 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
                     IconToggleItem(
                         iconRes = known.iconRes,
                         title = stringResource(known.nameRes),
+                        description = stringResource(R.string.island_provider_compatibility_unknown),
+                        descriptionRes = R.string.island_provider_compatibility_unknown,
                         showToggle = false,
                         onClick = {
                             HapticUtil.performVirtualKeyHaptic(view)
@@ -158,26 +162,34 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
 fun ProviderPairingFlow(provider: ProviderInfo, onChanged: () -> Unit, onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val trust = remember { ProviderTrustStore(SettingsRepository(context)) }
-    var busy by remember { mutableStateOf(false) }
+    var attempt by remember(provider.packageName) { mutableStateOf<Job?>(null) }
+    var failure by remember(provider.packageName) { mutableStateOf<PairingResult?>(null) }
     val scope = rememberCoroutineScope()
 
     IslandProviderPairingSheet(
         provider = provider,
-        busy = busy,
+        busy = attempt != null,
+        failure = failure,
         onAllow = {
-            busy = true
-            scope.launch {
-                val result = ProviderPairing.grant(context, provider)
-                if (result == PairingResult.Granted && trust.enable(context, provider.packageName)) {
-                    onChanged()
-                    onDismissRequest()
-                } else {
-                    val message = if (result == PairingResult.Refused) R.string.island_provider_pair_refused else R.string.island_provider_pair_failed
-                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            failure = null
+            attempt = scope.launch(start = CoroutineStart.LAZY) {
+                try {
+                    val result = ProviderPairing.grant(context, provider, trust)
+                    if (result == PairingResult.Granted) {
+                        onChanged()
+                        onDismissRequest()
+                    } else {
+                        failure = result
+                    }
+                } finally {
+                    attempt = null
                 }
-                busy = false
             }
+            attempt?.start()
         },
-        onDismissRequest = { if (!busy) onDismissRequest() },
+        onDismissRequest = {
+            attempt?.cancel()
+            onDismissRequest()
+        },
     )
 }

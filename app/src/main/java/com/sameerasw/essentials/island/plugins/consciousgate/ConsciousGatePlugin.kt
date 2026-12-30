@@ -1,20 +1,14 @@
 package com.sameerasw.essentials.island.plugins.consciousgate
 
-import com.sameerasw.essentials.utils.AppIconUtil
-import com.sameerasw.essentials.island.ui.components.MarqueeText
-import android.content.Context
-import android.os.PowerManager
 import android.graphics.Bitmap
+import android.os.PowerManager
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
-import com.sameerasw.essentials.island.ui.components.CameraRow
-import com.sameerasw.essentials.island.ui.components.RollingText
 import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
@@ -24,18 +18,26 @@ import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.plugins.launchPackage
-import com.sameerasw.essentials.island.ui.IslandTextStyles
-import com.sameerasw.essentials.island.ui.components.IslandBitmap
-import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
-import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.island.ui.IslandHaptics
-import pl.nes0x.nesland.haptics.IslandHapticTarget
+import com.sameerasw.essentials.island.ui.IslandTextStyles
+import com.sameerasw.essentials.island.ui.components.CameraRow
+import com.sameerasw.essentials.island.ui.components.IslandBitmap
+import com.sameerasw.essentials.island.ui.components.MarqueeText
+import com.sameerasw.essentials.island.ui.components.RollingText
+import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
+import com.sameerasw.essentials.utils.AppIconUtil
+import com.sameerasw.essentials.utils.chronometer.timerSeconds
 import java.util.Locale
+import pl.nes0x.nesland.R
+import pl.nes0x.nesland.haptics.IslandHapticTarget
 
 class ConsciousGatePlugin : BaseIslandPlugin() {
     override val id = "conscious_gate"
 
-    override val settingKeys = setOf(SettingsRepository.KEY_ISLAND_SHOW_CONSCIOUS_GATE)
+    override val settingKeys = setOf(
+        SettingsRepository.KEY_ISLAND_SHOW_CONSCIOUS_GATE,
+        SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED,
+    )
 
     private var cachedPkg: String? = null
     private var cachedIcon: Bitmap? = null
@@ -44,13 +46,17 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
 
     override fun onStop() {
         ctx?.mainHandler?.removeCallbacks(tick)
+        cachedIcon = null
+        cachedPkg = null
         lastHapticSecond = -1L
     }
 
     override fun refresh() {
         val c = ctx ?: return
         c.mainHandler.removeCallbacks(tick)
-        val session = if (settings.isIslandShowConsciousGateEnabled()) {
+        val session = if (settings.getBoolean(SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED) &&
+            settings.isIslandShowConsciousGateEnabled()
+        ) {
             ScreenOffAccessibilityService.instance?.getActiveConsciousGateSession()
         } else {
             null
@@ -64,7 +70,7 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
             return
         }
 
-        val totalSec = remaining / 1000L
+        val totalSec = timerSeconds(remaining, countDown = true)
         val timer = String.format(Locale.getDefault(), "%02d:%02d", totalSec / 60L, totalSec % 60L)
         if (cachedPkg != session.packageName || cachedIcon == null) {
             cachedPkg = session.packageName
@@ -109,9 +115,8 @@ class ConsciousGatePlugin : BaseIslandPlugin() {
 
         if (lastHapticSecond != totalSec) {
             lastHapticSecond = totalSec
-            val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
             val interactive = context.getSystemService(PowerManager::class.java)?.isInteractive != false
-            if (interactive && prefs.getBoolean("conscious_gate_feel_every_second", false)) {
+            if (interactive && settings.getBoolean(SettingsRepository.KEY_CONSCIOUS_GATE_FEEL_EVERY_SECOND)) {
                 IslandHaptics.scrollTick(context, target = IslandHapticTarget.NOTIFICATION)
             }
         }

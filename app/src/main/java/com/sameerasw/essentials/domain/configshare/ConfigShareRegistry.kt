@@ -43,7 +43,7 @@ object ConfigShareRegistry {
         setOf(
             "long_press_action", "slide_mode", "slide_track", "slide_invert_direction",
             "always_gestures", "swipe_switch_bubbles", "dismiss_on_outside", "gesture_hints", "dismiss_direction",
-            "notif_tap_to_open", "tap_to_open_expanded", "time_tap_opens_clock",
+            "notif_tap_to_open", "tap_to_open_expanded", "time_tap_opens_clock", "time_clock_app",
             "otp_tap_to_copy", "otp_dismiss_after_copy", "disable_interactions_in_fullscreen",
             "hide_in_owner_app", "hide_media_in_owner_app", "hide_on_shade", "keep_in_fullscreen",
         )
@@ -57,7 +57,7 @@ object ConfigShareRegistry {
 
     private val islandVisuals =
         setOf(
-            "notif_themed_bubble", "font_scale", "animation_speed", "prefer_still", "chips",
+            "notif_themed_bubble", "font_scale", "animation_speed", "animation_style", "animation_smooth_variant", "animation_expand", "animation_collapse", "animation_appear", "animation_disappear", "prefer_still", "chips",
             "time_chip", "line_stage_enabled", "preview_ring", "preview_stage",
         )
 

@@ -1,7 +1,12 @@
 package com.sameerasw.essentials.domain.configshare
 
+import com.sameerasw.essentials.domain.model.FinalWindow
+import com.sameerasw.essentials.domain.model.ScoreField
+import com.sameerasw.essentials.domain.model.SportsOptions
+import com.sameerasw.essentials.domain.model.SportsTap
 import com.google.gson.JsonElement
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.utils.TemperatureUnit
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.Bool
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.Choice
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.CsvList
@@ -42,7 +47,7 @@ object SharedSettingSchema {
             "battery_hide_locked", "timeout_after_marquee", "show_glow", "glow_rim", "glow_dynamic", "prefer_still",
             "still_hide_media_icon", "notif_themed_bubble", "catch_up_enabled", "show_media", "show_calendar",
             "show_conscious_gate", "show_time_battery", "time_show_seconds", "themed_text", "themed_app_icons",
-            "chips", "time_chip", "icon_material_you", "time_leading_zero", "time_day_suffix",
+            "chips", "time_chip", "icon_material_you", "icon_color_fallback", "time_leading_zero", "time_day_suffix",
             "time_tap_opens_clock", "show_battery", "show_flashlight", "battery_percentage", "slide_track",
             "like_while_playing", "slide_invert_direction", "battery_percentage_conditional", "battery_status_icon",
             "battery_icon_conditional", "battery_only_low", "battery_peek_alerts", "devices_battery_only_low",
@@ -63,6 +68,7 @@ object SharedSettingSchema {
             "time_battery_launcher_only", "calendar_launcher_only", "alarm_launcher_only", "alarm_hide_time",
             "alarm_show_remaining", "show_travel", "show_caffeinate", "caffeinate_show_time", "show_devices",
             "devices_alerts_new", "show_navigation", "navigation_peek_after_expand", "navigation_hide_while_driving",
+            "show_nfc", "show_other_profile", "show_google_sports", "bubble_nfc", "bubble_other_profile", "bubble_google_sports",
             "navigation_hide_in_app", "show_hotspot", "show_device_state", "device_state_keep_until_dismiss",
             "show_starlink", "starlink_compact", "starlink_speeds", "starlink_hide_unit", "starlink_hide_arrow",
             "starlink_chip", "starlink_status_color", "brief_enabled", "brief_phone_battery", "brief_wifi_name", "brief_show_alarm",
@@ -107,6 +113,12 @@ object SharedSettingSchema {
                 "bond_scale" to FloatRange(0.1f, 3f),
                 "font_scale" to FloatRange(0.8f, 1.3f),
                 "animation_speed" to FloatRange(0.5f, 1.5f),
+                "animation_style" to Choice(com.sameerasw.essentials.island.model.IslandAnimationStyle.entries.map { it.key }.toSet()),
+                "animation_smooth_variant" to Choice(com.sameerasw.essentials.island.model.IslandAnimationStyle.smoothVariants.map { it.key }.toSet()),
+                "animation_expand" to Choice(com.sameerasw.essentials.island.model.IslandAnimationStyle.entries.map { it.key }.toSet() + "inherit"),
+                "animation_collapse" to Choice(com.sameerasw.essentials.island.model.IslandAnimationStyle.entries.map { it.key }.toSet() + "inherit"),
+                "animation_appear" to Choice(com.sameerasw.essentials.island.model.IslandAnimationStyle.entries.map { it.key }.toSet() + "inherit"),
+                "animation_disappear" to Choice(com.sameerasw.essentials.island.model.IslandAnimationStyle.entries.map { it.key }.toSet() + "inherit"),
                 "max_items" to IntRange(1, 6),
                 "secondary_bubble_side" to choice("left", "right"),
                 "expanded_scale" to FloatRange(1f, 1.3f),
@@ -161,6 +173,7 @@ object SharedSettingSchema {
                 "show_when" to choice("unlocked", "screen_on", "always"),
                 "dismiss_direction" to choice("horizontal", "down"),
                 "time_format" to choice("system", "12h", "24h"),
+                "time_clock_app" to SharedSettingSpec.ClockApp,
                 "time_period" to choice("none", "am_pm"),
                 "battery_style" to choice("ring", "icon"),
                 "devices_battery_style" to choice("ring", "icon"),
@@ -238,7 +251,14 @@ object SharedSettingSchema {
         )
 
     internal val specs: Map<String, SharedSettingSpec> =
-        island.mapKeys { "island_${it.key}" } + duo.mapKeys { "duo_${it.key}" } + statusBar
+        island.mapKeys { "island_${it.key}" } + duo.mapKeys { "duo_${it.key}" } + statusBar +
+            (TemperatureUnit.KEY to Choice(TemperatureUnit.entries.map { it.wire }.toSet())) +
+            ScoreField.entries.associate { it.key to Bool } + mapOf(
+                SportsOptions.FILTER to SharedSettingSpec.SportsFilter,
+                SportsOptions.FINISHED to Bool,
+                SportsTap.KEY to Choice(SportsTap.entries.map { it.wire }.toSet()),
+                FinalWindow.KEY to Choice(FinalWindow.entries.map { it.wire }.toSet()),
+            )
 
     fun specOf(key: String): SharedSettingSpec? {
         val base = key.substringBefore('@')

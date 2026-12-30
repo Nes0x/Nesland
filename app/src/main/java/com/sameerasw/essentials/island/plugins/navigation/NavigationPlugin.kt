@@ -1,6 +1,5 @@
 package com.sameerasw.essentials.island.plugins.navigation
 
-import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.components.islandAccent
 
 import androidx.compose.material3.MaterialTheme
@@ -58,17 +57,17 @@ class NavigationPlugin : BaseIslandPlugin() {
         render()
     }
 
+    private var routeRevision = 0L
     private val endExpand = Runnable {
         val c = ctx ?: return@Runnable
         if (c.focusedKey() != ITEM_KEY || c.currentStage() != IslandStage.Expanded) return@Runnable
-        c.request(PluginRequest.Collapse(ITEM_KEY))
-        if (settings.isIslandNavigationPeekAfterExpandEnabled() && settings.isIslandLineStageEnabled()) {
-            c.mainHandler.postDelayed(peekAfterCollapse, IslandMotion.wall(COLLAPSE_ANIM_MS))
-        }
-    }
-
-    private val peekAfterCollapse = Runnable {
-        ctx?.request?.invoke(PluginRequest.Peek(ITEM_KEY, settings.getIslandPeekDurationMs()))
+        val route = data ?: return@Runnable
+        val revision = routeRevision
+        c.request(PluginRequest.Collapse(ITEM_KEY) {
+            if (ctx === c && revision == routeRevision && route.key == data?.key && enabled() &&
+                settings.isIslandNavigationPeekAfterExpandEnabled() && settings.isIslandLineStageEnabled()
+            ) settings.getIslandPeekDurationMs() else null
+        })
     }
 
     private val listener = object : NotificationListener.NavigationNotificationListener {
@@ -87,7 +86,7 @@ class NavigationPlugin : BaseIslandPlugin() {
         NotificationListener.removeNavigationNotificationListener(listener)
         CarConnectionMonitor.removeListener(carListener)
         ctx?.mainHandler?.removeCallbacks(endExpand)
-        ctx?.mainHandler?.removeCallbacks(peekAfterCollapse)
+        routeRevision++
         ctx?.mainHandler?.removeCallbacks(endRoute)
         ctx?.mainHandler?.removeCallbacks(clearData)
         data = null
@@ -111,12 +110,13 @@ class NavigationPlugin : BaseIslandPlugin() {
                 c.mainHandler.postDelayed(clearData, CLEAR_GRACE_MS)
             }
             c.mainHandler.removeCallbacks(endExpand)
-            c.mainHandler.removeCallbacks(peekAfterCollapse)
+            routeRevision++
             c.mainHandler.removeCallbacks(endRoute)
             c.mainHandler.postDelayed(endRoute, ROUTE_GRACE_MS)
             return
         }
         c.mainHandler.removeCallbacks(clearData)
+        if (data?.key != stable.key || turned) routeRevision++
         data = stable
         render()
         c.mainHandler.removeCallbacks(endRoute)
@@ -147,7 +147,7 @@ class NavigationPlugin : BaseIslandPlugin() {
 
     private fun expand(c: IslandPluginContext) {
         if (c.focusedKey() == ITEM_KEY && c.currentStage() == IslandStage.Expanded) return
-        c.mainHandler.removeCallbacks(peekAfterCollapse)
+        routeRevision++
         c.request(PluginRequest.Expand(ITEM_KEY))
         c.mainHandler.removeCallbacks(endExpand)
         c.mainHandler.postDelayed(endExpand, EXPANDED_MS)
@@ -219,7 +219,6 @@ class NavigationPlugin : BaseIslandPlugin() {
         internal val observation = status.asStateFlow()
 
         private const val EXPANDED_MS = 6_000L
-        private const val COLLAPSE_ANIM_MS = 600L
         private const val ROUTE_GRACE_MS = 60_000L
         private const val CLEAR_GRACE_MS = 2_500L
     }

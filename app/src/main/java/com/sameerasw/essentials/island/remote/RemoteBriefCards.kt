@@ -59,6 +59,7 @@ import com.sameerasw.island.sdk.IslandCardShape
 import com.sameerasw.island.sdk.IslandSurfaceKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import pl.nes0x.islandkit.cards.configuration.NativeImageSize
 import pl.nes0x.nesland.haptics.IslandHapticOverride
 import pl.nes0x.nesland.haptics.IslandHapticTarget
 
@@ -94,6 +95,7 @@ class RemoteBriefCard(
     val cardContent: (@Composable (IslandExpandedScope) -> Unit)? = null,
     val haptic: IslandHapticOverride? = null,
     val shapePolicy: BriefCardShapePolicy = BriefCardShapePolicy.PROVIDER,
+    val imageSize: NativeImageSize = NativeImageSize.STANDARD,
 ) {
     val key: String get() = "$packageName:${payload.key}"
     val surfaceKey: String get() = IslandSurfaceKey.brief(payload.key)
@@ -131,10 +133,10 @@ object RemoteBriefCards {
 internal fun WideTemplate(card: RemoteBriefCard) {
     val payload = card.payload
     Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = BriefWideHeight).padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = card.wideHeight).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, 36.dp)
+        RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, card.imageSize.scaled(36).dp)
         Spacer(Modifier.width(12.dp))
         Text(
             payload.title,
@@ -151,7 +153,7 @@ internal fun WideTemplate(card: RemoteBriefCard) {
             modifier = Modifier.weight(1f),
         )
         payload.trailingIconId?.let { id ->
-            RemoteIcon(card.assets[id], payload.trailingTone, if (payload.trailingText == null) 20.dp else 16.dp)
+            RemoteIcon(card.assets[id], payload.trailingTone, card.imageSize.scaled(if (payload.trailingText == null) 20 else 16).dp)
         }
         payload.trailingText?.let {
             Spacer(Modifier.width(4.dp))
@@ -175,6 +177,11 @@ internal val BriefCardShape = RoundedCornerShape(BriefCardCorner)
 internal val BriefWideHeight = 64.dp
 internal val BriefSquareNaturalSize = 144.dp
 
+internal fun briefWideHeight(imageSize: NativeImageSize, drawsContent: Boolean) =
+    if (drawsContent) imageSize.customBriefHeightDp.dp else imageSize.scaled(64).dp
+
+internal val RemoteBriefCard.wideHeight get() = briefWideHeight(imageSize, payload.drawsContent)
+
 internal fun briefSquareSide(availableWidth: androidx.compose.ui.unit.Dp) =
     ((availableWidth - BriefSquareGap) / 2).coerceAtLeast(0.dp)
 
@@ -182,7 +189,7 @@ fun RemoteBriefCard.withShape(shape: String?): RemoteBriefCard =
     if (shape == null || shape == payload.shape) this
     else RemoteBriefCard(
         packageName, payload.copy(shape = shape), assets, handler, pageContent,
-        collapseAfterTap, openPageAfterTap, cardContent, haptic, shapePolicy,
+        collapseAfterTap, openPageAfterTap, cardContent, haptic, shapePolicy, imageSize,
     )
 
 fun RemoteBriefCard.withSourceShape(shape: String?): RemoteBriefCard =
@@ -214,7 +221,7 @@ fun RemoteBriefCardGroup(
     val first = cards.firstOrNull()
     if (first == null && tiles.isEmpty()) return
     if (first != null && !first.isSquare) {
-        val height = if (first.payload.drawsContent) Modifier.height(BriefWideHeight) else Modifier
+        val height = if (first.payload.drawsContent) Modifier.height(first.wideHeight) else Modifier
         CardSlot(first, scope, { onClick(first) }, modifier.fillMaxWidth().then(height).clip(BriefCardShape)) { WideTemplate(first) }
         return
     }
@@ -421,7 +428,7 @@ internal fun SquareTemplate(card: RemoteBriefCard) {
                 RemoteIcon(payload.iconId?.let(card.assets::get), payload.tone, minOf(maxWidth, maxHeight))
             }
             Row(Modifier.align(Alignment.TopEnd), verticalAlignment = Alignment.CenterVertically) {
-                payload.trailingIconId?.let { id -> RemoteIcon(card.assets[id], payload.trailingTone, 16.dp) }
+                payload.trailingIconId?.let { id -> RemoteIcon(card.assets[id], payload.trailingTone, card.imageSize.scaled(16).dp) }
                 payload.trailingText?.let {
                     Spacer(Modifier.width(4.dp))
                     Text(it, style = IslandTextStyles.body.copy(fontSize = 12.sp), maxLines = 1)

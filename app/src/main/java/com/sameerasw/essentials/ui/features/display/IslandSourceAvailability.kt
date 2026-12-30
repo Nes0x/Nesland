@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.essentials.domain.controller.CaffeinateController
+import com.sameerasw.essentials.domain.registry.FeatureDependencies
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.utils.PermissionUtils
@@ -36,11 +37,14 @@ internal data class IslandSourcePrerequisites(
     val consciousGateEnabled: Boolean,
     val caffeinateRunning: Boolean,
 ) {
+    val disabledTools: Set<String>
+        get() = FeatureDependencies.islandEntryToFeature.keys.filterNotTo(mutableSetOf(), ::permits)
+
     fun permits(source: String): Boolean = when (source) {
         "calls" -> callAccess
         "calendar" -> calendarAccess
         "devices" -> bluetoothAccess
-        "notifications", "live_updates", "timer", "navigation" -> notificationAccess
+        "notifications", "live_updates", "google_sports", "timer", "navigation" -> notificationAccess
         "travel" -> travelEnabled
         "conscious_gate" -> consciousGateEnabled
         "caffeinate" -> caffeinateRunning
@@ -67,6 +71,9 @@ internal object IslandSourceAvailability {
             "calendar" to isIslandShowCalendarEnabled(),
             "sound_mode" to isIslandShowSoundModeEnabled(),
             "network" to isIslandShowNetworkEnabled(),
+            "nfc" to isIslandShowNfcEnabled(),
+            "other_profile" to isIslandShowOtherProfileEnabled(),
+            "google_sports" to isIslandShowGoogleSportsEnabled(),
             "hotspot" to isIslandShowHotspotEnabled(),
             "devices" to isIslandShowDevicesEnabled(),
             "starlink" to isIslandShowStarlinkEnabled(),
@@ -92,7 +99,7 @@ internal object IslandSourceAvailability {
 }
 
 @Composable
-internal fun rememberActiveIslandSources(settings: SettingsRepository): Set<String> {
+private fun rememberSourceState(settings: SettingsRepository): Pair<Set<String>, Set<String>> {
     val context = LocalContext.current
     var refresh by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(settings) {
@@ -109,12 +116,13 @@ internal fun rememberActiveIslandSources(settings: SettingsRepository): Set<Stri
     }
     val running = CaffeinateController.isActive.value || CaffeinateController.isStarting.value
     return remember(settings, context, refresh, running) {
-        IslandSourceAvailability.active(
-            IslandSourceAvailability.configured(settings),
-            IslandSourceAvailability.prerequisites(context, settings, running),
-        )
+        val prerequisites = IslandSourceAvailability.prerequisites(context, settings, running)
+        IslandSourceAvailability.active(IslandSourceAvailability.configured(settings), prerequisites) to prerequisites.disabledTools
     }
 }
+
+@Composable
+internal fun rememberActiveIslandSources(settings: SettingsRepository): Set<String> = rememberSourceState(settings).first
 
 internal data class RuleSourceProvider(val id: String, val label: String, val active: Boolean)
 
@@ -122,6 +130,7 @@ internal data class RuleSourceProvider(val id: String, val label: String, val ac
 internal data class IslandSourceSelection(
     val builtIn: Set<String>,
     val providers: List<RuleSourceProvider>?,
+    val disabledTools: Set<String> = emptySet(),
 ) {
     val activeIds: Set<String> get() = builtIn + providers.orEmpty().filter { it.active }.map { it.id }
 
@@ -132,7 +141,7 @@ internal data class IslandSourceSelection(
 @Composable
 internal fun rememberIslandSourceSelection(settings: SettingsRepository): IslandSourceSelection {
     val context = LocalContext.current
-    val enabledSources = rememberActiveIslandSources(settings)
+    val (enabledSources, disabledTools) = rememberSourceState(settings)
     var providerRefresh by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(settings) {
         providerRefresh++
@@ -158,7 +167,7 @@ internal fun rememberIslandSourceSelection(settings: SettingsRepository): Island
                 }
         }
     }
-    return remember(enabledSources, providers) { IslandSourceSelection(enabledSources, providers) }
+    return remember(enabledSources, providers, disabledTools) { IslandSourceSelection(enabledSources, providers, disabledTools) }
 }
 
 private val activeSourceSection = SelectionSection(R.string.island_sources_active)
@@ -190,5 +199,5 @@ internal fun rememberRuleSourceOptions(
     settings: SettingsRepository,
 ): List<SelectionOption<String>> {
     val availability = rememberIslandSourceSelection(settings)
-    return remember(choices, availability) { sourceSelectionOptions(choices, availability.activeRuleGroups) }
+    return remember(choices, availability) { sourceSelectionOptions(choices - availability.disabledTools, availability.activeRuleGroups) }
 }

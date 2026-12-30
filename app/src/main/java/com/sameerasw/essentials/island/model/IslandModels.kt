@@ -31,6 +31,7 @@ object IslandPriority {
     const val NOTIFICATION = 10
     const val FLASHLIGHT = 20
     const val NAVIGATION = 22
+    const val GOOGLE_SPORTS = 24
     const val TIMER = 25
     const val MEDIA = 30
     const val CONSCIOUS_GATE = 40
@@ -43,6 +44,8 @@ object IslandPriority {
     const val HOTSPOT = 61
     const val DEVICES = 62
     const val STARLINK = 63
+    const val NFC = 64
+    const val OTHER_PROFILE = 65
     const val ALARM = 90
     const val DEFAULT = 100
 }
@@ -109,6 +112,8 @@ class InteractionOverrides(
     val onLineTap: (() -> Boolean)? = null,
     val haptics: IslandHapticOverrides = IslandHapticOverrides.Empty,
     val hapticTarget: IslandHapticTarget = IslandHapticTarget.PILL,
+    // Opt in only when tapping should open the source before the ordinary expansion path.
+    val openOnTap: Boolean = false,
 ) {
     companion object {
         val Default = InteractionOverrides()
@@ -393,5 +398,6 @@ sealed interface PluginRequest {
     data class ProviderArrival(val item: IslandItem) : PluginRequest
     data class Peek(val itemKey: String, val durationMs: Long, val sticky: Boolean = false) : PluginRequest
     data class Expand(val itemKey: String, val sticky: Boolean = false, val manual: Boolean = false) : PluginRequest
-    data class Collapse(val itemKey: String) : PluginRequest
+    // Resolve the optional follow-up only after this collapse commits and its focus is released.
+    data class Collapse(val itemKey: String, val peekAfter: (() -> Long?)? = null) : PluginRequest
 }

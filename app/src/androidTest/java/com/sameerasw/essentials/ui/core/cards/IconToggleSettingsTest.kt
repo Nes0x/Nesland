@@ -32,7 +32,6 @@ class IconToggleSettingsTest {
                     title = title,
                     isChecked = false,
                     onSettingsClick = { opened++ },
-                    showSettingsWhenOff = true,
                     onCheckedChange = { toggled++ },
                 )
             }
@@ -41,6 +40,35 @@ class IconToggleSettingsTest {
         compose.runOnIdle {
             assertEquals(1, opened)
             assertEquals(0, toggled)
+        }
+    }
+
+    @Test
+    fun settingsOnOffAndOrdinaryNavigationRowsAreIndependentOfTheirMainAction() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        var opened = 0
+        var navigated = 0
+        compose.setContent {
+            MaterialTheme {
+                androidx.compose.foundation.layout.Column {
+                    IconToggleItem(
+                        title = "Off with navigation",
+                        isChecked = false,
+                        onClick = { navigated++ },
+                        onSettingsClick = { opened++ },
+                    )
+                    IconToggleItem(
+                        title = "No options",
+                        isChecked = false,
+                    )
+                }
+            }
+        }
+        compose.onNodeWithContentDescription(app.getString(R.string.content_desc_feature_settings, "Off with navigation")).performClick()
+        compose.onAllNodesWithContentDescription(app.getString(R.string.content_desc_feature_settings, "No options")).assertCountEquals(0)
+        compose.runOnIdle {
+            assertEquals(1, opened)
+            assertEquals(0, navigated)
         }
     }
 
@@ -57,7 +85,6 @@ class IconToggleSettingsTest {
                     title = title,
                     isChecked = true,
                     onSettingsClick = { opened++ },
-                    showSettingsWhenOff = true,
                     onCheckedChange = { toggled++ },
                     helpText = "Help should not add another warning",
                     infoText = "Old warning",
