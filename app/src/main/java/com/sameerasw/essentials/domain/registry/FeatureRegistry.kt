@@ -48,7 +48,8 @@ object FeatureRegistry {
         val supportCache = mutableMapOf<String, Boolean>()
 
         fun isVisible(feature: Feature): Boolean {
-            supportCache[feature.id]?.let { return it }            val supported = includeUnsupported || feature.isDeviceSupported(context)
+            supportCache[feature.id]?.let { return it }
+            val supported = includeUnsupported || feature.isDeviceSupported(context)
             val visible =
                 supported &&
                     (includeLegacy || !feature.isLegacy) &&
@@ -466,6 +467,8 @@ object FeatureRegistry {
                             R.string.island_other_pulse_description,
                             "island_pulse_shadow_on_notification",
                         ),
+                        SearchSetting(R.string.island_section_icon_color, R.string.island_icon_colors_from_wallpaper_desc, "island_icon_color_mode"),
+                        SearchSetting(R.string.island_themed_app_icons_title, R.string.island_icon_colors_themed_apps_desc, "island_themed_app_icons_title"),
                         SearchSetting(R.string.island_animation_styles_title, R.string.island_animation_style_help, "island_animation_styles"),
                         SearchSetting(R.string.island_animation_default_title, R.string.island_animation_style_help, "island_animation_style"),
                         SearchSetting(R.string.island_animation_variant_title, R.string.island_animation_variant_help, "island_animation_smooth_variant"),

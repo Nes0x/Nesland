@@ -76,6 +76,7 @@ internal class AutomationGroup(@StringRes private val groupRes: Int) {
         key: String, @StringRes label: Int,
         get: (SettingsRepository) -> String, set: (SettingsRepository, String) -> Unit,
         options: List<AppAutomationChoice>,
-    ) = AppAutomationSetting(key, label, groupRes, setOf(key), AppAutomationValue.Choice(options),
+        dependencies: Set<String> = emptySet(),
+    ) = AppAutomationSetting(key, label, groupRes, setOf(key) + dependencies, AppAutomationValue.Choice(options),
         { get(SettingsRepository(it)) }, { context, raw -> set(SettingsRepository(context), raw) })
 }

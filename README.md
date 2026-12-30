@@ -44,6 +44,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - See a daily overview, media controls, timers and device information.
 - Create Island elements without writing code. Test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
+- Choose icon colors from content, your Android wallpaper palette or a fixed color.
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings.
 - Choose the clock app opened by the Island time and daily overview in the clock source options.
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
@@ -55,6 +56,8 @@ A customizable Island for Android. See notifications, music, device status and y
 1. Install Nesland on Android 8 or later.
 2. Follow the optional tutorial or import your Essentials settings.
 3. Explore the Welcome to Nesland guide, then enable the Island, grant the permissions you need and make it your own.
+
+External Island add-ons must explicitly support Nesland; older Essentials/Island-only providers may refuse pairing. See [provider compatibility](docs/ISLAND_PROVIDERS.md#security-model).
 
 Some advanced features need additional permissions or Shizuku. Compatibility mode can pause Nesland in selected apps, but cannot guarantee access to them.
 

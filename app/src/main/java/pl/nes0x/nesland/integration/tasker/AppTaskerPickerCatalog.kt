@@ -62,7 +62,7 @@ private val placementGroups = mapOf(
 private val visualGroups = mapOf(
     R.string.tasker_picker_layout_text to setOf(
         R.string.island_balance_compact_title, R.string.island_persistent_order_title,
-        R.string.island_font_scale_title,
+        R.string.island_font_scale_title, R.string.island_section_icon_color, R.string.island_themed_app_icons_title,
     ),
     R.string.tasker_picker_effects to setOf(
         R.string.island_show_glow_title, R.string.island_transparency_title,

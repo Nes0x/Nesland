@@ -4549,6 +4549,25 @@ class SettingsRepository(
 
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
 
+    fun getIslandIconColorSelection(): String =
+        com.sameerasw.essentials.island.model.IslandIconColorMode.fromStored(
+            getString(KEY_ISLAND_ICON_COLOR_MODE), getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true),
+        ).wire
+
+    fun setIslandIconColorSelection(value: String) {
+        val mode = com.sameerasw.essentials.island.model.IslandIconColorMode.fromWire(value)
+        val editor = prefs.edit()
+        when (mode) {
+            com.sameerasw.essentials.island.model.IslandIconColorMode.Dynamic ->
+                editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_DYNAMIC)
+            com.sameerasw.essentials.island.model.IslandIconColorMode.Wallpaper ->
+                editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_CUSTOM).putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true)
+            com.sameerasw.essentials.island.model.IslandIconColorMode.Custom ->
+                editor.putString(KEY_ISLAND_ICON_COLOR_MODE, ISLAND_ICON_COLOR_CUSTOM).putBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, false)
+        }
+        editor.apply()
+    }
+
     fun getIslandAnimationStyle(): String = IslandAnimationStyle.fromKey(getString(KEY_ISLAND_ANIMATION_STYLE)).key
 
     /** Keep the user's last Smooth-family variant even while another motion family is active. */

@@ -234,6 +234,18 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_school_24, R.string.welcome_update_title, R.string.welcome_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 67,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_color_mode"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_themed_app_icons_title"),
+                WhatsNewItem(ISLAND, "island_apps_section"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.island_icon_colors_from_wallpaper, R.string.island_icon_colors_from_wallpaper_desc),
+                WhatsNewNote(R.drawable.rounded_link_24, R.string.island_provider_pair_compat_update_title, R.string.island_provider_pair_compat_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

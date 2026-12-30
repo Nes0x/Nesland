@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Make wallpaper-based Island icon colors a direct choice alongside content-based and custom colors. Expose the selection and themed app icons to automation.
+- Show a persistent explanation and copyable compatibility details when a provider rejects pairing, without overriding its trust policy.
+
 - Show a dedicated Welcome to Nesland guide after first-time setup, with an evergreen overview of the app’s capabilities. Keep release notes and highlight acknowledgments independent.
 
 - Configure inactive sources and other configurable switches without enabling them first; retain unavailable hardware warnings. Organize the default and individual Island animation styles in a single swipe-to-dismiss bottom sheet.

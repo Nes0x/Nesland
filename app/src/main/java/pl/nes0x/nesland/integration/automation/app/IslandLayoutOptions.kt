@@ -1,6 +1,7 @@
 package pl.nes0x.nesland.integration.automation.app
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandIconColorMode
 import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
@@ -43,6 +44,14 @@ internal fun islandLayoutOptions(): List<AppAutomationSetting> = buildList {
         )))
     }
     with(AutomationGroup(R.string.island_section_visuals)) {
+        add(choice(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, R.string.island_section_icon_color,
+            SettingsRepository::getIslandIconColorSelection, SettingsRepository::setIslandIconColorSelection,
+            IslandIconColorMode.entries.map { AppAutomationChoice(it.wire, it.titleRes) },
+            dependencies = setOf(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU)))
+        add(toggle(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, R.string.island_themed_app_icons_title,
+            { it.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false) },
+            { repo, value -> repo.putBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, value) },
+            canEnable = { android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU }))
         add(toggle(SettingsRepository.KEY_ISLAND_BALANCE_COMPACT, R.string.island_balance_compact_title, SettingsRepository::isIslandBalanceCompactEnabled, SettingsRepository::setIslandBalanceCompactEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_PERSISTENT_ORDER, R.string.island_persistent_order_title, SettingsRepository::isIslandPersistentOrderEnabled, SettingsRepository::setIslandPersistentOrderEnabled))
         add(toggle(SettingsRepository.KEY_ISLAND_SHOW_GLOW, R.string.island_show_glow_title, SettingsRepository::isIslandShowGlowEnabled, SettingsRepository::setIslandShowGlowEnabled))

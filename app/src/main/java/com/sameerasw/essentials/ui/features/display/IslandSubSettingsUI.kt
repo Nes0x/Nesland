@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.ui.features.display
 
 import pl.nes0x.nesland.ui.design.resourceSelectionOption
+import com.sameerasw.essentials.island.model.IslandIconColorMode
 
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.filter
@@ -74,6 +75,7 @@ import kotlin.math.ceil
 import androidx.compose.ui.platform.LocalConfiguration
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
+import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
@@ -1057,43 +1059,54 @@ fun IslandVisualsSettingsUI(
 
         IslandSettingsSection(R.string.island_section_icon_color) {
             val iconSettings = remember { SettingsRepository(context) }
-            var colorMode by remember {
-                mutableStateOf(iconSettings.getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, null) ?: SettingsRepository.ISLAND_ICON_COLOR_DYNAMIC)
-            }
-            var materialYou by remember { mutableStateOf(iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)) }
+            val colorMode by remember(iconSettings) { iconSettings.observeKeyChanges().map {
+                IslandIconColorMode.fromWire(iconSettings.getIslandIconColorSelection())
+            } }.collectAsState(initial = IslandIconColorMode.fromWire(iconSettings.getIslandIconColorSelection()))
+            val materialYou by remember(iconSettings) { iconSettings.observeKeyChanges().map {
+                iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)
+            } }.collectAsState(initial = iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true))
             var customColor by remember {
                 mutableStateOf(iconSettings.getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, null) ?: "#FFFFFF")
             }
-            val modeLabels = mapOf(
-                SettingsRepository.ISLAND_ICON_COLOR_DYNAMIC to stringResource(R.string.island_icon_color_dynamic),
-                SettingsRepository.ISLAND_ICON_COLOR_CUSTOM to stringResource(R.string.island_icon_color_custom),
-            )
-            SegmentedPicker(
-                items = modeLabels.keys.toList(),
-                selectedItem = colorMode,
-                onItemSelected = {
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    colorMode = it
-                    iconSettings.putString(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, it)
-                },
-                labelProvider = { modeLabels[it].orEmpty() },
-                title = R.string.island_section_icon_color,
-                modifier = Modifier.fillMaxWidth().highlight("island_icon_color_mode", highlightSetting),
-            )
-            IconToggleItem(
+            var paletteOpen by rememberSaveable { mutableStateOf(false) }
+            ConfigPickerItem(
+                title = stringResource(R.string.island_section_icon_color),
+                titleRes = R.string.island_section_icon_color,
+                selectedValue = stringResource(colorMode.titleRes),
                 iconRes = R.drawable.rounded_palette_24,
-                title = stringResource(R.string.island_icon_material_you_title),
-                titleRes = R.string.island_icon_material_you_title,
-                isChecked = materialYou,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    materialYou = checked
-                    iconSettings.putBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, checked)
+                modifier = Modifier.whatsNewSetting("island_icon_color_mode", ISLAND_VISUALS_FEATURE_ID)
+                    .highlight("island_icon_color_mode", highlightSetting, aliases = setOf("island_icon_material_you_title")),
+                onOpenPicker = { paletteOpen = true },
+            ) {}
+            if (paletteOpen) NeslandChoiceSheet(
+                title = stringResource(R.string.island_section_icon_color),
+                titleRes = R.string.island_section_icon_color,
+                options = IslandIconColorMode.entries.map { mode ->
+                    resourceSelectionOption(mode, mode.titleRes, mode.descriptionRes)
                 },
-                modifier = Modifier.highlight("island_icon_material_you_title", highlightSetting),
+                selected = setOf(colorMode),
+                style = SelectionStyle.SINGLE,
+                onDismissRequest = { paletteOpen = false },
+                onChoose = { mode ->
+                    iconSettings.setIslandIconColorSelection(mode.wire)
+                    paletteOpen = false
+                },
             )
+            if (colorMode == IslandIconColorMode.Dynamic) {
+                IconToggleItem(
+                    iconRes = R.drawable.rounded_palette_24,
+                    title = stringResource(R.string.island_icon_colors_wallpaper_fallback),
+                    titleRes = R.string.island_icon_colors_wallpaper_fallback,
+                    isChecked = materialYou,
+                    onCheckedChange = { checked ->
+                        HapticUtil.performVirtualKeyHaptic(view)
+                        iconSettings.putBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, checked)
+                    },
+                    modifier = Modifier.highlight("island_icon_material_you_title", highlightSetting),
+                )
+            }
             AnimatedVisibility(
-                visible = colorMode == SettingsRepository.ISLAND_ICON_COLOR_CUSTOM && !materialYou,
+                visible = colorMode == IslandIconColorMode.Custom,
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically(),
             ) {
@@ -1121,15 +1134,19 @@ fun IslandVisualsSettingsUI(
                 modifier = Modifier.highlight("island_themed_text_title", highlightSetting),
             )
 
-            var themedAppIcons by remember { mutableStateOf(iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false)) }
+            val themedAppIcons by remember(iconSettings) { iconSettings.observeKeyChanges().map {
+                iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false)
+            } }.collectAsState(initial = iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false))
             IconToggleItem(
                 iconRes = R.drawable.rounded_apps_24,
                 title = stringResource(R.string.island_themed_app_icons_title),
                 titleRes = R.string.island_themed_app_icons_title,
+                description = stringResource(R.string.island_icon_colors_themed_apps_desc),
+                descriptionRes = R.string.island_icon_colors_themed_apps_desc,
                 isChecked = themedAppIcons,
+                unavailableReason = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) stringResource(R.string.island_icon_colors_themed_apps_desc) else null,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
-                    themedAppIcons = checked
                     iconSettings.putBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, checked)
                 },
                 modifier = Modifier.highlight("island_themed_app_icons_title", highlightSetting),

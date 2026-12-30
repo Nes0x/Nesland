@@ -1,7 +1,10 @@
 package pl.nes0x.nesland.integration.preview
 
 import android.graphics.Color as AndroidColor
-import androidx.compose.material3.MaterialTheme
+import android.os.Build
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import kotlinx.coroutines.flow.conflate
@@ -114,7 +117,13 @@ internal fun rememberNativePreviewAppearance(configuration: IslandConfiguration,
     val resolved = NativePresentation.fromConfiguration(configuration).resolve(
         preferences.capsule, preferences.bubble, preferences.chipsEnabled, preferences.bubbleEnabled,
     )
-    val baseColor = if (preferences.iconMaterialYou) MaterialTheme.colorScheme.primary else Color.White
+    val context = LocalContext.current
+    val androidConfig = LocalConfiguration.current
+    val wallpaperColor = remember(context, androidConfig) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) dynamicDarkColorScheme(context).primary
+        else darkColorScheme().primary
+    }
+    val baseColor = if (preferences.iconMaterialYou) wallpaperColor else Color.White
     val iconColor = readableOnDark(
         if (preferences.iconCustomMode) preferences.iconCustom ?: baseColor else item?.accent ?: colorOf(configuration["accent"]) ?: baseColor,
     )

@@ -1,0 +1,14 @@
+<resources>
+    <string name="island_icon_colors_from_content">From content</string>
+    <string name="island_icon_colors_from_content_desc">Use colors from the active element or app, with a fallback color.</string>
+    <string name="island_icon_colors_from_wallpaper">From wallpaper</string>
+    <string name="island_icon_colors_from_wallpaper_desc">Use Android’s wallpaper-based system palette on Android 12 or later; older devices use the default theme.</string>
+    <string name="island_icon_colors_custom_desc">Choose your own fixed color.</string>
+    <string name="island_icon_colors_wallpaper_fallback">Use wallpaper colors as fallback</string>
+    <string name="island_icon_colors_themed_apps_desc">Tint app icons to match the selected Island colors on Android 13 or later.</string>
+    <string name="island_provider_pair_refused_help">The other app refused the connection. It may need an update to support Nesland. Contact its developer if the problem persists.</string>
+    <string name="island_provider_pair_retry_help">Check that the other app is installed and up to date, then try again.</string>
+    <string name="island_provider_pair_copy_details">Copy compatibility details</string>
+    <string name="island_provider_pair_compat_update_title">Clearer add-on compatibility messages</string>
+    <string name="island_provider_pair_compat_update_body">If an external app refuses a connection, Nesland explains why and lets you copy details for its developer.</string>
+</resources>

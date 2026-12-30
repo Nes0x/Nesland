@@ -799,7 +799,7 @@
     <string name="island_provider_allow">Zezwól</string>
     <string name="island_provider_deny">Odmów</string>
     <string name="island_provider_pair_failed">Nie udało się połączyć z aplikacją</string>
-    <string name="island_provider_pair_refused">Ta aplikacja nie zezwala na połączenie z tą wersją Nesland.</string>
+    <string name="island_provider_pair_refused">Druga aplikacja odmówiła połączenia</string>
     <string name="app_airsync">AirSync</string>
     <string name="app_minus">Minus</string>
     <string name="app_synced">Synced</string>

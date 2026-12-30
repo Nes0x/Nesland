@@ -2,6 +2,9 @@ package com.sameerasw.essentials.ui.features.display.sheets
 
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
 import android.graphics.drawable.Drawable
+import android.content.ClipData
+import android.content.ClipboardManager
+import com.sameerasw.essentials.island.remote.PairingResult
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +24,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -48,6 +53,7 @@ import com.sameerasw.island.sdk.IslandIdentity
 fun IslandProviderPairingSheet(
     provider: ProviderInfo,
     busy: Boolean,
+    failure: PairingResult?,
     onAllow: () -> Unit,
     onDismissRequest: () -> Unit,
 ) {
@@ -134,6 +140,36 @@ fun IslandProviderPairingSheet(
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
+                }
+            }
+            if (failure != null) {
+                val refused = failure == PairingResult.Refused
+                Surface(
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TranslatableText(
+                            stringResId = if (refused) R.string.island_provider_pair_refused else R.string.island_provider_pair_failed,
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        TranslatableText(
+                            stringResId = if (refused) R.string.island_provider_pair_refused_help else R.string.island_provider_pair_retry_help,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        val hostFingerprint = remember(context.packageName) { IslandIdentity.fingerprint(context, context.packageName) }
+                        if (hostFingerprint != null) TextButton(
+                            onClick = {
+                                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
+                                    ClipData.newPlainText("Island provider compatibility",
+                                        "Host: ${context.packageName}\nCertificate SHA-256: $hostFingerprint\nProvider: ${provider.packageName}"),
+                                )
+                            },
+                            modifier = Modifier.translationEditTarget(R.string.island_provider_pair_copy_details),
+                        ) { Text(stringResource(R.string.island_provider_pair_copy_details)) }
+                    }
                 }
             }
             Row(

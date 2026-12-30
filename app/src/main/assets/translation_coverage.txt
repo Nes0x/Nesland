@@ -89458,6 +89458,13 @@ pl|island_hide_status_bar_title
 pl|island_hotspot_desc
 pl|island_icon_color_custom
 pl|island_icon_color_dynamic
+pl|island_icon_colors_custom_desc
+pl|island_icon_colors_from_content
+pl|island_icon_colors_from_content_desc
+pl|island_icon_colors_from_wallpaper
+pl|island_icon_colors_from_wallpaper_desc
+pl|island_icon_colors_themed_apps_desc
+pl|island_icon_colors_wallpaper_fallback
 pl|island_icon_material_you_title
 pl|island_inline_peek_info
 pl|island_inline_peek_title
@@ -89699,8 +89706,13 @@ pl|island_provider_cap_views
 pl|island_provider_chip_title
 pl|island_provider_deny
 pl|island_provider_detail_key
+pl|island_provider_pair_compat_update_body
+pl|island_provider_pair_compat_update_title
+pl|island_provider_pair_copy_details
 pl|island_provider_pair_failed
 pl|island_provider_pair_refused
+pl|island_provider_pair_refused_help
+pl|island_provider_pair_retry_help
 pl|island_provider_pair_subtitle
 pl|island_provider_pair_title
 pl|island_providers_new

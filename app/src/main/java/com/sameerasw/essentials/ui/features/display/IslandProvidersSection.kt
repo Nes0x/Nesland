@@ -1,7 +1,6 @@
 package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
-import android.widget.Toast
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
 import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
 import androidx.compose.foundation.layout.Arrangement
@@ -158,22 +157,24 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
 fun ProviderPairingFlow(provider: ProviderInfo, onChanged: () -> Unit, onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val trust = remember { ProviderTrustStore(SettingsRepository(context)) }
-    var busy by remember { mutableStateOf(false) }
+    var busy by remember(provider.packageName) { mutableStateOf(false) }
+    var failure by remember(provider.packageName) { mutableStateOf<PairingResult?>(null) }
     val scope = rememberCoroutineScope()
 
     IslandProviderPairingSheet(
         provider = provider,
         busy = busy,
+        failure = failure,
         onAllow = {
             busy = true
+            failure = null
             scope.launch {
                 val result = ProviderPairing.grant(context, provider)
                 if (result == PairingResult.Granted && trust.enable(context, provider.packageName)) {
                     onChanged()
                     onDismissRequest()
                 } else {
-                    val message = if (result == PairingResult.Refused) R.string.island_provider_pair_refused else R.string.island_provider_pair_failed
-                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                    failure = if (result == PairingResult.Refused) PairingResult.Refused else PairingResult.Unreachable
                 }
                 busy = false
             }

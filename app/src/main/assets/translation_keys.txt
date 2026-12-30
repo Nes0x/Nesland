@@ -1733,6 +1733,13 @@ island_hide_status_bar_title|app/src/main/res/values/strings.xml
 island_hotspot_desc|app/src/main/res/values/strings.xml
 island_icon_color_custom|app/src/main/res/values/strings.xml
 island_icon_color_dynamic|app/src/main/res/values/strings.xml
+island_icon_colors_custom_desc|app/src/main/res/values/provider_compat_colors.xml
+island_icon_colors_from_content|app/src/main/res/values/provider_compat_colors.xml
+island_icon_colors_from_content_desc|app/src/main/res/values/provider_compat_colors.xml
+island_icon_colors_from_wallpaper|app/src/main/res/values/provider_compat_colors.xml
+island_icon_colors_from_wallpaper_desc|app/src/main/res/values/provider_compat_colors.xml
+island_icon_colors_themed_apps_desc|app/src/main/res/values/provider_compat_colors.xml
+island_icon_colors_wallpaper_fallback|app/src/main/res/values/provider_compat_colors.xml
 island_icon_material_you_title|app/src/main/res/values/strings.xml
 island_inline_peek_info|app/src/main/res/values/strings.xml
 island_inline_peek_title|app/src/main/res/values/strings.xml
@@ -1974,8 +1981,13 @@ island_provider_cap_views|app/src/main/res/values/strings.xml
 island_provider_chip_title|app/src/main/res/values/strings.xml
 island_provider_deny|app/src/main/res/values/strings.xml
 island_provider_detail_key|app/src/main/res/values/strings.xml
+island_provider_pair_compat_update_body|app/src/main/res/values/provider_compat_colors.xml
+island_provider_pair_compat_update_title|app/src/main/res/values/provider_compat_colors.xml
+island_provider_pair_copy_details|app/src/main/res/values/provider_compat_colors.xml
 island_provider_pair_failed|app/src/main/res/values/strings.xml
 island_provider_pair_refused|app/src/main/res/values/strings.xml
+island_provider_pair_refused_help|app/src/main/res/values/provider_compat_colors.xml
+island_provider_pair_retry_help|app/src/main/res/values/provider_compat_colors.xml
 island_provider_pair_subtitle|app/src/main/res/values/strings.xml
 island_provider_pair_title|app/src/main/res/values/strings.xml
 island_providers_new|app/src/main/res/values/strings.xml

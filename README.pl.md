@@ -51,11 +51,15 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 - Przenieś zgodne ustawienia z Essentials.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
 
+- Wybierz kolory ikon z zawartości, tapety Androida lub własny kolor.
+
 ## Jak zacząć?
 
 1. Zainstaluj Nesland na Androidzie 8 lub nowszym.
 2. Przejdź samouczek lub wczytaj ustawienia z Essentials.
 3. Poznaj możliwości na ekranie „Witamy w Nesland”, a następnie włącz wyspę, nadaj potrzebne uprawnienia i dostosuj ją do siebie.
+
+Zewnętrzne dodatki muszą obsługiwać Nesland. Starsze aplikacje obsługujące wyłącznie Essentials lub Island mogą odmówić połączenia.
 
 Niektóre dodatkowe funkcje wymagają uprawnień lub Shizuku. Tryb zgodności może wstrzymać Nesland w wybranych aplikacjach, ale nie gwarantuje dostępu do nich.
 
