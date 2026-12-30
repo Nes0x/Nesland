@@ -9,4 +9,15 @@
     <string name="island_transfer_update_body">Wyspa nadąża za częstymi zmianami postępu i pokazuje powiadomienia o trwającej instalacji nawet bez wartości procentowej.</string>
     <string name="island_interaction_update_title">Gesty i animacje wyspy</string>
     <string name="island_interaction_update_body">Czas przytrzymania jest stały dla każdego stylu animacji. Podgląd nawigacji pojawia się po zakończeniu zwijania wyspy.</string>
+    <string name="island_show_nfc_title">NFC</string>
+    <string name="island_nfc_active">NFC jest włączone</string>
+    <string name="island_nfc_desc">Pokazuj ikonę NFC, gdy NFC jest włączone. Akcja otwierania prowadzi do ustawień NFC w Androidzie.</string>
+    <string name="island_source_no_nfc">To urządzenie nie obsługuje NFC.</string>
+    <string name="island_show_other_profile_title">Aplikacja z innego profilu</string>
+    <string name="island_other_profile_desc">Pokazuj teczkę, gdy używasz aplikacji dostępnej wyłącznie w innym aktywnym profilu, np. służbowym. Ikona pozostanie ukryta, jeśli ta sama aplikacja jest też zainstalowana w bieżącym profilu.</string>
+    <string name="island_show_google_sports_title">Google Sports</string>
+    <string name="island_google_sports_desc">Pokazuj wyniki meczów z powiadomień aplikacji Google. Zacznij obserwować drużynę i włącz powiadomienia sportowe w Google. Wynik musi być dostępny jako tekst. Rozwiń wyspę, aby zobaczyć pozostałe mecze.</string>
+    <string name="island_indicators_update_title">NFC i inne profile</string>
+    <string name="island_indicators_update_body">W sekcji Elementy możesz włączyć ikonę aktywnego NFC i oznaczenie aplikacji dostępnych wyłącznie w innym profilu.</string>
+    <string name="island_sports_update_body">Włącz Google Sports w sekcji Elementy, aby śledzić wyniki meczów z powiadomień aplikacji Google.</string>
 </resources>

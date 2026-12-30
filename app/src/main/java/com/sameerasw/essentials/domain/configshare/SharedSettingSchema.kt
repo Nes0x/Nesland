@@ -64,6 +64,7 @@ object SharedSettingSchema {
             "time_battery_launcher_only", "calendar_launcher_only", "alarm_launcher_only", "alarm_hide_time",
             "alarm_show_remaining", "show_travel", "show_caffeinate", "caffeinate_show_time", "show_devices",
             "devices_alerts_new", "show_navigation", "navigation_peek_after_expand", "navigation_hide_while_driving",
+            "show_nfc", "show_other_profile", "show_google_sports", "bubble_nfc", "bubble_other_profile", "bubble_google_sports",
             "navigation_hide_in_app", "show_hotspot", "show_device_state", "device_state_keep_until_dismiss",
             "show_starlink", "starlink_compact", "starlink_speeds", "starlink_hide_unit", "starlink_hide_arrow",
             "starlink_chip", "starlink_status_color", "brief_enabled", "brief_phone_battery", "brief_wifi_name", "brief_show_alarm",

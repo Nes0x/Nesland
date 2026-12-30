@@ -278,6 +278,21 @@ object FeatureRegistry {
                             "island_show_navigation",
                         ),
                         SearchSetting(
+                            R.string.island_show_nfc_title,
+                            R.string.island_nfc_desc,
+                            "island_show_nfc",
+                        ),
+                        SearchSetting(
+                            R.string.island_show_other_profile_title,
+                            R.string.island_other_profile_desc,
+                            "island_show_other_profile",
+                        ),
+                        SearchSetting(
+                            R.string.island_show_google_sports_title,
+                            R.string.island_google_sports_desc,
+                            "island_show_google_sports",
+                        ),
+                        SearchSetting(
                             R.string.island_show_hotspot_title,
                             R.string.island_hotspot_desc,
                             "island_show_hotspot",

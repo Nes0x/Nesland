@@ -50,6 +50,7 @@ object Destinations {
         }
         val source = when (highlightKey) {
             SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT -> "flashlight"
+            SettingsRepository.KEY_ISLAND_SHOW_NFC -> "nfc"
             SettingsRepository.KEY_ISLAND_SHOW_DEVICES -> "devices"
             else -> sourceOptionsForHighlight(highlightKey)?.takeIf { it == "devices" }
         }

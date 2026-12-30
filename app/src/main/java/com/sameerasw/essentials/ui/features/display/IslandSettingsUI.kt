@@ -119,7 +119,7 @@ fun IslandSettingsUI(
         "calls" -> PermissionUtils.hasCallPermissions(context)
         "calendar" -> PermissionUtils.hasReadCalendarPermission(context)
         "devices" -> PermissionUtils.hasBluetoothPermission(context)
-        "notifications", "live_updates", "timer", "navigation" -> PermissionUtils.hasNotificationListenerPermission(context)
+        "notifications", "live_updates", "google_sports", "timer", "navigation" -> PermissionUtils.hasNotificationListenerPermission(context)
         else -> true
     }
     val hasNotificationAccess = viewModel.isNotificationListenerEnabled.value
@@ -131,7 +131,7 @@ fun IslandSettingsUI(
     val prioritySettings = remember { SettingsRepository(context) }
     val hardware = remember(context) { IslandHardwareSupport.detect(context) }
     var attemptedEntries by remember { mutableStateOf(setOf<String>()) }
-    var blockedDialog by remember { mutableStateOf<FeatureMessage?>(null) }
+    var blockedDialog by remember { mutableStateOf<IslandHardwareBlock?>(null) }
 
     fun recordAttempt(id: String, enabled: Boolean) {
         attemptedEntries = if (enabled) attemptedEntries + id else attemptedEntries - id
@@ -145,9 +145,7 @@ fun IslandSettingsUI(
         IslandSourceFeedback.showIssue(requested, id in attemptedEntries, prioritySettings.contains(preference))
 
     val flashlightBlock = hardware.block("flashlight")
-    val devicesBlock = hardware.block("devices")
     val flashlightBlockMessage = flashlightBlock?.let { hardwareBlockMessage(it) }
-    val devicesBlockMessage = devicesBlock?.let { hardwareBlockMessage(it) }
     val flashlightMessage = when {
         flashlightBlockMessage != null -> flashlightBlockMessage.takeIf { "flashlight" in attemptedEntries }
         !showIssue("flashlight", viewModel.isIslandShowFlashlight.value, SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT) -> null
@@ -159,7 +157,8 @@ fun IslandSettingsUI(
             featureMessage(R.string.island_flashlight_unavailable, MessageSeverity.Warning)
         else -> null
     }
-    blockedDialog?.let { message ->
+    blockedDialog?.let { block ->
+        val message = hardwareBlockMessage(block)
         MessageDialog(message.text, message.severity) { blockedDialog = null }
     }
     var reorderMode by remember { mutableStateOf(false) }
@@ -184,7 +183,7 @@ fun IslandSettingsUI(
     val setEntryEnabled: (String, Boolean) -> Unit = setEntry@{ id, enabled ->
         if (enabled && hardware.block(id) != null) {
             recordAttempt(id, true)
-            blockedDialog = if (id == "flashlight") flashlightBlockMessage else devicesBlockMessage
+            blockedDialog = hardware.block(id)
             return@setEntry
         }
         recordAttempt(id, enabled)
@@ -262,12 +261,14 @@ fun IslandSettingsUI(
                         "calls" -> if (!PermissionUtils.hasCallPermissions(context)) listOf("READ_PHONE_STATE", "ANSWER_PHONE_CALLS", "READ_CONTACTS") else null
                         "devices" -> if (!PermissionUtils.hasBluetoothPermission(context)) listOf("BLUETOOTH_CONNECT", "BLUETOOTH_SCAN") else null
                         "calendar" -> if (!viewModel.isCalendarPermissionGranted.value) listOf("READ_CALENDAR") else null
-                        "live_updates", "notifications", "timer", "navigation" -> if (!hasNotificationAccess) listOf("NOTIFICATION_LISTENER") else null
+                        "live_updates", "google_sports", "notifications", "timer", "navigation" -> if (!hasNotificationAccess) listOf("NOTIFICATION_LISTENER") else null
                         else -> null
                     }
-                    val blocked = when (entryId) {
-                        "devices" -> devicesBlockMessage
-                        "flashlight" -> flashlightBlockMessage
+                    val blocked = hardware.block(entryId)?.let { hardwareBlockMessage(it) }
+                    val help = when (entryId) {
+                        "nfc" -> R.string.island_nfc_desc
+                        "other_profile" -> R.string.island_other_profile_desc
+                        "google_sports" -> R.string.island_google_sports_desc
                         else -> null
                     }
                     val message = when {
@@ -290,7 +291,7 @@ fun IslandSettingsUI(
                         else -> null
                     }
                     val openOptions: (() -> Unit)? = when (entryId) {
-                        "flashlight", "hotspot", "travel" -> null
+                        "flashlight", "hotspot", "travel", "nfc", "other_profile", "google_sports" -> null
                         "notifications" -> ({ Destinations.openFeature(context, ISLAND_NOTIFICATIONS_FEATURE_ID) })
                         "media" -> ({ Destinations.openFeature(context, ISLAND_MEDIA_FEATURE_ID) })
                         "conscious_gate" -> ({ Destinations.openFeature(context, CONSCIOUS_GATE_FEATURE_ID) })
@@ -301,6 +302,8 @@ fun IslandSettingsUI(
                         iconRes = label.icon,
                         title = stringResource(label.title),
                         enabled = blocked == null,
+                        helpText = help?.let { stringResource(it) },
+                        helpTextRes = help,
                         isChecked = hardware.effectiveEnabled(entryId, requested) && required == null,
                         statusMessage = message,
                         unavailableReason = blocked?.text,
@@ -516,6 +519,9 @@ private fun MainViewModel.elementToggles() = mapOf(
     "network" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_NETWORK, isIslandShowNetwork, ::setIslandShowNetwork),
     "alarm" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_ALARM, isIslandShowAlarm, ::setIslandShowAlarm),
     "navigation" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_NAVIGATION, isIslandShowNavigation, ::setIslandShowNavigation),
+    "nfc" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_NFC, isIslandShowNfc, ::setIslandShowNfc),
+    "other_profile" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_OTHER_PROFILE, isIslandShowOtherProfile, ::setIslandShowOtherProfile),
+    "google_sports" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_GOOGLE_SPORTS, isIslandShowGoogleSports, ::setIslandShowGoogleSports),
     "hotspot" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_HOTSPOT, isIslandShowHotspot, ::setIslandShowHotspot),
     "device_state" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_DEVICE_STATE, isIslandShowDeviceState, ::setIslandShowDeviceState),
     "starlink" to ElementToggle(SettingsRepository.KEY_ISLAND_SHOW_STARLINK, isIslandShowStarlink, ::setIslandShowStarlink),
@@ -543,6 +549,7 @@ private fun hardwareBlockMessage(block: IslandHardwareBlock): FeatureMessage =
 
 internal fun hardwareBlockReasonRes(block: IslandHardwareBlock): Int = when (block) {
     IslandHardwareBlock.FlashlightSafetyRestriction -> R.string.island_flashlight_device_blocked
+    IslandHardwareBlock.NoNfc -> R.string.island_source_no_nfc
     IslandHardwareBlock.NoFlash -> R.string.island_flashlight_no_flash
     IslandHardwareBlock.NoBluetooth -> R.string.island_source_no_bluetooth
 }

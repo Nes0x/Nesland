@@ -9,4 +9,15 @@
     <string name="island_transfer_update_body">The Island keeps up with frequent progress updates and shows ongoing installation notifications even without a percentage.</string>
     <string name="island_interaction_update_title">Consistent Island gestures</string>
     <string name="island_interaction_update_body">Changing the animation style keeps the same hold duration. Navigation previews wait for the Island to finish closing.</string>
+    <string name="island_show_nfc_title">NFC</string>
+    <string name="island_nfc_active">NFC is on</string>
+    <string name="island_nfc_desc">Show the NFC icon while NFC is on. Use the open action to go to Android NFC settings.</string>
+    <string name="island_source_no_nfc">This device does not support NFC.</string>
+    <string name="island_show_other_profile_title">App from another profile</string>
+    <string name="island_other_profile_desc">Show a briefcase when the foreground app is only available in another active profile, such as a work profile. The icon stays hidden if the same app is also installed in your current profile.</string>
+    <string name="island_show_google_sports_title">Google Sports</string>
+    <string name="island_google_sports_desc">Show match scores from Google app notifications. Follow a team and turn on sports notifications in Google. The score must be available as text. Expand the Island to see other matches.</string>
+    <string name="island_indicators_update_title">NFC and other profiles</string>
+    <string name="island_indicators_update_body">In Elements, choose whether to show an icon when NFC is on or when you use an app available only in another profile.</string>
+    <string name="island_sports_update_body">Turn on Google Sports in Elements to follow scores shared in Google app notifications.</string>
 </resources>

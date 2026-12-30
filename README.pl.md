@@ -39,6 +39,7 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
+- W sekcji Wyspa → Elementy włącz ikonę aktywnego NFC, oznaczenie aplikacji dostępnych tylko w innym profilu i wyniki meczów z powiadomień Google.
 - Gdy wyspa zacznie się zwijać, możesz przejąć kontrolę nad animacją, przeciągając ją palcem.
 - Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.

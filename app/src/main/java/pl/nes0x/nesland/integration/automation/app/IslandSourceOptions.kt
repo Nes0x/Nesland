@@ -11,6 +11,7 @@ import com.sameerasw.essentials.island.model.IslandChips
 private val sources = listOf(
     "time", "battery", "device_state", "live_updates", "notifications", "flashlight", "navigation",
     "timer", "media", "nesland_cards", "conscious_gate", "caffeinate", "travel", "calendar",
+    "nfc", "other_profile", "google_sports",
     "sound_mode", "network", "hotspot", "devices", "starlink", "alarm", "calls",
 )
 

@@ -6,13 +6,14 @@ import com.sameerasw.essentials.utils.DeviceUtils
 
 /** Only definitive platform absence or an existing safety restriction blocks activation. */
 enum class IslandHardwareBlock {
-    FlashlightSafetyRestriction, NoFlash, NoBluetooth,
+    FlashlightSafetyRestriction, NoFlash, NoBluetooth, NoNfc,
 }
 
 data class IslandHardwareSupport(
     val flashlightRestricted: Boolean,
     val flashAvailable: Boolean?,
     val bluetoothAvailable: Boolean?,
+    val nfcAvailable: Boolean? = null,
 ) {
     fun block(entryId: String): IslandHardwareBlock? = when (entryId) {
         "flashlight" -> when {
@@ -20,6 +21,7 @@ data class IslandHardwareSupport(
             flashAvailable == false -> IslandHardwareBlock.NoFlash
             else -> null
         }
+        "nfc" -> IslandHardwareBlock.NoNfc.takeIf { nfcAvailable == false }
         "devices" -> IslandHardwareBlock.NoBluetooth.takeIf { bluetoothAvailable == false }
         else -> null
     }
@@ -37,7 +39,8 @@ data class IslandHardwareSupport(
                         it.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)
                 }
             }.getOrNull()
-            return IslandHardwareSupport(DeviceUtils.isTorchRestrictedDevice(), flash, bluetooth)
+            val nfc = runCatching { pm?.hasSystemFeature(PackageManager.FEATURE_NFC) }.getOrNull()
+            return IslandHardwareSupport(DeviceUtils.isTorchRestrictedDevice(), flash, bluetooth, nfc)
         }
     }
 }

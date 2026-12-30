@@ -9,6 +9,8 @@ internal object AppAutomationGuards {
     fun island(context: Context): Boolean = PermissionUtils.isAccessibilityServiceEnabled(context) &&
         PermissionUtils.hasNotificationListenerPermission(context)
 
+    fun nfc(context: Context): Boolean = IslandHardwareSupport.detect(context).block("nfc") == null
+
     fun flashlight(context: Context): Boolean = IslandHardwareSupport.detect(context).block("flashlight") == null
 
     fun devices(context: Context): Boolean = IslandHardwareSupport.detect(context).block("devices") == null &&

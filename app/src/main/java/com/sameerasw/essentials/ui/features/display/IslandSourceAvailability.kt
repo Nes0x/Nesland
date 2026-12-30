@@ -40,7 +40,7 @@ internal data class IslandSourcePrerequisites(
         "calls" -> callAccess
         "calendar" -> calendarAccess
         "devices" -> bluetoothAccess
-        "notifications", "live_updates", "timer", "navigation" -> notificationAccess
+        "notifications", "live_updates", "google_sports", "timer", "navigation" -> notificationAccess
         "travel" -> travelEnabled
         "conscious_gate" -> consciousGateEnabled
         "caffeinate" -> caffeinateRunning
@@ -67,6 +67,9 @@ internal object IslandSourceAvailability {
             "calendar" to isIslandShowCalendarEnabled(),
             "sound_mode" to isIslandShowSoundModeEnabled(),
             "network" to isIslandShowNetworkEnabled(),
+            "nfc" to isIslandShowNfcEnabled(),
+            "other_profile" to isIslandShowOtherProfileEnabled(),
+            "google_sports" to isIslandShowGoogleSportsEnabled(),
             "hotspot" to isIslandShowHotspotEnabled(),
             "devices" to isIslandShowDevicesEnabled(),
             "starlink" to isIslandShowStarlinkEnabled(),

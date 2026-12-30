@@ -37,6 +37,7 @@ A customizable Island for Android. See notifications, music, device status and y
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
+- In Island → Elements, show when NFC is on, identify apps exclusive to another active profile and follow scores from Google app notifications.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
 - Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when they are switched off.

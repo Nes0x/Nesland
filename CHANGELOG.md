@@ -2,6 +2,8 @@
 
 ## 1.1.0
 
+- Add optional NFC and other-profile indicators and a Google Sports scoreboard from readable Google app notifications ([#13](https://github.com/Nes0x/Nesland/issues/13)). All three start off.
+
 - Send the active clock notification action for timer controls and report expired actions.
 - Refresh the Island during rapid downloads. Recognize ongoing installation progress without inventing a percentage.
 - Wait for a successful navigation collapse before showing a preview. Keep the notification hold deadline independent of animation styles.

@@ -11,11 +11,11 @@ internal enum class IslandSourceGroup {
 /** Presentation only: never use this order for runtime priority resolution. */
 internal object IslandSourceGroups {
     fun group(id: String): IslandSourceGroup = when (id) {
-        "calls", "notifications", "live_updates" -> IslandSourceGroup.COMMUNICATION
+        "calls", "notifications", "live_updates", "google_sports" -> IslandSourceGroup.COMMUNICATION
         "time", "timer", "alarm", "calendar", "navigation", "travel" -> IslandSourceGroup.DAILY
         "media" -> IslandSourceGroup.MEDIA
-        "battery", "device_state", "flashlight", "sound_mode", "caffeinate", "conscious_gate" -> IslandSourceGroup.DEVICE
-        "network", "hotspot", "devices", "starlink" -> IslandSourceGroup.CONNECTION
+        "battery", "device_state", "other_profile", "flashlight", "sound_mode", "caffeinate", "conscious_gate" -> IslandSourceGroup.DEVICE
+        "network", "hotspot", "nfc", "devices", "starlink" -> IslandSourceGroup.CONNECTION
         else -> IslandSourceGroup.EXTERNAL
     }
 

@@ -85,7 +85,7 @@ private val visualGroups = mapOf(
 private val elementGroups = mapOf(
     R.string.tasker_picker_communication to setOf(
         R.string.island_show_calls_title, R.string.island_notification_source_title,
-        R.string.island_progress_notifications_title,
+        R.string.island_progress_notifications_title, R.string.island_show_google_sports_title,
     ),
     R.string.island_brief_live_activities_title to setOf(
         R.string.island_show_timers_title, R.string.duo_show_media_title,
@@ -99,6 +99,7 @@ private val elementGroups = mapOf(
     R.string.tasker_picker_device_connections to setOf(
         R.string.island_show_battery_title, R.string.feat_flashlight_title,
         R.string.island_show_sound_mode_title, R.string.island_show_network_title,
+        R.string.island_show_nfc_title, R.string.island_show_other_profile_title,
         R.string.island_show_hotspot_title, R.string.island_show_device_state_title,
         R.string.island_show_starlink_title, R.string.island_show_devices_title,
     ),

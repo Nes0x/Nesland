@@ -8,6 +8,14 @@
 - Configure and reorder inactive sources before enabling them.
 - Explore the welcome guide on first launch and replay release notes in Settings. You can turn off change highlights independently.
 
+## Three optional Island elements
+
+- **NFC** shows an icon while NFC is on. The open action takes you to Android settings.
+- **App from another profile** shows a briefcase for an app available only in another active profile. Android cannot distinguish two copies of the same app from a package name alone.
+- **Google Sports** shows scores from Google app notifications. Expand to see more matches. Scores drawn only in a system overlay or image are unavailable.
+
+Turn these on separately in Island → Elements. Google Sports needs notification access and sports notifications from Google.
+
 ## Everyday fixes
 
 - Timer buttons use the latest controls from the clock notification. Expired actions show a message.

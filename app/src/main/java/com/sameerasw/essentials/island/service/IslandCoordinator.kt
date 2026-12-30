@@ -94,6 +94,9 @@ import com.sameerasw.essentials.island.plugins.consciousgate.ConsciousGatePlugin
 import com.sameerasw.essentials.island.plugins.devices.DevicesPlugin
 import com.sameerasw.essentials.island.plugins.flashlight.FlashlightPlugin
 import com.sameerasw.essentials.island.plugins.hotspot.HotspotPlugin
+import com.sameerasw.essentials.island.plugins.indicators.NfcPlugin
+import com.sameerasw.essentials.island.plugins.indicators.OtherProfilePlugin
+import com.sameerasw.essentials.island.plugins.sports.GoogleSportsPlugin
 import com.sameerasw.essentials.island.plugins.devicestate.DeviceStatePlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.plugins.navigation.NavigationPlugin
@@ -264,6 +267,8 @@ class IslandCoordinator(
     }
 
     private val notifications = NotificationsPlugin()
+    private var foregroundPackage: String? = null
+    private val otherProfile = OtherProfilePlugin { foregroundPackage }
     private val progress = ProgressPlugin()
     private val remoteProviders = RemoteProvidersPlugin().also { plugin ->
         plugin.canOpenForRule = { providerArrivalRequest(it) != null }
@@ -287,6 +292,9 @@ class IslandCoordinator(
         NetworkPlugin(),
         SignalPlugin(),
         HotspotPlugin(),
+        NfcPlugin(),
+        otherProfile,
+        GoogleSportsPlugin(),
         DeviceStatePlugin(),
         StarlinkPlugin(),
         DevicesPlugin(),
@@ -307,7 +315,6 @@ class IslandCoordinator(
     private var running = false
     private var compatibilityPaused = true
     private fun compatibilityBlocked() = compatibilityPaused || CompatibilityRuntime.isPaused(service)
-    private var foregroundPackage: String? = null
     private fun readPolicy() = IslandDisplayPolicy(DisplayRule.read(settings.getString(SettingsRepository.KEY_ISLAND_DISPLAY_RULES_V1)))
     private var policy = readPolicy()
 
@@ -868,6 +875,7 @@ class IslandCoordinator(
         notifications.endReading()
         closePanelOnContextChange()
         foregroundPackage = packageName
+        if (running) otherProfile.refresh()
         refreshRules()
         if (wasSuppressed != isWindowSuppressed) updateState()
         onLauncher = packageName in launcherPackages

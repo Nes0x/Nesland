@@ -1661,6 +1661,7 @@ island_gesture_visuals_hint|app/src/main/res/values/strings.xml
 island_glow_intensity_title|app/src/main/res/values/strings.xml
 island_glow_rim_title|app/src/main/res/values/strings.xml
 island_glow_size_title|app/src/main/res/values/strings.xml
+island_google_sports_desc|app/src/main/res/values/island_controls.xml
 island_haptics_default_desc|app/src/main/res/values/strings.xml
 island_haptics_disabled_hint|app/src/main/res/values/strings.xml
 island_haptics_enabled_desc|app/src/main/res/values/strings.xml
@@ -1741,6 +1742,8 @@ island_icon_colors_from_wallpaper_desc|app/src/main/res/values/provider_compat_c
 island_icon_colors_themed_apps_desc|app/src/main/res/values/provider_compat_colors.xml
 island_icon_colors_wallpaper_fallback|app/src/main/res/values/provider_compat_colors.xml
 island_icon_material_you_title|app/src/main/res/values/strings.xml
+island_indicators_update_body|app/src/main/res/values/island_controls.xml
+island_indicators_update_title|app/src/main/res/values/island_controls.xml
 island_inline_peek_info|app/src/main/res/values/strings.xml
 island_inline_peek_title|app/src/main/res/values/strings.xml
 island_interaction_update_body|app/src/main/res/values/island_controls.xml
@@ -1857,6 +1860,8 @@ island_network_disconnected_from|app/src/main/res/values/strings.xml
 island_network_wifi|app/src/main/res/values/strings.xml
 island_neural_expressive_always_title|app/src/main/res/values/strings.xml
 island_neural_expressive_title|app/src/main/res/values/strings.xml
+island_nfc_active|app/src/main/res/values/island_controls.xml
+island_nfc_desc|app/src/main/res/values/island_controls.xml
 island_notif_clear_group|app/src/main/res/values/strings.xml
 island_notif_conceal_chat_pictures_title|app/src/main/res/values/strings.xml
 island_notif_conceal_locked_title|app/src/main/res/values/strings.xml
@@ -1928,6 +1933,7 @@ island_notification_fallback|app/src/main/res/values/strings.xml
 island_notification_options_title|app/src/main/res/values/strings.xml
 island_notification_source_title|app/src/main/res/values/strings.xml
 island_notifications_required|app/src/main/res/values/strings.xml
+island_other_profile_desc|app/src/main/res/values/island_controls.xml
 island_other_pulse_description|app/src/main/res/values/strings.xml
 island_other_pulse_summary|app/src/main/res/values/ux_settings_explanations.xml
 island_other_pulse_title|app/src/main/res/values/island_rules.xml
@@ -2272,11 +2278,14 @@ island_show_calls_title|app/src/main/res/values/strings.xml
 island_show_device_state_title|app/src/main/res/values/strings.xml
 island_show_devices_title|app/src/main/res/values/strings.xml
 island_show_glow_title|app/src/main/res/values/strings.xml
+island_show_google_sports_title|app/src/main/res/values/island_controls.xml
 island_show_hotspot_title|app/src/main/res/values/strings.xml
 island_show_in_bubble_title|app/src/main/res/values/strings.xml
 island_show_navigation_title|app/src/main/res/values/strings.xml
 island_show_network_title|app/src/main/res/values/strings.xml
+island_show_nfc_title|app/src/main/res/values/island_controls.xml
 island_show_on_update_title|app/src/main/res/values/strings.xml
+island_show_other_profile_title|app/src/main/res/values/island_controls.xml
 island_show_signal_title|app/src/main/res/values/strings.xml
 island_show_sound_mode_title|app/src/main/res/values/strings.xml
 island_show_starlink_title|app/src/main/res/values/strings.xml
@@ -2309,11 +2318,13 @@ island_source_configure_inactive_title|app/src/main/res/values/source_animation_
 island_source_custom_items|app/src/main/res/values/ux_source_items.xml
 island_source_custom_items_desc|app/src/main/res/values/ux_source_items.xml
 island_source_no_bluetooth|app/src/main/res/values/ux_source_activation.xml
+island_source_no_nfc|app/src/main/res/values/island_controls.xml
 island_source_notifications_bubble_hint|app/src/main/res/values/ux_source_items.xml
 island_source_permission_required|app/src/main/res/values/ux_source_activation.xml
 island_sources_active|app/src/main/res/values/island_source_state.xml
 island_sources_inactive|app/src/main/res/values/island_source_state.xml
 island_sources_title|app/src/main/res/values/ux_island.xml
+island_sports_update_body|app/src/main/res/values/island_controls.xml
 island_starlink_alert_ethernet|app/src/main/res/values/strings.xml
 island_starlink_alert_location|app/src/main/res/values/strings.xml
 island_starlink_alert_mast|app/src/main/res/values/strings.xml

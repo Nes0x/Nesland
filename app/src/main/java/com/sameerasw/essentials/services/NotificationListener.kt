@@ -57,7 +57,12 @@ import com.sameerasw.essentials.domain.model.conversationShortcutIdentity
 import com.sameerasw.essentials.domain.model.NotificationActionItem
 import com.sameerasw.essentials.domain.model.NavigationNotificationData
 import com.sameerasw.essentials.domain.model.NavigationParser
+import com.sameerasw.essentials.domain.model.GoogleMatch
+import com.sameerasw.essentials.domain.model.GoogleSports
 import com.sameerasw.essentials.domain.model.ProgressNotificationData
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import com.sameerasw.essentials.island.plugins.notifications.OtpExtractor
 import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
@@ -121,6 +126,10 @@ class NotificationListener : NotificationListenerService() {
         private var latestArtHash: Long = -1L
 
         @Volatile var instance: NotificationListener? = null
+
+        // The plugin reads a new snapshot only while enabled. No notification text is cached here.
+        private val scoreChanges = MutableStateFlow(0L)
+        internal val googleScoreChanges = scoreChanges.asStateFlow()
 
         private val progressListeners = mutableListOf<ProgressNotificationListener>()
         private val alertListeners = mutableListOf<NotificationAlertListener>()
@@ -297,6 +306,7 @@ class NotificationListener : NotificationListenerService() {
             !compatibilityPaused() && CompatibilityRuntime.epoch == epoch.compatibility
 
     private val compatibilityListener: (Boolean) -> Unit = { paused ->
+        scoreChanges.update { it + 1 }
         alertDeliveries.clear()
         dismissedGroupSummaries.clear()
         alertHandler.removeCallbacks(dndRerankRunnable)
@@ -481,6 +491,7 @@ class NotificationListener : NotificationListenerService() {
         instance?.takeIf { it !== this }?.releaseConnection()
         connection++
         instance = this
+        scoreChanges.update { it + 1 }
         CompatibilityRuntime.removeListener(compatibilityListener)
         CompatibilityRuntime.addListener(compatibilityListener)
         alertDeliveries.clear()
@@ -647,6 +658,7 @@ class NotificationListener : NotificationListenerService() {
         // A late onDestroy from a replaced service must not detach the new owner.
         if (instance !== this) return
         instance = null
+        scoreChanges.update { it + 1 }
         NotificationRepostFilter.clear()
         latestArtBitmap = null
         latestArtHash = -1L
@@ -1119,6 +1131,7 @@ class NotificationListener : NotificationListenerService() {
             return
         }
         if (!hasReadableExtras(sbn)) {
+            invalidateScores(sbn)
             alertDeliveries.invalidate(sbn.key)
             NotificationRepostFilter.forget(sbn.key)
             notifyAlertRemoved(sbn.key)
@@ -1126,6 +1139,7 @@ class NotificationListener : NotificationListenerService() {
         }
 
         LiveUpdateSnoozer.onPosted(this, sbn)
+        invalidateScores(sbn)
         val update = NotificationRepostFilter.classify(sbn)
         sbn.nativeGroup()?.let { group ->
             if (!group.summary && update == NotificationRepostFilter.Update.NEW) {
@@ -1321,6 +1335,7 @@ class NotificationListener : NotificationListenerService() {
 
     fun feedSnoozedPosted(sbn: StatusBarNotification) {
         if (compatibilityPaused()) return
+        invalidateScores(sbn)
         if (sbn.packageName == packageName) return
         if (CallNotificationParser.isCall(sbn)) CallStateRepository.onCallNotificationPosted(applicationContext, sbn)
         if (ChronometerRepository.isCandidate(sbn)) ChronometerRepository.onPosted(applicationContext, sbn)
@@ -1329,6 +1344,7 @@ class NotificationListener : NotificationListenerService() {
 
     fun feedSnoozedRemoved(sbn: StatusBarNotification) {
         if (compatibilityPaused()) return
+        invalidateScores(sbn)
         if (sbn.packageName == packageName) return
         CallStateRepository.onCallNotificationRemoved(sbn.key)
         ChronometerRepository.onRemoved(sbn.key)
@@ -1338,6 +1354,7 @@ class NotificationListener : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         notificationRevision++
         if (compatibilityPaused()) { NotificationRepostFilter.forget(sbn.key); return }
+        invalidateScores(sbn)
         if (LiveUpdateSnoozer.isSnoozedByUs(sbn.key)) return
         alertDeliveries.invalidate(sbn.key)
         if (isFakeLiveUpdate(sbn)) scheduleProgressRefresh()
@@ -1830,6 +1847,18 @@ class NotificationListener : NotificationListenerService() {
 
     private fun isFakeLiveUpdate(sbn: StatusBarNotification): Boolean =
         pl.nes0x.nesland.BuildConfig.DEV_BUILD && sbn.packageName == packageName && sbn.tag == FAKE_LIVE_UPDATE_TAG
+
+    private fun invalidateScores(sbn: StatusBarNotification) {
+        if (sbn.packageName == GoogleSports.PACKAGE) scoreChanges.update { it + 1 }
+    }
+
+    internal fun googleMatches(locked: Boolean): List<GoogleMatch> {
+        val epoch = listenerEpoch()
+        if (!acceptsCompatibilityEpoch(epoch)) return emptyList()
+        val active = safeActiveNotifications() ?: return emptyList()
+        val matches = GoogleSports.active(active.toList() + LiveUpdateSnoozer.snoozedNotifications(), locked)
+        return if (acceptsCompatibilityEpoch(epoch)) matches else emptyList()
+    }
 
     fun extractProgressNotifications(): List<ProgressNotificationData> {
         val active = (safeActiveNotifications() ?: return emptyList()).toList() + LiveUpdateSnoozer.snoozedNotifications()

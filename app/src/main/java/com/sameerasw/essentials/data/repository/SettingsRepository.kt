@@ -878,6 +878,9 @@ class SettingsRepository(
         const val ISLAND_NAVIGATION_ON_NEW_PEEK = "peek"
         const val ISLAND_NAVIGATION_ON_NEW_OFF = "off"
         const val KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE = "island_navigation_expand_distance"
+        const val KEY_ISLAND_SHOW_NFC = "island_show_nfc"
+        const val KEY_ISLAND_SHOW_OTHER_PROFILE = "island_show_other_profile"
+        const val KEY_ISLAND_SHOW_GOOGLE_SPORTS = "island_show_google_sports"
         const val KEY_ISLAND_SHOW_HOTSPOT = "island_show_hotspot"
         const val KEY_ISLAND_SHOW_DEVICE_STATE = "island_show_device_state"
         const val KEY_ISLAND_DEVICE_STATE_KEEP_UNTIL_DISMISS = "island_device_state_keep_until_dismiss"
@@ -3820,6 +3823,7 @@ class SettingsRepository(
                 "battery" -> getBoolean(KEY_ISLAND_BATTERY_HIDE_LOCKED, false)
                 "calendar" -> getBoolean(KEY_ISLAND_CALENDAR_HIDE_LOCKED, false)
                 "notifications" -> getBoolean(KEY_ISLAND_NOTIF_DISABLE_LOCKED, true)
+                "google_sports", "other_profile" -> true
                 else ->
                     IslandPriorityEntries.isProvider(entryId) &&
                         IslandPriorityEntries.providerPackage(entryId) in ProviderTrustStore(this).hideWhenLocked()
@@ -4281,6 +4285,17 @@ class SettingsRepository(
 
     fun getIslandNavigationExpandDistance(): Int = getInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, 200)
     fun setIslandNavigationExpandDistance(meters: Int) = putInt(KEY_ISLAND_NAVIGATION_EXPAND_DISTANCE, meters)
+
+    fun isIslandShowNfcEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("nfc", getBoolean(KEY_ISLAND_SHOW_NFC, false))
+    fun setIslandShowNfcEnabled(enabled: Boolean) {
+        if (!enabled || islandHardwareSupport.block("nfc") == null) putBoolean(KEY_ISLAND_SHOW_NFC, enabled)
+    }
+
+    fun isIslandShowOtherProfileEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_OTHER_PROFILE, false)
+    fun setIslandShowOtherProfileEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_OTHER_PROFILE, enabled)
+
+    fun isIslandShowGoogleSportsEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_GOOGLE_SPORTS, false)
+    fun setIslandShowGoogleSportsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_GOOGLE_SPORTS, enabled)
 
     fun isIslandShowHotspotEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_HOTSPOT, false)
     fun setIslandShowHotspotEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_HOTSPOT, enabled)

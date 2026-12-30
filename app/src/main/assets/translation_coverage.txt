@@ -89386,6 +89386,7 @@ pl|island_gesture_visuals_hint
 pl|island_glow_intensity_title
 pl|island_glow_rim_title
 pl|island_glow_size_title
+pl|island_google_sports_desc
 pl|island_haptics_default_desc
 pl|island_haptics_disabled_hint
 pl|island_haptics_enabled_desc
@@ -89466,6 +89467,8 @@ pl|island_icon_colors_from_wallpaper_desc
 pl|island_icon_colors_themed_apps_desc
 pl|island_icon_colors_wallpaper_fallback
 pl|island_icon_material_you_title
+pl|island_indicators_update_body
+pl|island_indicators_update_title
 pl|island_inline_peek_info
 pl|island_inline_peek_title
 pl|island_interaction_update_body
@@ -89582,6 +89585,8 @@ pl|island_network_disconnected_from
 pl|island_network_wifi
 pl|island_neural_expressive_always_title
 pl|island_neural_expressive_title
+pl|island_nfc_active
+pl|island_nfc_desc
 pl|island_notif_clear_group
 pl|island_notif_conceal_chat_pictures_title
 pl|island_notif_conceal_locked_title
@@ -89653,6 +89658,7 @@ pl|island_notification_fallback
 pl|island_notification_options_title
 pl|island_notification_source_title
 pl|island_notifications_required
+pl|island_other_profile_desc
 pl|island_other_pulse_description
 pl|island_other_pulse_summary
 pl|island_other_pulse_title
@@ -89997,11 +90003,14 @@ pl|island_show_calls_title
 pl|island_show_device_state_title
 pl|island_show_devices_title
 pl|island_show_glow_title
+pl|island_show_google_sports_title
 pl|island_show_hotspot_title
 pl|island_show_in_bubble_title
 pl|island_show_navigation_title
 pl|island_show_network_title
+pl|island_show_nfc_title
 pl|island_show_on_update_title
+pl|island_show_other_profile_title
 pl|island_show_signal_title
 pl|island_show_sound_mode_title
 pl|island_show_starlink_title
@@ -90034,11 +90043,13 @@ pl|island_source_configure_inactive_title
 pl|island_source_custom_items
 pl|island_source_custom_items_desc
 pl|island_source_no_bluetooth
+pl|island_source_no_nfc
 pl|island_source_notifications_bubble_hint
 pl|island_source_permission_required
 pl|island_sources_active
 pl|island_sources_inactive
 pl|island_sources_title
+pl|island_sports_update_body
 pl|island_starlink_alert_ethernet
 pl|island_starlink_alert_location
 pl|island_starlink_alert_mast

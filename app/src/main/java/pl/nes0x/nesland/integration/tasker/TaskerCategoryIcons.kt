@@ -93,6 +93,9 @@ internal fun taskerCategoryIcon(@StringRes category: Int): Int = when (category)
     R.string.status_glance_show_calendar_title -> R.drawable.rounded_calendar_month_24
     R.string.island_show_sound_mode_title -> R.drawable.rounded_volume_up_24
     R.string.island_show_network_title -> R.drawable.rounded_signal_cellular_alt_24
+    R.string.island_show_nfc_title -> R.drawable.rounded_nfc_24
+    R.string.island_show_other_profile_title -> R.drawable.rounded_business_center_24
+    R.string.island_show_google_sports_title -> R.drawable.rounded_sports_score_24
     R.string.island_show_hotspot_title,
     R.string.island_show_starlink_title -> R.drawable.rounded_wifi_24
     R.string.island_show_alarm_title -> R.drawable.rounded_alarm_24

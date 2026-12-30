@@ -269,6 +269,22 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_motion_play_24, R.string.island_interaction_update_title, R.string.island_interaction_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 69,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, "island_show_nfc"),
+                WhatsNewItem(ISLAND, "island_entry_other_profile"),
+                WhatsNewItem(ISLAND, "island_show_other_profile"),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(ISLAND, "island_show_google_sports"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_nfc_24, R.string.island_indicators_update_title, R.string.island_indicators_update_body),
+                WhatsNewNote(R.drawable.rounded_sports_score_24, R.string.island_show_google_sports_title, R.string.island_sports_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

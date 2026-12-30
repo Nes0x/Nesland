@@ -31,6 +31,7 @@ object IslandPriority {
     const val NOTIFICATION = 10
     const val FLASHLIGHT = 20
     const val NAVIGATION = 22
+    const val GOOGLE_SPORTS = 24
     const val TIMER = 25
     const val MEDIA = 30
     const val CONSCIOUS_GATE = 40
@@ -43,6 +44,8 @@ object IslandPriority {
     const val HOTSPOT = 61
     const val DEVICES = 62
     const val STARLINK = 63
+    const val NFC = 64
+    const val OTHER_PROFILE = 65
     const val ALARM = 90
     const val DEFAULT = 100
 }

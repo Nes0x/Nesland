@@ -288,6 +288,9 @@ class MainViewModel : ViewModel() {
     val isIslandNavigationPeekAfterExpand = mutableStateOf(false)
     val isIslandNavigationHideWhileDriving = mutableStateOf(false)
     val isIslandNavigationHideInApp = mutableStateOf(false)
+    val isIslandShowNfc = mutableStateOf(false)
+    val isIslandShowOtherProfile = mutableStateOf(false)
+    val isIslandShowGoogleSports = mutableStateOf(false)
     val isIslandShowHotspot = mutableStateOf(false)
     val isIslandShowDeviceState = mutableStateOf(false)
     val isIslandShowStarlink = mutableStateOf(false)
@@ -2332,6 +2335,9 @@ class MainViewModel : ViewModel() {
         isIslandNavigationPeekAfterExpand.value = settingsRepository.isIslandNavigationPeekAfterExpandEnabled()
         isIslandNavigationHideWhileDriving.value = settingsRepository.isIslandNavigationHideWhileDrivingEnabled()
         isIslandNavigationHideInApp.value = settingsRepository.isIslandNavigationHideInAppEnabled()
+        isIslandShowNfc.value = settingsRepository.isIslandShowNfcEnabled()
+        isIslandShowOtherProfile.value = settingsRepository.isIslandShowOtherProfileEnabled()
+        isIslandShowGoogleSports.value = settingsRepository.isIslandShowGoogleSportsEnabled()
         isIslandShowHotspot.value = settingsRepository.isIslandShowHotspotEnabled()
         isIslandShowDeviceState.value = settingsRepository.isIslandShowDeviceStateEnabled()
         isIslandShowStarlink.value = settingsRepository.isIslandShowStarlinkEnabled()
@@ -5084,6 +5090,21 @@ class MainViewModel : ViewModel() {
     fun setIslandShowStarlink(enabled: Boolean) {
         isIslandShowStarlink.value = enabled
         settingsRepository.setIslandShowStarlinkEnabled(enabled)
+    }
+
+    fun setIslandShowNfc(enabled: Boolean) {
+        settingsRepository.setIslandShowNfcEnabled(enabled)
+        isIslandShowNfc.value = settingsRepository.isIslandShowNfcEnabled()
+    }
+
+    fun setIslandShowOtherProfile(enabled: Boolean) {
+        settingsRepository.setIslandShowOtherProfileEnabled(enabled)
+        isIslandShowOtherProfile.value = settingsRepository.isIslandShowOtherProfileEnabled()
+    }
+
+    fun setIslandShowGoogleSports(enabled: Boolean) {
+        settingsRepository.setIslandShowGoogleSportsEnabled(enabled)
+        isIslandShowGoogleSports.value = settingsRepository.isIslandShowGoogleSportsEnabled()
     }
 
     fun setIslandShowHotspot(enabled: Boolean) {
