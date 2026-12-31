@@ -58,7 +58,7 @@ W sekcji **Wyspa → Źródła → Wyuczone źródła i śledzenie** możesz nau
 - Na zgodnych telefonach odczytuj stan latarki przez Shizuku, gdy zwykła obserwacja aparatu jest niedostępna. Wybierz akcję dotknięcia, w tym bezpieczne wyłączenie latarki, osobno potwierdzaną eksperymentalną próbę przez Shizuku lub otwarcie szybkich ustawień.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
 
-- Wybierz kolory ikon z zawartości, tapety Androida lub własny kolor.
+- Wybierz kolory ikon z zawartości, tapety ekranu głównego lub własny kolor. Dopasowanie ikon aplikacji jest opcjonalne.
 
 ## Jak zacząć?
 

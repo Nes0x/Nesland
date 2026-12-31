@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reconcile selected status bar icon masks and static hiding after screen wake or unlock without clearing unrelated requests or repeating the density workaround. Respect the locked-only setting.
+- Observe home wallpaper colors while the Island or a preview is visible. Apply the fixed palette consistently to glyphs, themed notification bubbles, colored capsules and their previews without recoloring photos or original app icons.
+
 - Apply extraction presets in one edit, preview the matching notification and require a direct tap to open it. Respect parent channel visibility rules.
 - Share alarm reads and refresh timing across the Island and daily overview. Stop showing expired alarms even during a slow lookup and reject contradictory alarm records.
 - Centralize source status and alarm diagnostics in Errors and warnings. Reflect actual service connections and recheck access when confirming NFC and flashlight changes.

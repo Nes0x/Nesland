@@ -105,8 +105,9 @@ class StatusBarIconHandler(
         scope.cancel()
     }
 
-    fun updateAll() {
+    fun updateAll(stillEligible: () -> Boolean = { true }) {
         scope.launch {
+            if (!stillEligible()) return@launch
             val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
             if (!prefs.getBoolean(SettingsRepository.KEY_STATUS_BAR_ICON_CONTROL_ENABLED, false)) return@launch
             val isSmartWiFiEnabled =

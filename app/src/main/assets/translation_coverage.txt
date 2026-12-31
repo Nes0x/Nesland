@@ -91166,6 +91166,8 @@ pl|status_bar_icons_disclaimer
 pl|status_bar_section_advanced
 pl|status_bar_section_island
 pl|status_bar_settings_title
+pl|status_bar_wake_body
+pl|status_bar_wake_note
 pl|status_glance_battery_mode_both
 pl|status_glance_calendar_event_in_time
 pl|status_glance_calendar_event_now
@@ -91526,6 +91528,8 @@ pl|visual_diagnostics_start
 pl|visual_diagnostics_stop
 pl|volume_down
 pl|volume_up
+pl|wallpaper_accent_body
+pl|wallpaper_accent_note
 pl|warn_both_hidden
 pl|warn_cells
 pl|warn_expand_priority

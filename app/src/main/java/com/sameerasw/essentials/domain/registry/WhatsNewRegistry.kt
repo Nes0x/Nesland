@@ -499,6 +499,22 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_reliability_note, R.string.health_reliability_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 88,
+            items = listOf(
+                WhatsNewItem("Statusbar icons", "island_hide_icons_title"),
+                WhatsNewItem("Statusbar icons", "island_dynamic_hide_status_bar"),
+                WhatsNewItem("Statusbar icons", "island_hide_status_bar_insets"),
+                WhatsNewItem("Statusbar icons", "hide_system_icons"),
+                WhatsNewItem("Statusbar icons", "hide_clock"),
+                WhatsNewItem("Statusbar icons", "hide_notifications"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_color_mode"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_visibility_off_24, R.string.status_bar_wake_note, R.string.status_bar_wake_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.wallpaper_accent_note, R.string.wallpaper_accent_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

@@ -45,4 +45,8 @@
     <string name="welcome_feature_migration_body">Import compatible Essentials settings or convert exported Tasker Island Integration profiles, tasks and projects.</string>
     <string name="welcome_update_title">A welcome for new users</string>
     <string name="welcome_update_body">First-time users see a guide to Nesland’s features instead of release notes. Updates still show what changed.</string>
+    <string name="status_bar_wake_note">Status bar after unlocking</string>
+    <string name="status_bar_wake_body">Nesland reapplies your selected status bar hiding options after the screen wakes or unlocks.</string>
+    <string name="wallpaper_accent_note">Colors from your wallpaper</string>
+    <string name="wallpaper_accent_body">Selected wallpaper colors now update Island glyphs and colored capsules and bubbles. App icon theming remains optional.</string>
 </resources>

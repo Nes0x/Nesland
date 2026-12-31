@@ -45,4 +45,8 @@
     <string name="welcome_feature_migration_body">Wczytaj zgodne ustawienia Essentials lub przenieś wyeksportowane profile, zadania i projekty Tasker Island Integration.</string>
     <string name="welcome_update_title">Powitanie nowych użytkowników</string>
     <string name="welcome_update_body">Przy pierwszym uruchomieniu poznasz możliwości Nesland zamiast listy zmian. Po aktualizacji nadal zobaczysz, co nowego.</string>
+    <string name="status_bar_wake_note">Pasek stanu po odblokowaniu</string>
+    <string name="status_bar_wake_body">Nesland ponownie stosuje wybrane ustawienia ukrywania paska stanu po wybudzeniu lub odblokowaniu telefonu.</string>
+    <string name="wallpaper_accent_note">Kolory z tapety</string>
+    <string name="wallpaper_accent_body">Kolory tapety są odświeżane także na ikonach, kolorowych kapsułkach i dymkach wyspy. Dopasowanie ikon aplikacji pozostaje opcjonalne.</string>
 </resources>

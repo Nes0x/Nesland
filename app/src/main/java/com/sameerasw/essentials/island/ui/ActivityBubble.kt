@@ -27,7 +27,7 @@ import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.StackIcon
 import com.sameerasw.essentials.island.ui.components.LocalIslandChipInk
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
-import com.sameerasw.essentials.island.ui.components.islandAccent
+import com.sameerasw.essentials.island.ui.components.islandSourceAccent
 
 private val GLYPH_KEYS = listOf(".icon", ".avatar", ".maneuver")
 
@@ -39,7 +39,7 @@ internal fun activityBubbleIcons(
     val glyph = item.compact.firstOrNull { cell -> GLYPH_KEYS.any { cell.key.endsWith(it) } } ?: item.compact.first()
     val progress = item.chipProgress
     val round = StackIcon(item.key, onSelect = onSelect, fill = true) { height ->
-        val accent = item.accent ?: islandAccent()
+        val accent = islandSourceAccent(item.accent)
         Box(Modifier.fillMaxSize().drawBehind { progress?.let { drawPillProgress(it, accent) } }, contentAlignment = Alignment.Center) {
             if (chipped) {
                 BubbleChipSurface(accent, height) { glyph.content() }
@@ -50,7 +50,7 @@ internal fun activityBubbleIcons(
     }
     val label = item.chipLabel?.takeIf { it.isNotBlank() } ?: return round to null
     val wide = StackIcon(item.key, onSelect = onSelect, fill = true, widthFactor = BUBBLE_PILL_WIDTH) { height ->
-        val accent = item.accent ?: islandAccent()
+        val accent = islandSourceAccent(item.accent)
         Box(Modifier.fillMaxSize().drawBehind { progress?.let { drawPillProgress(it, accent) } }) {
             if (chipped) {
                 BubbleChipSurface(accent, height) {

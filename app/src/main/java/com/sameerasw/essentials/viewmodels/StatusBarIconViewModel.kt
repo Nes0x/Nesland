@@ -78,7 +78,6 @@ class StatusBarIconViewModel : ViewModel() {
         const val PREF_HIDE_SYSTEM_ICONS_LOCKED_ONLY = "hide_system_icons_locked_only"
         const val PREF_HIDE_CLOCK = "hide_clock"
         const val PREF_HIDE_NOTIFICATION_ICONS = "hide_notification_icons"
-        private const val ADVANCED_FLAGS_REQUESTER_ID = "StatusBarIconAdvanced"
     }
 
     init {
@@ -704,19 +703,6 @@ class StatusBarIconViewModel : ViewModel() {
     }
 
     private fun applyAdvancedFlags(context: Context) {
-        val flags =
-            buildSet {
-                if (isHideSystemIconsEnabled.value && !isHideSystemIconsLockedOnlyEnabled.value) {
-                    add(StatusBarManager.FLAG_SYSTEM_ICONS)
-                }
-                if (isHideClockEnabled.value) add(StatusBarManager.FLAG_CLOCK)
-                if (isHideNotificationIconsEnabled.value) add(StatusBarManager.FLAG_NOTIFICATION_ICONS)
-            }
-
-        if (flags.isNotEmpty()) {
-            StatusBarManager.requestDisable(context, ADVANCED_FLAGS_REQUESTER_ID, flags)
-        } else {
-            StatusBarManager.requestRestore(context, ADVANCED_FLAGS_REQUESTER_ID)
-        }
+        StatusBarManager.update(context)
     }
 }

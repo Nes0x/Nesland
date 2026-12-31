@@ -2,7 +2,7 @@
     <string name="island_icon_colors_from_content">From content</string>
     <string name="island_icon_colors_from_content_desc">Use colors from the active element or app, with a fallback color.</string>
     <string name="island_icon_colors_from_wallpaper">From wallpaper</string>
-    <string name="island_icon_colors_from_wallpaper_desc">Use Android’s wallpaper-based system palette on Android 12 or later; older devices use the default theme.</string>
+    <string name="island_icon_colors_from_wallpaper_desc">Match the home wallpaper when Android provides its colors. App icons keep their own colors unless you enable app icon theming; photos stay unchanged.</string>
     <string name="island_icon_colors_custom_desc">Choose your own fixed color.</string>
     <string name="island_icon_colors_wallpaper_fallback">Use wallpaper colors as fallback</string>
     <string name="island_icon_colors_themed_apps_desc">Tint app icons to match the selected Island colors on Android 13 or later.</string>

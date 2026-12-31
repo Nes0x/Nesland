@@ -2,7 +2,7 @@
     <string name="island_icon_colors_from_content">Z zawartości</string>
     <string name="island_icon_colors_from_content_desc">Używaj kolorów bieżącego elementu lub aplikacji, z kolorem zapasowym.</string>
     <string name="island_icon_colors_from_wallpaper">Z tapety</string>
-    <string name="island_icon_colors_from_wallpaper_desc">Używaj kolorów systemu dopasowanych do tapety od Androida 12; na starszych urządzeniach używany jest domyślny motyw.</string>
+    <string name="island_icon_colors_from_wallpaper_desc">Dopasuj kolor do tapety ekranu głównego, jeśli Android go udostępnia. Ikony aplikacji zachowują własne kolory, chyba że włączysz ich dopasowanie; zdjęcia pozostają bez zmian.</string>
     <string name="island_icon_colors_custom_desc">Wybierz własny, stały kolor.</string>
     <string name="island_icon_colors_wallpaper_fallback">Używaj kolorów tapety jako zapasowych</string>
     <string name="island_icon_colors_themed_apps_desc">Dopasuj ikony aplikacji do wybranych kolorów wyspy od Androida 13.</string>

@@ -77,7 +77,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -106,6 +105,7 @@ import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
+import com.sameerasw.essentials.island.ui.components.LocalIslandContentColors
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -681,10 +681,8 @@ fun IslandRoot(
     showCameraRing: Boolean = false,
     cameraGeometry: CameraGeometry? = null,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val iconBase = if (targetSpec.iconMaterialYou) primary else Color.White
-    fun iconFor(accent: Color?): Color =
-        readableOnDark(if (targetSpec.iconDynamic) accent ?: iconBase else targetSpec.iconColorCustom ?: iconBase)
+    val wallpaperAccent = rememberIslandWallpaperAccent(targetSpec.iconMaterialYou)
+    fun iconFor(accent: Color?): Color = resolveIslandIconColor(targetSpec, wallpaperAccent, accent)
     val compactAccent = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.accent }
     val activeAccent = iconFor(state.items[state.focusedKey]?.accent ?: compactAccent)
@@ -1936,6 +1934,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
         LocalIslandCellSize provides spec.cellSize,
         LocalBubbleIconFraction provides (0.72f + ((6.dp - spec.contentGap) * 2) / spec.compactHeight).coerceIn(0.5f, 0.82f),
         LocalIslandIconColor provides iconColor,
+        LocalIslandContentColors provides targetSpec.iconDynamic,
         LocalIslandTextColor provides if (targetSpec.themedText) pastelOf(iconColor) else null,
     ) {
     Box(

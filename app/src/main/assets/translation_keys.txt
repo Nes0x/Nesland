@@ -3441,6 +3441,8 @@ status_bar_icons_disclaimer|app/src/main/res/values/strings.xml
 status_bar_section_advanced|app/src/main/res/values/strings.xml
 status_bar_section_island|app/src/main/res/values/strings.xml
 status_bar_settings_title|app/src/main/res/values/strings.xml
+status_bar_wake_body|app/src/main/res/values/whats_new_summary.xml
+status_bar_wake_note|app/src/main/res/values/whats_new_summary.xml
 status_glance_battery_mode_both|app/src/main/res/values/strings.xml
 status_glance_calendar_event_in_time|app/src/main/res/values/strings.xml
 status_glance_calendar_event_now|app/src/main/res/values/strings.xml
@@ -3801,6 +3803,8 @@ visual_diagnostics_start|app/src/main/res/values/strings.xml
 visual_diagnostics_stop|app/src/main/res/values/strings.xml
 volume_down|app/src/main/res/values/strings.xml
 volume_up|app/src/main/res/values/strings.xml
+wallpaper_accent_body|app/src/main/res/values/whats_new_summary.xml
+wallpaper_accent_note|app/src/main/res/values/whats_new_summary.xml
 warn_both_hidden|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 warn_cells|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 warn_expand_priority|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml

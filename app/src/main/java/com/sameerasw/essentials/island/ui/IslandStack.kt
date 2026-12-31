@@ -12,7 +12,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.animation.animateColorAsState
-import com.sameerasw.essentials.island.ui.components.islandAccent
+import com.sameerasw.essentials.island.ui.components.islandSourceAccent
 
 import com.sameerasw.essentials.island.model.SideBubble
 import com.sameerasw.essentials.island.model.SideBubblePriority
@@ -668,7 +668,8 @@ fun IslandStackPill(
     preserveNotificationOrder: Boolean = false,
     onExpandAll: (() -> Unit)? = null,
 ) {
-    val ring by animateColorAsState(accent ?: islandAccent(), label = "stackRing")
+    val paletteAccent = islandSourceAccent(accent)
+    val ring by animateColorAsState(paletteAccent, label = "stackRing")
     var mode by remember { mutableStateOf(ClearMode.Off) }
     val selectedIndex = icons.indexOfFirst { it.current }
     val selectedKey = icons.getOrNull(selectedIndex)?.key
@@ -689,7 +690,7 @@ fun IslandStackPill(
         }
     }
     val container by animateColorAsState(
-        if (accent != null) androidx.compose.ui.graphics.lerp(Color.Black, accent, 0.22f) else Color.Black,
+        if (accent != null) androidx.compose.ui.graphics.lerp(Color.Black, paletteAccent, 0.22f) else Color.Black,
         label = "stackContainer",
     )
     val pillAlpha by animateFloatAsState(if (mode == ClearMode.Off) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "pillAlpha")

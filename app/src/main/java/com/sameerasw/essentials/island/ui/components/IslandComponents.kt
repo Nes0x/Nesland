@@ -80,6 +80,7 @@ import com.sameerasw.essentials.island.ui.IslandMotion
 import com.sameerasw.essentials.island.ui.IslandTextStyles
 import com.sameerasw.essentials.island.ui.motionTween
 import com.sameerasw.essentials.island.ui.squareFit
+import com.sameerasw.essentials.island.ui.resolveIslandSourceAccent
 import com.sameerasw.essentials.utils.AppIconUtil
 import kotlinx.coroutines.delay
 import kotlin.random.Random
@@ -97,7 +98,7 @@ fun NotificationGlyph(
     modifier: Modifier = Modifier,
     fallbackRes: Int,
 ) {
-    val background = color ?: MaterialTheme.colorScheme.primary
+    val background = islandSourceAccent(color)
     val glyph = lerp(background, if (background.luminance() > 0.179f) Color.Black else Color.White, 0.8f)
     Box(
         modifier
@@ -174,7 +175,7 @@ private fun BitmapContent(bmp: Bitmap?, fallbackRes: Int?, tint: Color?) {
             )
         }
         fallbackRes != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(painterResource(fallbackRes), null, tint = LocalIslandChipInk.current ?: Color.White, modifier = Modifier.fillMaxSize(0.8f))
+            Icon(painterResource(fallbackRes), null, tint = LocalIslandChipInk.current ?: islandAccent(), modifier = Modifier.fillMaxSize(0.8f))
         }
         else -> Box(Modifier.fillMaxSize())
     }
@@ -202,8 +203,15 @@ val LocalIslandChipInk = compositionLocalOf<Color?> { null }
 
 val LocalIslandIconColor = compositionLocalOf<Color?> { null }
 
+val LocalIslandContentColors = compositionLocalOf { true }
+
 @Composable
 fun islandAccent(): Color = LocalIslandIconColor.current ?: MaterialTheme.colorScheme.primary
+
+/** Source-colored chips and glyphs honor the selected fixed palette, not the originating app. */
+@Composable
+fun islandSourceAccent(contentAccent: Color?): Color =
+    resolveIslandSourceAccent(LocalIslandContentColors.current, contentAccent, islandAccent())
 
 fun islandSectionBackground(accent: Color): Color = accent.copy(alpha = 0.14f).compositeOver(Color.Black)
 
