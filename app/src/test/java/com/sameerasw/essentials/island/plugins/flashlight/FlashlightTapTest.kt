@@ -19,6 +19,13 @@ class FlashlightTapTest {
         assertEquals(FlashlightTap.QUICK_SETTINGS, FlashlightTap.QUICK_SETTINGS.effective(false))
     }
 
+    @Test fun privilegedOffIsASeparateExplicitPreference() {
+        assertEquals(FlashlightTap.EXPAND, FlashlightTap.TURN_OFF.effective(false, true))
+        assertEquals(FlashlightTap.PRIVILEGED_TURN_OFF, FlashlightTap.PRIVILEGED_TURN_OFF.effective(false, true))
+        assertEquals(FlashlightTap.EXPAND, FlashlightTap.PRIVILEGED_TURN_OFF.effective(false, false))
+        assertEquals(FlashlightTap.TURN_OFF, FlashlightTap.PRIVILEGED_TURN_OFF.effective(true, true))
+    }
+
     @Test fun sensitiveTapOptInStaysDeviceLocal() {
         assertFalse(SettingsRepository.isBackupKey(FlashlightTap.KEY))
         assertNull(AppAutomationCatalog.find(FlashlightTap.KEY))

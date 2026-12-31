@@ -90,4 +90,7 @@
     <string name="health_flashlight_privileged_resolution">Wybierz Shizuku lub Porter i zezwól na dostęp, aby spróbować odczytu stanu. Sterowanie latarką na tym telefonie pozostanie niedostępne.</string>
     <string name="health_source_icons_note">Czytelny stan źródeł</string>
     <string name="health_source_icons_body">Panel korzysta z ikon źródeł i nie powtarza opisu ze swojej pomocy.</string>
+    <string name="health_flashlight_privileged_off_resolution">Wyłącz latarkę w szybkich ustawieniach. Jeśli eksperymentalna akcja nie działa na Twoim telefonie, wybierz inną akcję dotknięcia.</string>
+    <string name="health_flashlight_privileged_off_note">Eksperymentalne wyłączanie latarki</string>
+    <string name="health_flashlight_privileged_off_body">Po zaakceptowaniu ostrzeżenia Shizuku lub Porter może spróbować wyłączyć potwierdzoną aktywną latarkę bez uruchamiania obsługi aparatu przez Nesland.</string>
 </resources>

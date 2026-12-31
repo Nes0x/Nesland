@@ -1018,6 +1018,9 @@ health_errors|app/src/main/res/values/island_health.xml
 health_filtered|app/src/main/res/values/island_health.xml
 health_flashlight_fallback_body|app/src/main/res/values/island_health.xml
 health_flashlight_fallback_note|app/src/main/res/values/island_health.xml
+health_flashlight_privileged_off_body|app/src/main/res/values/island_health.xml
+health_flashlight_privileged_off_note|app/src/main/res/values/island_health.xml
+health_flashlight_privileged_off_resolution|app/src/main/res/values/island_health.xml
 health_flashlight_privileged_resolution|app/src/main/res/values/island_health.xml
 health_flashlight_read_only_resolution|app/src/main/res/values/island_health.xml
 health_flashlight_resolution|app/src/main/res/values/island_health.xml
@@ -1748,6 +1751,12 @@ island_expanded_width_title|app/src/main/res/values/strings.xml
 island_flashlight_device_blocked|app/src/main/res/values/strings.xml
 island_flashlight_no_flash|app/src/main/res/values/strings.xml
 island_flashlight_observation_failed|app/src/main/res/values/strings.xml
+island_flashlight_privileged_off_access|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_privileged_off_confirm|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_privileged_off_failed|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_privileged_off_help|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_privileged_off_warning|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_privileged_off_warning_title|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_quick_settings_failed|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_read_only|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_read_only_short|app/src/main/res/values/flashlight_observation.xml
@@ -1760,6 +1769,7 @@ island_flashlight_tap_failed|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_tap_help|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_tap_note|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_tap_off|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_tap_privileged_off|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_tap_quick_settings|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_tap_unavailable|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_unavailable|app/src/main/res/values/strings.xml

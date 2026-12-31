@@ -470,6 +470,17 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_music_note_24, R.string.media_source_sheet_note, R.string.media_source_sheet_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 86,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.health_flashlight_privileged_off_note, R.string.health_flashlight_privileged_off_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

@@ -492,7 +492,13 @@ fun IslandSettingsUI(
         when (id) {
             "nfc" -> NfcOptions(prioritySettings, dismiss)
             "media" -> com.sameerasw.essentials.ui.features.display.sheets.IslandMediaOptionsBottomSheet(viewModel, highlightSetting, dismiss)
-            "flashlight" -> FlashlightOptions(prioritySettings, !hardware.flashlightRestricted && hardware.flashAvailable != false, dismiss)
+            "flashlight" -> FlashlightOptions(
+                prioritySettings,
+                !hardware.flashlightRestricted && hardware.flashAvailable != false &&
+                    flashlightStatus !in setOf(IslandFlashlightStatus.ReadOnlyOn, IslandFlashlightStatus.ReadOnlyOff,
+                        IslandFlashlightStatus.ReadOnlyUnavailable, IslandFlashlightStatus.CannotObserve, IslandFlashlightStatus.Unavailable),
+                dismiss,
+            )
             "google_sports" -> SportsOptionsSheet(prioritySettings, dismiss)
             "live_updates" -> IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = dismiss)
             "sound_mode" -> IslandSoundModeOptionsBottomSheet(viewModel = viewModel, onDismissRequest = dismiss)

@@ -15,10 +15,14 @@ internal enum class NfcTap(val wire: String, val label: Int) {
 internal enum class FlashlightTap(val wire: String, val label: Int) {
     EXPAND("expand", R.string.island_flashlight_tap_expand),
     TURN_OFF("turn_off", R.string.island_flashlight_tap_off),
+    PRIVILEGED_TURN_OFF("privileged_turn_off", R.string.island_flashlight_tap_privileged_off),
     QUICK_SETTINGS("quick_settings", R.string.island_flashlight_tap_quick_settings);
 
-    fun effective(canControl: Boolean): FlashlightTap =
-        if (this == TURN_OFF && !canControl) EXPAND else this
+    fun effective(canControl: Boolean, canPrivileged: Boolean = false): FlashlightTap = when (this) {
+        TURN_OFF -> if (canControl) TURN_OFF else EXPAND
+        PRIVILEGED_TURN_OFF -> if (canControl) TURN_OFF else if (canPrivileged) PRIVILEGED_TURN_OFF else EXPAND
+        else -> this
+    }
 
     companion object {
         const val KEY = "island_flashlight_options_tap"

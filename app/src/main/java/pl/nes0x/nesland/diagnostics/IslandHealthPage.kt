@@ -371,7 +371,7 @@ private fun copyHealth(context: Context, snapshot: IslandHealthSnapshot) {
         appendLine("Notification access=${f.notificationAccess}, connected=${f.notificationConnected}")
         appendLine("Privileged access=${f.privilegedAccess}, NFC access=${f.nfcAccess}, secure settings=${f.secureSettings}")
         appendLine("Configured sources=${f.configured.sorted().joinToString()}, available=${snapshot.activeSources.sorted().joinToString()}")
-        appendLine("Timer=${f.timer}, navigation=${f.navigation}, flashlight=${f.flashlight}, blur=${snapshot.blurStatus}, alarm=${f.alarmStatus}")
+        appendLine("Timer=${f.timer}, navigation=${f.navigation}, flashlight=${f.flashlight}, privileged flashlight off failed=${f.flashlightPrivilegedOffFailed}, blur=${snapshot.blurStatus}, alarm=${f.alarmStatus}")
         appendLine("Learned rules=${f.learnedRules}, unverified providers=${f.unverifiedProviders}, blocked custom elements=${f.blockedCards}")
         appendLine("Errors=${snapshot.report.errors}, warnings=${snapshot.report.warnings}, local crash reports=${snapshot.crashReports}")
         snapshot.report.issues.forEach { issue -> appendLine("[${issue.severity}] ${issue.id}: ${context.getString(issue.detail)}") }

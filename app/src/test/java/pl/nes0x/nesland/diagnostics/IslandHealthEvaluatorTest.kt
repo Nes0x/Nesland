@@ -76,6 +76,17 @@ class IslandHealthEvaluatorTest {
         assertTrue(report(ready.copy(flashlight = IslandFlashlightStatus.ReadOnlyUnavailable)).issues.isEmpty())
     }
 
+    @Test fun privilegedTorchOffFailureIsReportedWithoutDuplicatingUnknownStateWarning() {
+        val configured = ready.copy(configured = setOf("flashlight"))
+        val failed = configured.copy(flashlight = IslandFlashlightStatus.ReadOnlyOn, flashlightPrivilegedOffFailed = true)
+        val issue = report(failed).issues.single()
+        assertEquals("torch_privileged_off", issue.id)
+        assertEquals(MessageSeverity.Warning, issue.severity)
+        assertEquals("torch_privileged_off", report(failed.copy(flashlight = IslandFlashlightStatus.ReadOnlyUnavailable)).issues.single().id)
+        assertTrue(report(failed.copy(flashlight = IslandFlashlightStatus.ReadOnlyOff, flashlightPrivilegedOffFailed = false)).issues.isEmpty())
+        assertTrue(report(failed.copy(configured = emptySet())).issues.isEmpty())
+    }
+
     @Test fun nfcAccessDoesNotWarnForPlainSettingsTap() {
         assertTrue(report(ready.copy(configured = setOf("nfc"), nfcAccess = false)).issues.isEmpty())
         val issue = report(ready.copy(configured = setOf("nfc"), nfcDisable = true, nfcAccess = false, privilegedAccess = false)).issues.single()

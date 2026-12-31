@@ -6,6 +6,7 @@ import com.sameerasw.essentials.utils.DeviceUtils
 import androidx.compose.material3.MaterialTheme
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
+import android.app.KeyguardManager
 import android.database.ContentObserver
 import android.os.PowerManager
 import android.provider.Settings
@@ -93,6 +94,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
     private var torchOn = false
     private var nativeStatusKnown = false
     private var readOnlyObservation = false
+    private var fallbackCameraId: String? = null
+    private var privilegedOffJob: Job? = null
     private var publishedReadOnlyTap: FlashlightTap? = null
     private var fallbackJob: Job? = null
     private var fallbackObserver: ContentObserver? = null
@@ -114,6 +117,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
             stopFallback()
             nativeStatusKnown = true
             torchOn = enabled
+            if (!enabled) privilegedOffFailed.value = false
             status.value = if (enabled) IslandFlashlightStatus.On else IslandFlashlightStatus.Off
             refresh()
         }
@@ -149,6 +153,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     override fun onStop() {
         startJob?.cancel()
+        privilegedOffJob?.cancel()
+        privilegedOffFailed.value = false
         runCatching { Shizuku.removeBinderReceivedListener(binderReceived) }
         runCatching { Shizuku.removeBinderDeadListener(binderDead) }
         runCatching { Shizuku.removeRequestPermissionResultListener(permissionResult) }
@@ -174,6 +180,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
         fallbackObserver = null
         if (readOnlyObservation) torchOn = false
         readOnlyObservation = false
+        fallbackCameraId = null
     }
 
     private fun startFallback() {
@@ -202,6 +209,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 while (isActive && ctx === owner && settings.isIslandShowFlashlightRequested() && !nativeStatusKnown) {
                     if (!PrivilegedTorchReader.hasAccess(context)) {
                         readOnlyObservation = false
+                        fallbackCameraId = null
                         torchOn = false
                         status.value = if (DeviceUtils.isTorchRestrictedDevice()) IslandFlashlightStatus.BlockedByDevice
                             else IslandFlashlightStatus.CannotObserve
@@ -211,6 +219,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
                     val interactive = context.getSystemService(PowerManager::class.java)?.isInteractive ?: false
                     if (!interactive || owner.isContentSuppressed()) {
                         readOnlyObservation = false
+                        fallbackCameraId = null
                         torchOn = false
                         status.value = IslandFlashlightStatus.Idle
                         render()
@@ -219,12 +228,14 @@ class FlashlightPlugin : BaseIslandPlugin() {
                         fallbackRequests.receive()
                         continue
                     }
-                    val state = PrivilegedTorchReader.read(context)
+                    val snapshot = PrivilegedTorchReader.snapshot(context)
+                    val state = snapshot?.enabled
                     if (ctx !== owner || nativeStatusKnown || !isActive) break
                     if (owner.isContentSuppressed() ||
                         context.getSystemService(PowerManager::class.java)?.isInteractive != true) continue
                     if (!PrivilegedTorchReader.hasAccess(context)) {
                         readOnlyObservation = false
+                        fallbackCameraId = null
                         torchOn = false
                         status.value = if (DeviceUtils.isTorchRestrictedDevice()) IslandFlashlightStatus.BlockedByDevice
                             else IslandFlashlightStatus.CannotObserve
@@ -233,14 +244,17 @@ class FlashlightPlugin : BaseIslandPlugin() {
                     }
                     val previous = status.value
                     val wasOn = torchOn
+                    val previousCamera = fallbackCameraId
+                    fallbackCameraId = snapshot?.cameraId
                     readOnlyObservation = state != null
                     torchOn = state == true
+                    if (state == false) privilegedOffFailed.value = false
                     status.value = when (state) {
                         true -> IslandFlashlightStatus.ReadOnlyOn
                         false -> IslandFlashlightStatus.ReadOnlyOff
                         null -> IslandFlashlightStatus.ReadOnlyUnavailable
                     }
-                    if (status.value != previous || wasOn != torchOn) render()
+                    if (status.value != previous || wasOn != torchOn || previousCamera != fallbackCameraId) render()
                     failures = if (state == null) (failures + 1).coerceAtMost(3) else 0
                     // A vendor can omit both secure-setting callbacks: bounded
                     // rechecks only while visible, with backoff when unsupported.
@@ -263,6 +277,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
         if (fallbackJob?.isActive == true) {
             if (suppressed) {
                 readOnlyObservation = false
+                fallbackCameraId = null
                 torchOn = false
                 status.value = IslandFlashlightStatus.Idle
                 publish(null)
@@ -325,6 +340,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
     override fun onScreenStateChanged() {
         if (fallbackJob?.isActive == true && context.getSystemService(PowerManager::class.java)?.isInteractive != true) {
             readOnlyObservation = false
+            fallbackCameraId = null
             torchOn = false
             status.value = IslandFlashlightStatus.Idle
             publish(null)
@@ -333,12 +349,16 @@ class FlashlightPlugin : BaseIslandPlugin() {
     }
 
     override fun refresh() {
+        if (!settings.isIslandShowFlashlightEnabled() || settings.flashlightTap() != FlashlightTap.PRIVILEGED_TURN_OFF) {
+            privilegedOffFailed.value = false
+            privilegedOffJob?.cancel()
+        }
         updateTorchObserver()
         val id = cameraId
         if (ctx != null && id != null && torchOn && nativeStatusKnown && !readOnlyObservation)
             percent = toPercent(FlashlightUtil.getCurrentLevel(context, id))
         if (readOnlyObservation && status.value == IslandFlashlightStatus.ReadOnlyOn && torchOn &&
-            publishedReadOnlyTap == settings.flashlightTap().effective(false)) return
+            publishedReadOnlyTap == settings.flashlightTap().effective(false, canPrivilegedOff())) return
         render()
     }
 
@@ -357,9 +377,9 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 publish(null)
                 return
             }
-            // No strength value or camera controls. A user may opt in to opening
-            // Android Quick Settings instead of an unsupported direct torch command.
-            publishedReadOnlyTap = settings.flashlightTap().effective(false)
+            // No strength value, camera session, or implicit controls. Only an
+            // explicitly opted-in, directly tapped OFF attempt is available.
+            publishedReadOnlyTap = settings.flashlightTap().effective(false, canPrivilegedOff())
             publish(IslandItem(
                 key = ITEM_KEY,
                 priority = IslandPriority.FLASHLIGHT,
@@ -426,7 +446,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     private fun tapInteractions(canControl: Boolean): InteractionOverrides {
         val owner = ctx ?: return InteractionOverrides()
-        val tap = settings.flashlightTap().effective(canControl)
+        val tap = settings.flashlightTap().effective(canControl, canPrivilegedOff())
+        val expectedCamera = fallbackCameraId.takeIf { tap == FlashlightTap.PRIVILEGED_TURN_OFF }
         val onTap: (() -> Boolean)? = if (tap == FlashlightTap.EXPAND) null else {
             {
                 // A previously rendered action must not survive disabling a source,
@@ -434,12 +455,17 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 val controlsAvailable = nativeStatusKnown && !readOnlyObservation && cameraId != null &&
                     !DeviceUtils.isTorchRestrictedDevice()
                 if (ctx !== owner || !torchOn || !settings.isIslandShowFlashlightEnabled() ||
-                    owner.isContentSuppressed() || settings.flashlightTap().effective(controlsAvailable) != tap ||
+                    owner.isContentSuppressed() || settings.flashlightTap().effective(controlsAvailable, canPrivilegedOff()) != tap ||
                     context.getSystemService(PowerManager::class.java)?.isInteractive != true
                 ) false
                 else when (tap) {
                     FlashlightTap.TURN_OFF -> {
                         if (!turnOff()) Toast.makeText(context, context.islandTextContext().getString(R.string.island_flashlight_tap_failed), Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    FlashlightTap.PRIVILEGED_TURN_OFF -> {
+                        if (expectedCamera == null || fallbackCameraId != expectedCamera || !attemptPrivilegedOff(expectedCamera))
+                            Toast.makeText(context, context.islandTextContext().getString(R.string.island_flashlight_tap_failed), Toast.LENGTH_SHORT).show()
                         true
                     }
                     FlashlightTap.QUICK_SETTINGS -> {
@@ -459,6 +485,39 @@ class FlashlightPlugin : BaseIslandPlugin() {
             onLongPress = if (canControl) ({ turnOff(); Unit }) else null,
             directTapOnly = true,
         )
+    }
+
+    private fun canPrivilegedOff(): Boolean =
+        readOnlyObservation && !nativeStatusKnown && fallbackCameraId != null && PrivilegedTorchReader.hasAccess(context)
+
+    private fun attemptPrivilegedOff(expectedCamera: String): Boolean {
+        val owner = ctx ?: return false
+        fun mayContinue(): Boolean =
+            ctx === owner && settings.isIslandShowFlashlightEnabled() &&
+                settings.flashlightTap() == FlashlightTap.PRIVILEGED_TURN_OFF &&
+                !nativeStatusKnown && !owner.isContentSuppressed() &&
+                context.getSystemService(PowerManager::class.java)?.isInteractive == true &&
+                context.getSystemService(KeyguardManager::class.java)?.isDeviceLocked == false &&
+                context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false &&
+                PrivilegedTorchReader.hasAccess(context)
+        if (!torchOn || fallbackCameraId != expectedCamera || !canPrivilegedOff() || !mayContinue()) return false
+        if (privilegedOffJob?.isCompleted == false) return true
+        privilegedOffFailed.value = false
+        privilegedOffJob = owner.scope.launch {
+            val result = PrivilegedTorchOffController.disable(context, expectedCamera, ::mayContinue)
+            if (ctx === owner) {
+                if (result == TorchOffResult.Disabled) privilegedOffFailed.value = false
+                if (result == TorchOffResult.Failed && mayContinue()) {
+                    privilegedOffFailed.value = true
+                    Toast.makeText(context, context.islandTextContext().getString(R.string.island_flashlight_privileged_off_failed),
+                        Toast.LENGTH_SHORT).show()
+                }
+                // Do not guess OFF or hide the current item; the normal SystemUI
+                // observer reads again and publishes only a confirmed state.
+                fallbackRequests.trySend(Unit)
+            }
+        }
+        return true
     }
 
     private fun setFraction(fraction: Float) {
@@ -494,6 +553,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
         const val ITEM_KEY = "flashlight"
         private val status = MutableStateFlow(IslandFlashlightStatus.Idle)
         internal val observation = status.asStateFlow()
+        private val privilegedOffFailed = MutableStateFlow(false)
+        internal val lastPrivilegedOffFailed = privilegedOffFailed.asStateFlow()
     }
 }
 

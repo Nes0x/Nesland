@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="island_flashlight_read_only">Read-only observation through Shizuku or Porter. Flashlight controls remain disabled.</string>
+    <string name="island_flashlight_read_only">Read-only observation through Shizuku or Porter. Brightness controls are disabled. An OFF-only attempt requires separate consent.</string>
     <string name="island_flashlight_read_only_short">Read-only</string>
     <string name="island_flashlight_read_only_unavailable">Shizuku or Porter could not confirm the flashlight state.</string>
     <string name="island_flashlight_tap">Tap flashlight</string>
@@ -13,4 +13,11 @@
     <string name="island_flashlight_tap_note">Flashlight tap action</string>
     <string name="island_flashlight_tap_body">Choose whether to expand the Island, turn off a controllable flashlight or open Quick Settings.</string>
     <string name="island_flashlight_quick_settings_failed">Android could not open Quick Settings.</string>
+    <string name="island_flashlight_tap_privileged_off">Turn off, with Shizuku or Porter fallback</string>
+    <string name="island_flashlight_privileged_off_help">Use ordinary control when available; otherwise make an experimental OFF-only attempt through Shizuku or Porter.</string>
+    <string name="island_flashlight_privileged_off_access">Authorize Shizuku or Porter first.</string>
+    <string name="island_flashlight_privileged_off_warning_title">Experimental flashlight control</string>
+    <string name="island_flashlight_privileged_off_warning">Direct camera control is restricted on some phones to prevent camera problems. This allows one attempt to turn the flashlight off through Shizuku or Porter when you tap it. Compatibility is not guaranteed and the camera or flashlight could be affected. It never turns the flashlight on or changes brightness. You can undo this choice at any time.</string>
+    <string name="island_flashlight_privileged_off_confirm">Allow OFF-only attempt</string>
+    <string name="island_flashlight_privileged_off_failed">Could not confirm the flashlight is off. Use Quick Settings.</string>
 </resources>

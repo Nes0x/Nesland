@@ -130,6 +130,7 @@ internal fun rememberIslandHealth(viewModel: MainViewModel, manualRefresh: Int =
         }
     }
     val flashlight by FlashlightPlugin.observation.collectAsState()
+    val flashlightPrivilegedOffFailed by FlashlightPlugin.lastPrivilegedOffFailed.collectAsState()
     val timer by TimerPlugin.observation.collectAsState()
     val navigation by NavigationPlugin.observation.collectAsState()
     val nfcDisableFailed by NfcPlugin.lastDisableFailed.collectAsState()
@@ -152,5 +153,5 @@ internal fun rememberIslandHealth(viewModel: MainViewModel, manualRefresh: Int =
         delay(700)
         value = withContext(Dispatchers.IO) { IslandHealthProbe.read(context, settings, privilegedAvailable, caffeinate) }
     }
-    return snapshot?.let { it.copy(facts = it.facts.copy(flashlight = flashlight, timer = timer, navigation = navigation, nfcDisableFailed = nfcDisableFailed, alarmStatus = alarmStatus)) }
+    return snapshot?.let { it.copy(facts = it.facts.copy(flashlight = flashlight, flashlightPrivilegedOffFailed = flashlightPrivilegedOffFailed, timer = timer, navigation = navigation, nfcDisableFailed = nfcDisableFailed, alarmStatus = alarmStatus)) }
 }

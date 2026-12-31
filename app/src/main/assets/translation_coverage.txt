@@ -88743,6 +88743,9 @@ pl|health_errors
 pl|health_filtered
 pl|health_flashlight_fallback_body
 pl|health_flashlight_fallback_note
+pl|health_flashlight_privileged_off_body
+pl|health_flashlight_privileged_off_note
+pl|health_flashlight_privileged_off_resolution
 pl|health_flashlight_privileged_resolution
 pl|health_flashlight_read_only_resolution
 pl|health_flashlight_resolution
@@ -89473,6 +89476,12 @@ pl|island_expanded_width_title
 pl|island_flashlight_device_blocked
 pl|island_flashlight_no_flash
 pl|island_flashlight_observation_failed
+pl|island_flashlight_privileged_off_access
+pl|island_flashlight_privileged_off_confirm
+pl|island_flashlight_privileged_off_failed
+pl|island_flashlight_privileged_off_help
+pl|island_flashlight_privileged_off_warning
+pl|island_flashlight_privileged_off_warning_title
 pl|island_flashlight_quick_settings_failed
 pl|island_flashlight_read_only
 pl|island_flashlight_read_only_short
@@ -89485,6 +89494,7 @@ pl|island_flashlight_tap_failed
 pl|island_flashlight_tap_help
 pl|island_flashlight_tap_note
 pl|island_flashlight_tap_off
+pl|island_flashlight_tap_privileged_off
 pl|island_flashlight_tap_quick_settings
 pl|island_flashlight_tap_unavailable
 pl|island_flashlight_unavailable

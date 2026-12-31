@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="island_flashlight_read_only">Odczyt stanu przez Shizuku lub Porter. Sterowanie latarką pozostaje wyłączone.</string>
+    <string name="island_flashlight_read_only">Odczyt stanu przez Shizuku lub Porter. Nie można regulować jasności. Próba wyłączenia wymaga osobnej zgody.</string>
     <string name="island_flashlight_read_only_short">Tylko odczyt</string>
     <string name="island_flashlight_read_only_unavailable">Nie udało się potwierdzić stanu latarki przez Shizuku lub Porter.</string>
     <string name="island_flashlight_tap">Dotknięcie latarki</string>
@@ -13,4 +13,11 @@
     <string name="island_flashlight_tap_note">Akcja po dotknięciu latarki</string>
     <string name="island_flashlight_tap_body">Wybierz, czy dotknięcie rozwija wyspę, wyłącza latarkę na zgodnym telefonie lub otwiera szybkie ustawienia.</string>
     <string name="island_flashlight_quick_settings_failed">Android nie zdołał otworzyć szybkich ustawień.</string>
+    <string name="island_flashlight_tap_privileged_off">Wyłącz z pomocą Shizuku lub Porter</string>
+    <string name="island_flashlight_privileged_off_help">Używa zwykłego sterowania, a gdy jest niedostępne, podejmuje eksperymentalną próbę wyłączenia przez Shizuku lub Porter.</string>
+    <string name="island_flashlight_privileged_off_access">Najpierw zezwól na dostęp Shizuku lub Porter.</string>
+    <string name="island_flashlight_privileged_off_warning_title">Eksperymentalne sterowanie latarką</string>
+    <string name="island_flashlight_privileged_off_warning">Na niektórych telefonach bezpośrednie sterowanie jest zablokowane dla ochrony aparatu. Ta opcja pozwala raz spróbować wyłączyć latarkę przez Shizuku lub Porter po dotknięciu ikony. Nie ma gwarancji zgodności i mogą wystąpić problemy z aparatem lub latarką. Opcja nigdy nie włącza latarki ani nie zmienia jasności. Możesz ją wyłączyć w dowolnym momencie.</string>
+    <string name="island_flashlight_privileged_off_confirm">Zezwól na próbę wyłączenia</string>
+    <string name="island_flashlight_privileged_off_failed">Nie udało się potwierdzić wyłączenia latarki. Użyj szybkich ustawień.</string>
 </resources>

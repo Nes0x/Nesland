@@ -38,6 +38,7 @@ internal data class IslandHealthFacts(
     val missingSourcePermissions: Set<String> = emptySet(),
     val blockedHardware: Map<String, IslandHardwareBlock> = emptyMap(),
     val flashlight: IslandFlashlightStatus = IslandFlashlightStatus.Idle,
+    val flashlightPrivilegedOffFailed: Boolean = false,
     val timer: IslandTimerStatus = IslandTimerStatus.Idle,
     val navigation: IslandNavigationStatus = IslandNavigationStatus.Idle,
     val blur: IslandBackdropBlurSupport.Status? = null,
@@ -124,7 +125,7 @@ internal object IslandHealthEvaluator {
             when (f.flashlight) {
                 IslandFlashlightStatus.CannotObserve -> issue("torch", error, R.string.feat_flashlight_title,
                     R.string.island_flashlight_observation_failed, R.string.health_flashlight_resolution, HealthAction.SOURCES)
-                IslandFlashlightStatus.ReadOnlyUnavailable -> issue("torch_read_only", warning, R.string.feat_flashlight_title,
+                IslandFlashlightStatus.ReadOnlyUnavailable -> if (!f.flashlightPrivilegedOffFailed) issue("torch_read_only", warning, R.string.feat_flashlight_title,
                     R.string.island_flashlight_read_only_unavailable, R.string.health_flashlight_read_only_resolution, HealthAction.SOURCES)
                 IslandFlashlightStatus.Unavailable -> issue("torch", warning, R.string.feat_flashlight_title,
                     R.string.island_flashlight_unavailable, R.string.health_flashlight_resolution, HealthAction.SOURCES)
@@ -133,6 +134,10 @@ internal object IslandHealthEvaluator {
                     R.string.health_hardware_resolution, HealthAction.SOURCES)
                 else -> Unit
             }
+        }
+        if ("flashlight" in f.configured && f.flashlightPrivilegedOffFailed) {
+            issue("torch_privileged_off", warning, R.string.feat_flashlight_title,
+                R.string.island_flashlight_privileged_off_failed, R.string.health_flashlight_privileged_off_resolution, HealthAction.SOURCES)
         }
         if ("timer" in f.configured && f.timer == IslandTimerStatus.Filtered) issue("timer_filters", info,
             R.string.island_show_timers_title, R.string.island_timers_filtered, R.string.health_review_filters, HealthAction.TIMER)

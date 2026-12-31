@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Offer an explicitly confirmed experimental OFF-only Shizuku/Porter flashlight tap action for camera-restricted or read-only devices. Verify the current physical camera and torch state, send at most one compatible privileged request, and verify OFF; retain the camera and brightness safety blocks and report actual failed attempts in Island health.
+
 - Present the complete multimedia source settings in the same swipe-dismissable panel as other sources. Keep the original media style carousel, existing options, preview action, and compatible deep links.
 
 - Add a local flashlight capsule/line tap preference: expand, turn off on devices with safe native control, or open Quick Settings. Restrict destructive actions to actual source taps, and retain read-only hardware safeguards.

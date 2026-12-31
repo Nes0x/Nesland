@@ -17,6 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.sameerasw.essentials.island.plugins.flashlight.PrivilegedTorchReader
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.FinalWindow
@@ -62,26 +64,53 @@ internal fun NfcOptions(settings: SettingsRepository, dismiss: () -> Unit) {
 
 @Composable
 internal fun FlashlightOptions(settings: SettingsRepository, canControl: Boolean, dismiss: () -> Unit) {
-    NeslandChoiceSheet(
-        title = stringResource(R.string.island_flashlight_tap),
-        titleRes = R.string.island_flashlight_tap,
-        options = listOf(
-            resourceSelectionOption(FlashlightTap.EXPAND, FlashlightTap.EXPAND.label,
-                iconRes = R.drawable.rounded_touch_app_24),
-            resourceSelectionOption(FlashlightTap.TURN_OFF, FlashlightTap.TURN_OFF.label,
-                if (canControl) null else R.string.island_flashlight_tap_unavailable,
-                iconRes = R.drawable.rounded_power_settings_new_24, enabled = canControl),
-            resourceSelectionOption(FlashlightTap.QUICK_SETTINGS, FlashlightTap.QUICK_SETTINGS.label,
-                iconRes = R.drawable.rounded_settings_24),
-        ),
-        selected = setOf(settings.flashlightTap().effective(canControl)),
-        style = SelectionStyle.SINGLE,
-        onDismissRequest = dismiss,
-        onChoose = {
-            if (it != FlashlightTap.TURN_OFF || canControl) settings.setFlashlightTap(it)
-            dismiss()
-        },
-    )
+    val context = LocalContext.current
+    val canPrivileged = PrivilegedTorchReader.hasAccess(context)
+    var confirming by rememberSaveable { mutableStateOf(false) }
+    if (confirming) {
+        NeslandDialog(
+            onDismissRequest = { confirming = false },
+            title = { TranslatableText(R.string.island_flashlight_privileged_off_warning_title) },
+            text = { TranslatableText(R.string.island_flashlight_privileged_off_warning) },
+            confirmButton = {
+                NeslandDialogPrimaryButton(onClick = {
+                    if (PrivilegedTorchReader.hasAccess(context)) settings.setFlashlightTap(FlashlightTap.PRIVILEGED_TURN_OFF)
+                    dismiss()
+                }) { TranslatableText(R.string.island_flashlight_privileged_off_confirm) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirming = false }) { TranslatableText(R.string.action_cancel) }
+            },
+        )
+    } else {
+        NeslandChoiceSheet(
+            title = stringResource(R.string.island_flashlight_tap),
+            titleRes = R.string.island_flashlight_tap,
+            options = listOf(
+                resourceSelectionOption(FlashlightTap.EXPAND, FlashlightTap.EXPAND.label,
+                    iconRes = R.drawable.rounded_touch_app_24),
+                resourceSelectionOption(FlashlightTap.TURN_OFF, FlashlightTap.TURN_OFF.label,
+                    if (canControl) null else R.string.island_flashlight_tap_unavailable,
+                    iconRes = R.drawable.rounded_power_settings_new_24, enabled = canControl),
+                resourceSelectionOption(FlashlightTap.PRIVILEGED_TURN_OFF, FlashlightTap.PRIVILEGED_TURN_OFF.label,
+                    if (canPrivileged) R.string.island_flashlight_privileged_off_help else R.string.island_flashlight_privileged_off_access,
+                    iconRes = R.drawable.rounded_power_settings_new_24, enabled = canPrivileged),
+                resourceSelectionOption(FlashlightTap.QUICK_SETTINGS, FlashlightTap.QUICK_SETTINGS.label,
+                    iconRes = R.drawable.rounded_settings_24),
+            ),
+            selected = setOf(settings.flashlightTap()),
+            style = SelectionStyle.SINGLE,
+            onDismissRequest = dismiss,
+            onChoose = {
+                if (it == FlashlightTap.PRIVILEGED_TURN_OFF) {
+                    if (PrivilegedTorchReader.hasAccess(context)) confirming = true
+                } else {
+                    if (it != FlashlightTap.TURN_OFF || canControl) settings.setFlashlightTap(it)
+                    dismiss()
+                }
+            },
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
