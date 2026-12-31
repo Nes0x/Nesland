@@ -105,14 +105,18 @@ internal object PrivilegedTorchOffController {
     ): TorchOffResult {
         currentCoroutineContext().ensureActive()
         if (!mayContinue()) return TorchOffResult.Cancelled
-        val before = read()?.takeIf { it.cameraId == expectedCamera } ?: return TorchOffResult.Failed
+        val before = read()
+        currentCoroutineContext().ensureActive()
         if (!mayContinue()) return TorchOffResult.Cancelled
+        if (before == null || before.cameraId != expectedCamera) return TorchOffResult.Failed
         if (!before.enabled) return TorchOffResult.Disabled
         if (!request(before.cameraId)) return if (!mayContinue()) TorchOffResult.Cancelled else TorchOffResult.Failed
         repeat(3) {
             currentCoroutineContext().ensureActive()
             if (!mayContinue()) return TorchOffResult.Cancelled
             val after = read()
+            currentCoroutineContext().ensureActive()
+            if (!mayContinue()) return TorchOffResult.Cancelled
             if (after != null && after.cameraId != expectedCamera) return TorchOffResult.Failed
             if (after?.enabled == false) return TorchOffResult.Disabled
             if (it < 2) pause(300)

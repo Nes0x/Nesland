@@ -12,7 +12,6 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import pl.nes0x.nesland.compatibility.CompatibilityRuntime
 import android.content.res.Configuration
-import android.graphics.Color as AndroidColor
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -47,7 +46,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -87,6 +85,8 @@ import com.sameerasw.essentials.island.ui.IslandSurfaceBridge
 import androidx.compose.runtime.Composable
 import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
 import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
+import pl.nes0x.nesland.learning.LearnedSources
+import pl.nes0x.nesland.learning.LearnedSourcesPlugin
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
 import com.sameerasw.essentials.island.plugins.calendar.CalendarPlugin
@@ -254,12 +254,12 @@ class IslandCoordinator(
         if (pluginId != learnedSources.id) controller.setItems(pluginId, items)
         // A learned presentation is only a fallback. Native source data and controls always win.
         // Re-evaluate when either publisher changes, not just when a notification is posted.
-        if (pluginId == learnedSources.id || pluginId in learnedSourceGroups) {
-            val nativeGroups = learnedSourceGroups.filterTo(hashSetOf()) { !latestItems[it].isNullOrEmpty() }
-            val fallback = latestItems[learnedSources.id].orEmpty().filter { item ->
-                pl.nes0x.nesland.learning.LearnedSources.fallbackAllowed(item.priorityGroup, nativeGroups)
-            }
-            controller.setItems(learnedSources.id, fallback)
+        val learned = latestItems[learnedSources.id].orEmpty()
+        if (pluginId == learnedSources.id ||
+            (pluginId in LearnedSources.nativeGroups && learned.any { it.priorityGroup == pluginId })
+        ) {
+            val nativeGroups = LearnedSources.nativeGroups.filterTo(hashSetOf()) { !latestItems[it].isNullOrEmpty() }
+            controller.setItems(learnedSources.id, learned.filter { LearnedSources.fallbackAllowed(it.priorityGroup, nativeGroups) })
         }
         if (IslandLifecycleSource.fromPlugin(pluginId) != null) {
             lifecycleTracker.activity(pluginId, items.isNotEmpty(), ::canEmitLifecycleEvent)
@@ -280,12 +280,12 @@ class IslandCoordinator(
     private var foregroundPackage: String? = null
     private val otherProfile = OtherProfilePlugin { foregroundPackage }
     private val progress = ProgressPlugin()
-    private val learnedSourceGroups = pl.nes0x.nesland.learning.LearnedSource.entries.filter { it != pl.nes0x.nesland.learning.LearnedSource.CUSTOM }.mapTo(hashSetOf()) { it.group }
     private val googleSports = GoogleSportsPlugin()
-    private val learnedSources = pl.nes0x.nesland.learning.LearnedSourcesPlugin()
+    private val learnedSources = LearnedSourcesPlugin()
     private val remoteProviders = RemoteProvidersPlugin().also { plugin ->
         plugin.canOpenForRule = { providerArrivalRequest(it) != null }
     }
+    private val flashlight = FlashlightPlugin()
     private val plugins: List<IslandPlugin> = listOf(
         CallPlugin(),
         TimeBatteryPlugin(),
@@ -294,7 +294,7 @@ class IslandCoordinator(
         MediaPlugin(),
         CalendarPlugin(),
         ConsciousGatePlugin(),
-        FlashlightPlugin(),
+        flashlight,
         TimerPlugin(),
         SoundModePlugin(),
         AlarmPlugin(),
@@ -696,17 +696,22 @@ class IslandCoordinator(
                 else -> IslandPriorityEntries.all.firstOrNull { id in it.pluginIds }?.id ?: id
             }
             val source = item.sourcePackage ?: if (provider) IslandPriorityEntries.providerPackage(id) else null
-            val learnedHidden = plugin == learnedSources.id && (
-                isContentSuppressed || isScreenOff || keyguardManager?.isKeyguardLocked != false ||
-                    learnedSources.notificationContent(item.key)?.let {
-                        policy.resolve("notifications", source, foregroundPackage, isLandscape, isFullscreenApp,
-                            defaults, it) == Presentation.HIDDEN
-                    } != false
-                )
-            if (learnedHidden) Presentation.HIDDEN
-            else if (plugin == notifications.id && item.key == NotificationsPlugin.ITEM_KEY) {
-                notifications.presentationForPublished(source) ?: presentation(group, source)
-            } else presentation(group, source, notification = if (plugin == learnedSources.id && group == "notifications") learnedSources.notificationContent(item.key) else null, providerItem = source?.takeIf { provider }?.let { item.providerRuleItem(it) })
+            when {
+                plugin == learnedSources.id -> {
+                    val content = learnedSources.notificationContent(item.key)
+                    if (content == null || isContentSuppressed || isScreenOff || keyguardManager?.isKeyguardLocked != false) {
+                        Presentation.HIDDEN
+                    } else {
+                        val visibility = policy.resolve(notifications.id, source, foregroundPackage, isLandscape,
+                            isFullscreenApp, defaults, content)
+                        if (visibility == Presentation.HIDDEN || group == notifications.id) visibility
+                        else presentation(group, source)
+                    }
+                }
+                plugin == notifications.id && item.key == NotificationsPlugin.ITEM_KEY ->
+                    notifications.presentationForPublished(source) ?: presentation(group, source)
+                else -> presentation(group, source, providerItem = source?.takeIf { provider }?.let { item.providerRuleItem(it) })
+            }
         }
         controller.replacementPopup = { source, _ ->
             if (source == notifications.id) notifications.replacementPopup() else null
@@ -1228,6 +1233,12 @@ class IslandCoordinator(
         latestItems.clear()
         userPriorities = resolvePriorities()
         NextAlarm.onForegroundChanged(foregroundPackage)
+        newScope.launch {
+            com.sameerasw.essentials.utils.ShizukuServiceDump.accessChanges.collect {
+                NextAlarm.requestRefresh()
+                flashlight.refresh()
+            }
+        }
         plugins.forEach { plugin ->
             fun syncItems(items: List<IslandItem>) {
                 if (latestItems[plugin.id] !== items) publishItems(plugin.id, items)
@@ -1855,6 +1866,7 @@ class IslandCoordinator(
             in CONFIG_KEYS -> if (running) applyConfig()
         }
         if (running) {
+            if (key == SettingsRepository.KEY_PRIVILEGED_MODE) NextAlarm.requestRefresh()
             if (key == SettingsRepository.KEY_ISLAND_EXPANDED_TIMEOUT_MS ||
                 key == SettingsRepository.KEY_ISLAND_TIMEOUT_MS ||
                 key == ForkNotificationSettings.DURATIONS || key == SettingsRepository.KEY_ISLAND_OTP_TIMEOUT_MS

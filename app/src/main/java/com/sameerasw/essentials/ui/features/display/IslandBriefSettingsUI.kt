@@ -9,11 +9,6 @@
 
 package com.sameerasw.essentials.ui.features.display
 
-import android.app.AlarmManager
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.content.SharedPreferences
 import androidx.compose.animation.AnimatedVisibility
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
@@ -38,12 +33,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -66,7 +58,6 @@ import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.plugins.brief.BriefSections
 import com.sameerasw.essentials.island.plugins.brief.BriefContentVisibility
 import com.sameerasw.essentials.island.plugins.brief.BriefPart
-import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import com.sameerasw.essentials.island.remote.ProviderDiscovery
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.translation.TranslatableText
@@ -152,24 +143,7 @@ fun IslandBriefSettingsUI(
     var requestingLocation by remember { mutableStateOf(false) }
     var contentVisibility by remember(settings) { mutableStateOf(BriefContentVisibility(settings.getIslandBriefHiddenParts())) }
     var hiddenSections by remember(settings) { mutableStateOf(settings.getIslandBriefHiddenSections()) }
-    var alarmMasked by remember(context) { mutableStateOf(NextAlarm.isMaskedByAutomation(context)) }
-    var alarmRevision by remember { mutableLongStateOf(0L) }
     val showAlarm = viewModel.isIslandBriefShowAlarm.value
-    val alarmUnavailable by produceState(false, alarmMasked, showAlarm, alarmRevision) {
-        value = alarmMasked && showAlarm && NextAlarm.resolveTime(context) == null
-    }
-    DisposableEffect(context) {
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context?, intent: Intent?) {
-                alarmMasked = NextAlarm.isMaskedByAutomation(context)
-                alarmRevision++
-            }
-        }
-        val registered = runCatching {
-            context.registerReceiver(receiver, IntentFilter(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED))
-        }.isSuccess
-        onDispose { if (registered) runCatching { context.unregisterReceiver(receiver) } }
-    }
 
     DisposableEffect(settings) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -245,8 +219,6 @@ fun IslandBriefSettingsUI(
                 titleRes = R.string.island_brief_show_alarm_title,
                 description = stringResource(R.string.island_brief_alarm_help),
                 descriptionRes = R.string.island_brief_alarm_help,
-                infoText = if (alarmUnavailable) stringResource(R.string.island_brief_alarm_masked) else null,
-                infoWarning = alarmUnavailable,
                 isChecked = showAlarm,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)

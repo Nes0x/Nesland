@@ -38,4 +38,15 @@ class PrivilegedTorchOffControllerTest {
             { TorchSnapshot("0", true) }, { true }, { requests++; false }, {}))
         assertEquals(1, requests)
     }
+
+    @Test fun accessRevokedDuringVerificationCancelsTheResultWithoutRetrying() = runBlocking {
+        var allowed = true
+        var sent = 0
+        val result = PrivilegedTorchOffController.disable("0", read = {
+            if (sent > 0) allowed = false
+            TorchSnapshot("0", sent == 0)
+        }, mayContinue = { allowed }, request = { sent++; true }, pause = {})
+        assertEquals(TorchOffResult.Cancelled, result)
+        assertEquals(1, sent)
+    }
 }

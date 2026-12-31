@@ -7,7 +7,7 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import com.sameerasw.essentials.shizuku.ShizukuProcessHelper
-import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.ShizukuServiceDump
 import com.sameerasw.essentials.utils.ShizukuUtils
 import java.lang.reflect.InvocationTargetException
 import java.util.concurrent.TimeUnit
@@ -26,14 +26,14 @@ internal object NfcDisableController {
     private const val TAG = "NfcDisable"
     private const val INTERFACE = "android.nfc.INfcAdapter"
     private const val SHELL_UID = 2000
+    private const val CONFIRM_INTERVAL_MS = 200L
+    private const val CONFIRM_TIMEOUT_MS = 6_000L
 
-    fun hasAccess(context: Context): Boolean = runCatching {
-        ShellUtils.usesShizukuBinder(context) && ShizukuUtils.isShizukuAvailable() &&
-            ShizukuUtils.hasPermission()
-    }.getOrDefault(false)
+    fun hasAccess(context: Context) = ShizukuServiceDump.hasAccess(context)
 
     private fun nfcService(): Pair<Class<*>, Any>? {
         val binder = SystemServiceHelper.getSystemService(Context.NFC_SERVICE) ?: return null
+        if (binder.interfaceDescriptor != INTERFACE) return null
         val proxy = Class.forName("$INTERFACE\$Stub")
             .getMethod("asInterface", IBinder::class.java)
             .invoke(null, ShizukuBinderWrapper(binder)) ?: return null
@@ -67,7 +67,7 @@ internal object NfcDisableController {
             val caller = when (Shizuku.getUid()) {
                 SHELL_UID -> "com.android.shell"
                 0 -> "root"
-                else -> return NfcDisableRequest.Unavailable
+                else -> return NfcDisableRequest.Rejected
             }
             val (serviceClass, service) = nfcService() ?: return NfcDisableRequest.Unavailable
             val bool = Boolean::class.javaPrimitiveType!!
@@ -98,7 +98,8 @@ internal object NfcDisableController {
 
     private fun requestShell(command: Array<String>): NfcDisableRequest {
         if (!ShizukuUtils.isShizukuAvailable() || !ShizukuUtils.hasPermission()) return NfcDisableRequest.Rejected
-        val process = ShizukuProcessHelper.newProcess(command) ?: return NfcDisableRequest.Unavailable
+        // The helper cannot tell an absent API from a lost reply after dispatch.
+        val process = ShizukuProcessHelper.newProcess(command) ?: return NfcDisableRequest.Uncertain
         return try {
             if (!process.waitFor(5, TimeUnit.SECONDS)) NfcDisableRequest.Uncertain
             else when (process.exitValue()) {
@@ -114,25 +115,24 @@ internal object NfcDisableController {
         }
     }
 
-    suspend fun disable(context: Context, mayContinue: () -> Boolean): NfcDisableResult = disable(
+    suspend fun disable(context: Context, mayContinue: suspend () -> Boolean): NfcDisableResult = disable(
         state = { state(context) },
         mayContinue = { mayContinue() && hasAccess(context) },
         requests = listOf(
             ::requestBinder,
-            // Retain the legacy command on devices that lack the binder interface.
-            { requestShell(arrayOf("svc", "nfc", "disable")) },
             // Android 15's NFC service exposes its own permission-checked persistent command.
             {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM)
                     requestShell(arrayOf("cmd", "nfc", "disable-nfc", "[persist]"))
                 else NfcDisableRequest.Unavailable
             },
+            { requestShell(arrayOf("svc", "nfc", "disable")) },
         ),
     )
 
     internal suspend fun disable(
         state: () -> Int?,
-        mayContinue: () -> Boolean,
+        mayContinue: suspend () -> Boolean,
         requests: List<() -> NfcDisableRequest>,
         pause: suspend (Long) -> Unit = { delay(it) },
     ): NfcDisableResult {
@@ -150,20 +150,26 @@ internal object NfcDisableController {
             when (request()) {
                 NfcDisableRequest.Unavailable -> continue
                 NfcDisableRequest.Rejected -> return NfcDisableResult.Failed
-                NfcDisableRequest.Accepted, NfcDisableRequest.Uncertain -> {
-                    // An accepted request is asynchronous. Do not send it again if confirmation
-                    // is delayed, since the user could be changing NFC independently.
-                    repeat(30) {
-                        currentCoroutineContext().ensureActive()
-                        if (!mayContinue()) return NfcDisableResult.Cancelled
-                        if (state() == NfcAdapter.STATE_OFF) return NfcDisableResult.Disabled
-                        pause(200)
-                    }
-                    currentCoroutineContext().ensureActive()
-                    return if (!mayContinue()) NfcDisableResult.Cancelled
-                    else if (state() == NfcAdapter.STATE_OFF) NfcDisableResult.Disabled
-                    else NfcDisableResult.Failed
-                }
+                NfcDisableRequest.Accepted, NfcDisableRequest.Uncertain -> return confirmOff(state, mayContinue, pause)
+            }
+        }
+        return NfcDisableResult.Failed
+    }
+
+    // Never retry a dispatched command. The user could change NFC independently.
+    private suspend fun confirmOff(
+        state: () -> Int?,
+        mayContinue: suspend () -> Boolean,
+        pause: suspend (Long) -> Unit,
+    ): NfcDisableResult {
+        val attempts = (CONFIRM_TIMEOUT_MS / CONFIRM_INTERVAL_MS).toInt()
+        for (attempt in 0..attempts) {
+            if (attempt > 0) pause(CONFIRM_INTERVAL_MS)
+            currentCoroutineContext().ensureActive()
+            if (!mayContinue()) return NfcDisableResult.Cancelled
+            if (state() == NfcAdapter.STATE_OFF) {
+                currentCoroutineContext().ensureActive()
+                return if (mayContinue()) NfcDisableResult.Disabled else NfcDisableResult.Cancelled
             }
         }
         return NfcDisableResult.Failed

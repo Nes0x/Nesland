@@ -23,7 +23,7 @@ internal object ClockPendingIntentOwners {
         val count = match.groupValues[2].toIntOrNull() ?: return null
         val end = (start + 1 until lines.size).firstOrNull { lines[it].startsWith("* ") } ?: lines.size
         val entries = (start + 1 until end).filter { header.matches(lines[it]) }
-        if (entries.size != count) return null
+        if (entries.size != count || (start + 1 until end).count { lines[it].startsWith("uid=") } != count) return null
         val result = mutableMapOf<String, Int>()
         val identities = mutableSetOf<String>()
         for ((index, line) in entries.withIndex()) {

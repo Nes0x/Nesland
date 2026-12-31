@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.IBinder
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.utils.ShizukuServiceDump
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
 
@@ -17,7 +19,8 @@ internal object AlarmPrivilegedReader {
 
     fun hasAccess(context: Context): Boolean = ShizukuServiceDump.hasAccess(context)
 
-    fun profiles(context: Context): ProfileCheck {
+    suspend fun profiles(context: Context): ProfileCheck {
+        currentCoroutineContext().ensureActive()
         if (!hasAccess(context)) return ProfileCheck.Unavailable
         // Newer Shizuku versions need not provide the legacy newProcess API. Query the
         // complete user list directly, including partial, dying and pre-created users.
@@ -60,12 +63,15 @@ internal object AlarmPrivilegedReader {
         return ClockPendingIntentOwners.parse(dump, packageName)
     }
 
-    private fun commandOutput(context: Context, command: String): String? {
+    private suspend fun commandOutput(context: Context, command: String): String? {
+        currentCoroutineContext().ensureActive()
         if (!hasAccess(context)) return null
-        return ShellUtils.runCommandWithOutput(
+        val output = ShellUtils.runCommandWithOutput(
             context, "$command && printf '\\n$END_MARKER\\n'",
             notifyOnError = false,
         )?.takeIf { it.endsWith("\n$END_MARKER") }?.removeSuffix("\n$END_MARKER")
+        currentCoroutineContext().ensureActive()
+        return output?.takeIf { hasAccess(context) }
     }
 
     private suspend fun binderDump(

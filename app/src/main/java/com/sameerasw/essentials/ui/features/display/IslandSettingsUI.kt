@@ -10,7 +10,6 @@
 package com.sameerasw.essentials.ui.features.display
 
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
@@ -32,7 +30,6 @@ import androidx.compose.material3.Text
 import com.sameerasw.essentials.translation.TranslatableText
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -51,7 +48,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.registry.FeatureDependencies
@@ -60,20 +56,12 @@ import com.sameerasw.essentials.island.model.IslandHardwareBlock
 import com.sameerasw.essentials.island.model.IslandHardwareSupport
 import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.plugins.flashlight.FlashlightPlugin
-import com.sameerasw.essentials.island.plugins.flashlight.IslandFlashlightStatus
-import com.sameerasw.essentials.island.plugins.navigation.IslandNavigationStatus
-import com.sameerasw.essentials.island.plugins.navigation.NavigationPlugin
-import com.sameerasw.essentials.island.plugins.timer.IslandTimerStatus
-import com.sameerasw.essentials.island.plugins.timer.TimerPlugin
 import com.sameerasw.essentials.island.remote.KnownProviders
 import com.sameerasw.essentials.island.remote.ProviderDiscovery
 import com.sameerasw.essentials.island.remote.ProviderPriorities
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
-import com.sameerasw.essentials.island.state.IslandItemsState
-import com.sameerasw.essentials.island.state.IslandPresence
 import com.sameerasw.essentials.ui.core.cards.FeatureMessage
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
-import com.sameerasw.essentials.ui.core.cards.LocalIconToggleStatus
 import com.sameerasw.essentials.ui.core.cards.MessageDialog
 import com.sameerasw.essentials.ui.core.cards.MessageSeverity
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
@@ -128,10 +116,6 @@ fun IslandSettingsUI(
         else -> true
     }
     val hasNotificationAccess = viewModel.isNotificationListenerEnabled.value
-    val flashlightStatus by FlashlightPlugin.observation.collectAsState()
-    val timerStatus by TimerPlugin.observation.collectAsState()
-    val navigationStatus by NavigationPlugin.observation.collectAsState()
-    val presenceMap by IslandItemsState.presence.collectAsState()
     val toggles = remember(viewModel) { viewModel.elementToggles() }
     val prioritySettings = remember { SettingsRepository(context) }
     val hardware = remember(context, viewModel.isShizukuAvailable.value, viewModel.isShizukuPermissionGranted.value,
@@ -150,23 +134,6 @@ fun IslandSettingsUI(
     fun showIssue(id: String, requested: Boolean, preference: String): Boolean =
         IslandSourceFeedback.showIssue(requested, id in attemptedEntries, prioritySettings.contains(preference))
 
-    val flashlightBlock = hardware.block("flashlight")
-    val flashlightBlockMessage = flashlightBlock?.let { hardwareBlockMessage(it) }
-    val flashlightMessage = when {
-        flashlightBlockMessage != null -> flashlightBlockMessage.takeIf { "flashlight" in attemptedEntries }
-        !showIssue("flashlight", viewModel.isIslandShowFlashlight.value, SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT) -> null
-        flashlightStatus == IslandFlashlightStatus.NoFlash ->
-            featureMessage(R.string.island_flashlight_no_flash, MessageSeverity.Warning)
-        flashlightStatus == IslandFlashlightStatus.CannotObserve ->
-            featureMessage(R.string.island_flashlight_observation_failed, MessageSeverity.Error)
-        flashlightStatus == IslandFlashlightStatus.ReadOnlyUnavailable ->
-            featureMessage(R.string.island_flashlight_read_only_unavailable, MessageSeverity.Warning)
-        flashlightStatus == IslandFlashlightStatus.ReadOnlyOn || flashlightStatus == IslandFlashlightStatus.ReadOnlyOff ->
-            featureMessage(R.string.island_flashlight_read_only, MessageSeverity.Information)
-        flashlightStatus == IslandFlashlightStatus.Unavailable ->
-            featureMessage(R.string.island_flashlight_unavailable, MessageSeverity.Warning)
-        else -> null
-    }
     blockedDialog?.let { block ->
         val message = hardwareBlockMessage(block)
         MessageDialog(message.text, message.severity) { blockedDialog = null }
@@ -283,25 +250,14 @@ fun IslandSettingsUI(
                         "google_sports" -> R.string.island_google_sports_desc
                         else -> null
                     }
-                    val message = when {
-                        blocked != null -> null
-                        entryId == "flashlight" -> flashlightMessage
-                        required == null && entryId != "timer" && entryId != "navigation" -> null
-                        !showIssue(entryId, requested, toggle.key) -> null
-                        required != null -> featureMessage(
-                            when (entryId) {
-                                "calls", "devices" -> R.string.island_source_permission_required
-                                "calendar" -> R.string.island_calendar_permission_missing
-                                else -> R.string.island_status_notification_access_missing
-                            },
-                            MessageSeverity.Warning,
-                        )
-                        entryId == "timer" && timerStatus == IslandTimerStatus.Filtered ->
-                            featureMessage(R.string.island_timers_filtered, MessageSeverity.Warning)
-                        entryId == "navigation" && navigationStatus == IslandNavigationStatus.HiddenInAndroidAuto ->
-                            featureMessage(R.string.island_navigation_android_auto_hidden, MessageSeverity.Warning)
-                        else -> null
-                    }
+                    val message = if (blocked == null && required != null && showIssue(entryId, requested, toggle.key)) {
+                        val reason = when (entryId) {
+                            "calls", "devices" -> R.string.island_source_permission_required
+                            "calendar" -> R.string.island_calendar_permission_missing
+                            else -> R.string.island_status_notification_access_missing
+                        }
+                        featureMessage(reason, MessageSeverity.Warning)
+                    } else null
                     val openOptions: (() -> Unit)? = when (entryId) {
                         "hotspot", "travel", "other_profile" -> null
                         "notifications" -> ({ Destinations.openFeature(context, ISLAND_NOTIFICATIONS_FEATURE_ID) })
@@ -368,12 +324,8 @@ fun IslandSettingsUI(
                 }
             }
             val renderEntry: @Composable (String, (@Composable () -> Unit)?) -> Unit = { entryId, handle ->
-                val groups = if (entryId == "calls") setOf("call") else IslandPriorityEntries.entries(providerEntries).firstOrNull { it.id == entryId }?.pluginIds.orEmpty()
-                val presence = groups.mapNotNull { presenceMap[it] }.let { found ->
-                    found.firstOrNull { it == IslandPresence.Shown } ?: found.firstOrNull()
-                }
                 Box(modifier = Modifier.whatsNewSetting("island_entry_$entryId", "Island")) {
-                    CompositionLocalProvider(LocalIconToggleStatus provides { IslandPresenceIndicator(presence) }) { renderEntryBody(entryId, handle) }
+                    renderEntryBody(entryId, handle)
                 }
             }
             if (!reorderMode) {
@@ -492,13 +444,10 @@ fun IslandSettingsUI(
         when (id) {
             "nfc" -> NfcOptions(prioritySettings, dismiss)
             "media" -> com.sameerasw.essentials.ui.features.display.sheets.IslandMediaOptionsBottomSheet(viewModel, highlightSetting, dismiss)
-            "flashlight" -> FlashlightOptions(
-                prioritySettings,
-                !hardware.flashlightRestricted && hardware.flashAvailable != false &&
-                    flashlightStatus !in setOf(IslandFlashlightStatus.ReadOnlyOn, IslandFlashlightStatus.ReadOnlyOff,
-                        IslandFlashlightStatus.ReadOnlyUnavailable, IslandFlashlightStatus.CannotObserve, IslandFlashlightStatus.Unavailable),
-                dismiss,
-            )
+            "flashlight" -> {
+                val status by FlashlightPlugin.observation.collectAsState()
+                FlashlightOptions(prioritySettings, !hardware.flashlightRestricted && status.allowsNativeChoice, dismiss)
+            }
             "google_sports" -> SportsOptionsSheet(prioritySettings, dismiss)
             "live_updates" -> IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = dismiss)
             "sound_mode" -> IslandSoundModeOptionsBottomSheet(viewModel = viewModel, onDismissRequest = dismiss)
@@ -581,22 +530,4 @@ internal fun hardwareBlockReasonRes(block: IslandHardwareBlock): Int = when (blo
     IslandHardwareBlock.NoNfc -> R.string.island_source_no_nfc
     IslandHardwareBlock.NoFlash -> R.string.island_flashlight_no_flash
     IslandHardwareBlock.NoBluetooth -> R.string.island_source_no_bluetooth
-}
-
-@Composable
-private fun IslandPresenceIndicator(presence: IslandPresence?) {
-    if (presence == IslandPresence.Hidden) {
-        // A visibility rule can intentionally hide an element; that is not a failure.
-        return
-    }
-    if (presence != IslandPresence.Shown) return
-    val state = stringResource(R.string.island_status_shown)
-    val color = MaterialTheme.colorScheme.primary
-    Box(
-        Modifier.size(10.dp).semantics { contentDescription = state },
-        contentAlignment = Alignment.Center,
-    ) {
-        val dot = Modifier.size(8.dp)
-        Box(dot.background(color, CircleShape))
-    }
 }

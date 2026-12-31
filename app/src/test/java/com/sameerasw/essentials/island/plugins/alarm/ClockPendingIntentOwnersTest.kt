@@ -65,4 +65,11 @@ class ClockPendingIntentOwnersTest {
         val differentType = ownShow.replace("startActivity", "startService")
         assertEquals(Profile.Unverified, ClockPendingIntentOwners.profile(candidate(differentType, ownOperation), owners, ownUid))
     }
+
+    @Test fun contradictoryOwnerLinesCannotVerifyAProfile() {
+        val data = dump(ownShow to ownUid, ownOperation to ownUid)
+        val first = data.lines().first { it.contains("uid=") }
+        val extra = first.replace("uid=$ownUid", "uid=$workUid")
+        assertNull(ClockPendingIntentOwners.parse(data.replaceFirst(first, "$first\n$extra"), clock))
+    }
 }

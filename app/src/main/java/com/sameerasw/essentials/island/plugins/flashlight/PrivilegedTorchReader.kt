@@ -15,8 +15,6 @@ internal object PrivilegedTorchReader {
 
     fun hasAccess(context: Context): Boolean = ShizukuServiceDump.hasAccess(context)
 
-    suspend fun read(context: Context): Boolean? = snapshot(context)?.enabled
-
     suspend fun snapshot(context: Context): TorchSnapshot? = withContext(Dispatchers.IO) {
         // AOSP SystemUI's targeted DumpHandler supports a named Dumpable. Unlike
         // logcat this is a current state snapshot, contains no notification history,

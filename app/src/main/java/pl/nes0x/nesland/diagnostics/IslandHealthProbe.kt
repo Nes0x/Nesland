@@ -40,11 +40,12 @@ import pl.nes0x.nesland.learning.LearnedSources
 
 internal data class IslandHealthSnapshot(
     val facts: IslandHealthFacts,
-    val activeSources: Set<String>,
+    val eligibleSources: Set<String>,
     val crashReports: Int,
     val blurStatus: IslandBackdropBlurSupport.Status,
 ) {
-    val report: IslandHealth get() = IslandHealthEvaluator.evaluate(facts)
+    val report by lazy { IslandHealthEvaluator.evaluate(facts) }
+    val activeSources by lazy { IslandHealthEvaluator.available(facts, eligibleSources) }
 }
 
 /**
@@ -88,10 +89,10 @@ internal object IslandHealthProbe {
                 else -> null
             } else null,
             accessibility = PermissionUtils.isAccessibilityServiceEnabled(context),
-            accessibilityConnected = ScreenOffAccessibilityService.instance != null,
+            accessibilityConnected = ScreenOffAccessibilityService.instance?.isOwnAccessibilityConnected() == true,
             notificationAccess = prerequisites.notificationAccess,
             notificationConnected = NotificationListener.instance != null,
-            configured = configured,
+            configured = configured + blocked.keys,
             missingSourcePermissions = explicitPermissionSources,
             blockedHardware = blocked,
             blur = blurStatus.takeIf { settings.isIslandBackdropBlurEnabled() },
@@ -103,7 +104,7 @@ internal object IslandHealthProbe {
             headsUpSuppressed = settings.isIslandSuppressSystemHeadsUpEnabled(),
             headsUpState = headsUpState,
             secureSettings = PermissionUtils.canWriteSecureSettings(context),
-            learnedRules = LearnedSources.rules(settings).count { it.enabled },
+            learnedRules = LearnedSources.rules(settings).count { it.enabled && it.source.enabled(settings) },
             alarmRelevant = settings.isIslandShowAlarmEnabled() || (settings.isIslandBriefEnabled() && settings.isIslandBriefShowAlarmEnabled()),
             unverifiedProviders = unverified,
             blockedCards = cardReport?.summary?.blocked ?: 0,
@@ -129,6 +130,8 @@ internal fun rememberIslandHealth(viewModel: MainViewModel, manualRefresh: Int =
                 key == SettingsRepository.KEY_CONSCIOUS_GATE_ENABLED || key == SettingsRepository.KEY_LOCATION_REACHED_TOOL_ENABLED) revision++
         }
     }
+    val accessibilityConnected by ScreenOffAccessibilityService.connectionState.collectAsState()
+    val listenerConnected by NotificationListener.connectionState.collectAsState()
     val flashlight by FlashlightPlugin.observation.collectAsState()
     val flashlightPrivilegedOffFailed by FlashlightPlugin.lastPrivilegedOffFailed.collectAsState()
     val timer by TimerPlugin.observation.collectAsState()
@@ -148,10 +151,22 @@ internal fun rememberIslandHealth(viewModel: MainViewModel, manualRefresh: Int =
     val usage = viewModel.isUsageStatsPermissionGranted.value
     val haptics = pl.nes0x.nesland.haptics.rememberIslandHapticCapabilities()
     val snapshot by produceState<IslandHealthSnapshot?>(null, context, settings, revision, manualRefresh,
-        caffeinate, privilegedAvailable, accessibility, notification, calendar, bluetooth, secure, usage, haptics) {
+        caffeinate, privilegedAvailable, accessibility, notification, calendar, bluetooth, secure, usage, haptics,
+        accessibilityConnected, listenerConnected) {
         // Avoid incorrectly reporting a disconnected system service during its normal startup.
         delay(700)
         value = withContext(Dispatchers.IO) { IslandHealthProbe.read(context, settings, privilegedAvailable, caffeinate) }
     }
-    return snapshot?.let { it.copy(facts = it.facts.copy(flashlight = flashlight, flashlightPrivilegedOffFailed = flashlightPrivilegedOffFailed, timer = timer, navigation = navigation, nfcDisableFailed = nfcDisableFailed, alarmStatus = alarmStatus)) }
+    return remember(snapshot, flashlight, flashlightPrivilegedOffFailed, timer, navigation, nfcDisableFailed, alarmStatus) {
+        snapshot?.let {
+            it.copy(facts = it.facts.copy(
+                flashlight = flashlight,
+                flashlightPrivilegedOffFailed = flashlightPrivilegedOffFailed,
+                timer = timer,
+                navigation = navigation,
+                nfcDisableFailed = nfcDisableFailed,
+                alarmStatus = alarmStatus,
+            ))
+        }
+    }
 }

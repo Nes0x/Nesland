@@ -66,12 +66,21 @@ internal data class IslandHealth(val issues: List<IslandIssue>) {
 
 /** A read-only diagnosis of actual capabilities and configured features, not a list of idle sources. */
 internal object IslandHealthEvaluator {
-    private val notificationSources = setOf("notifications", "live_updates", "google_sports", "timer", "navigation", "media")
+    val notificationSources = setOf("notifications", "live_updates", "google_sports", "timer", "navigation", "media")
     private val sourcePermissions = mapOf(
-        "calls" to listOf("READ_PHONE_STATE", "READ_CONTACTS"),
+        "calls" to listOf("READ_PHONE_STATE", "ANSWER_PHONE_CALLS", "READ_CONTACTS"),
         "calendar" to listOf("READ_CALENDAR"),
-        "devices" to listOf("BLUETOOTH_CONNECT"),
+        "devices" to listOf("BLUETOOTH_CONNECT", "BLUETOOTH_SCAN"),
     )
+
+    fun available(f: IslandHealthFacts, eligible: Set<String>): Set<String> {
+        if (!f.enabled || f.paused || !f.accessibility || f.accessibilityConnected == false) return emptySet()
+        return eligible.filterTo(mutableSetOf()) { source ->
+            source !in f.blockedHardware && source !in f.missingSourcePermissions &&
+                (source !in notificationSources || (f.notificationAccess && f.notificationConnected != false)) &&
+                (source != "flashlight" || !f.flashlight.unavailable)
+        }
+    }
 
     fun evaluate(f: IslandHealthFacts): IslandHealth = IslandHealth(buildList {
         fun issue(id: String, severity: MessageSeverity, title: Int, detail: Int, resolution: Int,
@@ -135,13 +144,13 @@ internal object IslandHealthEvaluator {
                 else -> Unit
             }
         }
-        if ("flashlight" in f.configured && f.flashlightPrivilegedOffFailed) {
+        if ("flashlight" in f.configured && "flashlight" !in f.blockedHardware && f.flashlightPrivilegedOffFailed) {
             issue("torch_privileged_off", warning, R.string.feat_flashlight_title,
                 R.string.island_flashlight_privileged_off_failed, R.string.health_flashlight_privileged_off_resolution, HealthAction.SOURCES)
         }
-        if ("timer" in f.configured && f.timer == IslandTimerStatus.Filtered) issue("timer_filters", info,
+        if (f.notificationAccess && f.notificationConnected != false && "timer" in f.configured && f.timer == IslandTimerStatus.Filtered) issue("timer_filters", info,
             R.string.island_show_timers_title, R.string.island_timers_filtered, R.string.health_review_filters, HealthAction.TIMER)
-        if ("navigation" in f.configured && f.navigation == IslandNavigationStatus.HiddenInAndroidAuto) issue("navigation_auto", info,
+        if (f.notificationAccess && f.notificationConnected != false && "navigation" in f.configured && f.navigation == IslandNavigationStatus.HiddenInAndroidAuto) issue("navigation_auto", info,
             R.string.island_show_navigation_title, R.string.island_navigation_android_auto_hidden, R.string.health_review_filters, HealthAction.NAVIGATION)
 
         val blurReason = when (f.blur) {
@@ -158,11 +167,12 @@ internal object IslandHealthEvaluator {
             issue("haptics", warning, R.string.island_haptics_title, it, R.string.health_haptics_resolution,
                 if (it == R.string.island_haptics_system_disabled_desc) HealthAction.SOUND else HealthAction.NONE)
         }
-        if ("nfc" in f.configured && f.nfcDisable && !f.nfcAccess) issue("nfc_access", warning,
+        val nfcControl = "nfc" in f.configured && "nfc" !in f.blockedHardware && f.nfcDisable
+        if (nfcControl && !f.nfcAccess) issue("nfc_access", warning,
             R.string.island_show_nfc_title, R.string.nfc_access_help, R.string.health_privilege_resolution,
             if (f.privilegedAccess) HealthAction.PRIVILEGED_MODE else HealthAction.PERMISSIONS,
             if (f.privilegedAccess) emptyList() else listOf("SHIZUKU"))
-        if ("nfc" in f.configured && f.nfcDisable && f.nfcAccess && f.nfcDisableFailed) issue("nfc_failure", error,
+        if (nfcControl && f.nfcAccess && f.nfcDisableFailed) issue("nfc_failure", error,
             R.string.island_show_nfc_title, R.string.nfc_disable_failed, R.string.health_nfc_retry, HealthAction.NFC)
         if ("hotspot" in f.configured && (!f.privilegedAccess || !f.usageAccess)) issue("hotspot_details", warning,
             R.string.island_show_hotspot_title, R.string.health_hotspot_details, R.string.health_grant_permissions,

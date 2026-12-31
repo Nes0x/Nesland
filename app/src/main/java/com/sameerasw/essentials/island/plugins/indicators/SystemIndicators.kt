@@ -117,6 +117,7 @@ internal class NfcPlugin : SystemIndicator(
     override fun enabled() = settings.isIslandShowNfcEnabled()
 
     override fun cancel() {
+        disableFailure.value = false
         action?.cancel()
         action = null
     }
@@ -130,11 +131,12 @@ internal class NfcPlugin : SystemIndicator(
             disableFailure.value = false
             return publish(null)
         }
-        if (settings.nfcTap() != NfcTap.DISABLE) disableFailure.value = false
+        if (settings.nfcTap() != NfcTap.DISABLE) cancel()
         val owner = ctx ?: return
         val interactions = when (settings.nfcTap()) {
             NfcTap.SETTINGS -> InteractionOverrides(openOnTap = true)
             NfcTap.DISABLE -> InteractionOverrides(
+                directTapOnly = true,
                 onTap = {
                     if (ctx === owner) disable()
                     true
@@ -165,10 +167,12 @@ internal class NfcPlugin : SystemIndicator(
         disableFailure.value = false
         action = owner.scope.launch {
             val result = withContext(Dispatchers.IO) {
-                if (!NfcDisableController.hasAccess(context)) return@withContext R.string.nfc_access_missing
-                val result = NfcDisableController.disable(context) {
-                    ctx === owner && !owner.isContentSuppressed() && unlocked() && enabled() &&
-                        settings.nfcTap() == NfcTap.DISABLE
+                if (!NfcDisableController.hasAccess(owner.service)) return@withContext R.string.nfc_access_missing
+                val result = NfcDisableController.disable(owner.service) {
+                    withContext(Dispatchers.Main.immediate) {
+                        ctx === owner && !owner.isContentSuppressed() && unlocked() && enabled() &&
+                            settings.nfcTap() == NfcTap.DISABLE
+                    }
                 }
                 when (result) {
                     NfcDisableResult.Disabled, NfcDisableResult.Cancelled -> null
@@ -178,7 +182,7 @@ internal class NfcPlugin : SystemIndicator(
             if (ctx !== owner || !enabled() || owner.isContentSuppressed() || !unlocked()) return@launch
             update()
             if (result != null && settings.nfcTap() == NfcTap.DISABLE) {
-                disableFailure.value = result == R.string.nfc_disable_failed && active() == true
+                disableFailure.value = result == R.string.nfc_disable_failed
                 explain(result)
                 openSettings()
             }

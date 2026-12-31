@@ -356,6 +356,7 @@ class ScreenOffAccessibilityService :
         if (isA11yConnected) return
         bindingIdentity = Any()
         isA11yConnected = true
+        connected.value = true
         appliedPause = null
         eventPolicy = null
         CompatibilitySettings.onOwnAccessibilityConnected(this)
@@ -770,6 +771,7 @@ class ScreenOffAccessibilityService :
         if (!isA11yConnected) return
         bindingIdentity = null
         isA11yConnected = false
+        if (instance === this) connected.value = false
         Shizuku.removeBinderReceivedListener(shizukuBinderListener)
         uiHandler.removeCallbacks(shadeRecheckRunnable)
         CompatibilityRuntime.disconnect(this)
@@ -846,6 +848,8 @@ class ScreenOffAccessibilityService :
             SettingsRepository.KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN,
         )
 
+        private val connected = kotlinx.coroutines.flow.MutableStateFlow(false)
+        internal val connectionState: kotlinx.coroutines.flow.StateFlow<Boolean> = connected
         @Volatile var instance: ScreenOffAccessibilityService? = null
 
         fun duoCameraCenterX(): Float? = null

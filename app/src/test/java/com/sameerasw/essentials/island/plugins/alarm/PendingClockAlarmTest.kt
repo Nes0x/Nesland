@@ -113,4 +113,13 @@ class PendingClockAlarmTest {
         val data = dump(record(1, clock, tomorrow)).replace("triggerTime=$local", "triggerTime=$arabicDigits")
         assertEquals(tomorrow, PendingClockAlarm.earliest(data, setOf(clock), now, zone))
     }
+
+    @Test fun ambiguousOrForeignOperationsNeverConfirmAnAlarm() {
+        val data = dump(record(1, clock, time(23, 10, 0)))
+        val operation = data.lines().single { it.contains("operation=") }
+        val show = data.lines().single { it.contains("showIntent=") }
+        for (replacement in listOf("$operation\n$operation", "$operation\n$show", operation.replace(clock, "other.clock"))) {
+            assertNull(PendingClockAlarm.scan(data.replace(operation, replacement), setOf(clock), now, zone))
+        }
+    }
 }

@@ -4099,10 +4099,11 @@ class SettingsRepository(
         else hardware.copy(flashlightReadOnlyAvailable =
             com.sameerasw.essentials.utils.ShizukuServiceDump.hasAccess(context))
     }
+    internal fun islandFlashlightBlock() = currentFlashlightHardwareSupport().block("flashlight")
     fun isIslandShowFlashlightEnabled(): Boolean =
-        currentFlashlightHardwareSupport().effectiveEnabled("flashlight", isIslandShowFlashlightRequested())
+        isIslandShowFlashlightRequested() && islandFlashlightBlock() == null
     fun setIslandShowFlashlightEnabled(enabled: Boolean) {
-        if (!enabled || currentFlashlightHardwareSupport().block("flashlight") == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
+        if (!enabled || islandFlashlightBlock() == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
     }
 
     internal fun flashlightTap(): FlashlightTap = FlashlightTap.fromWire(getString(FlashlightTap.KEY))

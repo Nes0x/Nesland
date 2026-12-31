@@ -11,20 +11,39 @@ import android.system.StructPollfd
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuBinderWrapper
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.conflate
 import rikka.shizuku.SystemServiceHelper
 import java.io.ByteArrayOutputStream
 
 /** Read a bounded service dump under the currently authorized Shizuku/Porter identity. */
 internal object ShizukuServiceDump {
     fun hasAccess(context: Context): Boolean = runCatching {
-        ShellUtils.usesShizukuBinder(context) && ShizukuUtils.isShizukuAvailable() &&
-            ShizukuUtils.hasPermission()
+        ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission() && ShellUtils.usesShizukuBinder(context)
     }.getOrDefault(false)
+
+    /** A single registration lives for the Island service session. Initial reads happen on plugin start. */
+    val accessChanges = callbackFlow<Unit> {
+        val received = Shizuku.OnBinderReceivedListener { trySend(Unit) }
+        val dead = Shizuku.OnBinderDeadListener { trySend(Unit) }
+        val permission = Shizuku.OnRequestPermissionResultListener { _, _ -> trySend(Unit) }
+        runCatching { Shizuku.addBinderReceivedListener(received) }
+        runCatching { Shizuku.addBinderDeadListener(dead) }
+        runCatching { Shizuku.addRequestPermissionResultListener(permission) }
+        awaitClose {
+            runCatching { Shizuku.removeBinderReceivedListener(received) }
+            runCatching { Shizuku.removeBinderDeadListener(dead) }
+            runCatching { Shizuku.removeRequestPermissionResultListener(permission) }
+        }
+    }.conflate()
 
     suspend fun read(
         context: Context, service: String, args: Array<String>, maxBytes: Int, timeoutMs: Long,
     ): String? {
+        currentCoroutineContext().ensureActive()
         if (!hasAccess(context)) return null
         return try {
             val binder = SystemServiceHelper.getSystemService(service) ?: return null
@@ -51,19 +70,21 @@ internal object ShizukuServiceDump {
                     this.fd = read.fileDescriptor
                     events = (OsConstants.POLLIN or OsConstants.POLLHUP).toShort()
                 }
+                val pollSet = arrayOf(fd)
                 ParcelFileDescriptor.AutoCloseInputStream(read).use { input ->
                     while (true) {
                         currentCoroutineContext().ensureActive()
                         val remaining = timeoutMs - (SystemClock.elapsedRealtime() - start)
-                        if (remaining <= 0L || !hasAccess(context)) return null
-                        // A short poll lets coroutine cancellation and authorization loss stop promptly.
-                        if (Os.poll(arrayOf(fd), remaining.coerceAtMost(100L).toInt()) <= 0) continue
+                        if (remaining <= 0L) return null
+                        // Poll in short intervals for cancellation. Recheck access before using any output.
+                        if (Os.poll(pollSet, remaining.coerceAtMost(100L).toInt()) <= 0) continue
                         val bytes = input.read(buffer)
                         if (bytes < 0) break
                         if (output.size() + bytes > maxBytes) return null
                         output.write(buffer, 0, bytes)
                     }
                 }
+                if (!hasAccess(context)) return null
                 output.toString(Charsets.UTF_8.name()).takeIf {
                     !it.contains("Exception occurred while dumping:") &&
                         !it.contains("Permission Denial:")

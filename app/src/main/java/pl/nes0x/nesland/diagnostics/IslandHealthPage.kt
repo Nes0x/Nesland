@@ -46,12 +46,10 @@ import pl.nes0x.nesland.BuildConfig
 import pl.nes0x.nesland.R
 import pl.nes0x.nesland.integration.diagnostics.CardDiagnosticsActivity
 
-private val warningColor = Color(0xFFFFB74D)
-
 @Composable
 private fun issueTint(severity: MessageSeverity): Color = when (severity) {
     MessageSeverity.Error -> MaterialTheme.colorScheme.error
-    MessageSeverity.Warning -> warningColor
+    MessageSeverity.Warning -> MaterialTheme.colorScheme.tertiary
     MessageSeverity.Information -> MaterialTheme.colorScheme.primary
 }
 
@@ -97,6 +95,7 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
     var refresh by remember { mutableIntStateOf(0) }
     var crashes by remember { mutableStateOf(false) }
     var showBlurDetails by remember { mutableStateOf(false) }
+    var copyingClock by remember { mutableStateOf(false) }
     var checkingAlarm by remember { mutableStateOf(false) }
     var showPerformance by remember { mutableStateOf(false) }
     var showInformation by remember { mutableStateOf(false) }
@@ -113,7 +112,7 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             HealthAction.ALARM -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, "island_alarm_options_island_alarm_window_title")
             HealthAction.PRIVILEGED_MODE -> Destinations.openFeature(context, AppSettingsRegistry.FEATURE_KEY, AppSettingsRegistry.PRIVILEGED_MODE)
             HealthAction.TIMER -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, "island_timer_options_action_select_apps")
-            HealthAction.NAVIGATION -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, "island_navigation_options_hide_while_driving")
+            HealthAction.NAVIGATION -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, "island_navigation_options_island_navigation_hide_while_driving_title")
             HealthAction.NFC -> {
                 if (runCatching { context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS)) }.isFailure)
                     runCatching { context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS)) }
@@ -190,11 +189,17 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
                 enabled = !checkingAlarm) {
                 scope.launch {
                     checkingAlarm = true
-                    try { NextAlarm.resolveTime(context, tryPrivilegedWhenMissing = true) } finally { checkingAlarm = false }
+                    try { NextAlarm.check(context) } finally { checkingAlarm = false }
                 }
             }
             DiagnosticAction(R.drawable.rounded_timer_24, R.string.island_timer_diagnostic_title,
-                description = stringResource(R.string.island_timer_diagnostic_desc), descriptionRes = R.string.island_timer_diagnostic_desc) { copyClockDiagnostics(context) }
+                description = stringResource(R.string.island_timer_diagnostic_desc), descriptionRes = R.string.island_timer_diagnostic_desc,
+                enabled = !copyingClock) {
+                scope.launch {
+                    copyingClock = true
+                    try { copyClockDiagnostics(context) } finally { copyingClock = false }
+                }
+            }
             DiagnosticAction(R.drawable.rounded_monitor_heart_24, R.string.card_diag_title,
                 description = stringResource(R.string.ux_diagnostics_help), descriptionRes = R.string.ux_diagnostics_help) {
                 context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
@@ -290,48 +295,52 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
         IconToggleItem(
             iconRes = R.drawable.rounded_widgets_24, title = stringResource(R.string.health_all_sources),
             titleRes = R.string.health_all_sources, description = stringResource(R.string.health_fraction, snapshot.activeSources.size, snapshot.facts.configured.size), showToggle = false, onClick = { expanded = !expanded },
-            trailingContent = { pl.nes0x.nesland.ui.design.NeslandDisclosureChevron(expanded) },
+            trailingContent = { NeslandDisclosureChevron(expanded) },
         )
-        pl.nes0x.nesland.ui.design.NeslandDisclosure(expanded) {
+        NeslandDisclosure(expanded) {
             val presence by com.sameerasw.essentials.island.state.IslandItemsState.presence.collectAsState()
             if (snapshot.facts.configured.isEmpty()) {
                 DiagnosticTextRow(R.string.health_all_sources, stringResource(R.string.health_no_configured_sources), R.drawable.rounded_widgets_24)
             }
             islandSourceLabels.entries.filter { it.key in snapshot.facts.configured }.sortedBy { it.key !in snapshot.activeSources }.forEach { (id, label) ->
-                val group = when (id) {
-                    "calls" -> "call"
-                    "live_updates" -> "progress"
-                    "network" -> "signal"
-                    else -> id
-                }
+                val groups = if (id == "calls") setOf("call") else
+                    com.sameerasw.essentials.island.model.IslandPriorityEntries.all.firstOrNull { it.id == id }?.pluginIds ?: setOf(id)
                 val state = when {
-                    id in snapshot.facts.blockedHardware -> R.string.health_unavailable
+                    !snapshot.facts.enabled || snapshot.facts.paused -> R.string.health_inactive
                     id !in snapshot.activeSources -> R.string.health_unavailable
-                    id == "flashlight" && snapshot.facts.flashlight in setOf(IslandFlashlightStatus.CannotObserve,
-                        IslandFlashlightStatus.ReadOnlyUnavailable, IslandFlashlightStatus.Unavailable) -> R.string.health_unavailable
-                    presence[group] == com.sameerasw.essentials.island.state.IslandPresence.Shown -> R.string.health_shown
-                    presence[group] == com.sameerasw.essentials.island.state.IslandPresence.Hidden -> R.string.health_filtered
+                    groups.any { presence[it] == com.sameerasw.essentials.island.state.IslandPresence.Shown } -> R.string.health_shown
+                    groups.any { presence[it] == com.sameerasw.essentials.island.state.IslandPresence.Hidden } -> R.string.health_filtered
+                    id == "flashlight" && snapshot.facts.flashlight == IslandFlashlightStatus.ReadOnlyOff ->
+                        R.string.island_flashlight_read_only_short
                     id == "timer" -> timerStatusText(snapshot.facts.timer)
                     id == "navigation" -> navigationStatusText(snapshot.facts.navigation)
                     else -> R.string.health_ready
                 }
-                DiagnosticTextRow(label.title, stringResource(state), label.icon, state == R.string.health_unavailable)
+                val readOnly = id == "flashlight" && id in snapshot.activeSources &&
+                    (snapshot.facts.flashlight == IslandFlashlightStatus.ReadOnlyOn ||
+                        snapshot.facts.flashlight == IslandFlashlightStatus.ReadOnlyOff)
+                DiagnosticTextRow(label.title, stringResource(state), label.icon, state == R.string.health_unavailable,
+                    detail = if (readOnly) stringResource(R.string.island_flashlight_read_only) else null)
             }
         }
     }
 }
 
 @Composable
-private fun DiagnosticTextRow(label: Int, value: String, iconRes: Int, unavailable: Boolean = false) {
+private fun DiagnosticTextRow(label: Int, value: String, iconRes: Int, unavailable: Boolean = false, detail: String? = null) {
     Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 painterResource(iconRes), contentDescription = null, modifier = Modifier.size(24.dp),
                 tint = if (unavailable) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
             )
-            Text(stringResource(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            Text(value, style = MaterialTheme.typography.bodySmall,
-                color = if (unavailable) warningColor else MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(value, modifier = Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall,
+                color = if (unavailable) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -381,8 +390,10 @@ private fun copyHealth(context: Context, snapshot: IslandHealthSnapshot) {
     Toast.makeText(context, R.string.health_copied, Toast.LENGTH_SHORT).show()
 }
 
-private fun copyClockDiagnostics(context: Context) {
-    val report = NotificationListener.instance?.clockNotificationsDiagnostic()
+private suspend fun copyClockDiagnostics(context: Context) {
+    val report = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        NotificationListener.instance?.clockNotificationsDiagnostic()
+    }
     if (report != null) {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.island_timer_diagnostic_title), report))

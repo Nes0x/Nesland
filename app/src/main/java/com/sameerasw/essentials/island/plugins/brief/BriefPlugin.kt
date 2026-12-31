@@ -3,7 +3,6 @@ package com.sameerasw.essentials.island.plugins.brief
 import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.remote.LiveWideCards
 import com.sameerasw.essentials.island.state.IslandStillness
-import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.island.plugins.brief.search.BRIEF_SEARCH_KEY
 import com.sameerasw.essentials.island.plugins.brief.search.BriefAppSearch
 import com.sameerasw.essentials.island.plugins.brief.search.PullToSearch
@@ -719,20 +718,21 @@ private fun BriefOverview(
         batteryState = readBatteryStatus(context, sticky)
         onDispose { context.unregisterReceiver(receiver) }
     }
-    val alarmRevision = if (preview != null || !showAlarm) 0L else NextAlarm.refreshRevision.collectAsState().value
-    // Brief shows the next clock alarm, not the standalone alarm plugin's advance window.
-    val manualAlarmRecovery = if (preview != null || !showAlarm) false else NextAlarm.manualRecovery.collectAsState().value
-    val alarmTime = if (preview != null) preview.alarmTime else produceState<Long?>(null, now, showAlarm, alarmRevision, manualAlarmRecovery) {
-        if (!showAlarm) {
-            value = null
-        } else {
-            do {
-                value = NextAlarm.resolveTime(context)
-                if (!NextAlarm.canUsePrivilegedFallback(context)) break
-                delay(NextAlarm.retryDelayMs())
-            } while (true)
-        }
-    }.value
+    // A disabled or preview header never starts an alarm read or holds a previous value.
+    val alarmTime = if (preview != null) preview.alarmTime else if (!showAlarm) null else {
+        val revision by NextAlarm.refreshRevision.collectAsState()
+        produceState<Long?>(null, context, revision) {
+            while (true) {
+                val reading = NextAlarm.read(context)
+                val trigger = reading.alarm?.triggerTime
+                value = trigger
+                // Broadcasts invalidate immediately. A minute tick must not bypass failure backoff.
+                val retry = reading.retryMs ?: 60_000L
+                val remaining = trigger?.minus(System.currentTimeMillis()) ?: retry
+                delay(minOf(retry, remaining.coerceAtLeast(1L)))
+            }
+        }.value
+    }
     val devices = if (preview != null) emptyList() else produceState(BriefDevicesCache.devices, now) {
         if (BriefDevicesCache.isFresh()) return@produceState
         delay(1000L)
@@ -758,7 +758,7 @@ private fun BriefOverview(
     val timeSettings = preview?.settings ?: remember { BriefDevicesCache.settings(context) }
     val still = if (preview != null) false else IslandStillness.still.collectAsState().value
     val tickSeconds = preview == null && visibility.shows(BriefPart.CLOCK) && showSeconds && !still
-    // Separate from now so the alarm and device lookups stay on the minute
+    // Separate the seconds tick from device and alarm lookups.
     var clock by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(tickSeconds) {
         while (tickSeconds) {

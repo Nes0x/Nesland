@@ -110,4 +110,11 @@ class NextAlarmTest {
         val result = runCatching { readAlarmSafely<Long> { throw CancellationException("closed") } }
         assertTrue(result.exceptionOrNull() is CancellationException)
     }
+
+    @Test fun countdownRefreshNeverOutlivesTheAlarm() {
+        assertEquals(1L, alarmPresentationDelayMs(1L))
+        assertEquals(59_980L, alarmPresentationDelayMs(59_980L))
+        assertEquals(50L, alarmPresentationDelayMs(60_000L))
+        assertEquals(1_050L, alarmPresentationDelayMs(61_000L))
+    }
 }

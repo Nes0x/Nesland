@@ -93,6 +93,15 @@ class IslandHealthEvaluatorTest {
         assertEquals("nfc_access", issue.id)
         assertEquals(HealthAction.PERMISSIONS, issue.action)
     }
+
+    @Test fun missingNfcHardwareNeverSuggestsGrantingAnIneffectivePermission() {
+        val facts = ready.copy(configured = setOf("nfc"), blockedHardware = mapOf("nfc" to IslandHardwareBlock.NoNfc),
+            nfcDisable = true, nfcDisableFailed = true)
+        for (access in listOf(true, false)) {
+            assertEquals("hardware:nfc", report(facts.copy(nfcAccess = access)).issues.single().id)
+        }
+    }
+
     @Test fun noAlarmIsNotAProblemAndReaderFailureDependsOnConfiguredSource() {
         assertTrue(report(ready.copy(alarmRelevant = true, alarmStatus = AlarmReadStatus.NO_ALARM)).issues.isEmpty())
         assertTrue(report(ready.copy(alarmRelevant = false, alarmStatus = AlarmReadStatus.READ_FAILED)).issues.isEmpty())
@@ -103,5 +112,16 @@ class IslandHealthEvaluatorTest {
         val result = report(ready.copy(paused = true, accessibility = false, recoveryProblem = R.string.compatibility_recovery_write_failed))
         assertEquals(1, result.errors)
         assertEquals("compatibility_recovery", result.issues.single().id)
+    }
+
+    @Test fun sourceCountsRespectRealConnectionsAndObservedHardwareFailures() {
+        val all = setOf("battery", "media", "flashlight", "navigation")
+        val facts = ready.copy(configured = all, notificationConnected = false,
+            flashlight = IslandFlashlightStatus.ReadOnlyUnavailable, navigation = IslandNavigationStatus.HiddenInAndroidAuto)
+        assertEquals(setOf("battery"), IslandHealthEvaluator.available(facts, all))
+        assertEquals(setOf("notifications_connection", "torch_read_only"), report(facts).issues.map { it.id }.toSet())
+        assertTrue(IslandHealthEvaluator.available(facts.copy(accessibilityConnected = false), all).isEmpty())
+        assertTrue(IslandHealthEvaluator.available(facts.copy(paused = true), all).isEmpty())
+        assertEquals(all, IslandHealthEvaluator.available(ready.copy(flashlight = IslandFlashlightStatus.ReadOnlyOff), all))
     }
 }

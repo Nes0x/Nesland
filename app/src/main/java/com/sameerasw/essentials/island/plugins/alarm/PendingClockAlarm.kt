@@ -75,13 +75,17 @@ internal object PendingClockAlarm {
             val normalizedTrigger = triggerLine.map { char ->
                 Character.digit(char, 10).takeIf { it >= 0 }?.let { ('0'.code + it).toChar() } ?: char
             }.joinToString("")
-            val show = pendingIntent.find(showIntent)
+            val show = pendingIntent.findAll(showIntent).singleOrNull()
             if (dates.none { normalizedTrigger == "triggerTime=${it.format(localTime)}" } ||
                 !showIntent.startsWith("showIntent=") ||
                 show?.groupValues?.get(2) != source) return null
             val operations = block.filter { it.startsWith("operation=") }
-            val operation = operations.singleOrNull()?.let { pendingIntent.find(it) }
-                ?.takeIf { it.groupValues[2] == source }?.value
+            if (operations.size > 1 || block.count { it.startsWith("showIntent=") } != 1) return null
+            val operation = operations.singleOrNull()?.let { line ->
+                val intent = pendingIntent.findAll(line).singleOrNull() ?: return null
+                if (intent.groupValues[2] != source) return null
+                intent.value
+            }
             Candidate(ClockAlarm(time, source), requireNotNull(show).value, operation)
         }
         return alarms

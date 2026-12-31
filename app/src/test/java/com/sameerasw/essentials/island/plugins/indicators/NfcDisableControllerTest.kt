@@ -99,4 +99,22 @@ class NfcDisableControllerTest {
         )
         assertEquals(0, calls)
     }
+
+    @Test fun losingAccessDuringConfirmationInvalidatesTheResult() = runBlocking {
+        var allowed = true
+        var sent = 0
+        val result = NfcDisableController.disable(
+            state = {
+                if (sent == 0) NfcAdapter.STATE_ON else {
+                    allowed = false
+                    NfcAdapter.STATE_OFF
+                }
+            },
+            mayContinue = { allowed },
+            requests = listOf({ sent++; NfcDisableRequest.Accepted }, { sent++; NfcDisableRequest.Accepted }),
+            pause = {},
+        )
+        assertEquals(NfcDisableResult.Cancelled, result)
+        assertEquals(1, sent)
+    }
 }
