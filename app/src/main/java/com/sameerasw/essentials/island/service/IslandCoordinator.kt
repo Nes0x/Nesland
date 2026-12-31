@@ -279,7 +279,7 @@ class IslandCoordinator(
     private var foregroundPackage: String? = null
     private val otherProfile = OtherProfilePlugin { foregroundPackage }
     private val progress = ProgressPlugin()
-    private val learnedSourceGroups = pl.nes0x.nesland.learning.LearnedSource.entries.mapTo(hashSetOf()) { it.group }
+    private val learnedSourceGroups = pl.nes0x.nesland.learning.LearnedSource.entries.filter { it != pl.nes0x.nesland.learning.LearnedSource.CUSTOM }.mapTo(hashSetOf()) { it.group }
     private val googleSports = GoogleSportsPlugin()
     private val learnedSources = pl.nes0x.nesland.learning.LearnedSourcesPlugin()
     private val remoteProviders = RemoteProvidersPlugin().also { plugin ->
@@ -705,7 +705,7 @@ class IslandCoordinator(
             if (learnedHidden) Presentation.HIDDEN
             else if (plugin == notifications.id && item.key == NotificationsPlugin.ITEM_KEY) {
                 notifications.presentationForPublished(source) ?: presentation(group, source)
-            } else presentation(group, source, providerItem = source?.takeIf { provider }?.let { item.providerRuleItem(it) })
+            } else presentation(group, source, notification = if (plugin == learnedSources.id && group == "notifications") learnedSources.notificationContent(item.key) else null, providerItem = source?.takeIf { provider }?.let { item.providerRuleItem(it) })
         }
         controller.replacementPopup = { source, _ ->
             if (source == notifications.id) notifications.replacementPopup() else null

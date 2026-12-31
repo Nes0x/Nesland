@@ -7,6 +7,7 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.GoogleSports
 import com.sameerasw.essentials.island.model.IslandPriority
 import com.sameerasw.essentials.utils.chronometer.isScreenRecordingSession
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 import pl.nes0x.nesland.R
@@ -16,17 +17,31 @@ internal enum class LearnedSource(val group: String, val label: Int, val icon: I
     SPORTS("google_sports", R.string.island_show_google_sports_title, R.drawable.rounded_sports_score_24, IslandPriority.GOOGLE_SPORTS),
     NAVIGATION("navigation", R.string.island_show_navigation_title, R.drawable.rounded_navigation_24, IslandPriority.NAVIGATION),
     PROGRESS("progress", R.string.island_progress_notifications_title, R.drawable.rounded_download_24, IslandPriority.PROGRESS),
-    TIMER("timer", R.string.island_timer_options_title, R.drawable.rounded_timer_24, IslandPriority.TIMER);
+    TIMER("timer", R.string.island_timer_options_title, R.drawable.rounded_timer_24, IslandPriority.TIMER),
+    CUSTOM("notifications", R.string.learn_custom_title, R.drawable.rounded_notifications_24, IslandPriority.NOTIFICATION);
 
     fun acceptsPackage(packageName: String) = this != SPORTS || packageName == GoogleSports.PACKAGE
     fun accepts(sample: LearnedSample) = acceptsPackage(sample.pattern.packageName) &&
-        (sample.ongoing || this == SPORTS)
+        (this == CUSTOM || (!sample.transientCategory && (sample.ongoing || (this == SPORTS && sample.sportsLive))))
+
+    fun recommends(sample: LearnedSample): Boolean {
+        if (!accepts(sample)) return false
+        val category = sample.pattern.category
+        return when (this) {
+            SPORTS -> sample.sportsLive
+            NAVIGATION -> category == Notification.CATEGORY_NAVIGATION
+            PROGRESS -> sample.hasProgress || category == Notification.CATEGORY_PROGRESS
+            TIMER -> category == Notification.CATEGORY_STOPWATCH || category == Notification.CATEGORY_ALARM || sample.screenRecording
+            CUSTOM -> sample.ongoing
+        }
+    }
 
     fun enabled(settings: SettingsRepository): Boolean = when (this) {
         SPORTS -> settings.isIslandShowGoogleSportsEnabled()
         NAVIGATION -> settings.isIslandShowNavigationEnabled()
         PROGRESS -> settings.isIslandNotifKeepProgressEnabled()
         TIMER -> settings.isIslandShowTimersEnabled()
+        CUSTOM -> true
     }
 }
 
@@ -41,14 +56,32 @@ internal data class LearnedPattern(val packageName: String, val channel: String,
         packageName.none(Char::isISOControl) && channel.none(Char::isISOControl)
 }
 
+/** Native fallbacks retain a single owner; custom tracking may distinguish the same channel by text. */
+internal data class LearnedRuleKey(val pattern: LearnedPattern, val customFilter: String?)
+
 internal data class LearnedRule(
     val source: LearnedSource,
     val pattern: LearnedPattern,
     val field: LearnedField = LearnedField.BOTH,
     val enabled: Boolean = true,
     val transform: LearnedTransform? = null,
+    val name: String = "",
+    val matchingText: String = "",
+    val allowOtherNotifications: Boolean = false,
+    val ongoingOnly: Boolean = false,
 ) {
-    fun valid() = pattern.valid() && source.acceptsPackage(pattern.packageName) && transform?.valid() != false
+    val identity: LearnedRuleKey get() = LearnedRuleKey(pattern,
+        matchingText.trim().lowercase(Locale.ROOT).takeIf { source == LearnedSource.CUSTOM })
+
+    fun valid() = pattern.valid() && source.acceptsPackage(pattern.packageName) &&
+        transform?.valid() != false && name.length <= 80 && matchingText.length <= 256 &&
+        name.none(Char::isISOControl) && matchingText.none(Char::isISOControl)
+
+    fun accepts(sample: LearnedSample): Boolean =
+        sample.pattern == pattern && (source.accepts(sample) ||
+            (allowOtherNotifications && source.acceptsPackage(sample.pattern.packageName) && !sample.transientCategory)) &&
+            (!ongoingOnly || sample.ongoing) &&
+            (matchingText.isBlank() || sample.compact(LearnedField.BOTH).contains(matchingText.trim(), ignoreCase = true))
     fun render(sample: LearnedSample): String? = sample.compact(field).takeIf(String::isNotBlank)?.let {
         if (transform == null) it else transform.render(it)
     }
@@ -60,7 +93,11 @@ internal data class LearnedSample(
     val screenRecording: Boolean = false,
     val ongoing: Boolean = true,
     val critical: String = "",
+    val sportsLive: Boolean = false,
+    val hasProgress: Boolean = false,
 ) {
+    val transientCategory: Boolean get() = pattern.category in setOf(Notification.CATEGORY_CALL, Notification.CATEGORY_MESSAGE, Notification.CATEGORY_PROMO)
+
     fun compact(field: LearnedField): String = when (field) {
         LearnedField.TITLE -> title
         LearnedField.BODY -> body
@@ -71,10 +108,9 @@ internal data class LearnedSample(
     companion object {
         fun read(sbn: StatusBarNotification, ownPackage: String): LearnedSample? = runCatching {
             val n = sbn.notification
-            // Do not learn private-profile, secret, group-summary, call, message or transient notifications.
+            // Never expose private-profile, secret or synthetic group-summary content.
             if (sbn.packageName == ownPackage || sbn.user != Process.myUserHandle() ||
-                n.visibility == Notification.VISIBILITY_SECRET || n.flags and Notification.FLAG_GROUP_SUMMARY != 0 ||
-                n.category in setOf(Notification.CATEGORY_CALL, Notification.CATEGORY_MESSAGE, Notification.CATEGORY_PROMO)
+                n.visibility == Notification.VISIBILITY_SECRET || n.flags and Notification.FLAG_GROUP_SUMMARY != 0
             ) return@runCatching null
             val pattern = LearnedPattern(sbn.packageName, n.channelId.orEmpty(), n.category)
             if (!pattern.valid()) return@runCatching null
@@ -90,13 +126,13 @@ internal data class LearnedSample(
                 .take(512)
             if (title.isBlank() && body.isBlank() && critical.isBlank()) return@runCatching null
             val ongoing = sbn.isOngoing || extras.getBoolean("android.requestPromotedOngoing")
-            // Some Google live match updates are not marked ongoing. Require both a sport
-            // signal and an actual live marker; ordinary Google alerts cannot enter this path.
-            if (!ongoing && (sbn.packageName != GoogleSports.PACKAGE ||
-                !GoogleSports.hasSportsMarker(pattern.channel + " " + sbn.tag.orEmpty() + " " + title + " " + body) ||
-                !GoogleSports.hasLiveMarker(title + " " + body + " " + critical) || GoogleSports.hasFinishedMarker(title + " " + body + " " + critical))
-            ) return@runCatching null
-            LearnedSample(sbn.key, pattern, title, body, sbn.postTime, sbn.isScreenRecordingSession(), ongoing, critical)
+            val sportsLive = sbn.packageName == GoogleSports.PACKAGE &&
+                GoogleSports.hasSportsMarker(pattern.channel + " " + sbn.tag.orEmpty() + " " + title + " " + body) &&
+                GoogleSports.hasLiveMarker(title + " " + body + " " + critical) &&
+                !GoogleSports.hasFinishedMarker(title + " " + body + " " + critical)
+            LearnedSample(sbn.key, pattern, title, body, sbn.postTime, sbn.isScreenRecordingSession(),
+                ongoing, critical, sportsLive, extras.getInt(Notification.EXTRA_PROGRESS_MAX) > 0 ||
+                    extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE))
         }.getOrNull()
     }
 }
@@ -106,8 +142,8 @@ internal object LearnedSources {
     const val MAX_RULES = 32
 
     fun fallbackAllowed(sourceGroup: String?, activeNativeGroups: Set<String>): Boolean =
-        sourceGroup != null && LearnedSource.entries.any { it.group == sourceGroup } &&
-            sourceGroup !in activeNativeGroups
+        sourceGroup == LearnedSource.CUSTOM.group || (sourceGroup != null && LearnedSource.entries.any { it.group == sourceGroup } &&
+            sourceGroup !in activeNativeGroups)
 
     fun rules(settings: SettingsRepository): List<LearnedRule> = decode(settings.getString(KEY, null))
 
@@ -118,9 +154,9 @@ internal object LearnedSources {
 
     fun upsert(rules: List<LearnedRule>, rule: LearnedRule): List<LearnedRule>? {
         if (!rule.valid()) return null
-        // One owner per exact type. Re-teaching is an explicit replacement, not a second duplicate.
-        val next = rules.filterNot { it.pattern == rule.pattern } + rule
-        return next.takeIf { it.size <= MAX_RULES }
+        // One native fallback per type and one custom rule per type + filter.
+        val next = rules.filterNot { it.identity == rule.identity } + rule
+        return next.takeIf { it.size <= MAX_RULES && encode(it).length <= 65_536 }
     }
 
     fun decode(raw: String?): List<LearnedRule> {
@@ -139,9 +175,13 @@ internal object LearnedSources {
                         if (obj.has("transform")) obj.getJSONObject("transform").let {
                             LearnedTransform(it.getString("regex"), it.getString("template"))
                         } else null,
+                        obj.optString("name"),
+                        obj.optString("matchingText"),
+                        obj.optBoolean("allowOtherNotifications"),
+                        obj.optBoolean("ongoingOnly"),
                     ).takeIf(LearnedRule::valid)
                 }.getOrNull()
-            }.distinctBy { it.pattern }
+            }.distinctBy { it.identity }
         }.getOrDefault(emptyList())
     }
 
@@ -150,16 +190,24 @@ internal object LearnedSources {
             put(JSONObject().put("source", rule.source.name).put("package", rule.pattern.packageName)
                 .put("channel", rule.pattern.channel).put("category", rule.pattern.category ?: JSONObject.NULL)
                 .put("field", rule.field.name).put("enabled", rule.enabled)
+                .put("name", rule.name).put("matchingText", rule.matchingText)
+                .put("allowOtherNotifications", rule.allowOtherNotifications).put("ongoingOnly", rule.ongoingOnly)
                 .apply { rule.transform?.let { put("transform", JSONObject().put("regex", it.regex).put("template", it.template)) } })
         }
     }.toString()
 
     fun match(samples: List<LearnedSample>, rules: List<LearnedRule>): List<Pair<LearnedRule, LearnedSample>> {
-        val byPattern = rules.filter { it.enabled && it.valid() }.associateBy { it.pattern }
-        return samples.sortedByDescending { it.postTime }.distinctBy { it.key }.mapNotNull { sample ->
-            byPattern[sample.pattern]?.let { rule ->
-                (rule to sample).takeIf { rule.source.accepts(sample) && rule.render(sample) != null }
+        val byPattern = rules.filter { it.enabled && it.valid() }.groupBy { it.pattern }
+        return samples.sortedByDescending { it.postTime }.distinctBy { it.key }.flatMap { sample ->
+            val matching = byPattern[sample.pattern].orEmpty().filter {
+                it.accepts(sample) && it.render(sample) != null
             }
+            // Specific custom filters take precedence over a broad tracking rule for
+            // the same notification, while different notifications remain independent.
+            listOfNotNull(
+                matching.firstOrNull { it.source != LearnedSource.CUSTOM },
+                matching.filter { it.source == LearnedSource.CUSTOM }.maxByOrNull { it.matchingText.trim().length },
+            ).map { it to sample }
         }
     }
 }

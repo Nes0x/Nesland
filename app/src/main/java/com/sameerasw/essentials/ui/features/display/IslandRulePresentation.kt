@@ -78,11 +78,17 @@ internal fun ruleSummaries(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun RuleStepSelector(current: RuleEditorSection, onSelect: (RuleEditorSection) -> Unit, modifier: Modifier = Modifier) {
+internal fun RuleStepSelector(
+    current: RuleEditorSection,
+    onSelect: (RuleEditorSection) -> Unit,
+    modifier: Modifier = Modifier,
+    isEnabled: (RuleEditorSection) -> Boolean = { true },
+) {
     SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth().testTag("rule_editor_step_selector")) {
         RuleEditorSection.entries.forEach { step ->
             SegmentedButton(
                 selected = current == step,
+                enabled = isEnabled(step),
                 onClick = { onSelect(step) },
                 shape = SegmentedButtonDefaults.itemShape(step.ordinal, RuleEditorSection.entries.size),
                 modifier = Modifier.testTag(step.tag),

@@ -54,14 +54,14 @@ class LearnedSourcesTest {
         assertEquals("70'", next.compact(LearnedField.BODY))
     }
 
-    @Test fun rejectsSensitiveTransientOtherProfileAndGroupSummary() {
+    @Test fun rejectsSecretOtherProfileAndGroupSummaryButAllowsExplicitTracking() {
         val own = "pl.nes0x.nesland"
         assertNotNull(LearnedSample.read(post(), own))
-        assertNull(LearnedSample.read(post(ongoing = false), own))
+        assertNotNull(LearnedSample.read(post(ongoing = false), own))
         assertNull(LearnedSample.read(post(pkg = own), own))
         assertNull(LearnedSample.read(post(user = UserHandle.getUserHandleForUid(1_000_001)), own))
         assertNull(LearnedSample.read(post { setVisibility(Notification.VISIBILITY_SECRET) }, own))
-        assertNull(LearnedSample.read(post { setCategory(Notification.CATEGORY_MESSAGE) }, own))
+        assertNotNull(LearnedSample.read(post { setCategory(Notification.CATEGORY_MESSAGE) }, own))
         assertNull(LearnedSample.read(post { setGroup("group").setGroupSummary(true) }, own))
     }
 
@@ -74,7 +74,9 @@ class LearnedSourcesTest {
         assertFalse(s.ongoing)
         assertTrue(LearnedSource.SPORTS.accepts(s))
         assertFalse(LearnedSource.PROGRESS.accepts(s))
-        assertNull(LearnedSample.read(post(ongoing = false) { setContentTitle("News") }, "pl.nes0x.nesland"))
+        val news = requireNotNull(LearnedSample.read(post(ongoing = false) { setContentTitle("News") }, "pl.nes0x.nesland"))
+        assertFalse(LearnedSource.SPORTS.accepts(news))
+        assertTrue(LearnedSource.CUSTOM.accepts(news))
     }
 
     @Test fun safeRegexExtractionAndTemplates() {
@@ -112,5 +114,42 @@ class LearnedSourcesTest {
         assertNull(LearnedSources.upsert(emptyList(), rule.copy(pattern = pattern.copy(packageName = "not.google"))))
         val full = (1..LearnedSources.MAX_RULES).map { rule.copy(pattern = pattern.copy(channel = "channel$it")) }
         assertNull(LearnedSources.upsert(full, rule))
+    }
+    @Test fun customTrackingAllowsNonOngoingAndOptionalTextFilter() {
+        val message = sample("Order is ready").copy(ongoing = false, pattern = pattern.copy(category = Notification.CATEGORY_MESSAGE))
+        val custom = LearnedRule(LearnedSource.CUSTOM, message.pattern, matchingText = "order", name = "Delivery")
+        assertTrue(custom.accepts(message))
+        assertFalse(custom.accepts(message.copy(title = "Other")))
+        assertFalse(custom.copy(ongoingOnly = true).accepts(message))
+        assertTrue(LearnedSources.match(listOf(message), listOf(custom)).isNotEmpty())
+        assertEquals(listOf(custom), LearnedSources.decode(LearnedSources.encode(listOf(custom))))
+        assertTrue(LearnedSources.fallbackAllowed("notifications", setOf("notifications", "timer")))
+    }
+
+    @Test fun existingSpecializedRulesDoNotBroadenUntilExplicitSelection() {
+        val ordinary = sample().copy(ongoing = false)
+        val progress = rule.copy(source = LearnedSource.PROGRESS)
+        assertFalse(progress.accepts(ordinary))
+        assertTrue(progress.copy(allowOtherNotifications = true).accepts(ordinary))
+        assertFalse(progress.copy(allowOtherNotifications = true).accepts(ordinary.copy(
+            pattern = pattern.copy(channel = "other"))))
+    }
+
+    @Test fun suggestionsUseNotificationMetadata() {
+        assertTrue(LearnedSource.PROGRESS.recommends(sample().copy(hasProgress = true)))
+        assertFalse(LearnedSource.NAVIGATION.recommends(sample()))
+        assertTrue(LearnedSource.NAVIGATION.recommends(sample().copy(
+            pattern = pattern.copy(category = Notification.CATEGORY_NAVIGATION))))
+    }
+    @Test fun customFiltersDoNotReplaceEachOtherOrNativeFallbacks() {
+        val any = LearnedRule(LearnedSource.CUSTOM, pattern)
+        val match = any.copy(matchingText = "Paris")
+        val other = any.copy(matchingText = "London")
+        val rules = requireNotNull(LearnedSources.upsert(listOf(rule, any, match), other))
+        assertEquals(4, rules.size)
+        assertEquals(rules, LearnedSources.decode(LearnedSources.encode(rules)))
+        assertEquals(listOf(rule, match), LearnedSources.match(listOf(sample("Paris")), rules).map { it.first })
+        assertEquals(listOf(rule, other), LearnedSources.match(listOf(sample("London")), rules).map { it.first })
+        assertEquals(4, LearnedSources.upsert(rules, match.copy(matchingText = "PARIS"))?.size)
     }
 }

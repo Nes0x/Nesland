@@ -1872,7 +1872,7 @@ class NotificationListener : NotificationListenerService() {
         learnedChanges.update { it + 1 }
     }
 
-    /** Local learning reads only active ongoing notifications, and never saves their content. */
+    /** Local learning reads active notifications, and never saves their content. */
     internal fun learnedSamples(
         patterns: Set<pl.nes0x.nesland.learning.LearnedPattern>? = null,
         packageFilter: String? = null,
@@ -1891,7 +1891,6 @@ class NotificationListener : NotificationListenerService() {
             } }
             .mapNotNull { pl.nes0x.nesland.learning.LearnedSample.read(it, packageName) }
             .sortedByDescending { it.postTime }
-            .take(64)
             .toList()
         return if (acceptsCompatibilityEpoch(epoch) &&
             getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked == false

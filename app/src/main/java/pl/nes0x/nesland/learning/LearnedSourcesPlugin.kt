@@ -78,7 +78,7 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
                 !AppUtil.isAndroidAutoRunning(context)
             LearnedSource.TIMER -> !settings.isIslandTimersFilterAppsEnabled() || settings.loadIslandTimersSelectedApps()
                 .any { it.isEnabled && it.packageName == rule.pattern.packageName }
-            LearnedSource.PROGRESS -> true
+            LearnedSource.PROGRESS, LearnedSource.CUSTOM -> true
         }
     }
 
@@ -118,11 +118,11 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
                             (rule.source != LearnedSource.SPORTS || !GoogleSports.hasFinishedMarker(sample.compact(LearnedField.BOTH))) &&
                             (rule.source != LearnedSource.TIMER || !sample.screenRecording || settings.isIslandTimersShowScreenRecorderEnabled())
                     }
-                    .groupBy { it.first.source }
+                    .groupBy { (rule, _) -> if (rule.source == LearnedSource.CUSTOM) rule.identity else rule.source }
                     .values.mapNotNull { it.firstOrNull() }
                 if (matches == current) return@collectLatest
                 current = matches
-                samples = matches.associate { (rule, sample) -> key(rule.source) to sample }
+                samples = matches.associate { (rule, sample) -> key(rule, sample) to sample }
                 publish(matches.map { (rule, sample) -> item(rule, sample) })
             }
         }
@@ -135,7 +135,7 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
     private fun item(rule: LearnedRule, sample: LearnedSample): IslandItem {
         val text = requireNotNull(rule.render(sample))
         return IslandItem(
-            key = key(rule.source),
+            key = key(rule, sample),
             priority = rule.source.priority,
             priorityGroup = rule.source.group,
             placement = CompactPlacement.Dynamic,
@@ -150,7 +150,7 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
                 Column(Modifier.fillMaxWidth().padding(scope.spec.expandedOutset)
                     .padding(horizontal = scope.spec.expandedPadding)) {
                     Spacer(Modifier.height(scope.spec.expandedTopPadding))
-                    Text(stringResource(rule.source.label), style = IslandTextStyles.title)
+                    Text(rule.name.ifBlank { stringResource(rule.source.label) }, style = IslandTextStyles.title)
                     Text(text, style = IslandTextStyles.body,
                         modifier = Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState()))
                     Spacer(Modifier.height(scope.spec.expandedBottomPadding))
@@ -160,7 +160,8 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
         )
     }
 
-    private fun key(source: LearnedSource) = "learned:${source.group}"
+    private fun key(rule: LearnedRule, sample: LearnedSample) =
+        if (rule.source == LearnedSource.CUSTOM) "learned:custom:${sample.key}" else "learned:${rule.source.group}"
 }
 
 @Composable

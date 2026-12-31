@@ -366,6 +366,16 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_sources_note, R.string.learn_sources_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 75,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_tracking_note, R.string.learn_tracking_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

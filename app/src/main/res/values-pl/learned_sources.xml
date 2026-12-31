@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="learn_sources_title">Wyuczone źródła</string>
+    <string name="learn_sources_title">Wyuczone źródła i śledzenie</string>
     <string name="learn_missing">Nie widzisz tego na wyspie?</string>
-    <string name="learn_sources_desc">Naucz wyspę wyświetlać brakujące powiadomienie o trwającej aktywności.</string>
-    <string name="learn_summary">Wybierz źródło i powiadomienie o trwającej aktywności. Nesland zapamięta jego typ, a nie treść. Wbudowane widoki mają pierwszeństwo.</string>
+    <string name="learn_sources_desc">Naucz wyspę lub śledź wybrane powiadomienia.</string>
+    <string name="learn_summary">Twórz reguły śledzenia powiadomień lub ucz wyspę brakujących źródeł. Wbudowane widoki mają pierwszeństwo.</string>
     <string name="learn_choose">Naucz wyspę</string>
-    <string name="learn_choose_desc">Rozpocznij aktywność, którą chcesz widzieć na wyspie, a następnie wybierz jej powiadomienie.</string>
+    <string name="learn_choose_desc">Wybierz aktywne powiadomienie. Na górze znajdziesz sugestie, niżej pozostałe powiadomienia.</string>
     <string name="learn_add">Wybierz powiadomienie</string>
-    <string name="learn_no_samples">Nie znaleziono pasujących powiadomień. Rozpocznij aktywność i spróbuj ponownie. Nesland nie może nauczyć się powiadomień bez dostępnego tekstu.</string>
+    <string name="learn_no_samples">Brak aktywnych powiadomień z dostępnym tekstem. Sprawdź dostęp do powiadomień i spróbuj ponownie.</string>
     <string name="learn_notification_access">Zezwól na dostęp do powiadomień</string>
     <string name="learn_refresh">Odśwież</string>
     <string name="learn_preview_title">Podgląd</string>
     <string name="learn_title">Tytuł</string>
     <string name="learn_body">Szczegóły</string>
     <string name="learn_both">Tytuł i szczegóły</string>
-    <string name="learn_scope">Pasować będą kolejne powiadomienia z tej aplikacji o tej samej kategorii i kanale. Nesland pokaże ich tekst, bez wymyślania wyników, postępu czy przycisków minutnika. Możesz to wyłączyć w każdej chwili.</string>
+    <string name="learn_scope">Reguła dopasowuje aplikację, kanał i kategorię. Filtr tekstu pozwala ograniczyć dopasowanie. Zapisujemy regułę, nie treść przykładu.</string>
     <string name="learn_replaces">To zastąpi zapisane wcześniej źródło: %1$s.</string>
     <string name="learn_source_disabled">To źródło jest wyłączone. Włącz je, aby zobaczyć wyuczone powiadomienie.</string>
     <string name="learn_save">Zapamiętaj i wyświetlaj</string>
@@ -23,7 +23,7 @@
     <string name="learn_limit">Możesz zapamiętać do 32 typów powiadomień. Najpierw usuń jeden z nich.</string>
     <string name="learn_sources_note">Naucz wyspę</string>
     <string name="learn_sources_body">Wybierz powiadomienie o trwającej aktywności, by pokazywać jego treść, kiedy wbudowane źródło go nie rozpoznaje. Zarządzaj typami w Źródłach.</string>
-    <string name="learn_edit">Zmień wyświetlany tekst</string>
+    <string name="learn_edit">Edytuj regułę</string>
     <string name="learn_advanced">Wydziel fragment (zaawansowane)</string>
     <string name="learn_advanced_desc">Użyj wyrażenia regularnego i własnego tekstu.</string>
     <string name="learn_regex">Wyrażenie regularne</string>
@@ -42,4 +42,24 @@
     <string name="learn_preset_temp">Temperatura (°C lub °F)</string>
     <string name="learn_preset_duration">Czas trwania z jednostką</string>
     <string name="learn_short_text">Krótki tekst aktualizacji na żywo</string>
+    <string name="learn_new_rule">Nowa reguła śledzenia</string>
+    <string name="learn_custom_title">Własne śledzenie</string>
+    <string name="learn_empty_rules">Nie masz jeszcze reguł. Dodaj powiadomienie, które chcesz śledzić.</string>
+    <string name="learn_saved_rules">Twoje reguły</string>
+    <string name="learn_source_suggestions">Naucz wbudowane źródło</string>
+    <string name="learn_suggested">Dopasowane powiadomienia</string>
+    <string name="learn_other_notifications">Pozostałe powiadomienia</string>
+    <string name="learn_no_search_results">Brak wyników wyszukiwania.</string>
+    <string name="learn_match_title">Warunki dopasowania</string>
+    <string name="learn_app_label">Aplikacja</string>
+    <string name="learn_channel_label">Kanał powiadomień</string>
+    <string name="learn_category_label">Kategoria</string>
+    <string name="learn_rule_type">Źródło</string>
+    <string name="learn_match_text">Zawiera tekst (opcjonalnie)</string>
+    <string name="learn_match_text_hint">Dopasuj tylko powiadomienia zawierające ten tekst.</string>
+    <string name="learn_ongoing_only">Tylko trwające aktywności</string>
+    <string name="learn_field_title">Wyświetlany tekst</string>
+    <string name="learn_no_preview">Podgląd pojawi się, gdy nadejdzie pasujące powiadomienie.</string>
+    <string name="learn_tracking_note">Własne śledzenie powiadomień</string>
+    <string name="learn_tracking_body">Śledź wybrane aktywne powiadomienia. Nowy kreator oferuje sugestie, filtry tekstowe i podgląd.</string>
 </resources>

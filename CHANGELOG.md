@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a dedicated three-step notification tracking rule editor, recommended and other notifications, optional matching text and ongoing-only filters, and per-rule previews. Existing learned source rules retain their behavior.
 - Teach the Island a notification type from Google Sports, navigation, timers or live updates, preview the actual text and optionally extract a fragment using a safe regular expression and a custom template. Manage, pause, edit or forget learned types locally. Native recognized views take precedence.
 - Evaluate alternative sports-score candidates instead of discarding the notification after the first unrelated number pair.
 

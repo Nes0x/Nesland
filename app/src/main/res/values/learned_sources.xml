@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="learn_sources_title">Learned sources</string>
+    <string name="learn_sources_title">Learned sources and tracking</string>
     <string name="learn_missing">Not showing on the Island?</string>
-    <string name="learn_sources_desc">Teach the Island to show a missing ongoing notification.</string>
-    <string name="learn_summary">Choose a source and an ongoing notification. Nesland remembers its type, not its contents. Native views take priority.</string>
+    <string name="learn_sources_desc">Teach the Island or track a notification of your choice.</string>
+    <string name="learn_summary">Create rules to track notifications or teach missing source types. Native source views keep priority.</string>
     <string name="learn_choose">Teach the Island</string>
-    <string name="learn_choose_desc">Start the activity you want to show, then choose its ongoing notification below.</string>
+    <string name="learn_choose_desc">Choose an active notification. Suggestions are shown first; you can also choose any other readable notification.</string>
     <string name="learn_add">Choose a notification</string>
-    <string name="learn_no_samples">No compatible ongoing notifications found. Start the activity and try again. Notifications without readable text cannot be learned.</string>
+    <string name="learn_no_samples">No active notifications with readable text. Check notification access and try again.</string>
     <string name="learn_notification_access">Allow notification access</string>
     <string name="learn_refresh">Refresh</string>
     <string name="learn_preview_title">Preview</string>
     <string name="learn_title">Title</string>
     <string name="learn_body">Details</string>
     <string name="learn_both">Title and details</string>
-    <string name="learn_scope">Future ongoing notifications from this app with the same channel and category will match. Nesland shows their text only, not inferred timer controls, scores or progress. You can turn this off anytime.</string>
+    <string name="learn_scope">Matches the app, channel and category. Add a text filter to narrow the rule. Only the rule is saved, not the sample notification.</string>
     <string name="learn_replaces">This replaces the existing learned source: %1$s.</string>
     <string name="learn_source_disabled">This source is off. Turn it on to see the learned notification.</string>
     <string name="learn_save">Remember and show</string>
@@ -23,7 +23,7 @@
     <string name="learn_limit">You can remember up to 32 notification types. Forget one first.</string>
     <string name="learn_sources_note">Teach the Island</string>
     <string name="learn_sources_body">Select an ongoing notification to show its actual text when the native source cannot recognize it. Manage learned types in Sources.</string>
-    <string name="learn_edit">Change visible text</string>
+    <string name="learn_edit">Edit rule</string>
     <string name="learn_advanced">Extract a fragment (advanced)</string>
     <string name="learn_advanced_desc">Use a regular expression and your own text.</string>
     <string name="learn_regex">Regular expression</string>
@@ -42,4 +42,24 @@
     <string name="learn_preset_temp">Temperature (°C or °F)</string>
     <string name="learn_preset_duration">Duration with units</string>
     <string name="learn_short_text">Short live-update text</string>
+    <string name="learn_new_rule">New tracking rule</string>
+    <string name="learn_custom_title">Custom tracking</string>
+    <string name="learn_empty_rules">No rules yet. Add one using a notification you want to follow.</string>
+    <string name="learn_saved_rules">Your rules</string>
+    <string name="learn_source_suggestions">Teach a built-in source</string>
+    <string name="learn_suggested">Suggested notifications</string>
+    <string name="learn_other_notifications">Other notifications</string>
+    <string name="learn_no_search_results">No matching search results.</string>
+    <string name="learn_match_title">Match conditions</string>
+    <string name="learn_app_label">App</string>
+    <string name="learn_channel_label">Notification channel</string>
+    <string name="learn_category_label">Category</string>
+    <string name="learn_rule_type">Source</string>
+    <string name="learn_match_text">Contains text (optional)</string>
+    <string name="learn_match_text_hint">Only notifications containing this text will match.</string>
+    <string name="learn_ongoing_only">Only ongoing activities</string>
+    <string name="learn_field_title">Displayed text</string>
+    <string name="learn_no_preview">A live preview will appear when a matching notification arrives.</string>
+    <string name="learn_tracking_note">Custom notification tracking</string>
+    <string name="learn_tracking_body">Follow any readable active notification with a dedicated rule editor, suggestions, text filters and a live preview.</string>
 </resources>
