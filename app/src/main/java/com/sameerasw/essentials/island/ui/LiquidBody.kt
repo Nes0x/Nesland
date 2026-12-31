@@ -50,7 +50,8 @@ class LiquidBody(
     private val spec: LiquidSpec,
     private val field: LiquidField? = null,
     private val bond: LiquidBond? = null,
-    private val style: () -> IslandAnimationStyle = { IslandMotion.style },
+    private val motion: IslandMotionProfile = IslandMotion,
+    private val style: () -> IslandAnimationStyle = { motion.style },
 ) {
     private var stretchX by mutableFloatStateOf(0f)
     private var stretchY by mutableFloatStateOf(0f)
@@ -132,7 +133,7 @@ class LiquidBody(
                     val frame = withFrameNanos { it }
                     val dt = if (last == 0L) FALLBACK_DT else ((frame - last) / NANOS).coerceAtMost(MAX_DT)
                     last = frame
-                } while (step(dt * IslandMotion.liquidSpeed(style())))
+                } while (step(dt * motion.liquidSpeed(style())))
             } finally {
                 running = false
             }
@@ -201,10 +202,11 @@ fun rememberLiquidBody(
     spec: LiquidSpec = LiquidSpec.Surface,
     bond: LiquidBond? = null,
     field: LiquidField? = LocalLiquidField.current,
-    style: () -> IslandAnimationStyle = { IslandMotion.style },
+    motion: IslandMotionProfile = IslandMotion,
+    style: () -> IslandAnimationStyle = { motion.style },
 ): LiquidBody {
     val currentStyle by rememberUpdatedState(style)
-    val body = remember(spec, field, bond) { LiquidBody(spec, field, bond) { currentStyle() } }
+    val body = remember(spec, field, bond, motion) { LiquidBody(spec, field, bond, motion) { currentStyle() } }
     LaunchedEffect(body) { body.run() }
     return body
 }

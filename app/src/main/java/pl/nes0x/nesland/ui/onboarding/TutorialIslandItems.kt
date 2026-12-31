@@ -41,6 +41,7 @@ import pl.nes0x.nesland.R
 import pl.nes0x.nesland.ui.design.rememberTemperatureFormatter
 import pl.nes0x.nesland.integration.host.CardItemMapper
 import pl.nes0x.nesland.integration.host.IslandEntryActionHandler
+import pl.nes0x.nesland.ui.playground.playgroundExtraItems
 
 internal const val TUTORIAL_OVERVIEW_KEY = "brief"
 
@@ -53,7 +54,7 @@ internal fun tutorialIslandItems(
     onExpand: (String) -> Unit = {},
 ): List<IslandItem> {
     val context = LocalContext.current
-    val media = remember(example, context) {
+    val media = remember(example::class, context) {
         if (example is TutorialIslandExample.Elements || example is TutorialIslandExample.Preset) TutorialMediaSample(context)
         else null
     }
@@ -76,7 +77,7 @@ internal fun tutorialIslandItems(
                     endTimeMillis = tutorialSampleNow() + 3 * 60 * 60 * 1000L,
                     location = null,
                 )) else emptyList()
-                addAll(tutorialElementItems(example.elements, settings, requireNotNull(media), batteryOnlyLow = false,
+                addAll(tutorialElementItems(example.elements, settings, requireNotNull(media), batteryOnlyLow = if (example.playground) settings.isIslandBatteryOnlyLowEnabled() else false,
                     onExpand = onExpand, events = events, liveItems = listOfNotNull(navigation),
                     preset = example))
                 navigation?.let(::add)
@@ -84,8 +85,9 @@ internal fun tutorialIslandItems(
                     context.getString(R.string.tutorial_sample_notification_title),
                     context.getString(R.string.tutorial_sample_notification_text),
                     context.getString(R.string.tutorial_sample_notification_second),
-                    true, settings,
+                    if (example.playground) settings.isIslandNotifSkipSilentEnabled() else true, settings,
                 ))
+                if (example.playground) addAll(playgroundExtraItems(context, example.extraSamples, settings))
                 if (example.network) add(IslandItem(
                     key = NetworkPlugin.VPN_KEY,
                     priority = IslandPriority.NETWORK,
@@ -96,6 +98,12 @@ internal fun tutorialIslandItems(
                         IslandIcon(R.drawable.rounded_vpn_key_24, size = 18.dp, tint = islandAccent())
                     }),
                 ))
+            }.let { items ->
+                if (!example.playground) items else items.map { item ->
+                    val id = when (item.priorityGroup) { "progress" -> "live_updates"; else -> item.priorityGroup }
+                    val override = id?.let(settings::getIslandChipOverride)
+                    if (override == null) item else item.withChip(override)
+                }
             }
             is TutorialIslandExample.Notifications -> {
                 if (!example.enabled) emptyList()

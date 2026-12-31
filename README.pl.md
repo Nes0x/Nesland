@@ -10,6 +10,8 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 
 W sekcji **Wyspa → Źródła → Wyuczone źródła i śledzenie** możesz nauczyć wyspę brakującego źródła lub śledzić własne powiadomienia. Kreator reguł pozwala dopasować tekst, obejrzeć podgląd i wydzielić fragment wyrażeniem regularnym. We własnych regułach możesz też wybrać ikonę i otwieranie powiadomienia po dotknięciu.
 
+W **Wyspa > Plac zabaw** możesz bezpiecznie sprawdzić ustawienia wyglądu na przykładowych aktywnościach i świadomie przenieść wybrane zmiany na żywą wyspę.
+
 ## Zrzuty ekranu
 
 <p align="center">

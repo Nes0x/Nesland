@@ -183,6 +183,7 @@ import kotlin.math.roundToInt
 
 interface IslandActions {
     val isolatedPreview: Boolean get() = false
+    val previewHorizontalOffset: Float get() = 0f
     val rejections: Flow<Unit> get() = emptyFlow()
     fun onTap(itemKey: String?): IslandTapOutcome
     fun onLongPress(itemKey: String?)
@@ -225,6 +226,7 @@ private const val SURFACE_PULSE_DURATION_MS = 1450
 
 /** Holds the island state with explicit types so the content lambda captures one value. */
 private class IslandRootRenderer(
+    val motion: IslandMotionProfile,
     val stage: IslandStage,
     val actions: IslandActions,
     val activeOwner: String?,
@@ -455,7 +457,7 @@ private class IslandRootRenderer(
         scope.launch {
             val px = with(density) { 4.dp.toPx() }
             for ((i, x) in listOf(-px, px, -px * 0.5f, 0f).withIndex()) {
-                wiggle.animateTo(x, motionTween(durationMillis = if (i == 0) 60 else 80))
+                wiggle.animateTo(x, motion.motionTween(durationMillis = if (i == 0) 60 else 80))
             }
         }
     }
@@ -603,12 +605,12 @@ private class IslandRootRenderer(
         if (attachmentSize.width > 0) {
             frame.include(center - attachmentSize.width / 2f, attachmentSize.width.toFloat(), attachmentSeam())
         }
-        return frame.translation()
+        return frame.translation() + if (stage == IslandStage.Compact) actions.previewHorizontalOffset.coerceIn(-windowWidth * .30f, windowWidth * .30f) else 0f
     }
 
     fun dragDismiss(pulled: Float, range: Float, base: Float): Boolean {
         val progress = (pulled / range).coerceIn(0f, 1f)
-        if (jelly.press.targetValue != 0f) scope.launch { jelly.press.animateTo(0f, IslandMotion.release()) }
+        if (jelly.press.targetValue != 0f) scope.launch { jelly.press.animateTo(0f, motion.release()) }
         dismissPull.snapTo(collapseEased(base + progress))
         return progress > COLLAPSE_COMMIT
     }
@@ -680,6 +682,7 @@ fun IslandRoot(
     registerCollapseAnimator: (IslandCollapseAnimator?) -> Unit = {},
     showCameraRing: Boolean = false,
     cameraGeometry: CameraGeometry? = null,
+    motion: IslandMotionProfile = IslandMotion,
 ) {
     val wallpaperAccent = rememberIslandWallpaperAccent(targetSpec.iconMaterialYou)
     fun iconFor(accent: Color?): Color = resolveIslandIconColor(targetSpec, wallpaperAccent, accent)
@@ -695,6 +698,7 @@ fun IslandRoot(
         state, targetSpec, actions, onTargetBoundsChanged, registerCollapseAnimator, showCameraRing, cameraGeometry,
         iconTarget = activeAccent,
         collapsedIconTarget = iconFor(compactAccent),
+        motion = motion,
     )
 }
 
@@ -709,6 +713,7 @@ private fun IslandRootContent(
     cameraGeometry: CameraGeometry? = null,
     iconTarget: Color = Color.White,
     collapsedIconTarget: Color = iconTarget,
+    motion: IslandMotionProfile = IslandMotion,
 ) {
     val view = LocalView.current
     val density = LocalDensity.current
@@ -730,9 +735,9 @@ private fun IslandRootContent(
             bonded = false
         }
     }
-    val bondState = animateFloatAsState(if (bonded) 1f else 0f, motionSpring(Spring.DampingRatioNoBouncy, 220f), label = "islandBond")
+    val bondState = animateFloatAsState(if (bonded) 1f else 0f, motion.motionSpring(Spring.DampingRatioNoBouncy, 220f), label = "islandBond")
     val bond by bondState
-    val presence by animateFloatAsState(targetSpec.cameraPresence, motionSpring(Spring.DampingRatioNoBouncy, 300f), label = "cameraPresence")
+    val presence by animateFloatAsState(targetSpec.cameraPresence, motion.motionSpring(Spring.DampingRatioNoBouncy, 300f), label = "cameraPresence")
     val spec = if (presence == 1f && bond == 0f) {
         targetSpec
     } else {
@@ -795,7 +800,7 @@ private fun IslandRootContent(
         if (justCollapsed) {
             outlineAlphaAnim.snapTo(outlineAlphaTarget)
         } else {
-            outlineAlphaAnim.animateTo(outlineAlphaTarget, if (outlineHidden) IslandMotion.contentOut() else IslandMotion.contentIn())
+            outlineAlphaAnim.animateTo(outlineAlphaTarget, if (outlineHidden) motion.contentOut() else motion.contentIn())
         }
     }
     val outlineShownState = rememberStepped { outlineAlphaAnim.value }
@@ -828,12 +833,12 @@ private fun IslandRootContent(
             spec.shadowWhen == SettingsRepository.ISLAND_SHADOW_WHEN_EXPANDED -> if (stage == IslandStage.Expanded) 1f else 0f
             else -> 1f
         },
-        animationSpec = profileTween(750),
+        animationSpec = motion.profileTween(750),
         label = "islandShadowFactor",
     )
     val glowInDark = spec.shadowInvertDark &&
         (LocalConfiguration.current.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
-    val shadowIntensity = animateFloatAsState(if (glowInDark) 0.3f else 1f, animationSpec = profileTween(750), label = "islandShadowIntensity")
+    val shadowIntensity = animateFloatAsState(if (glowInDark) 0.3f else 1f, animationSpec = motion.profileTween(750), label = "islandShadowIntensity")
     val shadowAccentState = animateColorAsState(
         when {
             spec.shadowDynamic -> pulseAccent ?: compactOutline ?: if (glowInDark) Color.White else Color.Black
@@ -879,16 +884,16 @@ private fun IslandRootContent(
         if (state.focusedKey == null || state.focusedKey == NotificationsPlugin.ITEM_KEY) return@LaunchedEffect
         if (spec.pulseShadow) {
             launch {
-                pulse.animateTo(1f, motionTween(250, easing = LinearEasing))
-                pulse.animateTo(0f, motionTween((spec.pulseDurationMs - 250).coerceAtLeast(100), easing = LinearEasing))
+                pulse.animateTo(1f, motion.motionTween(250, easing = LinearEasing))
+                pulse.animateTo(0f, motion.motionTween((spec.pulseDurationMs - 250).coerceAtLeast(100), easing = LinearEasing))
             }
         }
         val blurPulse = spec.transparency && spec.progressiveBlur &&
             (spec.exactProgressiveBlur || spec.progressiveBlurStrength > 0f)
         val particles = spec.neuralExpressive && (spec.neuralExpressiveAlways || state.focused?.expandedParticles == true)
         if (focusedLayered && (blurPulse || particles)) {
-            surfacePulse.animateTo(1f, motionTween(250, easing = LinearEasing))
-            surfacePulse.animateTo(0f, motionTween(SURFACE_PULSE_DURATION_MS - 250, easing = LinearEasing))
+            surfacePulse.animateTo(1f, motion.motionTween(250, easing = LinearEasing))
+            surfacePulse.animateTo(0f, motion.motionTween(SURFACE_PULSE_DURATION_MS - 250, easing = LinearEasing))
         }
     }
     val shakeMode = state.items.values.firstNotNullOfOrNull { it.shake }?.takeIf { stage != IslandStage.Expanded }
@@ -901,8 +906,8 @@ private fun IslandRootContent(
         val px = with(density) { 2.5.dp.toPx() }
         suspend fun buzz() = repeat(2) { burst ->
             if (burst > 0) delay(140)
-            repeat(7) { shake.animateTo(if (it % 2 == 0) px else -px, motionTween(28, easing = LinearEasing)) }
-            shake.animateTo(0f, motionTween(28, easing = LinearEasing))
+            repeat(7) { shake.animateTo(if (it % 2 == 0) px else -px, motion.motionTween(28, easing = LinearEasing)) }
+            shake.animateTo(0f, motion.motionTween(28, easing = LinearEasing))
         }
         if (shakeMode == IslandShake.Once) {
             buzz()
@@ -928,30 +933,30 @@ private fun IslandRootContent(
         }
         when (outlineEffect?.style) {
             null -> {
-                launch { effectShadow.animateTo(0f, motionTween(400)) }
-                sweepAlpha.animateTo(0f, motionTween(700))
+                launch { effectShadow.animateTo(0f, motion.motionTween(400)) }
+                sweepAlpha.animateTo(0f, motion.motionTween(700))
             }
             OutlineEffect.Style.Trace -> {
                 sweep.snapTo(0f)
                 sweepAlpha.snapTo(1f)
                 if (outlineEffect.shadow) effectShadow.snapTo(1f)
-                sweep.animateTo(1f, motionTween(1600))
-                sweepAlpha.animateTo(0.2f, motionTween(180))
-                sweepAlpha.animateTo(1f, motionTween(260))
+                sweep.animateTo(1f, motion.motionTween(1600))
+                sweepAlpha.animateTo(0.2f, motion.motionTween(180))
+                sweepAlpha.animateTo(1f, motion.motionTween(260))
             }
             OutlineEffect.Style.Pulse -> {
                 sweep.snapTo(1f)
                 sweepAlpha.snapTo(0f)
                 repeat(3) {
-                    sweepAlpha.animateTo(1f, motionTween(450))
-                    sweepAlpha.animateTo(0.15f, motionTween(450))
+                    sweepAlpha.animateTo(1f, motion.motionTween(450))
+                    sweepAlpha.animateTo(0.15f, motion.motionTween(450))
                 }
-                sweepAlpha.animateTo(1f, motionTween(450))
+                sweepAlpha.animateTo(1f, motion.motionTween(450))
             }
         }
         if (outlineEffect?.shadow == true) {
-            if (outlineEffect.style == OutlineEffect.Style.Pulse) effectShadow.animateTo(1f, motionTween(250, easing = LinearEasing))
-            effectShadow.animateTo(0f, motionTween((spec.pulseDurationMs - 250).coerceAtLeast(100), easing = LinearEasing))
+            if (outlineEffect.style == OutlineEffect.Style.Pulse) effectShadow.animateTo(1f, motion.motionTween(250, easing = LinearEasing))
+            effectShadow.animateTo(0f, motion.motionTween((spec.pulseDurationMs - 250).coerceAtLeast(100), easing = LinearEasing))
         }
     }
     val minSurfaceWidth = with(density) { (if (spec.cameraPresence <= 0f) spec.cellSize + spec.cellSpacing * 2 else spec.cameraDiameter).roundToPx() }
@@ -989,8 +994,8 @@ private fun IslandRootContent(
     LaunchedEffect(lightPulseEnabled, state.focusedKey) {
         lightOpeningPulse.snapTo(0f)
         if (lightPulseEnabled) {
-            lightOpeningPulse.animateTo(1f, motionTween(250, easing = LinearEasing))
-            lightOpeningPulse.animateTo(0f, motionTween(SURFACE_PULSE_DURATION_MS - 250, easing = LinearEasing))
+            lightOpeningPulse.animateTo(1f, motion.motionTween(250, easing = LinearEasing))
+            lightOpeningPulse.animateTo(0f, motion.motionTween(SURFACE_PULSE_DURATION_MS - 250, easing = LinearEasing))
         }
     }
     val visualRootCoordinatesState = remember { mutableStateOf<LayoutCoordinates?>(null) }
@@ -1010,7 +1015,7 @@ private fun IslandRootContent(
     var previousStage by remember { mutableStateOf(IslandStage.Hidden) }
     // The first measure already starts animateContentSize, before the launch effect runs.
     val transitionStyle = remember(key) {
-        islandTransitionPhase(previousStage, stage)?.let(IslandMotion::styleFor) ?: IslandMotion.style
+        islandTransitionPhase(previousStage, stage)?.let(motion::styleFor) ?: motion.style
     }
     val lastKeyState = remember { mutableStateOf(key) }
     var lastKey by lastKeyState
@@ -1022,7 +1027,7 @@ private fun IslandRootContent(
     val morphOrigin = remember { FloatArray(2) }
     val contentShiftPx = with(density) { ISLAND_CONTENT_SHIFT_DP.dp.toPx() }
     // Hidden: the width shrinks to a circle first, then the circle shrinks to nothing, so it never turns oval.
-    var shellTransitionStyle by remember { mutableStateOf(IslandMotion.styleFor(if (stage == IslandStage.Hidden) IslandAnimationPhase.Disappear else IslandAnimationPhase.Appear)) }
+    var shellTransitionStyle by remember { mutableStateOf(motion.styleFor(if (stage == IslandStage.Hidden) IslandAnimationPhase.Disappear else IslandAnimationPhase.Appear)) }
     val squash = remember { Animatable(if (stage != IslandStage.Hidden && shellTransitionStyle != IslandAnimationStyle.Smooth) 1f else 0f) }
     val dismissPull = remember { IslandDrag() }
     val vanish = remember { Animatable(0f) }
@@ -1079,7 +1084,7 @@ private fun IslandRootContent(
         if (stage == IslandStage.Compact) {
             if (sizeFromStage == IslandStage.Hidden) compactSettled = true
             sizeFromStage = stage
-            delay(IslandMotion.COLLAPSE_MS.toLong())
+            delay(motion.COLLAPSE_MS.toLong())
             compactSettled = true
         } else {
             sizeFromStage = stage
@@ -1092,32 +1097,32 @@ private fun IslandRootContent(
             visible = true
         }
         if (stage != IslandStage.Compact) {
-            if (stage != IslandStage.Hidden) launch { dismissPull.animateTo(0f, IslandMotion.release()) }
+            if (stage != IslandStage.Hidden) launch { dismissPull.animateTo(0f, motion.release()) }
             launch { jelly.press.animateTo(0f, CompactJellyState.JellySpring) }
             launch { jelly.releaseStretch(0f, 0f) }
         }
         if (dismissCommitted) {
             dismissOffset.snapTo(0f)
         } else if (dismissOffset.value != 0f) {
-            scope.launch { dismissOffset.animateTo(0f, IslandMotion.release()) }
+            scope.launch { dismissOffset.animateTo(0f, motion.release()) }
         }
         if (dragCommitted && (stage == IslandStage.Expanded || stage == IslandStage.Line)) {
             dragCommitted = false
         }
         if (!dragCommitted && collapse.value != 0f) {
-            launch { collapse.animateTo(0f, IslandMotion.collapseFloat()) }
+            launch { collapse.animateTo(0f, motion.collapseFloat()) }
         }
         morph.end()
         if (dragCommitted) {
             previousStage = stage
             lastKey = key
             outgoing = null
-            launch { contentAlpha.animateTo(1f, motionTween(durationMillis = 180)) }
-            launch { contentMotion.animateTo(0f, IslandMotion.contentSpring()) }
-            delay(IslandMotion.COLLAPSE_MS + IslandMotion.wall(400L))
+            launch { contentAlpha.animateTo(1f, motion.motionTween(durationMillis = 180)) }
+            launch { contentMotion.animateTo(0f, motion.contentSpring()) }
+            delay(motion.COLLAPSE_MS + motion.wall(400L))
             if (dragCommitted) {
                 dragCommitted = false
-                collapse.animateTo(0f, IslandMotion.settle())
+                collapse.animateTo(0f, motion.settle())
             }
             return@LaunchedEffect
         }
@@ -1140,9 +1145,9 @@ private fun IslandRootContent(
             morph.begin(leaving, key)
             morph.progress.snapTo(0f)
             lastKey = key
-            launch { outgoingAlpha.animateTo(0f, IslandMotion.phaseTween(motionStyle, durationMillis = 140)) }
-            launch { contentAlpha.animateTo(1f, IslandMotion.phaseTween(motionStyle, durationMillis = 220, delayMillis = 80)) }
-            morph.progress.animateTo(1f, IslandMotion.phaseSpring(motionStyle, 0.9f, 300f))
+            launch { outgoingAlpha.animateTo(0f, motion.phaseTween(motionStyle, durationMillis = 140)) }
+            launch { contentAlpha.animateTo(1f, motion.phaseTween(motionStyle, durationMillis = 220, delayMillis = 80)) }
+            morph.progress.animateTo(1f, motion.phaseSpring(motionStyle, 0.9f, 300f))
             morph.end()
             if (outgoing == leaving) outgoing = null
             return@LaunchedEffect
@@ -1158,13 +1163,13 @@ private fun IslandRootContent(
         if (handOver) {
             outgoing = leaving
             launch {
-                launch { outgoingMotion.animateTo(if (growing) 1f else -1f, IslandMotion.phaseSpring(motionStyle, Spring.DampingRatioNoBouncy, 380f)) }
+                launch { outgoingMotion.animateTo(if (growing) 1f else -1f, motion.phaseSpring(motionStyle, Spring.DampingRatioNoBouncy, 380f)) }
                 val fadeDuration = when {
                     key.stage == IslandStage.Hidden -> 320
                     growing && stage.rank > leaving.stage.rank -> 160
                     else -> 90
                 }
-                outgoingAlpha.animateTo(0f, IslandMotion.phaseTween(motionStyle, durationMillis = fadeDuration))
+                outgoingAlpha.animateTo(0f, motion.phaseTween(motionStyle, durationMillis = fadeDuration))
                 if (outgoing == leaving) outgoing = null
             }
         }
@@ -1256,14 +1261,14 @@ private fun IslandRootContent(
             if (slot.shown) {
                 if (slot.tucking && !bubbleOnlyLayout) {
                     slot.absorbing = false
-                    delay(IslandMotion.BUBBLE_POP_DELAY_MS.toLong())
-                    slot.catchUp.animateTo(1f, IslandMotion.splitBubble())
+                    delay(motion.BUBBLE_POP_DELAY_MS.toLong())
+                    slot.catchUp.animateTo(1f, motion.splitBubble())
                 } else {
-                    withTimeoutOrNull(IslandMotion.COLLAPSE_MS * 2L) {
+                    withTimeoutOrNull(motion.COLLAPSE_MS * 2L) {
                         snapshotFlow { surfaceSize.width to compactSize.width }
                             .first { (live, target) -> target > 0 && abs(live - target) <= 6 }
                     }
-                    slot.catchUp.animateTo(1f, IslandMotion.splitBubble())
+                    slot.catchUp.animateTo(1f, motion.splitBubble())
                 }
                 slot.tucking = false
                 slot.absorbing = false
@@ -1271,9 +1276,9 @@ private fun IslandRootContent(
                 slot.catchUp.animateTo(
                     0f,
                     when (stage) {
-                        IslandStage.Hidden -> IslandMotion.squash()
-                        IslandStage.Line, IslandStage.Expanded -> IslandMotion.phaseSpring(IslandMotion.styleFor(IslandAnimationPhase.Disappear), 0.84f, 380f)
-                        else -> IslandMotion.hideBubble()
+                        IslandStage.Hidden -> motion.squash()
+                        IslandStage.Line, IslandStage.Expanded -> motion.phaseSpring(motion.styleFor(IslandAnimationPhase.Disappear), 0.84f, 380f)
+                        else -> motion.hideBubble()
                     },
                 )
                 if (stage == IslandStage.Compact) {
@@ -1330,11 +1335,11 @@ private fun IslandRootContent(
         slot.maxIcons = bubbleMaxIcons
         slot.widthPx = widthPx
         LaunchedEffect(widthPx) {
-            if (inspection) slot.widthAnim.snapTo(widthPx.toFloat()) else slot.widthAnim.animateTo(widthPx.toFloat(), IslandMotion.showBubble())
+            if (inspection) slot.widthAnim.snapTo(widthPx.toFloat()) else slot.widthAnim.animateTo(widthPx.toFloat(), motion.showBubble())
         }
         LaunchedEffect(right) {
             val to = if (right) 1f else 0f
-            if (inspection || spec.growDirection != 0) slot.sideAnim.snapTo(to) else slot.sideAnim.animateTo(to, IslandMotion.expressiveSlowSpatial())
+            if (inspection || spec.growDirection != 0) slot.sideAnim.snapTo(to) else slot.sideAnim.animateTo(to, motion.expressiveSlowSpatial())
         }
         return slot
     }
@@ -1347,7 +1352,7 @@ private fun IslandRootContent(
     }
     val bubblesResizing by bubblesResizingState
     fun bubblesProgress(): Float = slots.maxOf { it.catchUp.value }.coerceIn(0f, 1f)
-    val liquidField = remember { LiquidField() }
+    val liquidField = remember(motion) { LiquidField(motion) }
     liquidField.reach = with(density) { (spec.contentGap + 4.dp).toPx() } * 2.2f
     val bubbleOnlyLiveState = rememberUpdatedState(bubbleOnlyLayout)
     val bubbleOnlyLive by bubbleOnlyLiveState
@@ -1363,28 +1368,28 @@ private fun IslandRootContent(
             },
         )
     }
-    val surfaceLiquid = rememberLiquidBody(bond = surfaceBond, field = liquidField) {
+    val surfaceLiquid = rememberLiquidBody(bond = surfaceBond, field = liquidField, motion = motion) {
         collapse.surfaceCollapseStyle ?: when {
             squash.isRunning || vanish.isRunning -> shellTransitionStyle
             contentMotion.isRunning || growProgress.floatValue.let { it >= 0f && it < 1f } -> transitionStyle
-            else -> IslandMotion.style
+            else -> motion.style
         }
     }
     LaunchedEffect(stage == IslandStage.Hidden) {
         if (inspection) return@LaunchedEffect
         if (stage != IslandStage.Hidden) {
             vanish.snapTo(0f)
-            launch { dismissPull.animateTo(0f, IslandMotion.sizeFloat()) }
-            if (squash.value <= 0f || squash.value >= 1f) shellTransitionStyle = IslandMotion.styleFor(IslandAnimationPhase.Appear)
-            squash.animateTo(0f, IslandMotion.phaseSpring(shellTransitionStyle, 0.84f, 380f))
+            launch { dismissPull.animateTo(0f, motion.sizeFloat()) }
+            if (squash.value <= 0f || squash.value >= 1f) shellTransitionStyle = motion.styleFor(IslandAnimationPhase.Appear)
+            squash.animateTo(0f, motion.phaseSpring(shellTransitionStyle, 0.84f, 380f))
             return@LaunchedEffect
         }
-        if (squash.value <= 0f || squash.value >= 1f) shellTransitionStyle = IslandMotion.styleFor(IslandAnimationPhase.Disappear)
-        if (dismissPull.value >= DISMISS_TUCKED && !spec.landscape) squash.snapTo(1f) else squash.animateTo(1f, IslandMotion.phaseSpring(shellTransitionStyle, Spring.DampingRatioNoBouncy, 380f))
-        withTimeoutOrNull(IslandMotion.HIDE_BUBBLE_MS.toLong()) {
+        if (squash.value <= 0f || squash.value >= 1f) shellTransitionStyle = motion.styleFor(IslandAnimationPhase.Disappear)
+        if (dismissPull.value >= DISMISS_TUCKED && !spec.landscape) squash.snapTo(1f) else squash.animateTo(1f, motion.phaseSpring(shellTransitionStyle, Spring.DampingRatioNoBouncy, 380f))
+        withTimeoutOrNull(motion.HIDE_BUBBLE_MS.toLong()) {
             snapshotFlow { bubblesProgress() }.first { it <= 0.02f }
         }
-        if (visible) vanish.animateTo(1f, IslandMotion.phaseTween(shellTransitionStyle, VANISH_MS))
+        if (visible) vanish.animateTo(1f, motion.phaseTween(shellTransitionStyle, VANISH_MS))
         visible = false
         dismissPull.snapTo(0f)
     }
@@ -1402,17 +1407,17 @@ private fun IslandRootContent(
     val splitCompact = rememberCompactBubble(splitSlot)
     val splitBlendState = animateFloatAsState(
         if (feedbackTakeover && stage == IslandStage.Compact) 0f else 1f,
-        motionSpring(Spring.DampingRatioNoBouncy, 300f),
+        motion.motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "splitBlend",
     )
     val splitBlend by splitBlendState
     val slackAnim = remember { Animatable(slackTarget.toFloat()) }
     LaunchedEffect(slackTarget) {
-        if (inspection) slackAnim.snapTo(slackTarget.toFloat()) else slackAnim.animateTo(slackTarget.toFloat(), IslandMotion.smoothSpatial())
+        if (inspection) slackAnim.snapTo(slackTarget.toFloat()) else slackAnim.animateTo(slackTarget.toFloat(), motion.smoothSpatial())
     }
     val balanceState = animateFloatAsState(
         if (spec.balanceCompact) 1f else 0f,
-        motionSpring(Spring.DampingRatioNoBouncy, 300f),
+        motion.motionSpring(Spring.DampingRatioNoBouncy, 300f),
         label = "compactBalance",
     )
     val balance by balanceState
@@ -1421,7 +1426,7 @@ private fun IslandRootContent(
     LaunchedEffect(compactVisible) {
         // Hold the preview position while collapse resets after the handoff.
         if (compactVisible && collapse.value >= 0.7f) compactPresence.snapTo(1f)
-        else compactPresence.animateTo(if (compactVisible) 1f else 0f, motionSpring(Spring.DampingRatioNoBouncy, 300f))
+        else compactPresence.animateTo(if (compactVisible) 1f else 0f, motion.motionSpring(Spring.DampingRatioNoBouncy, 300f))
     }
     val lineShift = remember { Animatable(0f) }
     val shiftHold = remember { FloatArray(1) }
@@ -1437,7 +1442,7 @@ private fun IslandRootContent(
     var attachmentSize by attachmentSizeState
     val attachmentGapPx = with(density) { IslandAttachment.SEAM_GAP.roundToPx() }
     LaunchedEffect(attachmentShown) {
-        attachmentPresence.animateTo(if (attachmentShown) 1f else 0f, IslandMotion.expressiveDefaultSpatial())
+        attachmentPresence.animateTo(if (attachmentShown) 1f else 0f, motion.expressiveDefaultSpatial())
     }
     val itemEntries = if (actions.isolatedPreview) emptyList() else IslandItemsState.entries.collectAsState().value
     val liveFocused = stage == IslandStage.Expanded && itemEntries.any { it.item.key == focusedItem?.key }
@@ -1519,7 +1524,7 @@ private fun IslandRootContent(
     val queueWidthPx = with(density) { queueWidth.roundToPx() }
     val queueWidthAnim = remember { Animatable(queueWidthPx.toFloat()) }
     LaunchedEffect(queueWidthPx) {
-        if (inspection) queueWidthAnim.snapTo(queueWidthPx.toFloat()) else queueWidthAnim.animateTo(queueWidthPx.toFloat(), IslandMotion.smoothSpatial())
+        if (inspection) queueWidthAnim.snapTo(queueWidthPx.toFloat()) else queueWidthAnim.animateTo(queueWidthPx.toFloat(), motion.smoothSpatial())
     }
     val inlineQueueIcons = queuedIcons
     val inlineSelection by rememberUpdatedState(queuedIcons.firstOrNull()?.onSelect.takeIf { inlineLineQueue })
@@ -1545,21 +1550,23 @@ private fun IslandRootContent(
         } else {
             0f
         }
-        if (inspection) lineShift.snapTo(shift) else lineShift.animateTo(shift, IslandMotion.smoothSpatial())
+        if (inspection) lineShift.snapTo(shift) else lineShift.animateTo(shift, motion.smoothSpatial())
     }
     val queueBelow = remember { Animatable(0f) }
     val queueMostlyBelowState = remember { derivedStateOf { queueBelow.value > 0.5f } }
     val queueMostlyBelow by queueMostlyBelowState
     
     val pillReveal = remember { Animatable(0f) }
-    LaunchedEffect(IslandExpandedQueue.hidden) {
-        IslandExpandedQueue.lift.animateTo(if (IslandExpandedQueue.hidden) 1f else 0f, IslandMotion.float())
+    if (!actions.isolatedPreview) {
+        LaunchedEffect(IslandExpandedQueue.hidden) {
+            IslandExpandedQueue.lift.animateTo(if (IslandExpandedQueue.hidden) 1f else 0f, motion.float())
+        }
     }
     LaunchedEffect(queueShown) {
         when {
-            queueShown -> pillReveal.animateTo(1f, IslandMotion.collapseFloat())
+            queueShown -> pillReveal.animateTo(1f, motion.collapseFloat())
             collapse.value > 0.5f -> pillReveal.snapTo(0f)
-            else -> pillReveal.animateTo(0f, IslandMotion.collapseFloat())
+            else -> pillReveal.animateTo(0f, motion.collapseFloat())
         }
     }
     LaunchedEffect(stage) {
@@ -1569,8 +1576,8 @@ private fun IslandRootContent(
         }
         when (stage) {
             IslandStage.Expanded ->
-                if (pillReveal.value > 0.5f) queueBelow.animateTo(1f, IslandMotion.float()) else queueBelow.snapTo(1f)
-            IslandStage.Line -> if (pillReveal.value > 0.5f) queueBelow.animateTo(0f, IslandMotion.float()) else queueBelow.snapTo(0f)
+                if (pillReveal.value > 0.5f) queueBelow.animateTo(1f, motion.float()) else queueBelow.snapTo(1f)
+            IslandStage.Line -> if (pillReveal.value > 0.5f) queueBelow.animateTo(0f, motion.float()) else queueBelow.snapTo(0f)
             else -> Unit
         }
     }
@@ -1650,11 +1657,11 @@ private fun IslandRootContent(
     LaunchedEffect(Unit) {
         if (actions.isolatedPreview) return@LaunchedEffect
         snapshotFlow { !IslandShade.isOpen && IslandShade.pull >= GULP_AT }.collect { swallowed ->
-            if (swallowed) launch { gulp.animateTo(0f, motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY) }
+            if (swallowed) launch { gulp.animateTo(0f, motion.motionSpring(0.32f, 420f), initialVelocity = GULP_VELOCITY) }
         }
     }
 
-    val queuePresence = animateFloatAsState(if (queueShown) 1f else 0f, IslandMotion.expressiveFastEffects(), label = "queuePresence")
+    val queuePresence = animateFloatAsState(if (queueShown) 1f else 0f, motion.expressiveFastEffects(), label = "queuePresence")
     val queueBond = remember {
         LiquidBond("queue", presence = {
             queuePresence.value * (1f - queueBelow.value * 2f).coerceIn(0f, 1f) * (1f - collapse.value).coerceIn(0f, 1f)
@@ -1686,6 +1693,7 @@ private fun IslandRootContent(
     }
 
     val renderer = IslandRootRenderer(
+        motion = motion,
         stage = stage,
         actions = actions,
         activeOwner = activeOwner,
@@ -1963,11 +1971,11 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
         val pillGapPx = with(density) { 8.dp.roundToPx() }
         AnimatedVisibility(
             visible = queueShown,
-            enter = if (stage == IslandStage.Expanded) EnterTransition.None else fadeIn(IslandMotion.contentIn()),
+            enter = if (stage == IslandStage.Expanded) EnterTransition.None else fadeIn(motion.contentIn()),
             exit = if (stage == IslandStage.Expanded || queueMostlyBelow) {
-                fadeOut(motionTween(1, delayMillis = 460))
+                fadeOut(motion.motionTween(1, delayMillis = 460))
             } else {
-                fadeOut(IslandMotion.contentOut())
+                fadeOut(motion.contentOut())
             },
         ) {
             // AnimatedVisibility retains the last frame for its exit. Release provider callbacks with it.
@@ -1998,7 +2006,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 1f
                             }
                             val hiddenY = surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue / 2f
-                            val lift = if (slides) IslandExpandedQueue.lift.value else 0f
+                            val lift = if (slides && !actions.isolatedPreview) IslandExpandedQueue.lift.value else 0f
                             val y = (if (slides) hiddenY + (cy - hiddenY) * reveal else cy) - lift * (p.height / 2f + pillGapPx)
                             val fit = if (slides && p.width > 0 && p.height > 0) {
                                 minOf(1f, w * 0.9f / p.width, liveSurfaceHeight.intValue * 0.9f / p.height)
@@ -2046,7 +2054,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         IslandStackPill(
                             icons = if (queueShown) fullStack else lastFullStack,
                             iconSize = 30.dp,
-                            interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
+                            interactive = stage == IslandStage.Expanded && (actions.isolatedPreview || !IslandExpandedQueue.hidden),
                             outlineColor = outlineFor(1f),
                             outlineThickness = spec.outlineThickness,
                             accent = focusedItem?.queueAccent,
@@ -2162,7 +2170,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                 val shadowIn = remember { Animatable(0f) }
                 val settled by remember(slot) { derivedStateOf { slot.catchUp.value > 0.99f } }
                 LaunchedEffect(settled) {
-                    shadowIn.animateTo(if (settled) 1f else 0f, motionTween(durationMillis = if (settled) 1200 else 150))
+                    shadowIn.animateTo(if (settled) 1f else 0f, motion.motionTween(durationMillis = if (settled) 1200 else 150))
                 }
                 val liveBubble by rememberUpdatedState(bubbleData)
                 // Do not guess the owner of a merged activity bubble or an animating stale slot.
@@ -2180,8 +2188,8 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         }
                     })
                 }
-                val bubbleLiquid = rememberLiquidBody(LiquidSpec.Droplet, bubbleBond, liquidField) {
-                    IslandMotion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear)
+                val bubbleLiquid = rememberLiquidBody(LiquidSpec.Droplet, bubbleBond, liquidField, motion = motion) {
+                    motion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear)
                 }
                 val towardCamera = if (slot.right) -1f else 1f
                 val maxDrag = with(density) { 56.dp.toPx() }
@@ -2192,7 +2200,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             Modifier
                                 .fillMaxSize()
                                 .drawBehind {
-                                    val m = islandFusionProgress((1f - slot.catchUp.value).coerceIn(0f, 1f), IslandMotion.styleFor(IslandAnimationPhase.Disappear))
+                                    val m = islandFusionProgress((1f - slot.catchUp.value).coerceIn(0f, 1f), motion.styleFor(IslandAnimationPhase.Disappear))
                                     val w = visibleWidth()
                                     val h = liveSurfaceHeight.intValue.toFloat()
                                     if (w <= 0 || h <= 0f) return@drawBehind
@@ -2240,7 +2248,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             .liquid(bubbleLiquid) { dismissPull.value <= 0f }
                             .graphicsLayer {
                                 val absorbing = slot.tucking && slot.absorbing
-                                val motionStyle = IslandMotion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear)
+                                val motionStyle = motion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear)
                                 val fades = bubbleOnlyLayout || stage == IslandStage.Hidden || slot.tucking || !slot.shown
                                 val appear = when {
                                     absorbing -> ((slot.catchUp.value - 0.65f) / 0.35f).coerceIn(0f, 1f)
@@ -2261,7 +2269,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 transformOrigin = TransformOrigin(leftOrigin + (gatherX - leftOrigin) * slot.side(), 0.5f)
                                 if (dismissPull.value >= DISMISS_TUCKED) alpha = 0f
                             }
-                            .islandRevealMask(style = { IslandMotion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear) }) { 1f - slot.catchUp.value.coerceIn(0f, 1f) }
+                            .islandRevealMask(style = { motion.styleFor(if (slot.shown) IslandAnimationPhase.Appear else IslandAnimationPhase.Disappear) }) { 1f - slot.catchUp.value.coerceIn(0f, 1f) }
                             .pillShadow(spec, { shadowAccent }, { shadowFactor.value * shadowPresence() }, { shadowIntensity.value * shadowIn.value })
                             .notificationIconPull(!actions.isolatedPreview && interactive && bubbleData.priority == SideBubblePriority.NOTIFICATION)
                             // Watched before the icons see it, so the hold works anywhere on the bubble
@@ -2283,7 +2291,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         IslandHaptics.longPress(context, target = IslandHapticTarget.NOTIFICATION)
                                         visibleBubbleKey()?.let(actions::onItemHeld)
                                         IslandShade.dispatch(IslandShade.gestures.hold, (surfaceTopPx + bubbleSizePx).toFloat())
-                                        hold.animateTo(0f, IslandMotion.expressiveDefaultSpatial())
+                                        hold.animateTo(0f, motion.expressiveDefaultSpatial())
                                     }
                                     try {
                                         while (true) {
@@ -2296,7 +2304,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         if (!opened) {
                                             holding.cancel()
                                             IslandHaptics.holdRumbleStop(context)
-                                            scope.launch { hold.animateTo(0f, IslandMotion.expressiveFastSpatial()) }
+                                            scope.launch { hold.animateTo(0f, motion.expressiveFastSpatial()) }
                                         }
                                     }
                                 }
@@ -2315,7 +2323,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                     slot.absorbing = true
                                     liveBubble.onOpen()
                                     scope.launch {
-                                        delay(IslandMotion.COLLAPSE_MS.toLong())
+                                        delay(motion.COLLAPSE_MS.toLong())
                                         if (!slot.tucking) slot.absorbing = false
                                     }
                                 }
@@ -2384,7 +2392,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                     onDragEnd = {
                                         if (cycling == true) {
                                             if (abs(travelled) > threshold) liveBubble.onCycle?.invoke(if (travelled > 0f) -1 else 1)
-                                            scope.launch { dragX.animateTo(0f, IslandMotion.float()) }
+                                            scope.launch { dragX.animateTo(0f, motion.float()) }
                                             return@detectHorizontalDragGestures
                                         }
                                         if (islandSwipe == true) {
@@ -2394,16 +2402,16 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         scope.launch {
                                             if (dragX.value * itemDirection > threshold) {
                                                 IslandHaptics.tap(context)
-                                                dragX.animateTo(itemDirection * maxDrag, motionTween(100))
+                                                dragX.animateTo(itemDirection * maxDrag, motion.motionTween(100))
                                                 if (slot.shown && slot.data === bubbleData) bubbleData.onDismiss?.invoke()
                                             } else {
-                                                dragX.animateTo(0f, IslandMotion.float())
+                                                dragX.animateTo(0f, motion.float())
                                             }
                                         }
                                     },
                                     onDragCancel = {
                                         if (islandSwipe == true) releaseDismiss(false, 0f, collapseRange)
-                                        scope.launch { dragX.animateTo(0f, IslandMotion.float()) }
+                                        scope.launch { dragX.animateTo(0f, motion.float()) }
                                     },
                                 )
                             },
@@ -2428,7 +2436,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
             compactSize != IntSize.Zero -> compactSize
             else -> fallbackCompact
         }
-        val collapseEnd by animateIntSizeAsState(collapseEndTarget, IslandMotion.compactSize, label = "collapseEnd")
+        val collapseEnd by animateIntSizeAsState(collapseEndTarget, motion.compactSize, label = "collapseEnd")
         val openingInProgress by remember(openingStage, growProgress) {
             derivedStateOf { openingStage && growProgress.floatValue < 0.98f }
         }
@@ -2661,7 +2669,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                     finishedListener = { _, _ ->
                         if (dragCommitted && currentState.stage != IslandStage.Expanded && currentState.stage != IslandStage.Line) {
                             dragCommitted = false
-                            scope.launch { collapse.animateTo(0f, IslandMotion.settle()) }
+                            scope.launch { collapse.animateTo(0f, motion.settle()) }
                         }
                     },
                 )
@@ -2765,7 +2773,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                     var switchMode = downMode
                     suspend fun awaitNextContent(focused: IslandItem) {
                         quietContentChange = true
-                        val changed = withTimeoutOrNull(IslandMotion.wall(600L)) {
+                        val changed = withTimeoutOrNull(motion.wall(600L)) {
                             snapshotFlow { currentState.focused }.first {
                                 it !== focused && (focused.contentId == null || it?.contentId != focused.contentId)
                             }
@@ -2840,20 +2848,20 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             val drop = dropBase + if (dismissible) dy else dy * 0.25f
                             if (sliding) {
                                 progress = 0f
-                                if (collapse.targetValue != 0f) scope.launch { collapse.animateTo(0f, IslandMotion.release()) }
-                                if (dropOffset.targetValue != 0f) scope.launch { dropOffset.animateTo(0f, IslandMotion.fling()) }
+                                if (collapse.targetValue != 0f) scope.launch { collapse.animateTo(0f, motion.release()) }
+                                if (dropOffset.targetValue != 0f) scope.launch { dropOffset.animateTo(0f, motion.fling()) }
                                 dismissOffset.snapTo(slide)
                             } else if (dropping) {
                                 progress = 0f
-                                if (collapse.targetValue != 0f) scope.launch { collapse.animateTo(0f, IslandMotion.release()) }
-                                if (dismissOffset.targetValue != 0f) scope.launch { dismissOffset.animateTo(0f, IslandMotion.fling()) }
+                                if (collapse.targetValue != 0f) scope.launch { collapse.animateTo(0f, motion.release()) }
+                                if (dismissOffset.targetValue != 0f) scope.launch { dismissOffset.animateTo(0f, motion.fling()) }
                                 dropOffset.snapTo(drop)
                             } else {
                                 val pull = if (peek) maxOf(inward, -dy) else -dy
                                 progress = (collapseBase + pull / collapseRange).coerceIn(0f, 1f)
                                 collapse.snapTo(collapseEased(progress))
-                                if (dismissOffset.targetValue != 0f) scope.launch { dismissOffset.animateTo(0f, IslandMotion.fling()) }
-                                if (dropOffset.targetValue != 0f) scope.launch { dropOffset.animateTo(0f, IslandMotion.fling()) }
+                                if (dismissOffset.targetValue != 0f) scope.launch { dismissOffset.animateTo(0f, motion.fling()) }
+                                if (dropOffset.targetValue != 0f) scope.launch { dropOffset.animateTo(0f, motion.fling()) }
                             }
                             val now = when {
                                 sliding -> abs(slide) > dismissThreshold && slideFree
@@ -2889,7 +2897,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 val width = size.width.toFloat().coerceAtLeast(1f)
                                 scope.launch {
                                     if (!commit || focused == null || target == null) {
-                                        dismissOffset.animateTo(0f, IslandMotion.fling(), initialVelocity = v.x)
+                                        dismissOffset.animateTo(0f, motion.fling(), initialVelocity = v.x)
                                         carouselDrag = false
                                         return@launch
                                     }
@@ -2918,7 +2926,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                             val remaining = abs(dir * width - carouselStart).coerceAtLeast(1f)
                                             carouselProgress.animateTo(
                                                 1f,
-                                                profileSpring(Spring.DampingRatioNoBouncy, Spring.StiffnessMediumLow),
+                                                motion.profileSpring(Spring.DampingRatioNoBouncy, Spring.StiffnessMediumLow),
                                                 initialVelocity = (abs(v.x) / remaining).coerceAtMost(6f),
                                             )
                                         }
@@ -2934,13 +2942,13 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 val commit = focused?.dismissible == true && (crossed || flung)
                                 scope.launch {
                                     if (!commit || focused == null) {
-                                        dropOffset.animateTo(0f, IslandMotion.fling(), initialVelocity = v.y)
+                                        dropOffset.animateTo(0f, motion.fling(), initialVelocity = v.y)
                                         return@launch
                                     }
                                     IslandHaptics.commit(context)
                                     if (focused.dismissInPlace) {
                                         actions.onDismiss()
-                                        dropOffset.animateTo(0f, IslandMotion.fling())
+                                        dropOffset.animateTo(0f, motion.fling())
                                         return@launch
                                     }
                                     val target = size.height.toFloat()
@@ -2952,7 +2960,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         actions.onDismiss()
                                         awaitNextContent(focused)
                                         dropOffset.snapTo(target * 0.3f)
-                                        dropOffset.animateTo(0f, IslandMotion.fling())
+                                        dropOffset.animateTo(0f, motion.fling())
                                     } else {
                                         dismissCommitted = true
                                         actions.onDismiss()
@@ -2966,13 +2974,13 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 val commit = focused?.dismissible == true && (crossed || flung)
                                 scope.launch {
                                     if (!commit || focused == null) {
-                                        dismissOffset.animateTo(0f, IslandMotion.fling(), initialVelocity = v.x)
+                                        dismissOffset.animateTo(0f, motion.fling(), initialVelocity = v.x)
                                         return@launch
                                     }
                                     IslandHaptics.commit(context)
                                     if (focused.dismissInPlace) {
                                         actions.onDismiss()
-                                        dismissOffset.animateTo(0f, IslandMotion.fling())
+                                        dismissOffset.animateTo(0f, motion.fling())
                                         return@launch
                                     }
                                     val next = focused.queue?.next
@@ -2985,7 +2993,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                         pinnedReveal = next
                                         try {
                                             if (next != null) {
-                                                dismissOffset.animateTo(dir * travel, IslandMotion.fling(), initialVelocity = v.x)
+                                                dismissOffset.animateTo(dir * travel, motion.fling(), initialVelocity = v.x)
                                             } else {
                                                 dismissOffset.animateTo(dir * travel, throwSpec)
                                             }
@@ -3019,12 +3027,12 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         },
                         onDragCancel = {
                             swipeIntent = null
-                            scope.launch { collapse.animateTo(0f, IslandMotion.release()) }
+                            scope.launch { collapse.animateTo(0f, motion.release()) }
                             scope.launch {
-                                dismissOffset.animateTo(0f, IslandMotion.fling())
+                                dismissOffset.animateTo(0f, motion.fling())
                                 carouselDrag = false
                             }
-                            scope.launch { dropOffset.animateTo(0f, IslandMotion.fling()) }
+                            scope.launch { dropOffset.animateTo(0f, motion.fling()) }
                         },
                     )
                 },
@@ -3075,7 +3083,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                             layout(0, 0) { p.place(0, 0) }
                         }
                         .graphicsLayer {
-                            alpha = entranceAlpha(contentAlpha.value) * islandExpandedContentCollapseAlpha(collapse.value, IslandMotion.styleFor(IslandAnimationPhase.Collapse)) *
+                            alpha = entranceAlpha(contentAlpha.value) * islandExpandedContentCollapseAlpha(collapse.value, motion.styleFor(IslandAnimationPhase.Collapse)) *
                                 if (surfaceSize.width > 0 && !slideReveal) (1f - abs(dismissOffset.value) / surfaceSize.width * 0.6f).coerceIn(0f, 1f) else 1f
                             translationX = dismissOffset.value + wiggle.value
                             val sliding = dismissOffset.value != 0f

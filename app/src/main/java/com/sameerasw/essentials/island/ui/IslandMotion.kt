@@ -22,38 +22,38 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 
 fun <T> motionTween(durationMillis: Int = 300, delayMillis: Int = 0, easing: androidx.compose.animation.core.Easing = IslandMotion.defaultEasing): androidx.compose.animation.core.TweenSpec<T> =
-    tween(IslandMotion.scaled(durationMillis), IslandMotion.scaled(delayMillis), easing)
+    IslandMotion.motionTween(durationMillis, delayMillis, easing)
 
 fun <T> motionSpring(dampingRatio: Float = Spring.DampingRatioNoBouncy, stiffness: Float = Spring.StiffnessMedium, visibilityThreshold: T? = null): androidx.compose.animation.core.SpringSpec<T> =
-    spring(IslandMotion.springDamping(dampingRatio), stiffness * IslandMotion.effectiveSpeed * IslandMotion.effectiveSpeed, visibilityThreshold)
+    IslandMotion.motionSpring(dampingRatio, stiffness, visibilityThreshold)
 
 /** For previously unscaled decorative effects, preserve the original timing in Smooth. */
 fun <T> profileTween(durationMillis: Int, easing: androidx.compose.animation.core.Easing = IslandMotion.defaultEasing): androidx.compose.animation.core.TweenSpec<T> =
-    if (IslandMotion.style == IslandAnimationStyle.Smooth) tween(durationMillis, easing = easing)
-    else motionTween(durationMillis, easing = easing)
+    IslandMotion.profileTween(durationMillis, easing)
 
 fun <T> profileSpring(dampingRatio: Float = Spring.DampingRatioNoBouncy, stiffness: Float = Spring.StiffnessMedium, visibilityThreshold: T? = null): androidx.compose.animation.core.SpringSpec<T> =
-    if (IslandMotion.style == IslandAnimationStyle.Smooth) spring(dampingRatio, stiffness, visibilityThreshold)
-    else motionSpring(dampingRatio, stiffness, visibilityThreshold)
+    IslandMotion.profileSpring(dampingRatio, stiffness, visibilityThreshold)
 
-object IslandMotion {
-    // One application-scoped observer also covers previews while the overlay is stopped.
-    internal var configuration by mutableStateOf(IslandAnimationConfig())
+/** Independent motion configuration. The live instance and every Playground have different state. */
+open class IslandMotionProfile internal constructor(initial: IslandAnimationConfig = IslandAnimationConfig()) {
+    internal var configuration by mutableStateOf(initial)
         private set
 
-    private var preferences: SettingsRepository? = null
-    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == null || key in SettingsRepository.ISLAND_MOTION_KEYS) {
-            preferences?.let { configuration = it.islandAnimationConfig() }
-        }
-    }
+    internal fun updateConfiguration(value: IslandAnimationConfig) { configuration = value }
 
-    internal fun bind(settings: SettingsRepository) {
-        preferences?.unregisterOnSharedPreferenceChangeListener(listener)
-        preferences = settings
-        settings.registerOnSharedPreferenceChangeListener(listener)
-        configuration = settings.islandAnimationConfig()
-    }
+    fun <T> motionTween(durationMillis: Int = 300, delayMillis: Int = 0, easing: androidx.compose.animation.core.Easing = defaultEasing): androidx.compose.animation.core.TweenSpec<T> =
+        tween(scaled(durationMillis), scaled(delayMillis), easing)
+
+    fun <T> motionSpring(dampingRatio: Float = Spring.DampingRatioNoBouncy, stiffness: Float = Spring.StiffnessMedium, visibilityThreshold: T? = null): androidx.compose.animation.core.SpringSpec<T> =
+        spring(springDamping(dampingRatio), stiffness * effectiveSpeed * effectiveSpeed, visibilityThreshold)
+
+    fun <T> profileTween(durationMillis: Int, easing: androidx.compose.animation.core.Easing = defaultEasing): androidx.compose.animation.core.TweenSpec<T> =
+        if (style == IslandAnimationStyle.Smooth) tween(durationMillis, easing = easing)
+        else motionTween(durationMillis, easing = easing)
+
+    fun <T> profileSpring(dampingRatio: Float = Spring.DampingRatioNoBouncy, stiffness: Float = Spring.StiffnessMedium, visibilityThreshold: T? = null): androidx.compose.animation.core.SpringSpec<T> =
+        if (style == IslandAnimationStyle.Smooth) spring(dampingRatio, stiffness, visibilityThreshold)
+        else motionSpring(dampingRatio, stiffness, visibilityThreshold)
 
     var speed: Float
         get() = configuration.speed
@@ -94,7 +94,7 @@ object IslandMotion {
         IslandAnimationStyle.Fusion -> maxOf(base, 0.80f)
     }
 
-    private const val LIQUID_PACE = 1.35f
+    private val LIQUID_PACE = 1.35f
     val liquidSpeed get() = liquidSpeed(style)
     internal fun liquidSpeed(profile: IslandAnimationStyle) = speed / profile.durationScale * LIQUID_PACE
 
@@ -105,10 +105,10 @@ object IslandMotion {
     fun wall(ms: Int, style: IslandAnimationStyle = this.style) = (ms * systemScale * style.durationScale / speed).toInt()
     fun wall(ms: Long) = (ms * systemScale * style.durationScale / speed).toLong()
 
-    const val DAMPING = 0.86f
-    const val STIFFNESS = 260f
+    val DAMPING = 0.86f
+    val STIFFNESS = 260f
 
-    private const val EXPAND_MS_BASE = 460
+    private val EXPAND_MS_BASE = 460
     val EXPAND_MS get() = wall(EXPAND_MS_BASE, styleFor(IslandAnimationPhase.Expand))
     // Initial opening is a bounded, monotonic transition. Later content resizes keep their spring.
     val openingSize: FiniteAnimationSpec<IntSize> get() = openingSize(styleFor(IslandAnimationPhase.Expand))
@@ -119,19 +119,19 @@ object IslandMotion {
         IslandAnimationStyle.Fusion -> phaseTween(style, EXPAND_MS_BASE, easing = glideEasing)
         else -> phaseTween(style, EXPAND_MS_BASE)
     }
-    private const val SIZE_DAMPING = 0.84f
-    private const val SIZE_STIFFNESS = 380f
+    private val SIZE_DAMPING = 0.84f
+    private val SIZE_STIFFNESS = 380f
     val size: FiniteAnimationSpec<IntSize> get() = motionSpring(SIZE_DAMPING, SIZE_STIFFNESS, IntSize(1, 1))
     fun <T> sizeFloat(): FiniteAnimationSpec<T> = motionSpring(SIZE_DAMPING, SIZE_STIFFNESS)
     val sizeSteady: FiniteAnimationSpec<IntSize> get() = motionSpring(Spring.DampingRatioNoBouncy, 700f, IntSize(1, 1))
-    const val COMPACT_DAMPING = 0.78f
-    const val COMPACT_STIFFNESS = 230f
-    private const val COMPACT_MS_BASE = 380
+    val COMPACT_DAMPING = 0.78f
+    val COMPACT_STIFFNESS = 230f
+    private val COMPACT_MS_BASE = 380
     val COMPACT_MS get() = wall(COMPACT_MS_BASE)
     val compactSize: FiniteAnimationSpec<IntSize> get() = motionSpring(0.9f, 520f, IntSize(1, 1))
     val compactOffset: FiniteAnimationSpec<IntOffset> get() = motionSpring(0.9f, 520f, IntOffset(1, 1))
     fun <T> compactFloat(): FiniteAnimationSpec<T> = motionSpring(COMPACT_DAMPING, COMPACT_STIFFNESS)
-    private const val COLLAPSE_MS_BASE = 480
+    private val COLLAPSE_MS_BASE = 480
     val COLLAPSE_MS get() = wall(COLLAPSE_MS_BASE, styleFor(IslandAnimationPhase.Collapse))
     val collapseSize: FiniteAnimationSpec<IntSize> get() = phaseSpring(styleFor(IslandAnimationPhase.Collapse), Spring.DampingRatioNoBouncy, 240f, IntSize(1, 1))
     val offset: FiniteAnimationSpec<IntOffset> get() = motionSpring(Spring.DampingRatioNoBouncy, 300f, IntOffset(1, 1))
@@ -141,7 +141,7 @@ object IslandMotion {
     fun collapseProgress(): FiniteAnimationSpec<Float> = phaseTween(styleFor(IslandAnimationPhase.Collapse), COLLAPSE_MS_BASE)
     fun collapseCommit(): FiniteAnimationSpec<Float> = phaseSpring(styleFor(IslandAnimationPhase.Collapse), Spring.DampingRatioNoBouncy, 130f)
 
-    private const val HIDE_BUBBLE_MS_BASE = 460
+    private val HIDE_BUBBLE_MS_BASE = 460
     val HIDE_BUBBLE_MS get() = wall(HIDE_BUBBLE_MS_BASE, styleFor(IslandAnimationPhase.Disappear))
     fun hideBubble(): FiniteAnimationSpec<Float> = phaseSpring(styleFor(IslandAnimationPhase.Disappear), Spring.DampingRatioNoBouncy, 220f)
     fun <T> showBubble(): FiniteAnimationSpec<T> = phaseSpring(styleFor(IslandAnimationPhase.Appear), Spring.DampingRatioNoBouncy, 160f)
@@ -152,10 +152,10 @@ object IslandMotion {
         else phaseSpring(style, 0.72f, 150f * LIQUID_PACE * LIQUID_PACE)
     }
 
-    private const val BUBBLE_POP_DELAY_MS_BASE = 75
+    private val BUBBLE_POP_DELAY_MS_BASE = 75
     val BUBBLE_POP_DELAY_MS get() = wall(BUBBLE_POP_DELAY_MS_BASE, styleFor(IslandAnimationPhase.Appear))
 
-    private const val SQUASH_MS_BASE = 560
+    private val SQUASH_MS_BASE = 560
     val SQUASH_MS get() = wall(SQUASH_MS_BASE, styleFor(IslandAnimationPhase.Disappear))
     fun squash(): FiniteAnimationSpec<Float> = phaseSpring(styleFor(IslandAnimationPhase.Disappear), Spring.DampingRatioNoBouncy, 380f)
 
@@ -193,7 +193,7 @@ object IslandMotion {
     fun <T> contentIn(): FiniteAnimationSpec<T> = phaseTween(styleFor(IslandAnimationPhase.Appear), durationMillis = 220, delayMillis = 40)
     fun <T> contentOut(): FiniteAnimationSpec<T> = phaseTween(styleFor(IslandAnimationPhase.Disappear), durationMillis = 120)
 
-    const val CONTENT_SCALE = 0.06f
+    val CONTENT_SCALE = 0.06f
     fun contentSpring(): FiniteAnimationSpec<Float> = motionSpring(0.9f, 300f)
 
     fun <T> smoothSpatial(): FiniteAnimationSpec<T> = motionSpring(Spring.DampingRatioNoBouncy, 320f)
@@ -204,8 +204,26 @@ object IslandMotion {
     fun <T> expressiveDefaultEffects(): FiniteAnimationSpec<T> = motionSpring(1f, 1300f)
     fun <T> expressiveSlowEffects(): FiniteAnimationSpec<T> = motionSpring(1f, 650f)
 
-    const val COLLAPSE_THRESHOLD = 0.3f
-    const val DISMISS_THRESHOLD = 0.3f
+    val COLLAPSE_THRESHOLD = 0.3f
+    val DISMISS_THRESHOLD = 0.3f
+}
+
+object IslandMotion : IslandMotionProfile() {
+    // One application-scoped observer covers live and conventional previews.
+    private var preferences: SettingsRepository? = null
+    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key in SettingsRepository.ISLAND_MOTION_KEYS) {
+            preferences?.let { updateConfiguration(it.islandAnimationConfig()) }
+        }
+    }
+
+    internal fun bind(settings: SettingsRepository) {
+        check(!settings.isPreview)
+        preferences?.unregisterOnSharedPreferenceChangeListener(listener)
+        preferences = settings
+        settings.registerOnSharedPreferenceChangeListener(listener)
+        updateConfiguration(settings.islandAnimationConfig())
+    }
 }
 
 /** Horizontal expansion leads vertical expansion. Each axis uses its own smooth tween. */

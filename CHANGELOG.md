@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Island Playground with an isolated synthetic preview session, shared typed presentation controls, independent motion profiles and explicit transfer of changed appearance settings. Do not copy sample activities or system controls; refuse conflicting live changes.
+
 - Reconcile selected status bar icon masks and static hiding after screen wake or unlock without clearing unrelated requests or repeating the density workaround. On an unlocked SystemUI that still visibly shows a requested hidden icon, replay that icon flag once. Respect the locked-only setting.
 - Coalesce status bar preference and connectivity events, avoid unchanged smart icon blacklist and battery percentage writes, and run fallback network checks only when a smart rule is enabled. Explicit wake recovery still reads live state.
 - Observe home wallpaper colors while the Island or a preview is visible. Apply the fixed palette consistently to glyphs, themed notification bubbles, colored capsules and their previews without recoloring photos or original app icons.

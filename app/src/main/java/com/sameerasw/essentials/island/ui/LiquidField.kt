@@ -44,7 +44,7 @@ val LocalLiquidField = staticCompositionLocalOf<LiquidField?> { null }
 
 // Shapes that overlap and then pull apart trail a spring-driven neck until it tears, and only overlapping again bonds them back
 @Stable
-class LiquidField {
+class LiquidField(private val motion: IslandMotionProfile = IslandMotion) {
     var reach = 0f
 
     private class Node(bounds: Rect, val bond: LiquidBond) {
@@ -114,7 +114,7 @@ class LiquidField {
                     val frame = withFrameNanos { it }
                     val dt = if (last == 0L) FALLBACK_DT else ((frame - last) / NANOS).coerceAtMost(MAX_DT)
                     last = frame
-                } while (step(dt * IslandMotion.liquidSpeed))
+                } while (step(dt * motion.liquidSpeed))
             } finally {
                 running = false
             }

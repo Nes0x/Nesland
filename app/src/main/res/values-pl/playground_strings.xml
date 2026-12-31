@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playground_title">Plac zabaw</string>
+    <string name="playground_description">Wypróbuj ustawienia wyspy na przykładowych aktywnościach, zanim zastosujesz je na prawdziwej wyspie.</string>
+    <string name="playground_start">Włącz tryb testowy</string>
+    <string name="playground_stop">Zakończ test</string>
+    <string name="playground_reset">Resetuj test</string>
+    <string name="playground_apply">Zastosuj na wyspie</string>
+    <string name="playground_cancel">Anuluj</string>
+    <string name="playground_preview">Wyspa testowa</string>
+    <string name="playground_samples">Przykładowe aktywności</string>
+    <string name="playground_hide_sample">Ukryj próbkę</string>
+    <string name="playground_show_sample">Pokaż próbkę</string>
+    <string name="playground_settings">Ustawienia testowe</string>
+    <string name="playground_all_groups">Wszystkie kategorie</string>
+    <string name="playground_apply_explanation">Na prawdziwej wyspie zmienią się wyłącznie wymienione ustawienia wyglądu i zachowania. Przykładowe aktywności nie zostaną przeniesione.</string>
+    <string name="playground_conflict_title">Ustawienia się zmieniły</string>
+    <string name="playground_conflict_body">Część prawdziwych ustawień zmieniła się podczas testu. Zresetuj test, aby wczytać najnowsze wartości bez ich nadpisywania.</string>
+    <string name="playground_limitations">Aktywności korzystają z przykładowych danych, a nie Twoich powiadomień ani funkcji telefonu. Niektóre źródła prezentują tylko kapsułkę i linię. Tryb testowy nie zmienia funkcji systemu ani uprawnień.</string>
+    <string name="playground_sample_active">Aktywne</string>
+    <string name="playground_call_sample">Przykładowy rozmówca</string>
+    <string name="playground_progress_sample">Pobieranie przykładowego pliku</string>
+    <string name="playground_sample_answer">Odbierz</string>
+    <string name="playground_sample_end">Zakończ połączenie</string>
+    <string name="playground_player_default">Domyślny</string>
+    <string name="playground_player_art">Okładka i przyciski</string>
+    <string name="playground_player_tall">Wysoki</string>
+    <string name="playground_player_square">Kwadratowy</string>
+    <string name="playground_note">Sprawdź interaktywną wyspę na przykładowych aktywnościach i tymczasowych ustawieniach. Zastosuj wybrany wygląd, kiedy będziesz gotowy.</string>
+</resources>

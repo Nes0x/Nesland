@@ -297,7 +297,7 @@ private fun FeatureSettingsContent(
             val scrollState = rememberScrollState()
 
             val isIslandPage = featureId == "Island" || featureId in ISLAND_SUB_PAGE_IDS
-            val isFullScreenPage = featureId == "Location reached"
+            val isFullScreenPage = featureId == "Location reached" || featureId == pl.nes0x.nesland.ui.playground.ISLAND_PLAYGROUND_FEATURE_ID
             val hasScroll = !isFullScreenPage
 
             Box(modifier = Modifier.fillMaxSize()) {
@@ -505,6 +505,10 @@ private fun FeatureSettingsContent(
                                         modifier = Modifier.padding(top = 16.dp),
                                         highlightSetting = highlightSetting,
                                     )
+                                }
+
+                                pl.nes0x.nesland.ui.playground.ISLAND_PLAYGROUND_FEATURE_ID -> {
+                                    pl.nes0x.nesland.ui.playground.IslandPlaygroundPage()
                                 }
 
                                 pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID -> {

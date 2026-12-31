@@ -14,6 +14,7 @@ import com.sameerasw.essentials.island.state.IslandUiState
 import com.sameerasw.essentials.island.ui.IslandActions
 import com.sameerasw.essentials.island.ui.IslandLayoutSpec
 import com.sameerasw.essentials.island.ui.IslandMotion
+import com.sameerasw.essentials.island.ui.IslandMotionProfile
 import com.sameerasw.essentials.island.ui.IslandRoot
 
 internal data class IslandPreviewViewportFrame(
@@ -30,9 +31,10 @@ internal fun IsolatedIslandPreviewViewport(
     actions: IslandActions,
     registerCollapseAnimator: (IslandCollapseAnimator?) -> Unit,
     modifier: Modifier = Modifier,
+    motion: IslandMotionProfile = IslandMotion,
 ) {
     require(actions.isolatedPreview)
-    val height by animateDpAsState(frame.height, IslandMotion.sizeFloat(), label = "preview height")
+    val height by animateDpAsState(frame.height, motion.sizeFloat(), label = "preview height")
     Box(modifier.fillMaxWidth().height(height)) {
         IslandRoot(
             state = frame.state,
@@ -41,6 +43,7 @@ internal fun IsolatedIslandPreviewViewport(
             onTargetBoundsChanged = {},
             registerCollapseAnimator = registerCollapseAnimator,
             cameraGeometry = frame.geometry.copy(centerX = frame.geometry.screenWidth / 2f),
+            motion = motion,
         )
     }
 }
