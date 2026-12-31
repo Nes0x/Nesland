@@ -151,8 +151,11 @@ class IslandWindowHost(
     }
 
     /** Reconcile an existing window; a missing host is started only by the coordinator. */
-    fun revalidate(onWake: Boolean = false) {
-        if (composeView != null) SharedOverlayWindow.revalidate(onWake)
+    fun revalidate(resetAttempts: Boolean = false) {
+        if (composeView == null || CompatibilityRuntime.isPaused(context)) return
+        SharedOverlayWindow.revalidate(resetAttempts)
+        // The input windows can be lost independently of the shared drawing root.
+        layoutTouchWindow()
     }
 
     fun updateGeometry(geometry: CameraGeometry) {
@@ -218,7 +221,7 @@ class IslandWindowHost(
         removeTouchWindow()
         removeGestureWindow()
         alwaysGestures = false
-        SharedOverlayWindow.detach(SharedOverlayWindow.Layer.Island, composeView)
+        composeView?.let { SharedOverlayWindow.detach(SharedOverlayWindow.Layer.Island, it) }
         composeView = null
         statusBarInsetsVisible = null
         drawRect = null

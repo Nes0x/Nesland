@@ -1700,6 +1700,8 @@ island_clock_app_title|app/src/main/res/values/clock_app.xml
 island_clock_app_unavailable|app/src/main/res/values/clock_app.xml
 island_clock_motion_update_body|app/src/main/res/values/island_controls.xml
 island_clock_motion_update_title|app/src/main/res/values/island_controls.xml
+island_countdown_body|app/src/main/res/values/playground_mode.xml
+island_countdown_note|app/src/main/res/values/playground_mode.xml
 island_creator_image_size_update_body|app/src/main/res/values/island_controls.xml
 island_creator_image_size_update_title|app/src/main/res/values/island_controls.xml
 island_cutout_gap_title|app/src/main/res/values/strings.xml
@@ -3160,8 +3162,9 @@ personal_config_invalid|app/src/main/res/values/personal_configs.xml
 personal_config_name|app/src/main/res/values/personal_configs.xml
 personal_config_save|app/src/main/res/values/personal_configs.xml
 personal_config_section_count|app/src/main/res/values/personal_configs.xml
-playground_demo_active|app/src/main/res/values/playground_mode.xml
 playground_demo_caller|app/src/main/res/values/playground_mode.xml
+playground_isolation_body|app/src/main/res/values/playground_mode.xml
+playground_isolation_title|app/src/main/res/values/playground_mode.xml
 playground_mode_active|app/src/main/res/values/playground_mode.xml
 playground_mode_desc|app/src/main/res/values/playground_mode.xml
 playground_mode_note|app/src/main/res/values/playground_mode.xml
@@ -3186,7 +3189,6 @@ playground_sample_track|app/src/main/res/values/playground_mode.xml
 playground_sample_track_next|app/src/main/res/values/playground_mode.xml
 playground_sample_travel|app/src/main/res/values/playground_mode.xml
 playground_sample_travel_time|app/src/main/res/values/playground_mode.xml
-playground_sample_work_profile|app/src/main/res/values/playground_mode.xml
 plugin_active_entry_description|app/src/main/res/values/nesland_host_strings.xml
 plugin_activestate|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 plugin_all|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml

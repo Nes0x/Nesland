@@ -725,11 +725,13 @@ private fun BriefOverview(
             while (true) {
                 val reading = NextAlarm.read(context)
                 val trigger = reading.alarm?.triggerTime
-                value = trigger
-                // Broadcasts invalidate immediately. A minute tick must not bypass failure backoff.
-                val retry = reading.retryMs ?: 60_000L
-                val remaining = trigger?.minus(System.currentTimeMillis()) ?: retry
-                delay(minOf(retry, remaining.coerceAtLeast(1L)))
+                val remaining = trigger?.minus(System.currentTimeMillis())?.takeIf { it > 0L }
+                value = trigger?.takeIf { remaining != null }
+                // The shared receiver invalidates public readings. Only expiry and recovery
+                // backoff require a timer while the brief stays open.
+                val wake = reading.retryMs?.let { minOf(it, remaining ?: it) } ?: remaining ?: break
+                delay(wake)
+                if (wake == remaining) value = null
             }
         }.value
     }
@@ -829,7 +831,7 @@ private fun BriefOverview(
     val shownBattery = battery?.takeIf { visibility.shows(BriefPart.HEADER_BATTERY) && !phoneInSection }
     val shownSignal = signal?.takeIf { visibility.shows(BriefPart.SIGNAL) }
     val shownSound = sound?.takeIf { visibility.shows(BriefPart.SOUND) }
-    val alarmLabel = alarmTime?.takeIf { showAlarm && it > now }?.let { NextAlarm.formatBrief(context, it, now) }
+    val alarmLabel = alarmTime?.takeIf { showAlarm && it > now }?.let { NextAlarm.formatBrief(context, timeSettings, it, now) }
     val hasHeader = time != null || date != null || shownBattery != null ||
         shownSignal != null || shownSound != null || alarmLabel != null
     val hasBody = batteryShown || liveCards.isNotEmpty() || calendarShown || media != null ||

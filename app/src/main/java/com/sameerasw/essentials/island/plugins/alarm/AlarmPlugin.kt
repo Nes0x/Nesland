@@ -34,6 +34,7 @@ import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.MarqueeText
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.utils.CalendarEventUtil
+import com.sameerasw.essentials.island.IslandTimeFormat
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -124,6 +125,10 @@ class AlarmPlugin : BaseIslandPlugin() {
         lookup = null
     }
 
+    override fun onSuppressionChanged(suppressed: Boolean) {
+        if (suppressed) cancelLookup() else render()
+    }
+
     override fun refresh() = render()
 
     private fun render() {
@@ -139,7 +144,7 @@ class AlarmPlugin : BaseIslandPlugin() {
                 previous.triggerTime, System.currentTimeMillis(), settings.getIslandAlarmWindowHours() * HOUR_MS,
                 !previous.recovered || AlarmPrivilegedReader.hasAccess(context),
             )) expire.run()
-        if (!interactive()) return
+        if (!interactive() || owner.isContentSuppressed()) return
 
         lookup = owner.scope.launch {
             val result = NextAlarm.read(owner.service)
@@ -167,48 +172,20 @@ class AlarmPlugin : BaseIslandPlugin() {
             return
         }
         val untilAlarm = info.triggerTime - now
-        val shortTime = NextAlarm.format(context, info.triggerTime, withPeriod = false)
-        val fullTime = NextAlarm.format(context, info.triggerTime, withPeriod = true)
-        val hideTime = settings.getBoolean(SettingsRepository.KEY_ISLAND_ALARM_HIDE_TIME, false)
-        val remaining = if (settings.isIslandAlarmShowRemainingEnabled()) {
-            CalendarEventUtil.formatRelativeTimeCompact(context, info.triggerTime, now)
-        } else null
         // The alarm must expire even if a privileged refresh is still in flight.
         c.mainHandler.postDelayed(expire, untilAlarm)
         recheckAfter(alarmPresentationDelayMs(untilAlarm))
-        val title = context.getString(R.string.island_show_alarm_title)
-        val remainingFull = CalendarEventUtil.formatRelativeTime(context, info.triggerTime, now)
-        val compactText = remaining ?: shortTime.takeUnless { hideTime }
-        val lineEnd = listOfNotNull(
-            fullTime.takeUnless { hideTime },
-            remaining?.let { context.getString(R.string.status_glance_calendar_event_in_time, it) },
-        ).joinToString(" · ")
-        val presentation = AlarmPresentation(info, title, compactText, lineEnd, fullTime, remainingFull)
+        val presentation = alarmPresentation(context, settings, info, now)
         // Equality covers both the rendered text and the real alarm action. A
         // countdown or new PendingIntent can still update the existing item.
         if (publishedAlarm == presentation) return
         publishedAlarm = presentation
-        publish(
-            IslandItem(
-                key = ITEM_KEY,
-                chipLabel = compactText,
-                priority = IslandPriority.ALARM,
-                placement = CompactPlacement.Dynamic,
-                compact = buildList {
-                    add(CompactCell("alarm.icon") { IslandIcon(R.drawable.rounded_alarm_24, size = 18.dp, tint = islandAccent()) })
-                    if (compactText != null) add(CompactCell("alarm.time") { Text(compactText, style = IslandTextStyles.compact) })
-                },
-                line = LineContent(
-                    icon = { IslandIcon(R.drawable.rounded_alarm_24, tint = islandAccent()) },
-                    start = title,
-                    end = lineEnd,
-                ),
-                expanded = ExpandedContent { scope ->
-                    AlarmExpanded(title, fullTime, remainingFull, scope) { info.open(context) }
-                },
-                onOpen = { info.open(context) },
-            ),
-        )
+        publish(alarmIslandItem(presentation) {
+            if (ctx === c && !c.isContentSuppressed() && publishedAlarm?.alarm == info &&
+                settings.isIslandShowAlarmEnabled() && info.triggerTime > System.currentTimeMillis() &&
+                (!info.recovered || AlarmPrivilegedReader.hasAccess(context))
+            ) info.open(context)
+        })
     }
 
     companion object {
@@ -217,8 +194,50 @@ class AlarmPlugin : BaseIslandPlugin() {
     }
 }
 
+internal fun alarmPresentation(
+    context: Context, settings: SettingsRepository, info: ResolvedClockAlarm, now: Long,
+): AlarmPresentation {
+    val shortTime = IslandTimeFormat.format(context, settings, info.triggerTime, period = false)
+    val fullTime = IslandTimeFormat.format(context, settings, info.triggerTime, period = true)
+    val hideTime = settings.getBoolean(SettingsRepository.KEY_ISLAND_ALARM_HIDE_TIME, false)
+    val remaining = if (settings.isIslandAlarmShowRemainingEnabled()) {
+        CalendarEventUtil.formatRelativeTimeCompact(context, info.triggerTime, now)
+    } else null
+    val title = context.getString(R.string.island_show_alarm_title)
+    val remainingFull = CalendarEventUtil.formatRelativeTime(context, info.triggerTime, now)
+    val compactText = remaining ?: shortTime.takeUnless { hideTime }
+    val lineEnd = listOfNotNull(
+        fullTime.takeUnless { hideTime },
+        remaining?.let { context.getString(R.string.status_glance_calendar_event_in_time, it) },
+    ).joinToString(" · ")
+    return AlarmPresentation(info, title, compactText, lineEnd, fullTime, remainingFull)
+}
+
+internal fun alarmIslandItem(presentation: AlarmPresentation, onOpen: (() -> Unit)? = null): IslandItem = with(presentation) {
+    IslandItem(
+        key = AlarmPlugin.ITEM_KEY,
+        priorityGroup = AlarmPlugin.ITEM_KEY,
+        chipLabel = compactText,
+        priority = IslandPriority.ALARM,
+        placement = CompactPlacement.Dynamic,
+        compact = buildList {
+            add(CompactCell("alarm.icon") { IslandIcon(R.drawable.rounded_alarm_24, size = 18.dp, tint = islandAccent()) })
+            if (compactText != null) add(CompactCell("alarm.time") { Text(compactText, style = IslandTextStyles.compact) })
+        },
+        line = LineContent(
+            icon = { IslandIcon(R.drawable.rounded_alarm_24, tint = islandAccent()) },
+            start = title,
+            end = lineEnd,
+        ),
+        expanded = ExpandedContent { scope ->
+            AlarmExpanded(title, fullTime, remainingFull, scope) { onOpen?.invoke() }
+        },
+        onOpen = onOpen,
+    )
+}
+
 @Composable
-internal fun AlarmExpanded(title: String, time: String, remaining: String, scope: IslandExpandedScope, open: () -> Unit) {
+private fun AlarmExpanded(title: String, time: String, remaining: String, scope: IslandExpandedScope, open: () -> Unit) {
     val spec = scope.spec
     val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
     Box(propagateMinConstraints = true) {

@@ -129,45 +129,50 @@ internal class GoogleSportsPlugin : BaseIslandPlugin() {
     private fun render(matches: List<GoogleMatch>) {
         if (matches == current) return
         current = matches
-        val first = matches.firstOrNull() ?: return publish(null)
-        val fields = options.fields
-        val score = first.score.takeIf { ScoreField.SCORE in fields }
-        val teams = first.teams.takeIf { ScoreField.TEAMS in fields }
-        val status = first.status.takeIf { ScoreField.STATUS in fields }
-        val label = score ?: teams ?: status.orEmpty()
-        val openOnTap = options.tap == SportsTap.OPEN && first.open != null && !observingLocked
-        publish(
-            IslandItem(
-                key = id,
-                priority = IslandPriority.GOOGLE_SPORTS,
-                placement = CompactPlacement.Dynamic,
-                sourcePackage = GoogleSports.PACKAGE,
-                compact = listOf(
-                    CompactCell("google_sports.score", edgePadded = true) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            ScoreIcon()
-                            if (score != null) RollingText(score)
-                            else Text(label, Modifier.widthIn(max = 96.dp), style = IslandTextStyles.compact,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    },
-                ),
-                line = LineContent(icon = { ScoreIcon() }, start = teams ?: status ?: label,
-                    end = if (teams != null || status != null) score.orEmpty() else ""),
-                expanded = ExpandedContent { scope -> ScorePanel(scope, matches, fields, ::open) },
-                chipLabel = label,
-                interactions = InteractionOverrides(openOnTap = openOnTap),
-                onOpen = first.open?.let { { open(first) } },
-            ),
-        )
+        publish(sportsIslandItem(matches, options, if (observingLocked) null else ::open))
     }
 }
 
-@Composable
-internal fun ScoreIcon() = IslandIcon(R.drawable.rounded_sports_score_24, tint = islandAccent())
+internal fun sportsIslandItem(
+    matches: List<GoogleMatch>, options: SportsOptions, open: ((GoogleMatch) -> Unit)? = null,
+): IslandItem? {
+    val first = matches.firstOrNull() ?: return null
+    val fields = options.fields
+    val score = first.score.takeIf { ScoreField.SCORE in fields }
+    val teams = first.teams.takeIf { ScoreField.TEAMS in fields }
+    val status = first.status.takeIf { ScoreField.STATUS in fields }
+    val label = score ?: teams ?: status ?: return null
+    val openOnTap = options.tap == SportsTap.OPEN && first.open != null && open != null
+    return IslandItem(
+        key = "google_sports",
+        priorityGroup = "google_sports",
+        priority = IslandPriority.GOOGLE_SPORTS,
+        placement = CompactPlacement.Dynamic,
+        sourcePackage = GoogleSports.PACKAGE,
+        compact = listOf(
+            CompactCell("google_sports.score", edgePadded = true) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    ScoreIcon()
+                    if (score != null) RollingText(score)
+                    else Text(label, Modifier.widthIn(max = 96.dp), style = IslandTextStyles.compact,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            },
+        ),
+        line = LineContent(icon = { ScoreIcon() }, start = teams ?: status ?: label,
+            end = if (teams != null || status != null) score.orEmpty() else ""),
+        expanded = ExpandedContent { scope -> ScorePanel(scope, matches, fields, open) },
+        chipLabel = label,
+        interactions = InteractionOverrides(openOnTap = openOnTap),
+        onOpen = open?.takeIf { first.open != null }?.let { action -> { action(first) } },
+    )
+}
 
 @Composable
-internal fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, fields: Set<ScoreField>, open: (GoogleMatch) -> Unit) {
+private fun ScoreIcon() = IslandIcon(R.drawable.rounded_sports_score_24, tint = islandAccent())
+
+@Composable
+private fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, fields: Set<ScoreField>, open: ((GoogleMatch) -> Unit)?) {
     val spec = scope.spec
     val side = spec.expandedPadding + spec.expandedCorner * 0.35f
     Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
@@ -177,7 +182,7 @@ internal fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, 
             for (match in matches) key(match.key) {
                 Row(
                     Modifier.fillMaxWidth()
-                        .clickable(enabled = match.open != null && !scope.isolatedPreview, role = Role.Button) { open(match) }
+                        .clickable(enabled = open != null && match.open != null && !scope.isolatedPreview, role = Role.Button) { open?.invoke(match) }
                         .heightIn(min = 48.dp)
                         .padding(horizontal = side, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,

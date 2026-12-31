@@ -1,5 +1,27 @@
 # Technical audit
 
+## PR #14 cumulative review
+
+The review covers all 23 commits from `0eb9ef0` on `main` through `d20ba25` on `feat/learn-island-sources` and the fixes that follow. Earlier build results below apply to earlier work.
+
+| Area | Finding and change | Regression coverage or device check |
+|---|---|---|
+| Playground isolation | Clearing live lists removed automation hides. Reused item keys could retain gestures. A delayed save could obtain a disk editor after exit. Separate live and sample collections, scope gestures and editors to the session, and restore the current live baseline. | `IslandPresentationCommandTest`, `IslandPlaygroundTest`. Also change a real notification during a sample and watch the automation event log on exit. |
+| Source actions | The embedded media duration slider wrote directly to disk. Pairing and learned-source screens could reach external providers or real notifications. The signal sheet could request phone access. Use the draft editor, keep management screens outside test mode and render synthetic network data with the live components. | On device, compare stored options before and after the session. Rotate, background the app and disconnect accessibility in separate runs. |
+| Rendering | Some samples duplicated native UI. Timers woke independently of displayed second boundaries and rebuilt unrelated items. Share renderers, update changing items and stop idle clocks. | Check timer pause offsets, calls and gate expiry in `IslandPlaygroundTest`. Compare traces using [the performance guide](PERFORMANCE.md). |
+| Network observers | Disabled network features kept callbacks active and could look up VPN details. Observe each feature only while needed and cancel outstanding lookups on stop. | `IslandPlaygroundTest` covers network filters. Toggle Wi-Fi, VPN, signal and Brief independently on a device and check callback counts. |
+| Overlay | A healthy drawing root could mask a lost input window. A configuration change could leave recovery exhausted. Reconcile input windows independently and renew bounded recovery on wake or configuration change. | `SharedOverlayRecoveryTest`. Try lock, unlock, rotation and compatibility pause while the second layer remains registered. |
+| Alerts and privileged actions | A sports score could inherit an unrelated number range. Learned filters left old content visible during replacement. NFC authorization could change during a read. Recheck action eligibility and device lock for NFC and torch controls. | `GoogleSportsTest`, `NfcDisableControllerTest`. Check live revocation, hardware fallback, replacement notifications and multiple learned rules on a device. |
+| Compatibility | Reconnecting could keep the listener for an earlier preferences instance. Bind the current store once and reject callbacks from the old store. | `CompatibilityEventRuntimeTest` verifies manual pause on reconnect and checks that accessibility suspension alone leaves the notification epoch intact. |
+| Presets and Tasker | The wallpaper role had no preset validation or Tasker picker subgroup. Use the existing enum for allowed preset values and place the setting beside icon colors. | `SharedSettingSchemaTest`, `TaskerCatalogPickerTest`, `IslandIconColorSelectionTest`. |
+| Settings | The Playground switch lacked a search destination. Separate palette observers repeated work and could retain old selections. Use the Island root destination, a shared palette snapshot and revision 92. | `IslandSourceSettingsRouteTest`, `WhatsNewRevisionTest`. Review English, Polish and fallback text on a small screen. |
+
+The patch keeps the persisted settings schema, backup formats, provider identity, Island Kit interfaces and Tasker, MacroDroid and Automate wire values. It adds no new automation permissions.
+
+Local verification used Java 21 and the pinned Island Kit composite at `e6279b8`. All 1,060 application tests passed in 175 suites with no skips, including the three failures reproduced from the previous PR run. `:app:assembleDebug` also passed. Static checks passed, including 53 tooling tests, validation of 41 locales and a reproducible translation catalog. English and Polish are complete. Other locales use English fallback for missing strings.
+
+No emulator or physical device was available. The device checks in the table remain open, including frame timing, actual window recovery and end-to-end automation with the installed host apps.
+
 ## Integration review, 2026-12-27
 
 | Flow | Failure found | Coverage and remaining check |

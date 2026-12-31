@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="playground_mode_title">Playground mode</string>
-    <string name="playground_mode_desc">Test sources and appearance directly on the Island. Enable the Island first. Changes are discarded when you turn this mode off or leave the app.</string>
-    <string name="playground_mode_active">Playground active. Island settings are temporary; system actions are not executed.</string>
-    <string name="playground_demo_active">Example activity</string>
+    <string name="playground_mode_desc">Try temporary settings and sample activities while the Island is on.</string>
+    <string name="playground_mode_active">Changes disappear when you turn this off or leave the app.</string>
+    <string name="playground_isolation_title">Try the Island safely</string>
+    <string name="playground_isolation_body">Sample controls stay in Playground mode, and the Island keeps track of live activities while you experiment.</string>
+    <string name="island_countdown_note">More accurate countdowns</string>
+    <string name="island_countdown_body">Timers update when the displayed second changes, even after you pause and resume a sample.</string>
     <string name="playground_demo_caller">Anna Kowalska</string>
     <string name="playground_mode_note">Turn on Playground mode and use the normal Island settings to test appearance and sample sources directly on the overlay. Turn it off to discard changes.</string>
     <string name="playground_sample_clock">Clock</string>
@@ -21,7 +24,6 @@
     <string name="playground_sample_location">City Center</string>
     <string name="playground_sample_calendar_name">Personal</string>
     <string name="playground_sample_calendar_details">Meet at the cafe near the park.</string>
-    <string name="playground_sample_work_profile">Work profile app</string>
     <string name="playground_sample_travel">Home</string>
     <string name="playground_sample_travel_time">Arrival in 8 min</string>
     <string name="playground_sample_charging">Charging</string>

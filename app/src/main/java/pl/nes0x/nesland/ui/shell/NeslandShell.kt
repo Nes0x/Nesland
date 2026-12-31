@@ -142,7 +142,6 @@ fun NeslandShell(
     LaunchedEffect(selected) {
         if (selected != NeslandTab.ISLAND && pl.nes0x.nesland.playground.IslandPlayground.active.value) {
             pl.nes0x.nesland.playground.IslandPlayground.stop()
-            viewModel.check(context)
         }
     }
 

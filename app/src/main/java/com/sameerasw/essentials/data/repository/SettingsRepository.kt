@@ -68,7 +68,7 @@ class SettingsRepository private constructor(
     )
 
     private val testing: Boolean
-        get() = playgroundEditor && pl.nes0x.nesland.playground.IslandPlayground.active.value
+        get() = playgroundEditor && pl.nes0x.nesland.playground.IslandPlayground.isDraft(prefs)
     private val gson = sharedGson
     private val islandHardwareSupport by lazy { com.sameerasw.essentials.island.model.IslandHardwareSupport.detect(context) }
 

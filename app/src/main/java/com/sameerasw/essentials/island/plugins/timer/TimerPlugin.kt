@@ -64,6 +64,12 @@ import kotlinx.coroutines.launch
 import com.sameerasw.essentials.island.islandLocale
 import com.sameerasw.essentials.island.islandTextContext
 
+/** Countdown text rounds up, elapsed text rounds down. Allow a small wake-up margin. */
+internal fun nextCounterTickMs(millis: Long, countDown: Boolean): Long {
+    val remainder = millis.coerceAtLeast(0L) % 1_000L
+    return (if (countDown && remainder != 0L) remainder else 1_000L - remainder) + 2L
+}
+
 internal enum class IslandTimerStatus { Idle, Waiting, Filtered, Available }
 
 class TimerPlugin : BaseIslandPlugin() {
@@ -83,6 +89,15 @@ class TimerPlugin : BaseIslandPlugin() {
 
     private var entries: List<ChronometerEntry> = emptyList()
     private val seen = HashSet<String>()
+    private data class Frame(
+        val entry: ChronometerEntry,
+        val more: Int,
+        val strings: Context,
+        val time: String,
+        val urgent: Boolean,
+        val seconds: List<Long>,
+    )
+    private val rendered = mutableMapOf<String, Pair<Frame, IslandItem>>()
     private val openedFor = HashMap<String, String>()
     private var observer: Job? = null
     private var ticker: Job? = null
@@ -122,6 +137,7 @@ class TimerPlugin : BaseIslandPlugin() {
         ticker?.cancel()
         ticker = null
         seen.clear()
+        rendered.clear()
         openedFor.clear()
         localized = null
         entries = emptyList()
@@ -148,15 +164,19 @@ class TimerPlugin : BaseIslandPlugin() {
         return visible
     }
 
+    override fun onSuppressionChanged(suppressed: Boolean) {
+        if (suppressed) ticker?.cancel() else refresh()
+    }
+
     private fun restartTicker() {
         ticker?.cancel()
-        if (entries.none { it.running }) return
+        if (ctx?.isContentSuppressed?.invoke() != false || entries.none { it.running || it.ringing }) return
         ticker = ctx?.scope?.launch {
             while (isActive) {
                 val clocks = ticking()
                 if (clocks.isEmpty()) break
                 val next = clocks.minOf { msUntilNextTick(it) }
-                if (clocks.any(::isUrgent)) {
+                if (clocks.any { it.ringing || isUrgent(it) }) {
                     delay(next)
                 } else {
                     val minuteChange = clocks.minOf { IslandStillness.msToMinuteChange(it.displayMillis(), it.countDown) }
@@ -176,24 +196,19 @@ class TimerPlugin : BaseIslandPlugin() {
     private fun itemKey(entry: ChronometerEntry): String = if (individual()) "$ITEM_KEY:${entry.key}" else ITEM_KEY
 
     private fun ticking(): List<ChronometerEntry> =
-        if (individual()) entries.filter { it.running } else listOfNotNull(primary()?.takeIf { it.running })
+        if (individual()) entries.filter { it.running || it.ringing } else listOfNotNull(primary()?.takeIf { it.running || it.ringing })
 
     private fun msUntilNextTick(entry: ChronometerEntry): Long =
-        if (entry.ringing) msUntilNextSecond((System.currentTimeMillis() - entry.base).coerceAtLeast(0L), false)
+        if (entry.ringing) nextCounterTickMs((System.currentTimeMillis() - entry.base).coerceAtLeast(0L), false)
         else entry.timers.asSequence().filter { it.running }
-            .minOfOrNull { msUntilNextSecond(it.displayMillis(), it.countDown) }
-            ?: msUntilNextSecond(entry.displayMillis(), entry.countDown)
-
-    private fun msUntilNextSecond(ms: Long, countDown: Boolean): Long {
-        val untilChange = if (countDown) ms % 1000L else 1000L - ms % 1000L
-        return (if (untilChange == 0L) 1000L else untilChange) + 2L
-    }
+            .minOfOrNull { nextCounterTickMs(it.displayMillis(), it.countDown) }
+            ?: nextCounterTickMs(entry.displayMillis(), entry.countDown)
 
     private fun primary(): ChronometerEntry? {
         val now = System.currentTimeMillis()
         return entries.firstOrNull { it.ringing }
-            ?: entries.filter { it.running && it.countDown }.minByOrNull { it.displayMillis(now) }
-            ?: entries.filter { it.running }.maxByOrNull { it.postedAt }
+            ?: entries.asSequence().filter { it.running && it.countDown }.minByOrNull { it.displayMillis(now) }
+            ?: entries.asSequence().filter { it.running }.maxByOrNull { it.postedAt }
             ?: entries.maxByOrNull { it.postedAt }
     }
 
@@ -207,14 +222,20 @@ class TimerPlugin : BaseIslandPlugin() {
         closeSilenced()
         val main = primary()
         if (ctx == null || main == null || !settings.isIslandShowTimersEnabled()) {
+            rendered.clear()
             publish(null)
             return
         }
-        if (individual()) {
-            publish(entries.sortedByDescending { it.postedAt }.map { itemFor(it, 0) })
+        if (ctx?.isContentSuppressed?.invoke() != false) return
+        val now = System.currentTimeMillis()
+        val strings = textContext()
+        val items = if (individual()) {
+            entries.sortedByDescending { it.postedAt }.map { itemFor(it, 0, strings, now) }
         } else {
-            publish(itemFor(main, entries.size - 1))
+            listOf(itemFor(main, entries.size - 1, strings, now))
         }
+        if (rendered.size > items.size) rendered.keys.retainAll(items.mapTo(hashSetOf()) { it.key })
+        publish(items)
         openRinging()
     }
 
@@ -242,29 +263,34 @@ class TimerPlugin : BaseIslandPlugin() {
             ?: context.islandTextContext().also { localized = it }
     }
 
-    private fun itemFor(entry: ChronometerEntry, more: Int): IslandItem {
+    private fun itemFor(entry: ChronometerEntry, more: Int, strings: Context, now: Long): IslandItem {
         val key = itemKey(entry)
-        val strings = textContext()
-        val now = System.currentTimeMillis()
-        val time = if (entry.ringing) {
-            "-" + format((now - entry.base).coerceAtLeast(0L))
-        } else if (IslandStillness.isStill && !isUrgent(entry)) {
-            IslandStillness.coarse(strings, entry.displayMillis(now), entry.countDown)
-        } else {
-            format(entry.displayMillis(now), entry.countDown)
+        val millis = entry.displayMillis(now)
+        val urgent = entry.running && entry.countDown && millis <= URGENT_MS
+        val time = when {
+            entry.ringing -> "-" + formatTimer(strings, (now - entry.base).coerceAtLeast(0L))
+            IslandStillness.isStill && !urgent -> IslandStillness.coarse(strings, millis, entry.countDown)
+            else -> formatTimer(strings, millis, entry.countDown)
         }
-        return timerIslandItem(key, entry, more, strings, now, isUrgent(entry), time,
+        // Keep paused siblings and their gesture callbacks stable across unrelated ticks.
+        val frame = Frame(entry, more, strings, time, urgent, entry.timers.map { timerSeconds(it.displayMillis(now), it.countDown) })
+        rendered[key]?.let { (previous, item) -> if (previous == frame) return item }
+        val item = timerIslandItem(key, entry, more, strings, now, urgent, time,
             onAction = { action, isolated ->
-                if (!isolated && ctx != null && settings.isIslandShowTimersEnabled() &&
+                if (!isolated && ctx?.isContentSuppressed?.invoke() == false && settings.isIslandShowTimersEnabled() &&
+                    rendered[key]?.first?.entry === entry &&
                     !ChronometerRepository.performAction(context, action)) {
                     Toast.makeText(context, strings.getString(R.string.island_timer_action_failed), Toast.LENGTH_SHORT).show()
                 }
             },
-            onOpen = { if (!sendPendingIntent(context, entry.contentIntent)) launchPackage(context, entry.packageName) },
+            onOpen = {
+                if (ctx?.isContentSuppressed?.invoke() == false && rendered[key]?.first?.entry === entry &&
+                    !sendPendingIntent(context, entry.contentIntent)) launchPackage(context, entry.packageName)
+            },
         )
+        rendered[key] = frame to item
+        return item
     }
-
-    private fun format(millis: Long, countDown: Boolean = false): String = formatTimer(textContext(), millis, countDown)
 
     companion object {
         const val ITEM_KEY = "timer"

@@ -35,6 +35,10 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import pl.nes0x.nesland.playground.IslandPlayground
+import pl.nes0x.nesland.playground.PlaygroundItems
+import pl.nes0x.nesland.playground.IslandRenderSettings
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -182,9 +186,8 @@ class IslandCoordinator(
     private val service: AccessibilityService,
 ) : SharedPreferences.OnSharedPreferenceChangeListener {
 
-    private val settings by lazy { SettingsRepository.islandRenderer(service, pl.nes0x.nesland.playground.IslandRenderSettings::accepts) }
+    private val settings by lazy { SettingsRepository.islandRenderer(service, IslandRenderSettings::accepts) }
     private val persistentSettings by lazy { SettingsRepository(service) }
-    private val playgroundSettings by lazy { SettingsRepository.islandEditor(service) }
     private val mainHandler = Handler(Looper.getMainLooper())
     private val updatePending = java.util.concurrent.atomic.AtomicBoolean(false)
     @Volatile private var destroyed = false
@@ -252,7 +255,6 @@ class IslandCoordinator(
     private fun publishItems(pluginId: String, items: List<IslandItem>) {
         if (compatibilityBlocked()) return
         latestItems[pluginId] = items
-        if (playgroundActive) return
         items.forEach { it.userPriority = userPriorities[it.priorityGroup ?: pluginId] }
         if (pluginId != learnedSources.id) controller.setItems(pluginId, items)
         // A learned presentation is only a fallback. Native source data and controls always win.
@@ -515,7 +517,7 @@ class IslandCoordinator(
         val duoTakesTap = settings.isDuoOnlyWhenIslandDismissed() &&
             !(settings.isFoldableDevice() && settings.isDuoHiddenInCurrentOrientation())
         val wanted = alwaysGesturesActive() || (controller.isDismissed && !duoTakesTap && !gesturesBlockedByOrientation())
-        windowHost.setAlwaysGestures(running && wanted && !isContentSuppressed)
+        windowHost.setAlwaysGestures(running && !playgroundActive && wanted && !isContentSuppressed)
     }
 
     fun showDismissed() {
@@ -526,7 +528,7 @@ class IslandCoordinator(
     }
 
     private fun onSurfaceTouch(down: Boolean) {
-        if (playgroundActive) return
+        if (playgroundActive && down) return
         val state = controller.state.value
         val pause = down && state.focusedKey == NotificationsPlugin.ITEM_KEY &&
             (state.stage == IslandStage.Line || state.stage == IslandStage.Expanded) &&
@@ -542,25 +544,29 @@ class IslandCoordinator(
     }
     private val rejections = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
-    private val actions = object : IslandActions {
-        override val isolatedPreview: Boolean get() = playgroundActive
+    private fun actionsFor(session: Long?) = object : IslandActions {
+        override val isolatedPreview = session != null
+        private fun current() = running && session == renderedSession && session == IslandPlayground.sessionId &&
+            !compatibilityBlocked()
         override val centerIsolatedPreview: Boolean get() = false
         override val rejections: Flow<Unit> get() = this@IslandCoordinator.rejections
-        override val compactGestures: CompactGestures get() = if (playgroundActive) CompactGestures.None else this@IslandCoordinator.compactGestures
+        override val compactGestures: CompactGestures
+            get() = if (isolatedPreview || !current()) CompactGestures.None else this@IslandCoordinator.compactGestures
         override fun onTap(itemKey: String?): IslandTapOutcome {
-            if (playgroundActive && !playgroundItemsActive) return IslandTapOutcome.Rejected
+            if (!current()) return IslandTapOutcome.Rejected
             val actualKey = interactionKey(itemKey)
             emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_TAP, actualKey)
             return controller.onTapOutcome(itemKey)
         }
         override fun onLongPress(itemKey: String?) {
-            if (!(playgroundActive && !playgroundItemsActive) && !notifications.touchPaused) {
+            if (current() && !notifications.touchPaused) {
                 emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_LONG_PRESS, interactionKey(itemKey))
                 controller.onLongPress(itemKey)
             }
         }
-        override fun onCollapse() = controller.collapse()
+        override fun onCollapse() { if (current()) controller.collapse() }
         override fun onDismiss(): Boolean {
+            if (!current()) return false
             // Capture the eligible source before dismissal changes focus or removes the item.
             val source = builtInSource(controller.state.value.focusedKey).takeIf { canEmitBuiltInEvent() }
             val accepted = controller.dismissFocused()
@@ -569,8 +575,9 @@ class IslandCoordinator(
             )
             return accepted
         }
-        override fun onDismissIsland() = controller.dismissIsland()
+        override fun onDismissIsland() { if (current()) controller.dismissIsland() }
         override fun onInteraction() {
+            if (!current()) return
             pokeStillness()
             val focused = controller.state.value.focusedKey
             if (!playgroundActive) plugins.forEach { it.onUserInteraction(focused) }
@@ -578,27 +585,19 @@ class IslandCoordinator(
         }
 
         override fun onHold(held: Boolean) {
+            if (!current()) return
             mainHandler.removeCallbacks(holdTick)
             controller.setUserHold(held)
             onInteraction()
-            if (held) mainHandler.postDelayed(holdTick, HOLD_TICK_MS)
+            if (held && !isolatedPreview) mainHandler.postDelayed(holdTick, HOLD_TICK_MS)
         }
 
         override fun onTextInputChanged(active: Boolean) {
-            if (playgroundActive && active) return
-            textInputActive = active
-            windowHost.setTextInput(active)
-            syncNotificationEdge()
-            val state = controller.state.value
-            val replying = active && state.stage == IslandStage.Expanded &&
-                state.focusedKey == NotificationsPlugin.ITEM_KEY
-            if (notifications.replying != replying) {
-                notifications.setReplyActive(replying)
-                if (state.focusedKey == NotificationsPlugin.ITEM_KEY) controller.onUserInteraction()
-            }
+            if (current() && !isolatedPreview) setTextInput(active)
         }
 
         override fun onAdvance(): Boolean {
+            if (!current()) return false
             val source = builtInSource(controller.state.value.focusedKey).takeIf { canEmitBuiltInEvent() }
             val accepted = controller.advanceFocused()
             if (accepted && source != null) IslandLifecycleEvents.emit(
@@ -608,22 +607,27 @@ class IslandCoordinator(
         }
 
         override fun onExpandItem(itemKey: String) {
+            if (!current()) return
             emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_TAP, itemKey)
             controller.expand(itemKey, manual = true)
         }
 
         override fun onItemOpenRequested(itemKey: String) {
+            if (!current()) return
             onItemTapped(itemKey)
             emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_OPEN, itemKey)
         }
 
-        override fun onItemTapped(itemKey: String) =
-            emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_TAP, itemKey)
+        override fun onItemTapped(itemKey: String) {
+            if (current()) emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_TAP, itemKey)
+        }
 
-        override fun onItemHeld(itemKey: String) =
-            emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_LONG_PRESS, itemKey)
+        override fun onItemHeld(itemKey: String) {
+            if (current()) emitBuiltInInteraction(IslandLifecycleGesture.BUILTIN_LONG_PRESS, itemKey)
+        }
 
         override fun onOpenFocused() {
+            if (!current()) return
             controller.state.value.focused?.let(controller::requestOpen)
             controller.collapse()
         }
@@ -653,6 +657,18 @@ class IslandCoordinator(
         }
     }
 
+    private fun setTextInput(active: Boolean) {
+        textInputActive = active
+        windowHost.setTextInput(active)
+        syncNotificationEdge()
+        val state = controller.state.value
+        val replying = active && state.stage == IslandStage.Expanded && state.focusedKey == NotificationsPlugin.ITEM_KEY
+        if (notifications.replying != replying) {
+            notifications.setReplyActive(replying)
+            if (state.focusedKey == NotificationsPlugin.ITEM_KEY) controller.onUserInteraction()
+        }
+    }
+
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             when (intent?.action) {
@@ -674,7 +690,7 @@ class IslandCoordinator(
             applySuppression()
             applyVisibilityRules()
             if (!isScreenOff && !hiding && settings.isIslandEnabled() && !compatibilityBlocked()) {
-                windowHost.revalidate(onWake = true)
+                windowHost.revalidate(resetAttempts = true)
             }
             plugins.forEach { it.onScreenStateChanged() }
         }
@@ -720,7 +736,7 @@ class IslandCoordinator(
                         val visibility = policy.resolve(notifications.id, source, foregroundPackage, isLandscape,
                             isFullscreenApp, defaults, content)
                         if (visibility == Presentation.HIDDEN || group == notifications.id) visibility
-                        else presentation(group, source)
+                        else presentation(group, source, content)
                     }
                 }
                 plugin == notifications.id && item.key == NotificationsPlugin.ITEM_KEY ->
@@ -787,26 +803,30 @@ class IslandCoordinator(
                 stage,
                 canEmitLifecycleEvent() && focused != PREVIEW_KEY && focused != QUEUE_PREVIEW_KEY,
             )?.let { IslandLifecycleEvents.emit(service, it) }
-            if (stage != IslandStage.Expanded && textInputActive) actions.onTextInputChanged(false)
+            if (stage != IslandStage.Expanded && textInputActive) setTextInput(false)
             windowHost.onStageChanged(stage)
             syncStatusBar()
-            if (!playgroundActive && !playgroundItemsActive) reportVisibility(stage != IslandStage.Hidden)
-            (stage == IslandStage.Expanded).let { expanded ->
-                if (expanded != lastExpanded) {
-                    lastExpanded = expanded
-                    onExpandedChanged?.invoke(expanded)
-                }
-            }
         }
         controller.onStateChanged = { state ->
-            reportBuiltInPresentation(state)
-            if (!playgroundActive && !playgroundItemsActive) reportCameraOccupied(state.stage != IslandStage.Hidden && !(state.stage == IslandStage.Compact && state.arrangement.visibleItems.isEmpty()))
-            publishSideLimits()
-            if (!playgroundActive && !playgroundItemsActive) reportDismissed(controller.isDismissed && state.stage == IslandStage.Hidden)
+            if (!playgroundActive && !playgroundItemsActive) reportLiveState(state)
         }
         settings.setIslandPreviewRingEnabled(false)
         settings.setIslandPreviewStage(SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO)
         updateState()
+    }
+
+    private fun reportLiveState(state: IslandUiState) {
+        reportBuiltInPresentation(state)
+        val visible = state.stage != IslandStage.Hidden
+        reportVisibility(visible)
+        reportCameraOccupied(visible && !(state.stage == IslandStage.Compact && state.arrangement.visibleItems.isEmpty()))
+        reportDismissed(controller.isDismissed && !visible)
+        publishSideLimits()
+        val expanded = state.stage == IslandStage.Expanded
+        if (expanded != lastExpanded) {
+            lastExpanded = expanded
+            onExpandedChanged?.invoke(expanded)
+        }
     }
 
     // Fires with true while the island has anything on screen
@@ -987,7 +1007,7 @@ class IslandCoordinator(
             .flatMapTo(HashSet()) { (_, groups) ->
                 groups.filter { it in IslandChips.bubbleable || IslandPriorityEntries.isProvider(it) }
             }
-        controller.setBubbledSources(bubbledGroups)
+        controller.setBubbledSources(playgroundSnapshot?.bubbles ?: bubbledGroups)
         val briefOnly = if (settings.isIslandBriefEnabled()) {
             entries.filter { (entryId, _) -> settings.isIslandBriefOnly(entryId) }.flatMapTo(HashSet()) { it.second }
         } else {
@@ -1098,6 +1118,9 @@ class IslandCoordinator(
         } else if (running) {
             applyConfig()
             syncNotificationEdge()
+        }
+        if (running && !hiding && !isWindowSuppressed && !compatibilityBlocked()) {
+            windowHost.revalidate(resetAttempts = true)
         }
     }
 
@@ -1226,14 +1249,19 @@ class IslandCoordinator(
         }
         val attached = windowHost.attach(geo) {
             val state by controller.state.collectAsState()
-            IslandThemed { layoutSpec ->
-                val ring by showRing.collectAsState()
-                IslandRoot(
-                    state, layoutSpec, actions, windowHost::onTargetBoundsChanged,
-                    registerCollapseAnimator = { controller.collapseAnimator = it },
-                    showCameraRing = ring,
-                    cameraGeometry = geometry,
-                )
+            // Real and sample items intentionally share keys. Never reuse their gestures,
+            // retained exit layers or expansion callbacks across a session boundary.
+            key(state.playgroundSession) {
+                val actions = remember { actionsFor(state.playgroundSession) }
+                IslandThemed { layoutSpec ->
+                    val ring by showRing.collectAsState()
+                    IslandRoot(
+                        state, layoutSpec, actions, windowHost::onTargetBoundsChanged,
+                        registerCollapseAnimator = { controller.collapseAnimator = it },
+                        showCameraRing = ring,
+                        cameraGeometry = geometry,
+                    )
+                }
             }
         }
         // Fails until the accessibility service is connected; onServiceConnected calls updateState() again.
@@ -1267,7 +1295,9 @@ class IslandCoordinator(
                 settings = persistentSettings,
                 scope = newScope,
                 mainHandler = mainHandler,
-                request = { request ->
+                request = request@ { request ->
+                    if (playgroundActive || playgroundItemsActive) return@request
+                    val generation = IslandPlayground.generation
                     val notificationSource = if (plugin === notifications) plugin.items.value.firstOrNull()?.sourcePackage else null
                     val currentItem = (plugin as? NeslandCardsPlugin)?.guardFor(request)
                     mainHandler.post {
@@ -1275,7 +1305,7 @@ class IslandCoordinator(
                             plugin.items.value.firstOrNull()?.sourcePackage != notificationSource
                         ) return@post
                         if (scope !== newScope || !running || compatibilityBlocked() || playgroundActive) return@post
-                        if (currentItem?.invoke() == false) return@post
+                        if (IslandPlayground.generation != generation || currentItem?.invoke() == false) return@post
                         // A request can arrive before the item flow collector has run.
                         syncItems(plugin.items.value)
                         if (request is PluginRequest.ProviderArrival) {
@@ -1285,12 +1315,14 @@ class IslandCoordinator(
                         } else controller.handle(request)
                     }
                 },
-                isContentSuppressed = { isContentSuppressed },
-                currentStage = { controller.state.value.stage },
-                focusedKey = { controller.state.value.focusedKey },
+                isContentSuppressed = { playgroundActive || playgroundItemsActive || isContentSuppressed },
+                currentStage = { if (playgroundItemsActive) IslandStage.Hidden else controller.state.value.stage },
+                focusedKey = { if (playgroundItemsActive) null else controller.state.value.focusedKey },
                 isRevealing = { revealing },
                 keepAlive = {
-                    mainHandler.post {
+                    val generation = IslandPlayground.generation
+                    if (!playgroundActive && !playgroundItemsActive) mainHandler.post {
+                        if (generation != IslandPlayground.generation) return@post
                         if (scope === newScope && running && !compatibilityBlocked() && !playgroundActive) controller.onUserInteraction()
                     }
                 },
@@ -1327,7 +1359,7 @@ class IslandCoordinator(
         controller.onAutoExpand = { autoExpandedAt = SystemClock.uptimeMillis() }
         controller.onManualExpand = { key -> if (!playgroundActive && key == NotificationsPlugin.ITEM_KEY) notifications.beginManualExpansion() }
         newScope.launch {
-            pl.nes0x.nesland.playground.IslandPlayground.revision.collect { refreshPlayground() }
+            IslandPlayground.revision.collect { refreshPlayground() }
         }
         newScope.launch { IslandPreviewRequests.queue.collect { showQueuePreview() } }
         newScope.launch { IslandPreviewRequests.notificationEdge.collect { if (!playgroundActive) notificationEdge.showPreview() } }
@@ -1335,12 +1367,22 @@ class IslandCoordinator(
         applyPreviewStage()
     }
 
-    private var playgroundItemsActive = false
-    private var playgroundSnapshot: pl.nes0x.nesland.playground.PlaygroundItems.Snapshot? = null
-    private var playgroundSession: pl.nes0x.nesland.playground.PlaygroundItems.Session? = null
+    private var renderedSession: Long? = null
+    private val playgroundItemsActive get() = renderedSession != null
+    private var playgroundSnapshot: PlaygroundItems.Snapshot? = null
+    private var playgroundSession: PlaygroundItems.Session? = null
     private var playgroundTicker: Job? = null
 
+    private val sampleChange = Runnable { updatePlaygroundSamples() }
+    private val draftLayoutChange = Runnable {
+        if (running && renderedSession != null && renderedSession == IslandPlayground.sessionId && !compatibilityBlocked()) {
+            applyConfig()
+        }
+    }
+
     private fun closePlaygroundSamples() {
+        mainHandler.removeCallbacks(draftLayoutChange)
+        mainHandler.removeCallbacks(sampleChange)
         playgroundTicker?.cancel()
         playgroundTicker = null
         playgroundSession?.close()
@@ -1349,67 +1391,86 @@ class IslandCoordinator(
     }
 
     private fun updatePlaygroundSamples() {
-        if (!playgroundActive || !playgroundItemsActive || compatibilityBlocked()) return
+        val token = renderedSession ?: return
+        if (IslandPlayground.sessionId != token || compatibilityBlocked()) return
         val session = playgroundSession ?: return
         val snapshot = playgroundSnapshot ?: return
-        controller.setItems("playground", session.items(snapshot))
-        if (session.needsTick(snapshot)) {
-            if (playgroundTicker?.isActive != true) {
-                playgroundTicker = scope?.launch {
-                    // Only an active sample call or timer needs a clock, and no real source is read.
-                    while (isActive && playgroundActive && playgroundSession === session &&
-                        playgroundSnapshot?.let(session::needsTick) == true) {
-                        delay(1000)
-                        if (!playgroundActive || playgroundSession !== session || compatibilityBlocked()) break
-                        playgroundSnapshot?.let { controller.setItems("playground", session.items(it)) }
-                    }
-                }
+        controller.setPlaygroundItems(token, session.items(snapshot))
+        playgroundTicker?.cancel()
+        if (isContentSuppressed || isScreenOff) return
+        val firstDelay = session.nextTickDelay(snapshot) ?: return
+        playgroundTicker = scope?.launch {
+            var next = firstDelay
+            while (isActive) {
+                delay(next)
+                if (playgroundSession !== session || IslandPlayground.sessionId != token || compatibilityBlocked() ||
+                    isContentSuppressed || isScreenOff
+                ) break
+                controller.setPlaygroundItems(token, session.items(snapshot))
+                next = session.nextTickDelay(snapshot) ?: break
             }
-        } else {
-            playgroundTicker?.cancel()
-            playgroundTicker = null
         }
     }
 
-    private val playgroundActive: Boolean get() = pl.nes0x.nesland.playground.IslandPlayground.active.value
+    private val playgroundActive: Boolean get() = IslandPlayground.active.value
 
     private fun refreshPlayground() {
         if (!running || compatibilityBlocked()) return
-        if (!playgroundActive) {
-            if (!playgroundItemsActive) return
-            playgroundItemsActive = false
+        val token = IslandPlayground.sessionId
+        if (token != renderedSession) {
             closePlaygroundSamples()
-            controller.collapseImmediately()
-            controller.setItems("playground", emptyList())
-            controller.setPlayground(false)
-            applyConfig()
-            applyVisibilityRules()
-            latestItems.toMap().forEach { (id, items) -> publishItems(id, items) }
-            applyPreviewStage()
-            syncNotificationEdge()
-            return
-        }
-        if (!playgroundItemsActive) {
-            playgroundItemsActive = true
-            playgroundSession = pl.nes0x.nesland.playground.PlaygroundItems.Session(
-                service, playgroundSettings,
-                onChange = { mainHandler.post { updatePlaygroundSamples() } },
-                onExpand = { key -> if (playgroundActive && playgroundItemsActive) controller.expand(key, manual = true) },
-            )
+            mainHandler.removeCallbacks(holdTick)
+            mainHandler.removeCallbacks(endQueuePreview)
+            if (token == null) {
+                // Restore configuration first. Publish the current live set once, with
+                // lifecycle delivery still muted until the baseline is complete.
+                applyConfig()
+                applyVisibilityRules()
+                controller.setPlayground(null)
+                renderedSession = null
+                applySuppression()
+                // Seed the real stage and unchanged owners silently. Otherwise the first
+                // real expansion or activity stop would be consumed as the initial value.
+                lifecycleTracker.reset()
+                latestItems.forEach { (id, items) -> lifecycleTracker.activity(id, items.isNotEmpty()) { false } }
+                val state = controller.state.value
+                lifecycleTracker.stage(state.stage, canEmitLifecycleEvent())
+                reportLiveState(state)
+                syncStatusBar()
+                if (settings.getIslandPreviewStage() != SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO) applyPreviewStage()
+                syncNotificationEdge()
+                return
+            }
+            renderedSession = token
             lifecycleTracker.reset()
+            onSurfaceTouch(false)
             closePanelOnContextChange()
-            controller.collapseImmediately()
-            controller.setPlayground(true)
-            latestItems.keys.toList().forEach { controller.setItems(it, emptyList()) }
+            controller.setPlayground(token)
             controller.setItems(PREVIEW_SOURCE, emptyList())
             controller.setItems(QUEUE_PREVIEW_SOURCE, emptyList())
-            controller.restoreIsland()
+            applySuppression()
             applyConfig()
             syncNotificationEdge()
+            playgroundSession = PlaygroundItems.Session(
+                service, SettingsRepository.islandEditor(service),
+                allowedInBrief = controller::allowedInSampleBrief,
+                onChange = {
+                    mainHandler.removeCallbacks(sampleChange)
+                    mainHandler.post(sampleChange)
+                },
+                onExpand = { key ->
+                    if (IslandPlayground.sessionId == token && renderedSession == token) controller.expand(key, manual = true)
+                },
+            )
         }
-        val snapshot = pl.nes0x.nesland.playground.PlaygroundItems.snapshot(playgroundSettings)
-        val reveal = pl.nes0x.nesland.playground.IslandPlayground.takeReveal()
-        if (reveal != null) playgroundSession?.restart(reveal)
+        if (token == null) return
+        val playgroundSettings = playgroundSession?.settings ?: return
+        val snapshot = PlaygroundItems.snapshot(playgroundSettings)
+        val reveal = IslandPlayground.takeReveal()
+        if (reveal != null) {
+            controller.restoreIsland()
+            playgroundSession?.restart(reveal)
+        }
         if (playgroundSnapshot != snapshot || reveal != null) {
             playgroundSnapshot = snapshot
             updatePlaygroundSamples()
@@ -1417,7 +1478,7 @@ class IslandCoordinator(
         }
         if (reveal != null) {
             val group = com.sameerasw.essentials.island.model.islandSourceGroup(reveal)
-            val requested = pl.nes0x.nesland.playground.PlaygroundItems.itemKey(reveal)
+            val requested = PlaygroundItems.itemKey(reveal)
             val key = requested.takeIf { it in controller.state.value.items }
                 ?: controller.state.value.items.values.firstOrNull { it.priorityGroup == group }?.key
             if (key != null) {
@@ -1455,7 +1516,7 @@ class IslandCoordinator(
     private fun showQueuePreview() {
         if (compatibilityBlocked() || playgroundActive) return
         mainHandler.post {
-            if (!running) return@post
+            if (!running || playgroundActive || playgroundItemsActive || compatibilityBlocked()) return@post
             mainHandler.removeCallbacks(endQueuePreview)
             val minimal = settings.isIslandLineStageEnabled() &&
                 settings.getIslandNotifPeekStyle() == SettingsRepository.ISLAND_NOTIF_PEEK_STYLE_MINIMAL
@@ -1501,7 +1562,7 @@ class IslandCoordinator(
         }
         if (settings.getIslandPreviewStage() != SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO) controller.restoreIsland()
         mainHandler.post {
-            if (!running || compatibilityBlocked()) return@post
+            if (!running || compatibilityBlocked() || playgroundActive || playgroundItemsActive) return@post
             val stage = settings.getIslandPreviewStage()
             val locked = stage != SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO
             controller.holdFocus = locked
@@ -1585,11 +1646,13 @@ class IslandCoordinator(
     }
 
     private fun stop(animate: Boolean = false) {
-        if (playgroundActive) pl.nes0x.nesland.playground.IslandPlayground.stop()
-        playgroundItemsActive = false
-        closePlaygroundSamples()
-        controller.setItems("playground", emptyList())
-        controller.setPlayground(false)
+        if (playgroundActive) IslandPlayground.stop()
+        if (playgroundItemsActive) {
+            closePlaygroundSamples()
+            controller.setSuppressed(true)
+            controller.setPlayground(null)
+            renderedSession = null
+        }
         mainHandler.removeCallbacks(applyForegroundPackage)
         pendingPackage = null
         if (!running) return
@@ -1612,6 +1675,9 @@ class IslandCoordinator(
         revealing = false
         runCatching { service.contentResolver.unregisterContentObserver(animationScaleObserver) }
         running = false
+        mainHandler.removeCallbacks(lockPoll)
+        mainHandler.removeCallbacks(holdTick)
+        lastContentSuppressed = false
         lifecycleTracker.reset()
         notificationEdge.remove()
         if (notifications.touchPaused) controller.setUserHold(false)
@@ -1901,9 +1967,14 @@ class IslandCoordinator(
     private fun applySuppression() {
         closeUnavailablePanel()
         val contentSuppressed = isContentSuppressed
-        if (contentSuppressed != lastContentSuppressed) {
-            lastContentSuppressed = contentSuppressed
-            plugins.forEach { it.onSuppressionChanged(contentSuppressed) }
+        if (playgroundItemsActive) {
+            if (contentSuppressed || isScreenOff) playgroundTicker?.cancel()
+            else if (playgroundTicker?.isActive != true) updatePlaygroundSamples()
+        }
+        val suppressPlugins = contentSuppressed || playgroundActive
+        if (suppressPlugins != lastContentSuppressed) {
+            lastContentSuppressed = suppressPlugins
+            plugins.forEach { it.onSuppressionChanged(suppressPlugins) }
         }
         controller.setSuppressed(contentSuppressed || revealing || hiding)
         windowHost.setInteractionsDisabled(
@@ -1955,12 +2026,15 @@ class IslandCoordinator(
             return
         }
         val baseKey = key.substringBefore('@')
-        if (pl.nes0x.nesland.playground.IslandRenderSettings.accepts(key) && (playgroundActive || playgroundItemsActive)) {
+        if (IslandRenderSettings.accepts(key) && (playgroundActive || playgroundItemsActive)) {
             if (playgroundActive && running) {
                 when (baseKey) {
                     SettingsRepository.KEY_ISLAND_PREVIEW_STAGE -> applyPreviewStage()
                     SettingsRepository.KEY_ISLAND_PREVIEW_RING -> applyPreviewRing()
-                    else -> if (baseKey in CONFIG_KEYS) applyConfig()
+                    else -> if (baseKey in CONFIG_KEYS) {
+                        mainHandler.removeCallbacks(draftLayoutChange)
+                        mainHandler.post(draftLayoutChange)
+                    }
                 }
             }
             return
@@ -2069,7 +2143,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
             SettingsRepository.KEY_ISLAND_BUBBLE_PREFIX,
         )
-        val CONFIG_KEYS = pl.nes0x.nesland.playground.IslandRenderSettings.configKeys
+        val CONFIG_KEYS = IslandRenderSettings.configKeys
         private const val STATUS_BAR_POLL_MS = 1000L
         private const val STATUS_BAR_MARGIN_DP = 10f
         private const val STATUS_BAR_TOLERANCE_DP = 2f

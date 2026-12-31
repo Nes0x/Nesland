@@ -181,7 +181,11 @@ import com.sameerasw.essentials.viewmodels.GitHubAuthViewModel
 import com.sameerasw.essentials.viewmodels.LocationReachedViewModel
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.delay
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import pl.nes0x.nesland.playground.IslandPlayground
 
 private const val SPLASH_LOGO_MIN_MS = 1450L
 private const val SPLASH_EXIT_MS = 700L
@@ -291,6 +295,15 @@ class MainActivity : AppCompatActivity() {
         // Initialize viewModel state early for correct initial composition
         viewModel.check(this)
         AppTour.init(viewModel.settingsRepository)
+        // The overlay can end a session without the user touching the switch.
+        // A background activity already refreshes from disk on its next resume.
+        lifecycleScope.launch {
+            IslandPlayground.active.drop(1).collect { active ->
+                if (!active && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    viewModel.check(this@MainActivity)
+                }
+            }
+        }
         setContent {
             val isPitchBlackThemeEnabled by viewModel.isPitchBlackThemeEnabled
             val isSwipeTabsEnabled by viewModel.isSwipeTabsEnabled
@@ -316,9 +329,8 @@ class MainActivity : AppCompatActivity() {
                         val inIsland = target == AppRoute.Home || target is AppRoute.IslandRulePage ||
                             (target is AppRoute.FeatureSettings &&
                                 (target.featureId == "Island" || target.featureId in com.sameerasw.essentials.ui.features.display.ISLAND_SUB_PAGE_IDS))
-                        if (!inIsland && pl.nes0x.nesland.playground.IslandPlayground.active.value) {
-                            pl.nes0x.nesland.playground.IslandPlayground.stop()
-                            viewModel.check(this@MainActivity)
+                        if (!inIsland && IslandPlayground.active.value) {
+                            IslandPlayground.stop()
                         }
                     }
                     val topRoute = backStack.lastOrNull() ?: AppRoute.Home
@@ -1096,7 +1108,7 @@ class MainActivity : AppCompatActivity() {
     private var skipNextResumeCheck = true
 
     override fun onStop() {
-        pl.nes0x.nesland.playground.IslandPlayground.stop()
+        if (!isChangingConfigurations) IslandPlayground.stop()
         super.onStop()
     }
 

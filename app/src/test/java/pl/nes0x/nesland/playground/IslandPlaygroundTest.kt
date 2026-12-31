@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -14,6 +15,10 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class IslandPlaygroundTest {
+    @Before fun bindApplication() {
+        IslandPlayground.editor(RuntimeEnvironment.getApplication())
+    }
+
     @After fun reset() { IslandPlayground.stop() }
 
     @Test fun ordinaryScreensAndRendererSeeDraftWithoutPersistingOrOverridingSystemFlags() {
@@ -76,6 +81,9 @@ class IslandPlaygroundTest {
     @Test fun renderAllowlistDoesNotIncludeSystemOrTrustSettings() {
         assertTrue(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_CAMERA_OFFSET_X + "@1080x2400"))
         assertTrue(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_ANIMATION_STYLE))
+        assertFalse(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_HIDE_PORTRAIT))
+        assertFalse(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_HIDE_LANDSCAPE + "@1080x2400"))
+        assertTrue(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_MEDIA_KEEP_EXPANDED))
         assertFalse(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_ENABLED))
         assertFalse(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_HIDE_STATUS_BAR_INSETS))
         assertFalse(IslandRenderSettings.accepts(SettingsRepository.KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP))
@@ -114,24 +122,24 @@ class IslandPlaygroundTest {
         assertNotNull(ringing.expanded)
         assertNotNull(ringing.line?.endSlot)
         assertNull(ringing.onOpen)
-        assertFalse(session.needsTick(snapshot))
+        assertNull(session.nextTickDelay(snapshot))
 
         session.answerCall()
         now += 5_000L
         val connected = session.items(snapshot).single()
         assertEquals("call.timer", connected.compact.last().key)
         assertEquals("00:05", connected.line?.end)
-        assertTrue(session.needsTick(snapshot))
+        assertNotNull(session.nextTickDelay(snapshot))
         session.endCall()
         assertTrue(session.items(snapshot).isEmpty())
-        assertFalse(session.needsTick(snapshot))
+        assertNull(session.nextTickDelay(snapshot))
         assertEquals(2, changes)
 
         session.close()
         session.answerCall()
         assertEquals(2, changes)
         assertTrue(session.items(snapshot).isEmpty())
-        assertFalse(session.needsTick(snapshot))
+        assertNull(session.nextTickDelay(snapshot))
     }
 
     @Test fun onlyChangingSampleNeedsARebuiltItemWithoutRealSourceAccess() {
@@ -149,6 +157,118 @@ class IslandPlaygroundTest {
         assertEquals("2:34", second.getValue("timer").line?.end)
         assertSame(first.getValue("nfc"), second.getValue("nfc"))
         assertNotSame(first.getValue("timer"), second.getValue("timer"))
+        session.toggleTimer()
+        assertSame(first.getValue("nfc"), session.items(snapshot).single { it.key == "nfc" })
         session.close()
+    }
+
+    @Test fun closedSessionDoesNotReceiveCallbacksFromDiskOrSubsequentDrafts() {
+        val app = RuntimeEnvironment.getApplication()
+        val key = SettingsRepository.KEY_ISLAND_SHOW_GLOW
+        val live = SettingsRepository(app)
+        live.putBoolean(key, false)
+        IslandPlayground.start()
+        val editor = IslandPlayground.editor(app)
+        var calls = 0
+        editor.registerOnSharedPreferenceChangeListener { _, changed -> if (changed == key) calls++ }
+        editor.edit().putBoolean(key, true).apply()
+        assertEquals(1, calls)
+        IslandPlayground.stop()
+        live.putBoolean(key, true)
+        IslandPlayground.start()
+        IslandPlayground.editor(app).edit().putBoolean(key, false).apply()
+        assertEquals(1, calls)
+    }
+
+    @Test fun delayedSaveCannotAcquireAFreshDiskEditorAfterTheDraftEnds() {
+        val app = RuntimeEnvironment.getApplication()
+        val key = SettingsRepository.KEY_ISLAND_SHOW_GLOW
+        val disk = SettingsRepository(app)
+        disk.putBoolean(key, false)
+        IslandPlayground.start()
+        val session = IslandPlayground.editor(app)
+        IslandPlayground.stop()
+        assertFalse(session.edit().putBoolean(key, true).commit())
+        assertFalse(disk.getBoolean(key, false))
+        IslandPlayground.start()
+        assertFalse(session.edit().putBoolean(key, true).commit())
+        assertFalse(IslandPlayground.editor(app).getBoolean(key, false))
+    }
+
+    @Test fun networkSamplesUseDraftFiltersWithoutReadingRealConnections() {
+        val app = RuntimeEnvironment.getApplication()
+        val live = SettingsRepository(app)
+        live.setIslandShowNetworkEnabled(false)
+        IslandPlayground.start()
+        val editor = SettingsRepository.islandEditor(app)
+        editor.setIslandShowNetworkEnabled(true)
+        editor.setIslandNetworkActivityEnabled(true)
+        editor.setIslandNetworkVpnEnabled(true)
+        editor.setIslandShowSignalEnabled(true)
+        editor.setIslandSignalWifiEnabled(false)
+        editor.setIslandSignalLowOnlyEnabled(true)
+        editor.setIslandSignalShowModeEnabled(true)
+        editor.setIslandSignalNetworkTypes(setOf(com.sameerasw.essentials.ui.core.pickers.NetworkType.NETWORK_4G))
+        val session = PlaygroundItems.Session(app, editor, {})
+        fun snapshot() = PlaygroundItems.snapshot(editor).copy(enabled = setOf("network"))
+        val sample = snapshot()
+        assertEquals(1, sample.signal?.mobileLevel)
+        assertEquals("4G", sample.signal?.label)
+        val items = session.items(sample)
+        assertEquals(setOf("network.wifi", "network.vpn", "signal"), items.map { it.key }.toSet())
+        assertTrue(items.all { it.onOpen == null })
+        editor.setIslandNetworkActivityEnabled(false)
+        editor.setIslandNetworkVpnEnabled(false)
+        editor.setIslandSignalNetworkTypes(emptySet())
+        assertTrue(session.items(snapshot()).isEmpty())
+        assertFalse(live.isIslandShowNetworkEnabled())
+    }
+
+    @Test fun gateCountdownExpiresAndRestartsWithoutAnExternalAction() {
+        val app = RuntimeEnvironment.getApplication()
+        val editor = SettingsRepository.islandEditor(app)
+        IslandPlayground.start()
+        var now = 0L
+        val session = PlaygroundItems.Session(app, editor, {}, clock = { now })
+        val snapshot = PlaygroundItems.snapshot(editor).copy(enabled = setOf("conscious_gate"))
+        val gate = session.items(snapshot).single()
+        assertNull(gate.onOpen)
+        assertEquals("00:05", gate.line?.end)
+        now += 5_000L
+        assertTrue(session.items(snapshot).isEmpty())
+        assertNull(session.nextTickDelay(snapshot))
+        session.restart("conscious_gate")
+        assertEquals("00:05", session.items(snapshot).single().line?.end)
+    }
+
+    @Test fun counterWakeupsFollowTheNextDisplayedSecondInEitherDirection() {
+        assertEquals(252L, com.sameerasw.essentials.island.plugins.timer.nextCounterTickMs(2_250L, true))
+        assertEquals(752L, com.sameerasw.essentials.island.plugins.timer.nextCounterTickMs(2_250L, false))
+        assertEquals(1_002L, com.sameerasw.essentials.island.plugins.timer.nextCounterTickMs(2_000L, true))
+    }
+
+    @Test fun pauseUsesTheTapTimeAndAnOldSessionCannotMutateANewOne() {
+        val app = RuntimeEnvironment.getApplication()
+        IslandPlayground.start()
+        val settings = SettingsRepository.islandEditor(app)
+        var now = 0L
+        var changes = 0
+        val session = PlaygroundItems.Session(app, settings, { changes++ }, clock = { now })
+        val snapshot = PlaygroundItems.snapshot(settings).copy(enabled = setOf("timer"))
+        session.items(snapshot)
+        now += 1_750L
+        session.toggleTimer()
+        assertNull(session.nextTickDelay(snapshot))
+        now += 5_000L
+        assertEquals("2:34", session.items(snapshot).single().line?.end)
+        session.toggleTimer()
+        assertEquals(252L, requireNotNull(session.nextTickDelay(snapshot)))
+        now += 252L
+        assertEquals("2:33", session.items(snapshot).single().line?.end)
+        IslandPlayground.stop()
+        IslandPlayground.start()
+        session.toggleTimer()
+        assertEquals(2, changes)
+        assertTrue(session.items(snapshot).isEmpty())
     }
 }

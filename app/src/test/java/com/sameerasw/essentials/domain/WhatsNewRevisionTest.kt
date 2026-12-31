@@ -11,6 +11,15 @@ import org.junit.Test
 import pl.nes0x.nesland.ui.shell.NeslandTab
 
 class WhatsNewRevisionTest {
+    @Test fun playgroundAndTimerHighlightsAreAvailableAfterRevision91() {
+        val fresh = WhatsNewRegistry.highlightsAfter(91)
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_playground_mode"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_entry_timer"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_entry_network"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_entry_devices"))
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.playground_isolation_title })
+    }
+
     @Test fun indicatorOptionsAreAnAppendOnlyUpdateAfterImageSizing() {
         val fresh = WhatsNewRegistry.highlightsAfter(72)
         assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_nfc_options_tap"))

@@ -195,6 +195,10 @@ class FlashlightPlugin : BaseIslandPlugin() {
     private fun controlsVisible() = ctx?.isContentSuppressed?.invoke() == false &&
         context.getSystemService(PowerManager::class.java)?.isInteractive == true
 
+    private fun controlsUnlocked() = controlsVisible() && context.getSystemService(KeyguardManager::class.java)?.let {
+        !it.isKeyguardLocked && !it.isDeviceLocked
+    } == true
+
     private fun startFallback() {
         val owner = ctx ?: return
         if (!controlsVisible() || !PrivilegedTorchReader.hasAccess(context)) {
@@ -266,6 +270,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     override fun onSuppressionChanged(suppressed: Boolean) {
         if (suppressed) {
+            fadeJob?.cancel()
             privilegedOffJob?.cancel()
             if (fallbackJob?.isActive == true) {
                 stopFallback()
@@ -381,50 +386,9 @@ class FlashlightPlugin : BaseIslandPlugin() {
             return
         }
         publishedReadOnlyTap = null
-        val levels = maxLevel() > 1
-        val value = percent
-        val percentText = "$value%"
-        publish(
-            IslandItem(
-                key = ITEM_KEY,
-                chipLabel = percentText.takeIf { levels },
-                chipProgress = (value / 100f).takeIf { levels },
-                priority = IslandPriority.FLASHLIGHT,
-                placement = CompactPlacement.Dynamic,
-                compact = if (levels) {
-                    listOf(
-                        CompactCell("flash.icon") { IslandIcon(R.drawable.rounded_flashlight_on_24, size = 18.dp, tint = islandAccent()) },
-                        CompactCell("flash.level") { RollingText(percentText) },
-                    )
-                } else {
-                    listOf(CompactCell("flash.icon") { IslandIcon(R.drawable.rounded_flashlight_on_24, size = 18.dp, tint = islandAccent()) })
-                },
-                line = LineContent(icon = { IslandIcon(R.drawable.rounded_flashlight_on_24, tint = islandAccent()) }, start = "", end = percentText),
-                expanded = ExpandedContent { scope ->
-                    Column(Modifier.padding(scope.spec.expandedOutset).padding(top = scope.spec.expandedTopPadding, bottom = scope.spec.expandedBottomPadding)) {
-                        scope.CameraRow(
-                            start = {},
-                            end = { RollingText(percentText) },
-                        )
-                        TorchBeam(
-                            level = if (levels) value / 100f else 1f,
-                            adjustable = levels,
-                            color = islandAccent(),
-                            onChange = ::setFraction,
-                            onLampTap = {
-                                turnOff()
-                                scope.collapse()
-                            },
-                            onInteraction = scope::keepAlive,
-                            modifier = Modifier.padding(horizontal = 20.dp),
-                        )
-                    }
-                },
-                dismissible = true,
-                onDismiss = { turnOff() },
-                interactions = tapInteractions(canControl = true),
-            ),
-        )
+        publish(flashlightIslandItem(percent, maxLevel() > 1, tapInteractions(canControl = true), ::setFraction) {
+            turnOff()
+        })
     }
 
     private fun tapInteractions(canControl: Boolean): InteractionOverrides {
@@ -438,8 +402,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 val controlsAvailable = nativeStatusKnown && !readOnlyObservation && cameraId != null &&
                     !DeviceUtils.isTorchRestrictedDevice()
                 if (ctx !== owner || !torchOn || !settings.isIslandShowFlashlightEnabled() ||
-                    owner.isContentSuppressed() || settings.flashlightTap().effective(controlsAvailable, canPrivilegedOff()) != tap ||
-                    context.getSystemService(PowerManager::class.java)?.isInteractive != true
+                    !controlsUnlocked() || settings.flashlightTap().effective(controlsAvailable, canPrivilegedOff()) != tap
                 ) false
                 else when (tap) {
                     FlashlightTap.TURN_OFF -> {
@@ -478,10 +441,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
         fun mayContinue(): Boolean =
             ctx === owner && settings.isIslandShowFlashlightEnabled() &&
                 settings.flashlightTap() == FlashlightTap.PRIVILEGED_TURN_OFF &&
-                !nativeStatusKnown && !owner.isContentSuppressed() &&
-                context.getSystemService(PowerManager::class.java)?.isInteractive == true &&
-                context.getSystemService(KeyguardManager::class.java)?.isDeviceLocked == false &&
-                context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false &&
+                !nativeStatusKnown && controlsUnlocked() &&
                 PrivilegedTorchReader.hasAccess(context)
         if (!torchOn || fallbackCameraId != expectedCamera || !canPrivilegedOff() || !mayContinue()) return false
         if (privilegedOffJob?.isCompleted == false) return true
@@ -505,7 +465,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     private fun canControlNative(): Boolean =
         torchOn && nativeStatusKnown && !readOnlyObservation && !DeviceUtils.isTorchRestrictedDevice() &&
-            controlsVisible() && settings.isIslandShowFlashlightEnabled()
+            controlsUnlocked() && settings.isIslandShowFlashlightEnabled()
 
     private fun setFraction(fraction: Float) {
         if (!canControlNative()) return
@@ -546,8 +506,58 @@ class FlashlightPlugin : BaseIslandPlugin() {
     }
 }
 
+internal fun flashlightIslandItem(
+    value: Int,
+    levels: Boolean,
+    interactions: InteractionOverrides,
+    onLevel: (Float) -> Unit,
+    turnOff: () -> Unit,
+): IslandItem {
+    val percentText = "$value%"
+    return IslandItem(
+        key = FlashlightPlugin.ITEM_KEY,
+        priorityGroup = FlashlightPlugin.ITEM_KEY,
+        chipLabel = percentText.takeIf { levels },
+        chipProgress = (value / 100f).takeIf { levels },
+        priority = IslandPriority.FLASHLIGHT,
+        placement = CompactPlacement.Dynamic,
+        compact = if (levels) {
+            listOf(
+                CompactCell("flash.icon") { IslandIcon(R.drawable.rounded_flashlight_on_24, size = 18.dp, tint = islandAccent()) },
+                CompactCell("flash.level") { RollingText(percentText) },
+            )
+        } else {
+            listOf(CompactCell("flash.icon") { IslandIcon(R.drawable.rounded_flashlight_on_24, size = 18.dp, tint = islandAccent()) })
+        },
+        line = LineContent(icon = { IslandIcon(R.drawable.rounded_flashlight_on_24, tint = islandAccent()) }, start = "", end = percentText),
+        expanded = ExpandedContent { scope ->
+            Column(Modifier.padding(scope.spec.expandedOutset).padding(top = scope.spec.expandedTopPadding, bottom = scope.spec.expandedBottomPadding)) {
+                scope.CameraRow(
+                    start = {},
+                    end = { RollingText(percentText) },
+                )
+                TorchBeam(
+                    level = if (levels) value / 100f else 1f,
+                    adjustable = levels,
+                    color = islandAccent(),
+                    onChange = onLevel,
+                    onLampTap = {
+                        turnOff()
+                        scope.collapse()
+                    },
+                    onInteraction = scope::keepAlive,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+        },
+        dismissible = true,
+        onDismiss = { turnOff() },
+        interactions = interactions,
+    )
+}
+
 @Composable
-internal fun TorchBeam(
+private fun TorchBeam(
     level: Float,
     adjustable: Boolean,
     color: Color,
@@ -574,6 +584,7 @@ internal fun TorchBeam(
         }
         val previous = current
         current = value.coerceIn(MIN_LEVEL, 1f)
+        if (current == previous) return
         onChange(current)
         val hitMilestone =
             current != previous &&

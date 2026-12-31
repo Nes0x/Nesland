@@ -103,15 +103,21 @@ internal object GoogleSports {
     ): Score? {
         // A notification can contain a clock, elapsed time or another number pair before
         // the actual score. Evaluate each candidate with its team context, not just the first.
+        val fixture = lines.asSequence().flatMap { it.splitToSequence('•', '·', '|') }
+            .filterNot(pair::containsMatchIn).map(::teamText).firstOrNull(versus::containsMatchIn)
         for (line in lines) {
             for (result in pair.findAll(line)) {
                 if (rangeUnit.containsMatchIn(line.substring(result.range.last + 1))) continue
                 val left = teamText(line.substring(0, result.range.first).split('•', '·', '|').last())
                 val right = teamText(line.substring(result.range.last + 1).split('•', '·', '|', limit = 2).first())
                 val paired = left.any(Char::isLetter) && right.any(Char::isLetter)
-                val named = (sequenceOf(left, right) + lines.asSequence().filter { it != line }
-                    .flatMap { it.splitToSequence('•', '·', '|') }.map(::teamText))
-                    .firstOrNull(versus::containsMatchIn)
+                // Only a standalone score can borrow a fixture from another field.
+                val named = when {
+                    versus.containsMatchIn(left) -> left
+                    versus.containsMatchIn(right) -> right
+                    left.isEmpty() && right.isEmpty() -> fixture
+                    else -> null
+                }
                 val looksLikeTime = result.groupValues[2] == ":" && result.groupValues[3].length == 2 &&
                     result.groupValues[1].toInt() <= 23 && result.groupValues[3].toInt() < 60
                 // A colon between two explicit team names can be a basketball/handball score.

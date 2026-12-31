@@ -11,6 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import pl.nes0x.nesland.playground.IslandPlayground
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +43,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
     val settings = remember { SettingsRepository.islandEditor(context) }
+    val playground by IslandPlayground.active.collectAsState()
     var showPermissionSheet by remember { mutableStateOf(false) }
     var activity by remember { mutableStateOf(settings.isIslandNetworkActivityEnabled()) }
     var vpn by remember { mutableStateOf(settings.isIslandNetworkVpnEnabled()) }
@@ -99,8 +102,9 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
                         HapticUtil.performVirtualKeyHaptic(view)
                         enabled = it
                         settings.setIslandShowSignalEnabled(it)
-                        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
-                        if (it && !granted) showPermissionSheet = true
+                        if (it && !IslandPlayground.active.value &&
+                            ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED
+                        ) showPermissionSheet = true
                     },
                     modifier = Modifier.highlight("island_signal_options_island_show_signal_title"),
                 )
@@ -166,7 +170,7 @@ fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
         }
     }
 
-    if (showPermissionSheet) {
+    if (showPermissionSheet && !playground) {
         PermissionsBottomSheet(
             onDismissRequest = { showPermissionSheet = false },
             featureTitle = R.string.island_show_signal_title,

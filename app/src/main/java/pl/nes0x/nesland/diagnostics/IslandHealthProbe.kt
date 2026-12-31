@@ -91,7 +91,7 @@ internal object IslandHealthProbe {
             accessibility = PermissionUtils.isAccessibilityServiceEnabled(context),
             accessibilityConnected = ScreenOffAccessibilityService.instance?.isOwnAccessibilityConnected() == true,
             notificationAccess = prerequisites.notificationAccess,
-            notificationConnected = NotificationListener.instance != null,
+            notificationConnected = NotificationListener.connectionState.value,
             configured = configured + blocked.keys,
             missingSourcePermissions = explicitPermissionSources,
             blockedHardware = blocked,

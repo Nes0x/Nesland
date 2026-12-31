@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="playground_mode_title">Tryb placu zabaw</string>
-    <string name="playground_mode_desc">Testuj źródła i wygląd bezpośrednio na wyspie. Najpierw włącz wyspę. Zmiany znikną po wyłączeniu trybu lub wyjściu z aplikacji.</string>
-    <string name="playground_mode_active">Tryb testowy aktywny. Ustawienia są tymczasowe, akcje systemowe nie są wykonywane.</string>
-    <string name="playground_demo_active">Przykładowa aktywność</string>
+    <string name="playground_mode_desc">Włącz wyspę, aby wypróbować tymczasowe ustawienia i przykładowe aktywności.</string>
+    <string name="playground_mode_active">Zmiany znikną po wyłączeniu trybu lub wyjściu z aplikacji.</string>
+    <string name="playground_isolation_title">Bezpieczne testowanie wyspy</string>
+    <string name="playground_isolation_body">Przyciski w trybie placu zabaw sterują tylko przykładami, a wyspa nadal śledzi rzeczywiste aktywności.</string>
+    <string name="island_countdown_note">Dokładniejsze odliczanie</string>
+    <string name="island_countdown_body">Odliczanie pozostaje zgodne z zegarem także po wstrzymaniu i wznowieniu przykładowego minutnika.</string>
     <string name="playground_demo_caller">Anna Kowalska</string>
     <string name="playground_mode_note">Włącz tryb placu zabaw i używaj zwykłych ustawień wyspy, aby testować wygląd i przykładowe źródła bezpośrednio na wyspie. Wyłącz tryb, aby odrzucić zmiany.</string>
     <string name="playground_sample_clock">Zegar</string>
@@ -21,7 +24,6 @@
     <string name="playground_sample_location">Centrum miasta</string>
     <string name="playground_sample_calendar_name">Osobiste</string>
     <string name="playground_sample_calendar_details">Spotkanie w kawiarni przy parku.</string>
-    <string name="playground_sample_work_profile">Aplikacja z profilu służbowego</string>
     <string name="playground_sample_travel">Dom</string>
     <string name="playground_sample_travel_time">Dotrzesz za 8 min</string>
     <string name="playground_sample_charging">Ładowanie</string>

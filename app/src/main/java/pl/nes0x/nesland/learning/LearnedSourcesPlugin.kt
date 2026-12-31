@@ -65,18 +65,27 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
         context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false &&
         context.getSystemService(PowerManager::class.java)?.isInteractive == true
 
-    private fun eligible(rule: LearnedRule): Boolean {
-        if (!rule.enabled || !rule.source.enabled(settings)) return false
-        return when (rule.source) {
-            // A text fallback cannot enforce a scoreboard's per-field restrictions reliably.
-            // Do not guess team identities or expose fields that an explicit filter might hide.
-            LearnedSource.SPORTS -> settings.sportsOptions().let {
-                it.fields == ScoreField.entries.toSet() && it.filter.isBlank()
-            }
-            LearnedSource.TIMER -> !settings.isIslandTimersFilterAppsEnabled() || settings.loadIslandTimersSelectedApps()
-                .any { it.isEnabled && it.packageName == rule.pattern.packageName }
-            LearnedSource.NAVIGATION, LearnedSource.PROGRESS, LearnedSource.CUSTOM -> true
+    private data class Selection(
+        val raw: String,
+        val enabled: Set<LearnedSource>,
+        val selectedTimerApps: String?,
+        val showRecorder: Boolean,
+        val hideWhileDriving: Boolean,
+    )
+
+    private var observed: Selection? = null
+
+    private fun selection(raw: String): Selection {
+        val enabled = LearnedSource.entries.filterTo(mutableSetOf()) { it.enabled(settings) }
+        // Plain text cannot enforce the scoreboard's team and field restrictions.
+        if (LearnedSource.SPORTS in enabled) {
+            val options = settings.sportsOptions()
+            if (options.fields.size != ScoreField.entries.size || options.filter.isNotBlank()) enabled.remove(LearnedSource.SPORTS)
         }
+        val timerApps = if (LearnedSource.TIMER in enabled && settings.isIslandTimersFilterAppsEnabled())
+            settings.getString(SettingsRepository.KEY_ISLAND_TIMERS_SELECTED_APPS).orEmpty() else null
+        return Selection(raw, enabled, timerApps, settings.isIslandTimersShowScreenRecorderEnabled(),
+            LearnedSource.NAVIGATION in enabled && settings.isIslandNavigationHideWhileDrivingEnabled())
     }
 
     override fun onStop() {
@@ -84,7 +93,7 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
         observer = null
         current = emptyList()
         contents = emptyMap()
-        publishedRules = null
+        observed = null
     }
 
     override fun onSuppressionChanged(suppressed: Boolean) = refresh()
@@ -97,37 +106,44 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             publish(null)
             return
         }
-        // Settings such as the screen recorder filter can change without changing a rule.
+        val request = selection(raw)
+        // Driving state can change independently of the notification stream.
+        if (request == observed && !request.hideWhileDriving) return
         observer?.cancel()
+        if (request != observed) {
+            // Withdraw obsolete text and actions before decoding replacement filters.
+            observed = request
+            update(emptyList(), emptyList(), raw)
+        }
         observer = owner.scope.launch {
-            val rules = withContext(Dispatchers.Default) { LearnedSources.decode(raw).filter(::eligible) }
-            if (rules.isEmpty()) {
-                update(emptyList(), raw)
-                return@launch
+            val rules = withContext(Dispatchers.Default) {
+                val timerApps = request.selectedTimerApps?.let {
+                    settings.loadIslandTimersSelectedApps().filter { it.isEnabled }.mapTo(hashSetOf()) { it.packageName }
+                }
+                LearnedSources.decode(raw).filter { rule ->
+                    rule.enabled && rule.source in request.enabled &&
+                        (rule.source != LearnedSource.TIMER || timerApps == null || rule.pattern.packageName in timerApps)
+                }
             }
+            if (rules.isEmpty()) return@launch
             val patterns = rules.mapTo(hashSetOf()) { it.pattern }
-            val hideWhileDriving = rules.any { it.source == LearnedSource.NAVIGATION } &&
-                settings.isIslandNavigationHideWhileDrivingEnabled()
+            val hideWhileDriving = request.hideWhileDriving && rules.any { it.source == LearnedSource.NAVIGATION }
             val drivingRules = if (hideWhileDriving) rules.filterNot { it.source == LearnedSource.NAVIGATION } else rules
-            val showRecorder = settings.isIslandTimersShowScreenRecorderEnabled()
             NotificationListener.learnedNotificationChanges.collectLatest {
                 val listener = NotificationListener.instance
                 val matches = if (listener == null || !allowed()) emptyList() else withContext(Dispatchers.IO) {
                     val active = if (hideWhileDriving && AppUtil.isAndroidAutoRunning(owner.service)) drivingRules else rules
                     if (active.isEmpty()) emptyList()
-                    else LearnedSources.visibleMatches(listener.learnedSamples(patterns), active, showRecorder)
+                    else LearnedSources.visibleMatches(listener.learnedSamples(patterns), active, request.showRecorder)
                 }
                 if (ctx !== owner || raw != settings.getString(LearnedSources.KEY, null)) return@collectLatest
-                update(if (listener === NotificationListener.instance && allowed()) matches else emptyList(), raw)
+                update(if (listener === NotificationListener.instance && allowed()) matches else emptyList(), rules, raw)
             }
         }
     }
 
-    private var publishedRules: String? = null
-
-    private fun update(matches: List<LearnedMatch>, raw: String) {
-        if (matches == current && publishedRules == raw) return
-        publishedRules = raw
+    private fun update(matches: List<LearnedMatch>, rules: List<LearnedRule>, raw: String) {
+        if (matches == current) return
         current = matches
         contents = matches.associate { (rule, sample) ->
             key(rule, sample) to NotificationContent(
@@ -135,14 +151,17 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
                 sample.displayChannel, sample.pattern.category,
             )
         }
-        publish(matches.map { item(it, raw) })
+        // Use a bounded rule slot for width measurements. Android notification keys
+        // change on repost and must never become unbounded global cache keys.
+        publish(matches.map { item(it, raw, rules.indexOf(it.rule)) })
     }
 
     fun notificationContent(key: String) = contents[key]
 
-    private fun item(match: LearnedMatch, raw: String): IslandItem {
+    private fun item(match: LearnedMatch, raw: String, slot: Int): IslandItem {
         val (rule, sample, text) = match
         val owner = ctx
+        val cell = if (rule.isCustom) "learned.custom.$slot" else "learned.${rule.source.group}"
         return IslandItem(
             key = key(rule, sample),
             priority = rule.source.priority,
@@ -150,7 +169,7 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             placement = CompactPlacement.Dynamic,
             sourcePackage = sample.pattern.packageName,
             contentId = sample.key,
-            compact = listOf(CompactCell("learned.${rule.source.group}", edgePadded = true) {
+            compact = listOf(CompactCell(cell, edgePadded = true) {
                 LearnedCompact(rule, text)
             }),
             line = LineContent(icon = { IslandIcon(rule.iconRes, tint = islandAccent()) },
@@ -173,7 +192,7 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             chipLabel = text,
             interactions = if (rule.opensNotification) InteractionOverrides(directTapOnly = true, onTap = {
                 // Use the live rule and the same eligible notification, not a stored PendingIntent.
-                ctx === owner && allowed() && match in current &&
+                ctx === owner && allowed() && match in current && selection(raw) == observed &&
                     settings.getString(LearnedSources.KEY, null) == raw &&
                     NotificationListener.instance?.openLearnedNotification(rule, sample) == true
             }) else InteractionOverrides.Default,

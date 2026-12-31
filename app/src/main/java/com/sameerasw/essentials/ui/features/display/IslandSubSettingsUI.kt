@@ -118,6 +118,30 @@ import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import com.sameerasw.essentials.ui.features.mediachip.MediaChipSettingsUI
 
+private data class IslandPaletteSettings(
+    val mode: IslandIconColorMode,
+    val materialYou: Boolean,
+    val tone: IslandWallpaperTone,
+    val customColor: String,
+    val themedText: Boolean,
+    val themedAppIcons: Boolean,
+)
+
+private fun SettingsRepository.paletteSettings() = IslandPaletteSettings(
+    IslandIconColorMode.fromWire(getIslandIconColorSelection()),
+    getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true),
+    getIslandWallpaperTone(),
+    getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, null) ?: "#FFFFFF",
+    getBoolean(SettingsRepository.KEY_ISLAND_THEMED_TEXT, false),
+    getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false),
+)
+
+private val paletteKeys = setOf(
+    SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU,
+    SettingsRepository.KEY_ISLAND_WALLPAPER_TONE, SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM,
+    SettingsRepository.KEY_ISLAND_THEMED_TEXT, SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS,
+)
+
 const val ISLAND_PLACEMENT_FEATURE_ID = "Island placement"
 const val ISLAND_VISUALS_FEATURE_ID = "Island visuals"
 const val ISLAND_DURATION_FEATURE_ID = "Island duration"
@@ -1057,15 +1081,13 @@ fun IslandVisualsSettingsUI(
 
         IslandSettingsSection(R.string.island_section_icon_color) {
             val iconSettings = remember { SettingsRepository.islandEditor(context) }
-            val colorMode by remember(iconSettings) { iconSettings.observeKeyChanges().map {
-                IslandIconColorMode.fromWire(iconSettings.getIslandIconColorSelection())
-            } }.collectAsState(initial = IslandIconColorMode.fromWire(iconSettings.getIslandIconColorSelection()))
-            val materialYou by remember(iconSettings) { iconSettings.observeKeyChanges().map {
-                iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)
-            } }.collectAsState(initial = iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true))
-            var customColor by remember {
-                mutableStateOf(iconSettings.getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, null) ?: "#FFFFFF")
-            }
+            val initialPalette = remember(iconSettings) { iconSettings.paletteSettings() }
+            val palette by remember(iconSettings) {
+                iconSettings.observeKeyChanges()
+                    .filter { it == null || it in paletteKeys }
+                    .map { iconSettings.paletteSettings() }
+            }.collectAsState(initialPalette)
+            val (colorMode, materialYou, wallpaperTone, customColor, themedText, themedAppIcons) = palette
             var paletteOpen by rememberSaveable { mutableStateOf(false) }
             ConfigPickerItem(
                 title = stringResource(R.string.island_section_icon_color),
@@ -1103,9 +1125,6 @@ fun IslandVisualsSettingsUI(
                     modifier = Modifier.highlight("island_icon_material_you_title", highlightSetting),
                 )
             }
-            val wallpaperTone by remember(iconSettings) { iconSettings.observeKeyChanges().map {
-                iconSettings.getIslandWallpaperTone()
-            } }.collectAsState(initial = iconSettings.getIslandWallpaperTone())
             var tonePickerOpen by rememberSaveable { mutableStateOf(false) }
             val wallpaperActive = colorMode == IslandIconColorMode.Wallpaper ||
                 (colorMode == IslandIconColorMode.Dynamic && materialYou)
@@ -1147,14 +1166,12 @@ fun IslandVisualsSettingsUI(
                 ColorSwatchPicker(
                     selectedColorHex = customColor,
                     onColorSelected = {
-                        customColor = it
                         iconSettings.putString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, it)
                     },
                     colors = ISLAND_ICON_PASTEL_COLORS,
                 )
             }
 
-            var themedText by remember { mutableStateOf(iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_TEXT, false)) }
             IconToggleItem(
                 iconRes = R.drawable.rounded_palette_24,
                 title = stringResource(R.string.island_themed_text_title),
@@ -1162,15 +1179,11 @@ fun IslandVisualsSettingsUI(
                 isChecked = themedText,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
-                    themedText = checked
                     iconSettings.putBoolean(SettingsRepository.KEY_ISLAND_THEMED_TEXT, checked)
                 },
                 modifier = Modifier.highlight("island_themed_text_title", highlightSetting),
             )
 
-            val themedAppIcons by remember(iconSettings) { iconSettings.observeKeyChanges().map {
-                iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false)
-            } }.collectAsState(initial = iconSettings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false))
             IconToggleItem(
                 iconRes = R.drawable.rounded_apps_24,
                 title = stringResource(R.string.island_themed_app_icons_title),
@@ -2237,7 +2250,7 @@ internal fun IslandNotificationDisplayDefaults(
                 enabled = notificationsEnabled,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
-                    if (checked && !viewModel.isSensitiveNotificationsGranted.value) {
+                    if (checked && !pl.nes0x.nesland.playground.IslandPlayground.active.value && !viewModel.isSensitiveNotificationsGranted.value) {
                         showOtpPermissions = true
                     } else {
                         viewModel.setIslandOtpEnabled(checked)

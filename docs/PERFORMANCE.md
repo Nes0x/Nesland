@@ -57,3 +57,7 @@ For the December 26 upstream adaptation, also compare idle and expanded memory w
 ### Clock and timer digits
 
 Clock-formatted counters share finite, synchronized per-digit transitions in compact, line, bubble and expanded views. Stable numeral columns prevent changing digit widths from resizing the Island every tick. Separators do not animate, the duration is bounded before the next normal tick, and the selected motion style still governs the easing and travel distance.
+
+Use the next displayed second as the wake deadline. Countdowns round up and elapsed time rounds down. Pausing captures the remaining milliseconds at the tap. During a Playground session, run a call and a timer with different start offsets, pause the timer between seconds, then end the call. Check that the paused counter no longer wakes the renderer and resumes on its original fractional boundary. Check an unrelated static icon for unexpected entrance animation or width changes.
+
+For overlay recovery, detach the input layer while the drawing layer stays attached, then unlock and rotate. Repeat with a rejected root reattachment and with compatibility mode paused. Only still-registered, eligible layers should return. Compare frame times on the same device before drawing conclusions about smoothness.

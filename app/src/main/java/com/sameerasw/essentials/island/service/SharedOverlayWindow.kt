@@ -43,15 +43,15 @@ object SharedOverlayWindow {
     }
 
     /**
-     * Recover only an already requested layer. A screen wake is an explicit new opportunity
-     * after the bounded recovery budget was exhausted; ordinary refreshes do not reset it.
+     * Recover only an already requested layer. Wake and configuration changes renew
+     * the bounded recovery budget. Ordinary refreshes leave it untouched.
      */
-    fun revalidate(onWake: Boolean = false) {
+    fun revalidate(resetAttempts: Boolean = false) {
         if (entries.isEmpty()) return
         val ctx = context ?: return
         if (CompatibilityRuntime.isPaused(ctx)) return
         if (root?.isAttachedToWindow == true) return
-        if (onWake) verifyAttempts = 0
+        if (resetAttempts) verifyAttempts = 0
         if (rootAlive()) return
         if (verifyAttempts < MAX_VERIFY_ATTEMPTS && !verifyPending) scheduleVerify(0L)
     }
@@ -128,6 +128,7 @@ object SharedOverlayWindow {
 
     fun setRect(layer: Layer, rect: Rect?) {
         val entry = entries[layer] ?: return
+        if (entry.rect == rect) return
         entry.rect = rect
         applyChild(entry)
     }

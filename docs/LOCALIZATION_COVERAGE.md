@@ -4,6 +4,8 @@ Pinned upstream: 6f0d3033924be7c28f1cbfe1585e41bd65c697ed (original Essentials; 
 
 English and Polish are the maintained base languages. The other 39 locales combine community and machine-assisted translations. Android falls back to English for new or missing text. This table counts app resources, including plurals, search keywords and formatted descriptions. Shared editor translations live in Island Kit and are counted separately.
 
+The table is a snapshot of the last upstream import. For current keys and per-locale availability, use the generated `app/src/main/assets/translation_keys.txt` and `translation_coverage.txt`. A previously complete import can still use English fallback for newer settings.
+
 The import keeps unchanged plain strings with compatible formatting, escaping and branding. App translations take priority. Counts measure coverage only. Native speakers can help refine wording using [the translation editor](TRANSLATIONS.md).
 
 Run `scripts/import_compatible_locales.ps1` to refresh imported resources and this report. Use `scripts/locale_missing_strings.ps1 -Language de` (substitute a canonical language tag) for a JSON list of missing strings and English XML. Add translations in a separate XML resource file; never edit generated upstream imports.

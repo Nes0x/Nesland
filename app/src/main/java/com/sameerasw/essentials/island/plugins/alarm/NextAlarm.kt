@@ -296,11 +296,8 @@ object NextAlarm {
         return Recovery(ResolvedClockAlarm(clock.triggerTime, clock.sourcePackage, recovered = true), AlarmReadStatus.FOUND, uid)
     }
 
-    fun format(context: Context, millis: Long, withPeriod: Boolean): String =
-        IslandTimeFormat.format(context, SettingsRepository(context), millis, period = withPeriod)
-
-    fun formatBrief(context: Context, millis: Long, now: Long): String {
-        val time = format(context, millis, withPeriod = true)
+    fun formatBrief(context: Context, settings: SettingsRepository, millis: Long, now: Long): String {
+        val time = IslandTimeFormat.format(context, settings, millis, period = true)
         return when (alarmDay(millis, now, ZoneId.systemDefault())) {
             AlarmDay.TODAY -> time
             AlarmDay.TOMORROW -> context.getString(R.string.island_brief_tomorrow, time)

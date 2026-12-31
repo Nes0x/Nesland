@@ -60,7 +60,9 @@ internal fun IslandMediaOptionsBottomSheet(
                     )
                     IconButton(onClick = {
                         HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.triggerIslandPreview(context)
+                        if (pl.nes0x.nesland.playground.IslandPlayground.active.value) {
+                            pl.nes0x.nesland.playground.IslandPlayground.reveal("media")
+                        } else viewModel.triggerIslandPreview(context)
                     }) {
                         Icon(painterResource(R.drawable.rounded_play_arrow_24),
                             contentDescription = stringResource(R.string.action_preview),

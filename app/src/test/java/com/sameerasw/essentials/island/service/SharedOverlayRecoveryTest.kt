@@ -119,10 +119,23 @@ class SharedOverlayRecoveryTest {
         clock.idleFor(Duration.ofMillis(800))
         assertEquals(2, manager.attempts)
         SharedOverlayWindow.detach(layer, child)
-        SharedOverlayWindow.revalidate(onWake = true)
+        SharedOverlayWindow.revalidate(resetAttempts = true)
         clock.idleFor(Duration.ofSeconds(20))
         assertEquals(2, manager.attempts)
         assertFalse(child.isAttachedToWindow)
+    }
+
+    @Test fun replacementSurvivesOldOwnerDetachAndRepeatedConfigurationChanges() = withWindow { activity, manager, child ->
+        val replacement = View(activity)
+        assertTrue(SharedOverlayWindow.attach(activity, manager.windowManager, layer, replacement, Rect(0, 0, 80, 60)))
+        val beforeLoss = manager.attempts
+        SharedOverlayWindow.detach(layer, child)
+        manager.loseRoot()
+        repeat(4) { SharedOverlayWindow.revalidate(resetAttempts = true) }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertFalse(child.isAttachedToWindow)
+        assertTrue(replacement.isAttachedToWindow)
+        assertEquals(beforeLoss + 1, manager.attempts)
     }
 
     @Test fun ordinaryRefreshDoesNotPollAfterBudgetAndWakeCanRecover() = withWindow { _, manager, child ->
@@ -136,7 +149,7 @@ class SharedOverlayRecoveryTest {
         clock.idleFor(Duration.ofSeconds(20))
         assertEquals(stopped, manager.attempts)
         manager.failedAdds = 0
-        SharedOverlayWindow.revalidate(onWake = true)
+        SharedOverlayWindow.revalidate(resetAttempts = true)
         clock.idle()
         assertTrue(child.isAttachedToWindow)
         assertEquals(stopped + 1, manager.attempts)

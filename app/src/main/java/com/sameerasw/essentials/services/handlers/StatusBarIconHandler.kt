@@ -32,6 +32,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /** Cache successful desired blacklists for ordinary network events, but never skip explicit recovery. */
@@ -91,9 +92,6 @@ class StatusBarIconHandler(
         }
 
     fun register() {
-        networkCallbackRegistered = runCatching {
-            connectivityManager.registerDefaultNetworkCallback(networkCallback)
-        }.isSuccess
         scope.launch { for (event in networkChanges) updateForNetworkChange() }
         scope.launch { for (event in preferenceChanges) reconcileAll { true } }
         scope.launch { for (event in batteryChanges) updateBatteryPercentage() }
@@ -110,17 +108,13 @@ class StatusBarIconHandler(
     }
 
     fun unregister() {
-        try {
-            connectivityManager.unregisterNetworkCallback(networkCallback)
-        } catch (e: Exception) {
-        }
-
+        scope.cancel()
+        observeNetwork(false)
         try {
             context.unregisterReceiver(batteryReceiver)
         } catch (e: Exception) {
         }
 
-        scope.cancel()
         networkChanges.close()
         preferenceChanges.close()
         batteryChanges.close()
@@ -135,10 +129,12 @@ class StatusBarIconHandler(
     }
 
     private fun reconcileAll(stillEligible: () -> Boolean) {
-        if (!stillEligible() || !iconControlEnabled()) return
-        val smartWifi = smartWifiEnabled()
-        val smartData = smartDataEnabled()
-        updatePollingFallback(smartWifi || smartData)
+        if (!stillEligible()) return
+        val enabled = iconControlEnabled()
+        val smartWifi = enabled && smartWifiEnabled()
+        val smartData = enabled && smartDataEnabled()
+        observeNetwork(smartWifi || smartData)
+        if (!enabled) return
 
         if (!stillEligible()) return
         updateNetworkIcons(smartWifi, smartData, force = true, stillEligible = stillEligible)
@@ -308,7 +304,18 @@ class StatusBarIconHandler(
         }
     }
 
-    private fun updatePollingFallback(smartEnabled: Boolean) {
+    // Reconciliation runs on the serial IO dispatcher. Unregister can race it on main.
+    @Synchronized
+    private fun observeNetwork(smartEnabled: Boolean) {
+        if (smartEnabled && !scope.isActive) return
+        if (smartEnabled && !networkCallbackRegistered) {
+            networkCallbackRegistered = runCatching {
+                connectivityManager.registerDefaultNetworkCallback(networkCallback)
+            }.isSuccess
+        } else if (!smartEnabled && networkCallbackRegistered) {
+            runCatching { connectivityManager.unregisterNetworkCallback(networkCallback) }
+            networkCallbackRegistered = false
+        }
         if (networkCallbackRegistered || !smartEnabled) {
             smartDataJob?.cancel()
             smartDataJob = null

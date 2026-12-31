@@ -73,7 +73,10 @@ object IslandHapticEngine : IslandHapticHandler {
             HapticUtil.stopHoldHaptic(context)
             return
         }
-        val settings = IslandHapticSettingsStore.get(context, pl.nes0x.nesland.playground.IslandPlayground.active.value)
+        // A sample gesture cannot start a real vibration or a repeating hold.
+        // The explicit vibration test in settings has its own entry point.
+        if (pl.nes0x.nesland.playground.IslandPlayground.active.value) return
+        val settings = IslandHapticSettingsStore.get(context)
         val capabilities = IslandHapticCapabilitiesReader.read(context)
         val resolution = IslandHapticResolver.resolve(
             settings = settings,

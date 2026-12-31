@@ -6,6 +6,16 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class NfcDisableControllerTest {
+    @Test fun losingAuthorizationDuringInitialReadCannotReportSuccess() = runBlocking {
+        var authorized = true
+        val result = NfcDisableController.disable(
+            state = { authorized = false; NfcAdapter.STATE_OFF },
+            mayContinue = { authorized },
+            requests = listOf({ error("No request should be sent") }),
+        )
+        assertEquals(NfcDisableResult.Cancelled, result)
+    }
+
     @Test fun delayedTransitionMustReachActualOffState() = runBlocking {
         var adapterState = NfcAdapter.STATE_ON
         var waits = 0

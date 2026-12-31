@@ -58,6 +58,10 @@ internal fun islandDefaultsCategoryForHighlight(highlight: String?): IslandDefau
     else -> IslandDefaultsCategory.VISIBILITY
 }
 
+internal fun isIslandTabSetting(key: String?) = key == null ||
+    key == com.sameerasw.essentials.data.repository.SettingsRepository.KEY_ISLAND_ENABLED ||
+    key == pl.nes0x.nesland.playground.IslandPlayground.SETTING
+
 internal fun islandDisplaySettingsRoute(featureId: String, highlight: String?): AppRoute? {
     islandSourceSettingsRoute(highlight)?.let { return it }
     if (featureId in setOf("Island", ISLAND_ELEMENTS_FEATURE_ID) && highlight?.startsWith("island_brief_") == true) {
@@ -98,7 +102,7 @@ internal fun islandDisplaySettingsRoute(featureId: String, highlight: String?): 
         return AppRoute.IslandRuleSources(showElements = true, highlightSetting = target)
     }
     if (featureId == "Island") {
-        return if (highlight == null || highlight == "island_enabled") {
+        return if (isIslandTabSetting(highlight)) {
             AppRoute.HomeTab(com.sameerasw.essentials.domain.DIYTabs.ESSENTIALS, highlightSetting = highlight, shellTab = pl.nes0x.nesland.ui.shell.NeslandTab.ISLAND)
         } else {
             AppRoute.FeatureSettings(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, highlight)

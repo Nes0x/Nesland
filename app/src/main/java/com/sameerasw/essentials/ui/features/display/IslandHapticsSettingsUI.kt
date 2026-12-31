@@ -60,7 +60,8 @@ fun IslandHapticsSettingsUI(
     highlightSetting: String? = null,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    var settings by remember { mutableStateOf(IslandHapticSettingsStore.get(context, pl.nes0x.nesland.playground.IslandPlayground.active.value)) }
+    val session = remember { pl.nes0x.nesland.playground.IslandPlayground.sessionId }
+    var settings by remember { mutableStateOf(IslandHapticSettingsStore.get(context, session != null)) }
     androidx.compose.runtime.DisposableEffect(context) {
         val repo = com.sameerasw.essentials.data.repository.SettingsRepository.islandEditor(context)
         val handler = android.os.Handler(android.os.Looper.getMainLooper())
@@ -85,7 +86,8 @@ fun IslandHapticsSettingsUI(
     val playbackReady = unavailableReason == null
 
     fun update(transform: (IslandHapticSettings) -> IslandHapticSettings) {
-        settings = IslandHapticSettingsStore.update(context, pl.nes0x.nesland.playground.IslandPlayground.active.value, transform)
+        if (session != pl.nes0x.nesland.playground.IslandPlayground.sessionId) return
+        settings = IslandHapticSettingsStore.update(context, session != null, transform)
     }
 
     // The host feature page already owns the vertical scroll. A second scroll container

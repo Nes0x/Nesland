@@ -18,7 +18,11 @@ internal object IslandPlayground {
     val active = _active.asStateFlow()
     private val _revision = MutableStateFlow(0)
     val revision = _revision.asStateFlow()
-    private var generation = 0L
+    const val SETTING = "island_playground_mode"
+    @Volatile var generation = 0L
+        private set
+    val sessionId: Long? get() = synchronized(lock) { generation.takeIf { _active.value } }
+    private var sessionView: View? = null
     private var requestedSource: String? = null
     private val overrides = linkedMapOf<String, Any?>()
     private val views = mutableListOf<View>()
@@ -38,17 +42,19 @@ internal object IslandPlayground {
 
     /** Discard, never restore an old disk snapshot or write test values to disk. */
     fun stop() {
-        val changed = synchronized(lock) {
+        val (token, changed) = synchronized(lock) {
             if (!_active.value) return
             val keys = overrides.keys.toList()
+            sessionView?.let { it.close(); views.remove(it) }
+            sessionView = null
             overrides.clear()
             requestedSource = null
             generation++
             _active.value = false
             _revision.value++
-            keys
+            generation to keys
         }
-        notifyDraft(changed)
+        notifyDraft(token, changed)
     }
 
     fun reveal(source: String) = synchronized(lock) {
@@ -64,8 +70,16 @@ internal object IslandPlayground {
 
     fun editor(context: Context): SharedPreferences = synchronized(lock) {
         initialize(context)
-        uiView ?: View(requireNotNull(backing), { true }).also { uiView = it; views += it }
+        // An async save can obtain its Editor only after the screen has been stopped.
+        // Bind views opened in a draft to that generation as well as individual edits.
+        if (_active.value) {
+            sessionView ?: View(requireNotNull(backing), { true }, generation).also { sessionView = it; views += it }
+        } else {
+            uiView ?: View(requireNotNull(backing), { true }).also { uiView = it; views += it }
+        }
     }
+
+    fun isDraft(prefs: SharedPreferences) = _active.value || (prefs is View && prefs.session != null)
 
     fun renderer(context: Context, accepts: (String) -> Boolean): SharedPreferences = synchronized(lock) {
         initialize(context)
@@ -81,6 +95,7 @@ internal object IslandPlayground {
             views.clear()
             overrides.clear()
             uiView = null
+            sessionView = null
             rendererView = null
             generation++
             _active.value = false
@@ -90,10 +105,15 @@ internal object IslandPlayground {
 
     private fun copy(value: Any?): Any? = if (value is Set<*>) value.toSet() else value
 
-    private fun notifyDraft(keys: List<String>) {
+    private fun notifyDraft(token: Long, keys: List<String>) {
         if (keys.isEmpty()) return
-        val current = synchronized(lock) { views.toList() }
-        val dispatch = Runnable { current.forEach { view -> keys.forEach(view::notifyDraft) } }
+        val current = synchronized(lock) {
+            if (generation != token) return
+            views.toList()
+        }
+        val dispatch = Runnable {
+            if (generation == token) current.forEach { view -> keys.forEach(view::notifyDraft) }
+        }
         if (Looper.myLooper() == Looper.getMainLooper()) dispatch.run()
         else Handler(Looper.getMainLooper()).post(dispatch)
     }
@@ -101,6 +121,7 @@ internal object IslandPlayground {
     private class View(
         private val real: SharedPreferences,
         private val accepts: (String) -> Boolean,
+        val session: Long? = null,
     ) : SharedPreferences by real {
         private val listeners = linkedSetOf<SharedPreferences.OnSharedPreferenceChangeListener>()
         private val diskListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -108,7 +129,10 @@ internal object IslandPlayground {
             if (!hidden) notify(key)
         }
         init { real.registerOnSharedPreferenceChangeListener(diskListener) }
-        fun close() { real.unregisterOnSharedPreferenceChangeListener(diskListener) }
+        fun close() {
+            real.unregisterOnSharedPreferenceChangeListener(diskListener)
+            listeners.clear()
+        }
         private fun notify(key: String?) {
             val snapshot = synchronized(lock) { listeners.toList() }
             snapshot.forEach { it.onSharedPreferenceChanged(this, key) }
@@ -121,9 +145,13 @@ internal object IslandPlayground {
         override fun unregisterOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener?) {
             if (listener != null) synchronized(lock) { listeners.remove(listener) }
         }
-        private fun value(key: String): Pair<Boolean, Any?> = synchronized(lock) {
-            if (_active.value && accepts(key) && key in overrides) true to copy(overrides[key]) else false to null
+        private inline fun <T> read(key: String, fromDisk: () -> T, fromDraft: (Any?) -> T): T {
+            synchronized(lock) {
+                if (_active.value && accepts(key) && key in overrides) return fromDraft(overrides[key])
+            }
+            return fromDisk()
         }
+
         override fun getAll(): MutableMap<String, *> = synchronized(lock) {
             val result = real.all.toMutableMap()
             if (_active.value) overrides.forEach { (key, value) ->
@@ -133,39 +161,25 @@ internal object IslandPlayground {
             }
             result
         }
-        override fun contains(key: String): Boolean {
-            val (has, v) = value(key)
-            return if (has) v != null else real.contains(key)
-        }
-        override fun getString(key: String, defValue: String?): String? {
-            val (has, v) = value(key)
-            return if (has) v as? String ?: defValue else real.getString(key, defValue)
-        }
-        override fun getStringSet(key: String, defValues: MutableSet<String>?): MutableSet<String>? {
-            val (has, v) = value(key)
-            @Suppress("UNCHECKED_CAST")
-            return if (has) (v as? Set<String> ?: defValues)?.toMutableSet() else real.getStringSet(key, defValues)?.toMutableSet()
-        }
-        override fun getBoolean(key: String, defValue: Boolean): Boolean {
-            val (has, v) = value(key)
-            return if (has) v as? Boolean ?: defValue else real.getBoolean(key, defValue)
-        }
-        override fun getFloat(key: String, defValue: Float): Float {
-            val (has, v) = value(key)
-            return if (has) v as? Float ?: defValue else real.getFloat(key, defValue)
-        }
-        override fun getInt(key: String, defValue: Int): Int {
-            val (has, v) = value(key)
-            return if (has) v as? Int ?: defValue else real.getInt(key, defValue)
-        }
-        override fun getLong(key: String, defValue: Long): Long {
-            val (has, v) = value(key)
-            return if (has) v as? Long ?: defValue else real.getLong(key, defValue)
-        }
+        override fun contains(key: String) = read(key, { real.contains(key) }) { it != null }
+        override fun getString(key: String, defValue: String?) =
+            read(key, { real.getString(key, defValue) }) { it as? String ?: defValue }
+        @Suppress("UNCHECKED_CAST")
+        override fun getStringSet(key: String, defValues: MutableSet<String>?): MutableSet<String>? =
+            read(key, { real.getStringSet(key, defValues)?.toMutableSet() }) {
+                (it as? Set<String> ?: defValues)?.toMutableSet()
+            }
+        override fun getBoolean(key: String, defValue: Boolean) =
+            read(key, { real.getBoolean(key, defValue) }) { it as? Boolean ?: defValue }
+        override fun getFloat(key: String, defValue: Float) =
+            read(key, { real.getFloat(key, defValue) }) { it as? Float ?: defValue }
+        override fun getInt(key: String, defValue: Int) =
+            read(key, { real.getInt(key, defValue) }) { it as? Int ?: defValue }
+        override fun getLong(key: String, defValue: Long) =
+            read(key, { real.getLong(key, defValue) }) { it as? Long ?: defValue }
 
         override fun edit(): SharedPreferences.Editor {
-            val token = synchronized(lock) { generation to _active.value }
-            return DraftEditor(real, token.first, token.second)
+            return synchronized(lock) { DraftEditor(real, session ?: generation, _active.value) }
         }
     }
 
@@ -186,6 +200,25 @@ internal object IslandPlayground {
         override fun clear() = apply { clear = true }
         override fun apply() { write(false) }
         override fun commit(): Boolean = write(true)
+        // Slider edits usually touch a single scalar. Avoid copying all preferences on
+        // every drag step. A removal or a type change needs the original untyped value.
+        private fun diskValue(key: String, value: Any?): Any? {
+            if (!real.contains(key)) return null
+            return try {
+                when (value) {
+                    is Boolean -> real.getBoolean(key, false)
+                    is Float -> real.getFloat(key, 0f)
+                    is Int -> real.getInt(key, 0)
+                    is Long -> real.getLong(key, 0L)
+                    is String -> real.getString(key, null)
+                    is Set<*> -> real.getStringSet(key, null)
+                    else -> real.all[key]
+                }
+            } catch (_: ClassCastException) {
+                real.all[key]
+            }
+        }
+
         private fun write(sync: Boolean): Boolean {
             val changed = synchronized(lock) {
                 // An editor awaiting a callback must never replay its draft after test mode ends.
@@ -209,7 +242,7 @@ internal object IslandPlayground {
                     }
                     return if (sync) editor.commit() else { editor.apply(); true }
                 }
-                val disk = real.all
+                val disk = if (clear) real.all else values.mapValues { (key, value) -> diskValue(key, value) }
                 val proposed = if (clear) ((disk.keys + overrides.keys).associateWith { null as Any? } + values) else values
                 val modified = proposed.filter { (k, v) -> (if (k in overrides) overrides[k] else disk[k]) != v }
                 modified.forEach { (key, value) ->
@@ -218,7 +251,7 @@ internal object IslandPlayground {
                 if (modified.isNotEmpty()) _revision.value++
                 modified.keys.toList()
             }
-            notifyDraft(changed)
+            notifyDraft(token, changed)
             return true
         }
     }

@@ -431,9 +431,11 @@ fun IslandSettingsUI(
             }
         }
 
-        if (!reorderMode) pl.nes0x.nesland.learning.LearnedSourcesEntry()
-
-        IslandProvidersSection(onChanged = { providerVersion++ })
+        // Pairing grants and revocations communicate with the provider process.
+        if (!playground) {
+            if (!reorderMode) pl.nes0x.nesland.learning.LearnedSourcesEntry()
+            IslandProvidersSection(onChanged = { providerVersion++ })
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
     }
@@ -442,7 +444,7 @@ fun IslandSettingsUI(
     LaunchedEffect(optionsFor, optionsAvailable) {
         if (!optionsAvailable) optionsFor = null
     }
-    val blockedOptions = optionsFor?.takeIf { optionsAvailable }?.let { hardware.block(it) }
+    val blockedOptions = optionsFor?.takeIf { !playground && optionsAvailable }?.let { hardware.block(it) }
     if (blockedOptions != null) {
         val message = hardwareBlockMessage(blockedOptions)
         MessageDialog(message.text, message.severity) { optionsFor = null }
@@ -454,7 +456,7 @@ fun IslandSettingsUI(
             "media" -> com.sameerasw.essentials.ui.features.display.sheets.IslandMediaOptionsBottomSheet(viewModel, highlightSetting, dismiss)
             "flashlight" -> {
                 val status by FlashlightPlugin.observation.collectAsState()
-                FlashlightOptions(prioritySettings, !hardware.flashlightRestricted && status.allowsNativeChoice, dismiss)
+                FlashlightOptions(prioritySettings, playground || (!hardware.flashlightRestricted && status.allowsNativeChoice), dismiss)
             }
             "google_sports" -> SportsOptionsSheet(prioritySettings, dismiss)
             "live_updates" -> IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = dismiss)

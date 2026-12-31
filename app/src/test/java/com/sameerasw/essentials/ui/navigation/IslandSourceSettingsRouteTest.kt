@@ -12,6 +12,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class IslandSourceSettingsRouteTest {
+    @Test fun playgroundLinkOpensTheIslandSwitchWithoutStartingASession() {
+        val key = pl.nes0x.nesland.playground.IslandPlayground.SETTING
+        val route = islandDisplaySettingsRoute("Island", key) as AppRoute.HomeTab
+        assertEquals(pl.nes0x.nesland.ui.shell.NeslandTab.ISLAND, route.shellTab)
+        assertEquals(key, route.highlightSetting)
+    }
+
     @Test fun sourcesOpenTheRequestedTabAndPreserveTheBackStack() {
         for (twoPane in listOf(false, true)) {
             val nav = AppNavigationViewModel().apply { isTwoPane = twoPane }

@@ -35,6 +35,8 @@ import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.ui.design.NeslandRootContent
+import pl.nes0x.nesland.playground.IslandPlayground
+import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import pl.nes0x.nesland.haptics.rememberIslandHapticCapabilities
 import pl.nes0x.nesland.haptics.islandHapticUnavailableReason
 import pl.nes0x.nesland.haptics.islandHapticRecoveryAction
@@ -49,7 +51,8 @@ fun IslandTabScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val playground by pl.nes0x.nesland.playground.IslandPlayground.active.collectAsState()
+    val playground by IslandPlayground.active.collectAsState()
+    val connected by ScreenOffAccessibilityService.connectionState.collectAsState()
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
 
     if (requestingPermissionsFor != null) {
@@ -99,15 +102,12 @@ fun IslandTabScreen(
                 titleRes = R.string.playground_mode_title,
                 description = stringResource(if (playground) R.string.playground_mode_active else R.string.playground_mode_desc),
                 isChecked = playground,
-                enabled = playground || (viewModel.isIslandEnabled.value && viewModel.isAccessibilityEnabled.value),
+                enabled = playground || (viewModel.isIslandEnabled.value && connected),
                 onCheckedChange = { enabled ->
-                    if (enabled) pl.nes0x.nesland.playground.IslandPlayground.start()
-                    else {
-                        pl.nes0x.nesland.playground.IslandPlayground.stop()
-                        viewModel.check(context)
-                    }
+                    if (enabled) IslandPlayground.start() else IslandPlayground.stop()
                 },
-                modifier = Modifier.whatsNewSetting("island_playground_mode", "Island"),
+                modifier = Modifier.whatsNewSetting(IslandPlayground.SETTING, "Island")
+                    .highlight(IslandPlayground.SETTING),
             )
         }
 

@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.content.ContextCompat
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.font.FontWeight
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.data.repository.SettingsRepository.Companion as Keys
 import com.sameerasw.essentials.domain.model.ActiveNotificationAlert
@@ -24,12 +23,13 @@ import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.NfcTap
 import com.sameerasw.essentials.domain.model.NavigationNotificationData
 import com.sameerasw.essentials.domain.model.NotificationActionItem
-import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.island.IslandTimeFormat
 import com.sameerasw.essentials.island.islandLocale
 import com.sameerasw.essentials.island.model.*
 import com.sameerasw.essentials.island.model.islandSourceGroup
-import com.sameerasw.essentials.island.plugins.alarm.AlarmExpanded
+import com.sameerasw.essentials.island.plugins.alarm.ResolvedClockAlarm
+import com.sameerasw.essentials.island.plugins.alarm.alarmIslandItem
+import com.sameerasw.essentials.island.plugins.alarm.alarmPresentation
 import com.sameerasw.essentials.island.plugins.brief.BriefPreviewData
 import com.sameerasw.essentials.island.plugins.brief.PreviewBriefExpanded
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinateExpanded
@@ -42,7 +42,9 @@ import com.sameerasw.essentials.island.plugins.call.callIslandItem
 import com.sameerasw.essentials.island.plugins.call.formatCallElapsed
 import com.sameerasw.essentials.island.plugins.devices.DeviceBattery
 import com.sameerasw.essentials.island.plugins.devicestate.LockIcon
-import com.sameerasw.essentials.island.plugins.flashlight.TorchBeam
+import com.sameerasw.essentials.island.plugins.consciousgate.consciousGateItem
+import com.sameerasw.essentials.island.plugins.flashlight.flashlightIslandItem
+import com.sameerasw.essentials.island.plugins.indicators.SystemIndicatorSpec
 import com.sameerasw.essentials.island.plugins.hotspot.HotspotIcon
 import com.sameerasw.essentials.island.plugins.media.MediaActions
 import com.sameerasw.essentials.island.plugins.media.MediaExpanded
@@ -53,15 +55,20 @@ import com.sameerasw.essentials.island.plugins.navigation.NavigationExpanded
 import com.sameerasw.essentials.island.plugins.notifications.NotificationExpanded
 import com.sameerasw.essentials.island.plugins.progress.ProgressExpanded
 import com.sameerasw.essentials.island.plugins.progress.ProgressRing
+import com.sameerasw.essentials.island.plugins.network.wifiIslandItem
+import com.sameerasw.essentials.island.plugins.network.vpnIslandItem
 import com.sameerasw.essentials.island.plugins.signal.SignalStatus
+import com.sameerasw.essentials.island.plugins.signal.signalIslandItem
+import com.sameerasw.essentials.ui.core.pickers.NetworkType
 import com.sameerasw.essentials.island.plugins.soundmode.SoundStatus
-import com.sameerasw.essentials.island.plugins.sports.ScoreIcon
-import com.sameerasw.essentials.island.plugins.sports.ScorePanel
+import com.sameerasw.essentials.island.plugins.sports.sportsIslandItem
 import com.sameerasw.essentials.island.plugins.starlink.*
 import com.sameerasw.essentials.island.plugins.timebattery.BatteryStatus
 import com.sameerasw.essentials.island.plugins.timebattery.batteryStateColor
 import com.sameerasw.essentials.island.plugins.timebattery.batteryIdleColor
 import com.sameerasw.essentials.island.plugins.timer.formatTimer
+import com.sameerasw.essentials.island.plugins.timer.nextCounterTickMs
+import com.sameerasw.essentials.utils.chronometer.timerSeconds
 import com.sameerasw.essentials.island.plugins.timer.timerIslandItem
 import com.sameerasw.essentials.island.plugins.travel.TravelExpanded
 import com.sameerasw.essentials.island.plugins.travel.TravelPresentation
@@ -127,8 +134,23 @@ internal object PlaygroundItems {
         val enabled: Set<String>,
         val chips: Map<String, Boolean>,
         val bubbles: Set<String>,
+        val signal: SignalStatus?,
         val options: List<Any?>,
     )
+
+    private fun sampleSignal(settings: SettingsRepository): SignalStatus? {
+        val bars = if (settings.isIslandSignalLowOnlyEnabled()) 1 else 3
+        if (settings.isIslandSignalWifiEnabled()) return SignalStatus(bars, 0, null)
+        if (!settings.isIslandShowSignalEnabled()) return null
+        val label = when (settings.getIslandSignalNetworkTypes().firstOrNull()) {
+            NetworkType.NETWORK_5G -> "5G"
+            NetworkType.NETWORK_4G -> "4G"
+            NetworkType.NETWORK_3G -> "3G"
+            NetworkType.NETWORK_OTHER -> "E"
+            null -> return null
+        }
+        return SignalStatus(null, bars, label.takeIf { settings.isIslandSignalShowModeEnabled() })
+    }
 
     fun snapshot(settings: SettingsRepository): Snapshot {
         val enabled = sourceFlags.filterValues { it(settings) }.keys
@@ -137,6 +159,7 @@ internal object PlaygroundItems {
             enabled.associateWith { id -> settings.getIslandChipOverride(id)
                 ?: (islandSourceGroup(id) in IslandChips.items) },
             enabled.map(::islandSourceGroup).filter(settings::isIslandShowInBubble).toSet(),
+            if ("network" in enabled) sampleSignal(settings) else null,
             booleanOptions.map { settings.getBoolean(it, it == Keys.KEY_ISLAND_STARLINK_COMPACT) } +
                 stringOptions.map { settings.getString(it, null) } +
                 listOf(
@@ -161,15 +184,19 @@ internal object PlaygroundItems {
     /** Explicitly owned by one active Playground; stale callbacks cannot affect a later session. */
     class Session(
         private val context: Context,
-        private val settings: SettingsRepository,
+        val settings: SettingsRepository,
         private val onChange: () -> Unit,
         private val onExpand: (String) -> Unit = {},
+        private val allowedInBrief: (IslandItem) -> Boolean = { true },
         private val clock: () -> Long = System::currentTimeMillis,
     ) {
-        private var closed = false
+        private val token = IslandPlayground.sessionId
+        private var disposed = false
+        private val closed get() = disposed || token == null || token != IslandPlayground.sessionId
         private val hidden = mutableSetOf<String>()
         private val started = clock()
         private var callStarted: Long? = null
+        private var gateEnd = started + 5_000L
         private var timerEnd = started + TIMER_DURATION
         private var frozenTimer: Long? = null
         private var timerRunning = true
@@ -179,57 +206,91 @@ internal object PlaygroundItems {
         private var mediaProgress = .35f
         private var travelPaused = false
         private var torch = 70
-        private var sampleRevision = 0
         private val avatar by lazy { sampleImage(AndroidColor.rgb(69, 105, 137), AndroidColor.rgb(199, 222, 243), "AK") }
         private val downloadIcon by lazy { sampleGlyph(R.drawable.rounded_downloading_24) }
         private val downloadGlyph by lazy { downloadIcon?.asImageBitmap() }
         private val artwork by lazy { listOf(sampleImage(0xff143d47.toInt(), 0xfff1ad69.toInt(), "A"), sampleImage(0xff53476c.toInt(), 0xffc7b9f1.toInt(), "B")) }
         private var cachedSnapshot: Snapshot? = null
+        private var networkItems = emptyList<IslandItem>()
         private val cached = mutableMapOf<String, Pair<Long, IslandItem?>>()
-        private var renderedRevision = -1
         private var cachedBrief: Pair<List<IslandItem>, IslandItem>? = null
 
-        fun close() { closed = true; cached.clear(); cachedBrief = null }
+        fun close() {
+            disposed = true
+            networkItems = emptyList()
+            cached.clear()
+            cachedBrief = null
+        }
+
         fun restart(source: String) {
             if (closed) return
             hidden.remove(source)
             if (source == "calls") callStarted = null
+            if (source == "conscious_gate") gateEnd = clock() + 5_000L
             if (source == "timer") {
                 timerEnd = clock() + TIMER_DURATION
                 frozenTimer = null
                 timerRunning = true
             }
             if (source == "flashlight") torch = 70
-            sampleRevision++
+            if (source == "media") playing = true
+            cached.remove(source)
         }
-        fun needsTick(snapshot: Snapshot): Boolean =
-            !closed && (("timer" in snapshot.enabled && "timer" !in hidden && timerRunning && clock() < timerEnd) ||
-                ("calls" in snapshot.enabled && "calls" !in hidden && callStarted != null))
 
-        private fun change(block: () -> Unit) {
+        fun nextTickDelay(snapshot: Snapshot): Long? {
+            if (closed) return null
+            val now = clock()
+            val timer = if ("timer" in snapshot.enabled && "timer" !in hidden && timerRunning && now < timerEnd)
+                nextCounterTickMs(timerEnd - now, countDown = true) else null
+            val call = if ("calls" in snapshot.enabled && "calls" !in hidden)
+                callStarted?.let { nextCounterTickMs(now - it, countDown = false) } else null
+            val gate = if ("conscious_gate" in snapshot.enabled && "conscious_gate" !in hidden && now < gateEnd)
+                nextCounterTickMs(gateEnd - now, countDown = true) else null
+            return listOfNotNull(timer, call, gate).minOrNull()
+        }
+
+        internal fun toggleTimer() = change("timer") {
+            val now = clock()
+            if (timerRunning && now < timerEnd) {
+                frozenTimer = timerEnd - now
+                timerRunning = false
+            } else {
+                timerEnd = now + (frozenTimer ?: TIMER_DURATION)
+                frozenTimer = null
+                timerRunning = true
+            }
+        }
+
+        private fun change(source: String, block: () -> Unit) {
             if (closed) return
             block()
-            sampleRevision++
+            cached.remove(source)
             onChange()
         }
-        private fun end(source: String) = change { hidden.add(source) }
-        internal fun answerCall() = change { callStarted = clock() }
+        private fun end(source: String) = change(source) { hidden.add(source) }
+        internal fun answerCall() = change("calls") { callStarted = clock() }
         internal fun endCall() = end("calls")
 
         fun items(snapshot: Snapshot): List<IslandItem> {
             if (closed) return emptyList()
-            if (cachedSnapshot != snapshot || renderedRevision != sampleRevision) {
+            if (cachedSnapshot != snapshot) {
                 cached.clear()
                 cachedBrief = null
                 cachedSnapshot = snapshot
-                renderedRevision = sampleRevision
+                networkItems = if ("network" !in snapshot.enabled) emptyList() else buildList {
+                    if (settings.isIslandNetworkActivityEnabled()) add(wifiIslandItem(context, true, "Home Wi-Fi"))
+                    if (settings.isIslandNetworkVpnEnabled()) add(vpnIslandItem(context, null))
+                    snapshot.signal?.let { add(signalIslandItem(it)) }
+                }.map { if (snapshot.chips["network"] == true) it.withChip(true) else it }
             }
             val now = clock()
             val active = snapshot.enabled - hidden
-            val result = active.filter { it != "brief" }.mapNotNull { source ->
+            val result = active.mapNotNullTo(ArrayList<IslandItem>(active.size)) { source ->
+                if (source == "brief" || source == "network") return@mapNotNullTo null
                 // Keep static templates and callbacks stable while a synthetic clock is ticking.
                 val stamp = when (source) {
-                    "timer" -> if (timerRunning) ((timerEnd - now).coerceAtLeast(0L) + 999L) / 1000 else -1L
+                    "timer" -> if (timerRunning) timerSeconds(timerEnd - now, countDown = true) else -1L
+                    "conscious_gate" -> timerSeconds(gateEnd - now, countDown = true)
                     "calls" -> callStarted?.let { (now - it) / 1000 } ?: -1L
                     else -> 0L
                 }
@@ -237,12 +298,13 @@ internal object PlaygroundItems {
                 if (existing != null && existing.first == stamp) existing.second
                 else sample(source, snapshot, now)?.let { item ->
                     val choice = if (source == "time" || source == "starlink") item.chip else snapshot.chips[source] == true
-                    item.withChip(choice)
+                    if (item.chip == choice) item else item.withChip(choice)
                 }.also { cached[source] = stamp to it }
             }
+            if (networkItems.isNotEmpty()) result.addAll(networkItems)
             if ("brief" !in active) return result
             val brief = cachedBrief?.takeIf { it.first == result }?.second
-                ?: overview(result, snapshot).also { cachedBrief = result to it }
+                ?: overview(result, snapshot.signal).also { cachedBrief = result to it }
             return result + brief
         }
 
@@ -260,7 +322,9 @@ internal object PlaygroundItems {
             "flashlight" -> flashlight()
             "caffeinate" -> caffeinate()
             "travel" -> travel()
-            "conscious_gate" -> consciousGate()
+            "conscious_gate" -> if (now < gateEnd) consciousGateItem(
+                avatar, text(R.string.conscious_gate_island_wasting_time), timerSeconds(gateEnd - now, countDown = true),
+            ) else null
             "google_sports" -> sports()
             "starlink" -> starlink()
             "battery" -> battery()
@@ -274,17 +338,9 @@ internal object PlaygroundItems {
                 settings.isIslandSoundModeKeepIconEnabled(), shake = IslandShake.Once.takeIf {
                     settings.getBoolean(Keys.KEY_ISLAND_SOUND_MODE_VIBRATE_SHAKE, false)
                 })
-            "network" -> if (settings.isIslandNetworkActivityEnabled())
-                indicator("network.wifi", IslandPriority.NETWORK, R.drawable.rounded_android_wifi_3_bar_24,
-                    text(R.string.island_network_connected_to), "Home Wi-Fi", false, group = source)
-            else if (settings.isIslandNetworkVpnEnabled())
-                indicator("network.vpn", IslandPriority.NETWORK, R.drawable.rounded_vpn_key_24,
-                    text(R.string.island_network_connected_to), text(R.string.icon_vpn), true, group = source)
-            else null
-            "nfc" -> indicator(source, IslandPriority.NFC, R.drawable.rounded_nfc_24, text(R.string.island_nfc_active), "", true,
-                interactions = if (settings.nfcTap() == NfcTap.DISABLE) localTap("nfc") else InteractionOverrides.Default)
-            "other_profile" -> indicator(source, IslandPriority.OTHER_PROFILE, R.drawable.rounded_work_24,
-                text(R.string.playground_sample_work_profile), "", true)
+            "nfc" -> SystemIndicatorSpec.NFC.item(context,
+                if (settings.nfcTap() == NfcTap.DISABLE) localTap("nfc") else InteractionOverrides.Default)
+            "other_profile" -> SystemIndicatorSpec.OTHER_PROFILE.item(context)
             "hotspot" -> IslandItem(source, IslandPriority.HOTSPOT, CompactPlacement.Dynamic,
                 listOf(CompactCell("hotspot.icon") { HotspotIcon(2) }),
                 line = LineContent(icon = { IslandIcon(R.drawable.rounded_wifi_tethering_24, tint = islandAccent()) },
@@ -319,14 +375,11 @@ internal object PlaygroundItems {
             val running = timerRunning && remaining > 0
             val controls = listOf(
                 ChronometerAction(text(if (running) R.string.playground_sample_pause else R.string.playground_sample_resume), null) {
-                    change {
-                        if (running) { frozenTimer = remaining; timerRunning = false }
-                        else { timerEnd = clock() + remaining; frozenTimer = null; timerRunning = true }
-                    }
+                    toggleTimer()
                     true
                 },
                 ChronometerAction(text(R.string.action_reset), null) {
-                    change { timerEnd = clock() + TIMER_DURATION; frozenTimer = null; timerRunning = true }
+                    change("timer") { timerEnd = clock() + TIMER_DURATION; frozenTimer = null; timerRunning = true }
                     true
                 },
                 ChronometerAction(text(R.string.action_stop), null) { end("timer"); true },
@@ -344,10 +397,10 @@ internal object PlaygroundItems {
             return MediaSnapshot(title, "Aurora Lane", artwork[mediaIndex],
                 Color(0xfff1ad69).takeIf { settings.isIslandMediaUseArtColorEnabled() }, playing, liked,
                 MediaActions(
-                    playPause = { change { playing = !playing } },
-                    next = { change { mediaIndex = 1 - mediaIndex; mediaProgress = 0f } },
-                    previous = { change { mediaIndex = 1 - mediaIndex; mediaProgress = 0f } },
-                    like = ({ change { liked = !liked } }).takeIf { settings.isIslandMediaShowLikeEnabled() },
+                    playPause = { change("media") { playing = !playing } },
+                    next = { change("media") { mediaIndex = 1 - mediaIndex; mediaProgress = 0f } },
+                    previous = { change("media") { mediaIndex = 1 - mediaIndex; mediaProgress = 0f } },
+                    like = ({ change("media") { liked = !liked } }).takeIf { settings.isIslandMediaShowLikeEnabled() },
                     progress = { mediaProgress },
                     canSeek = { true },
                     seekTo = { if (!closed) mediaProgress = it.coerceIn(0f, 1f) },
@@ -446,41 +499,19 @@ internal object PlaygroundItems {
         }
 
         private val alarmTime by lazy { started + 45 * 60_000 }
-        private fun alarm(): IslandItem {
-            val title = text(R.string.island_show_alarm_title)
-            val full = IslandTimeFormat.format(context, settings, alarmTime)
-            val remaining = CalendarEventUtil.formatRelativeTime(context, alarmTime, started)
-            val short = if (settings.isIslandAlarmShowRemainingEnabled())
-                CalendarEventUtil.formatRelativeTimeCompact(context, alarmTime, started)
-            else full.takeUnless { settings.getBoolean(Keys.KEY_ISLAND_ALARM_HIDE_TIME, false) }
-            val icon: @Composable () -> Unit = { IslandIcon(R.drawable.rounded_alarm_24, tint = islandAccent()) }
-            return IslandItem("alarm", IslandPriority.ALARM, CompactPlacement.Dynamic,
-                buildList {
-                    add(CompactCell("alarm.icon") { icon() })
-                    if (short != null) add(CompactCell("alarm.time") { Text(short, style = IslandTextStyles.compact) })
-                }, line = LineContent(icon, title, listOfNotNull(full.takeUnless { settings.getBoolean(Keys.KEY_ISLAND_ALARM_HIDE_TIME, false) },
-                    remaining.takeIf { settings.isIslandAlarmShowRemainingEnabled() }).joinToString(" · ")),
-                expanded = ExpandedContent { scope -> AlarmExpanded(title, full, remaining, scope, {}) },
-                chipLabel = short, priorityGroup = "alarm")
-        }
+        private fun alarm() = alarmIslandItem(
+            alarmPresentation(context, settings, ResolvedClockAlarm(alarmTime, null), started),
+        )
 
         private fun flashlight(): IslandItem {
-            val percent = "$torch%"
-            return IslandItem("flashlight", IslandPriority.FLASHLIGHT, CompactPlacement.Dynamic,
-                listOf(CompactCell("flash.icon") { IslandIcon(R.drawable.rounded_flashlight_on_24, size = 18.dp, tint = islandAccent()) },
-                    CompactCell("flash.level") { RollingText(percent) }),
-                line = LineContent(icon = { IslandIcon(R.drawable.rounded_flashlight_on_24, tint = islandAccent()) }, start = "", end = percent),
-                expanded = ExpandedContent { scope ->
-                    Column(Modifier.padding(scope.spec.expandedOutset).padding(top = scope.spec.expandedTopPadding, bottom = scope.spec.expandedBottomPadding)) {
-                        scope.CameraRow(start = {}, end = { RollingText(percent) })
-                        TorchBeam(torch / 100f, true, islandAccent(), onChange = { level ->
-                            if (!closed && (level * 100).toInt() != torch) change { torch = (level * 100).toInt() }
-                        }, onLampTap = { end("flashlight"); scope.collapse() }, onInteraction = scope::keepAlive, modifier = Modifier.padding(horizontal = 20.dp))
-                    }
-                }, chipLabel = percent, chipProgress = torch / 100f, dismissible = true,
-                onDismiss = { end("flashlight") }, priorityGroup = "flashlight",
-                interactions = if (settings.flashlightTap() in setOf(FlashlightTap.TURN_OFF, FlashlightTap.PRIVILEGED_TURN_OFF))
-                    localTap("flashlight") else InteractionOverrides.Default)
+            val interactions = when (settings.flashlightTap()) {
+                FlashlightTap.TURN_OFF, FlashlightTap.PRIVILEGED_TURN_OFF -> localTap("flashlight")
+                else -> InteractionOverrides.Default
+            }
+            return flashlightIslandItem(torch, true, interactions, onLevel = { level ->
+                val next = (level * 100).toInt()
+                if (torch != next) change("flashlight") { torch = next }
+            }, turnOff = { end("flashlight") })
         }
 
         private fun caffeinate(): IslandItem {
@@ -505,44 +536,15 @@ internal object PlaygroundItems {
                     CompactCell("travel.distance", edgePadded = true) { RollingText(trip.distance) }),
                 line = LineContent(icon = { IslandIcon(trip.iconRes, tint = islandAccent()) }, start = trip.name, end = trip.distance),
                 expanded = ExpandedContent { scope -> TravelExpanded(trip,
-                    onTogglePause = { change { travelPaused = !travelPaused } }, onStop = { end("travel") }, onOpen = {}, scope = scope) },
+                    onTogglePause = { change("travel") { travelPaused = !travelPaused } }, onStop = { end("travel") }, onOpen = {}, scope = scope) },
                 chipLabel = trip.distance, chipProgress = trip.progress, priorityGroup = "travel")
         }
 
-        private fun consciousGate(): IslandItem {
-            val label = text(R.string.conscious_gate_island_wasting_time)
-            val timer = "00:05"
-            return IslandItem("conscious_gate", IslandPriority.CONSCIOUS_GATE, CompactPlacement.Dynamic,
-                listOf(CompactCell("gate.icon") { IslandBitmap(avatar, 20.dp, circle = true) },
-                    CompactCell("gate.timer", edgePadded = true) { RollingText(timer) }),
-                line = LineContent(icon = { IslandBitmap(avatar, 24.dp, circle = true) }, start = label, end = timer),
-                expanded = ExpandedContent { scope ->
-                    Column(Modifier.padding(scope.spec.expandedOutset).padding(top = scope.spec.expandedTopPadding, bottom = scope.spec.expandedBottomPadding)) {
-                        scope.CameraRow(title = label, start = { IslandBitmap(avatar, scope.spec.cellSize, circle = true) })
-                        RollingText(timer, style = IslandTextStyles.compact.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
-                            modifier = Modifier.padding(horizontal = scope.spec.expandedPadding + scope.spec.expandedCorner * .35f))
-                    }
-                }, priorityGroup = "conscious_gate")
-        }
-
-        private fun sports(): IslandItem {
-            val match = GoogleMatch("playground_match", "2 : 1", "Arsenal · Chelsea", "67′", null, postTime = started)
-            val fields = settings.sportsOptions().fields
-            val score = match.score.takeIf { ScoreField.SCORE in fields }
-            val teams = match.teams.takeIf { ScoreField.TEAMS in fields }
-            val status = match.status.takeIf { ScoreField.STATUS in fields }
-            val label = score ?: teams ?: status.orEmpty()
-            return IslandItem("google_sports", IslandPriority.GOOGLE_SPORTS, CompactPlacement.Dynamic,
-                listOf(CompactCell("google_sports.score", edgePadded = true) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        ScoreIcon()
-                        if (score != null) RollingText(score)
-                        else Text(label, Modifier.widthIn(max = 96.dp), style = IslandTextStyles.compact, maxLines = 1)
-                    }
-                }), line = LineContent(icon = { ScoreIcon() }, start = teams ?: status ?: label,
-                    end = if (teams != null || status != null) score.orEmpty() else ""),
-                expanded = ExpandedContent { scope -> ScorePanel(scope, listOf(match), fields, {}) },
-                chipLabel = label, priorityGroup = "google_sports")
+        private fun sports(): IslandItem? {
+            val match = GoogleMatch("playground_match", "2-1", "Arsenal · Chelsea", "67′", null, postTime = started)
+            val options = settings.sportsOptions()
+            if (!options.visible(match, started)) return null
+            return sportsIslandItem(listOf(match), options)
         }
 
         private fun starlink(): IslandItem {
@@ -574,9 +576,10 @@ internal object PlaygroundItems {
         private fun battery(): IslandItem {
             val level = if (settings.isIslandBatteryOnlyLowEnabled()) settings.getDuoBatteryLowLevel().coerceIn(1, 25) else 72
             val state = BatteryStatus(level, true, false, false)
-            val color = batteryStateColor(settings, state) ?: batteryIdleColor(settings)
+            val stateColor = batteryStateColor(settings, state)
+            val color = stateColor ?: batteryIdleColor(settings)
             val showLevel = settings.isIslandBatteryPercentageEnabled() &&
-                (!settings.isIslandBatteryPercentageConditional() || batteryStateColor(settings, state) != null)
+                (!settings.isIslandBatteryPercentageConditional() || stateColor != null)
             val iconStyle = settings.getIslandBatteryStyle() == Keys.ISLAND_BATTERY_STYLE_ICON
             val icon: @Composable () -> Unit = {
                 if (iconStyle) BatteryGlyph(level, color ?: islandAccent(), showLevel = showLevel, charging = settings.isIslandBatteryStatusIconEnabled())
@@ -599,19 +602,25 @@ internal object PlaygroundItems {
                 chipLabel = "82%".takeIf { showLevel }, chipProgress = .82f, priorityGroup = "devices")
         }
 
-        private fun overview(items: List<IslandItem>, snapshot: Snapshot) =
+        private fun overview(items: List<IslandItem>, signal: SignalStatus?) =
             IslandItem("brief", IslandPriority.DEFAULT, CompactPlacement.Dynamic, emptyList(), compactVisible = false,
                 expandedParticles = true, priorityGroup = "brief",
                 expanded = ExpandedContent { scope ->
+                    val visible = items.filter(allowedInBrief)
+                    val sources = visible.mapTo(hashSetOf()) { it.priorityGroup ?: it.key }
                     PreviewBriefExpanded(scope, BriefPreviewData(
-                        settings, started, BatteryStatus(72, false, false, false).takeIf { "battery" in snapshot.enabled },
-                        mediaData().takeIf { "media" in snapshot.enabled && "media" !in hidden },
-                        events = listOf(event).filter { "calendar" in snapshot.enabled && "calendar" !in hidden },
-                        liveItems = items.filter { it.expanded != null && it.key !in setOf("media", "notifications", "call") },
-                        alarmTime = alarmTime.takeIf { "alarm" in snapshot.enabled },
-                        signal = SignalStatus(3, 3, "Wi-Fi").takeIf { "network" in snapshot.enabled },
+                        settings, started, BatteryStatus(72, false, false, false).takeIf { "battery" in sources },
+                        if ("media" in sources && "media" !in hidden) mediaData() else null,
+                        events = listOf(event).filter { "calendar" in sources && "calendar" !in hidden },
+                        liveItems = visible.filter { it.expanded != null && it.key !in setOf("media", "notifications", "call") },
+                        alarmTime = alarmTime.takeIf { "alarm" in sources },
+                        signal = when {
+                            "signal" in sources -> signal
+                            "network" in sources -> SignalStatus(3, 0, null)
+                            else -> null
+                        },
                         sound = SoundStatus(R.drawable.rounded_mobile_vibrate_24, null, R.drawable.rounded_mobile_vibrate_24)
-                            .takeIf { "sound_mode" in snapshot.enabled },
+                            .takeIf { "sound_mode" in sources },
                     )) { key -> if (!closed) onExpand(key) }
                 })
 

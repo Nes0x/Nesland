@@ -139,14 +139,15 @@ internal object NfcDisableController {
         for (request in requests) {
             currentCoroutineContext().ensureActive()
             if (!mayContinue()) return NfcDisableResult.Cancelled
-            when (state()) {
+            val observed = state()
+            currentCoroutineContext().ensureActive()
+            if (!mayContinue()) return NfcDisableResult.Cancelled
+            when (observed) {
                 NfcAdapter.STATE_OFF -> return NfcDisableResult.Disabled
                 NfcAdapter.STATE_ON -> Unit
                 // Do not issue another command while a transition is already in progress.
                 else -> return NfcDisableResult.Failed
             }
-            currentCoroutineContext().ensureActive()
-            if (!mayContinue()) return NfcDisableResult.Cancelled
             when (request()) {
                 NfcDisableRequest.Unavailable -> continue
                 NfcDisableRequest.Rejected -> return NfcDisableResult.Failed

@@ -15,7 +15,6 @@ import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.provider.Settings
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import pl.nes0x.nesland.R
@@ -67,11 +66,14 @@ class NetworkPlugin : BaseIslandPlugin() {
 
     private val vpnNetworks = mutableSetOf<Network>()
     private var vpnName: String? = null
+    private var observingWifi = false
+    private var observingVpn = false
     private var vpnLookup: Job? = null
 
     private val vpnCallback =
         object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
+                if (!observingVpn) return
                 val wasDisconnected = vpnNetworks.isEmpty()
                 if (!vpnNetworks.add(network)) return
                 render()
@@ -95,7 +97,21 @@ class NetworkPlugin : BaseIslandPlugin() {
         }
     }
 
-    override fun onStart() {
+    override fun refresh() {
+        val wifi = activityEnabled()
+        val vpn = vpnEnabled()
+        if (observingWifi != wifi) {
+            observingWifi = wifi
+            if (wifi) startWifi() else stopWifi()
+        }
+        if (observingVpn != vpn) {
+            observingVpn = vpn
+            if (vpn) startVpn() else stopVpn()
+        }
+        render()
+    }
+
+    private fun startWifi() {
         val c = ctx ?: return
         airplane = readAirplane()
         wifiNetwork = connectivity.allNetworks.firstOrNull { network ->
@@ -109,6 +125,14 @@ class NetworkPlugin : BaseIslandPlugin() {
             connectivity.registerNetworkCallback(request, callback, c.mainHandler)
         } catch (_: Exception) {
         }
+        try {
+            context.registerReceiver(airplaneReceiver, IntentFilter(Intent.ACTION_AIRPLANE_MODE_CHANGED))
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun startVpn() {
+        val c = ctx ?: return
         vpnNetworks.clear()
         connectivity.allNetworks
             .filter { connectivity.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
@@ -124,13 +148,16 @@ class NetworkPlugin : BaseIslandPlugin() {
             connectivity.registerNetworkCallback(request, vpnCallback, c.mainHandler)
         } catch (_: Exception) {
         }
-        try {
-            context.registerReceiver(airplaneReceiver, IntentFilter(Intent.ACTION_AIRPLANE_MODE_CHANGED))
-        } catch (_: Exception) {
-        }
     }
 
     override fun onStop() {
+        if (observingWifi) stopWifi()
+        if (observingVpn) stopVpn()
+        observingWifi = false
+        observingVpn = false
+    }
+
+    private fun stopWifi() {
         ctx?.mainHandler?.removeCallbacks(clearEvent)
         pendingLost?.let { ctx?.mainHandler?.removeCallbacks(it) }
         pendingLost = null
@@ -140,14 +167,6 @@ class NetworkPlugin : BaseIslandPlugin() {
         } catch (_: Exception) {
         }
         try {
-            connectivity.unregisterNetworkCallback(vpnCallback)
-        } catch (_: Exception) {
-        }
-        vpnNetworks.clear()
-        vpnLookup?.cancel()
-        vpnLookup = null
-        vpnName = null
-        try {
             context.unregisterReceiver(airplaneReceiver)
         } catch (_: Exception) {
         }
@@ -156,10 +175,19 @@ class NetworkPlugin : BaseIslandPlugin() {
         ssid = null
     }
 
-    override fun refresh() = render()
+    private fun stopVpn() {
+        try {
+            connectivity.unregisterNetworkCallback(vpnCallback)
+        } catch (_: Exception) {
+        }
+        vpnNetworks.clear()
+        vpnLookup?.cancel()
+        vpnLookup = null
+        vpnName = null
+    }
 
     private fun onWifi(network: Network, caps: NetworkCapabilities) {
-        if (ctx == null || !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return
+        if (ctx == null || !observingWifi || !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return
         if (network == wifiNetwork) {
             if (ssid == null) ssidFrom(caps)?.let { ssid = it }
             return
@@ -186,7 +214,7 @@ class NetworkPlugin : BaseIslandPlugin() {
 
     private fun onWifiLost(network: Network) {
         val c = ctx ?: return
-        if (network != wifiNetwork) return
+        if (!observingWifi || network != wifiNetwork) return
         wifiNetwork = null
         lostSsid = ssid
         val confirm = Runnable {
@@ -222,7 +250,7 @@ class NetworkPlugin : BaseIslandPlugin() {
         vpnLookup?.cancel()
         vpnLookup = c.scope.launch {
             val name = withContext(Dispatchers.IO) { runCatching { vpnOwnerLabel(network) }.getOrNull() }
-            if (network !in vpnNetworks) return@launch
+            if (ctx !== c || !observingVpn || network !in vpnNetworks) return@launch
             vpnName = name
             render()
             if (announce) announceVpn()
@@ -235,7 +263,7 @@ class NetworkPlugin : BaseIslandPlugin() {
         fun packageFor(uid: Int?): String? =
             uid?.takeIf { it > 0 }?.let { pm.getPackagesForUid(it)?.firstOrNull() }
 
-        val ownerUid = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) connectivity.getNetworkCapabilities(network)?.ownerUid else null
+        val ownerUid = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) connectivity.getNetworkCapabilities(network)?.ownerUid else null
         val pkg =
             packageFor(ownerUid)
                 ?: Settings.Secure.getString(context.contentResolver, "always_on_vpn_app")?.takeIf { it.isNotBlank() }
@@ -271,24 +299,7 @@ class NetworkPlugin : BaseIslandPlugin() {
         }
         val items = mutableListOf<IslandItem>()
         if (activity) event?.let { e ->
-            val tint = if (e.connected) null else Color.White.copy(alpha = 0.6f)
-            items += IslandItem(
-                key = WIFI_KEY,
-                priority = IslandPriority.NETWORK,
-                inlinePeek = true,
-                compactVisible = false,
-                placement = CompactPlacement.Dynamic,
-                compact = listOf(
-                    CompactCell("network.wifi.icon") {
-                        IslandIcon(R.drawable.rounded_android_wifi_3_bar_24, size = 18.dp, tint = tint ?: islandAccent())
-                    },
-                ),
-                line = LineContent(
-                    icon = { IslandIcon(R.drawable.rounded_android_wifi_3_bar_24, tint = tint ?: islandAccent()) },
-                    start = context.getString(if (e.connected) R.string.island_network_connected_to else R.string.island_network_disconnected_from),
-                    end = e.name,
-                ),
-            )
+            items += wifiIslandItem(context, e.connected, e.name)
         }
         if (activity && airplane) {
             items += IslandItem(
@@ -303,24 +314,7 @@ class NetworkPlugin : BaseIslandPlugin() {
                 ),
             )
         }
-        if (vpn) {
-            items += IslandItem(
-                key = VPN_KEY,
-                priority = IslandPriority.NETWORK,
-                inlinePeek = true,
-                placement = CompactPlacement.Dynamic,
-                compact = listOf(
-                    CompactCell("network.vpn.icon") {
-                        IslandIcon(R.drawable.rounded_vpn_key_24, size = 18.dp, tint = islandAccent())
-                    },
-                ),
-                line = LineContent(
-                    icon = { IslandIcon(R.drawable.rounded_vpn_key_24, tint = islandAccent()) },
-                    start = context.getString(R.string.island_network_connected_to),
-                    end = vpnName ?: context.getString(R.string.icon_vpn),
-                ),
-            )
-        }
+        if (vpn) items += vpnIslandItem(context, vpnName)
         publish(items)
     }
 
@@ -332,3 +326,26 @@ class NetworkPlugin : BaseIslandPlugin() {
         private const val WIFI_LOST_SETTLE_MS = 4000L
     }
 }
+
+internal fun wifiIslandItem(context: Context, connected: Boolean, name: String) = networkIslandItem(
+    NetworkPlugin.WIFI_KEY, R.drawable.rounded_android_wifi_3_bar_24,
+    context.getString(if (connected) R.string.island_network_connected_to else R.string.island_network_disconnected_from),
+    name, if (connected) null else Color.White.copy(alpha = 0.6f),
+)
+
+internal fun vpnIslandItem(context: Context, name: String?) = networkIslandItem(
+    NetworkPlugin.VPN_KEY, R.drawable.rounded_vpn_key_24,
+    context.getString(R.string.island_network_connected_to), name ?: context.getString(R.string.icon_vpn),
+)
+
+private fun networkIslandItem(key: String, icon: Int, title: String, name: String, tint: Color? = null) =
+    IslandItem(
+        key = key,
+        priorityGroup = "network",
+        priority = IslandPriority.NETWORK,
+        inlinePeek = true,
+        compactVisible = key != NetworkPlugin.WIFI_KEY,
+        placement = CompactPlacement.Dynamic,
+        compact = listOf(CompactCell("$key.icon") { IslandIcon(icon, size = 18.dp, tint = tint ?: islandAccent()) }),
+        line = LineContent(icon = { IslandIcon(icon, tint = tint ?: islandAccent()) }, start = title, end = name),
+    )

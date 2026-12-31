@@ -533,6 +533,25 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_refresh_24, R.string.island_window_recovery_note, R.string.island_window_recovery_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 92,
+            items = listOf(
+                WhatsNewItem(ISLAND),
+                WhatsNewItem(ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+                WhatsNewItem(ISLAND, "island_entry_network"),
+                WhatsNewItem(ISLAND, "island_entry_devices"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_isolation_title, R.string.playground_isolation_body),
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_countdown_note, R.string.island_countdown_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

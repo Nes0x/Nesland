@@ -2,15 +2,15 @@
 
 ## Unreleased
 
-- Recover unexpected overlay detachment using existing registered layers and bounded retries. Preserve current layout after a failed reattachment, remove stale touch windows, and retry after wake without overriding visibility or compatibility settings.
-
-- Use native source presentations with representative local sample activities and isolated simulated interactions in Playground mode.
-
-- Choose an automatic wallpaper color, primary, secondary, accent or neutral system palette role for Island icons and themed surfaces. The setting is shared by previews, automation and the in-place Playground. Older Android versions use available wallpaper and default palette colors.
-
-- Add an in-place Island Playground switch. Existing Island settings edit an ephemeral preference view; only allowlisted presentation inputs affect the live overlay. Synthetic sample sources replace real Island content during the session, and switching off or leaving the app discards edits. System controls, external automation and native source services retain their original persistent configuration.
+- Keep manual compatibility pause responsive after reconnecting to the current settings store.
+- Recover registered overlay layers after wake or a configuration change. Recheck touch and gesture windows independently and keep retries bounded by the current visibility and compatibility rules.
+- Try Island settings and sample activities in Playground mode. Search opens the switch. Sample controls use local data, and leaving restores the latest live items and existing automation hides without saving the draft.
+- Align countdowns with clock boundaries and keep unchanged timer items stable. Stop refreshing inactive samples and use alarm changes, expiry and recovery deadlines for the daily overview.
+- Ignore unrelated number ranges in Google Sports, clear outdated learned matches on filter changes and recheck access for NFC and flashlight controls.
+- Choose an automatic wallpaper color, primary, secondary, accent or neutral system palette role for Island icons and themed surfaces. Previews, shared presets and the in-place Playground use the same palette roles. Find this option alongside icon colors in Tasker. Older Android versions use available wallpaper and default palette colors.
 
 - Reconcile selected status bar icon masks and static hiding after screen wake or unlock without clearing unrelated requests or repeating the density workaround. On an unlocked SystemUI that still visibly shows a requested hidden icon, replay that icon flag once. Respect the locked-only setting.
+- Stop Wi-Fi, VPN and signal listeners when their features are off. Playground network samples use the selected filters without requesting phone access or reading live connections.
 - Coalesce status bar preference and connectivity events, avoid unchanged smart icon blacklist and battery percentage writes, and run fallback network checks only when a smart rule is enabled. Explicit wake recovery still reads live state.
 - Observe home wallpaper colors while the Island or a preview is visible. Apply the fixed palette consistently to glyphs, themed notification bubbles, colored capsules and their previews without recoloring photos or original app icons.
 

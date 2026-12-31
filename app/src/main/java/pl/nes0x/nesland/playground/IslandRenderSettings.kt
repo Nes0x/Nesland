@@ -89,14 +89,7 @@ internal object IslandRenderSettings {
         SettingsRepository.KEY_ISLAND_GLOW_RIM,
         SettingsRepository.KEY_ISLAND_GLOW_DYNAMIC,
         SettingsRepository.KEY_ISLAND_GLOW_COLOR,
-        SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE,
         SettingsRepository.KEY_ISLAND_NOTIF_HUB_ICONS,
-        SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SIDE,
-        SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE_SPLIT,
-        SettingsRepository.KEY_ISLAND_LIVE_ORDER,
-        SettingsRepository.KEY_ISLAND_SWIPE_SWITCH_BUBBLES,
-        SettingsRepository.KEY_ISLAND_MEDIA_BUBBLE_WIDE,
-        SettingsRepository.KEY_ISLAND_LIVE_UPDATES_EXPANDED,
         SettingsRepository.KEY_ISLAND_MAX_ITEMS,
         SettingsRepository.KEY_ISLAND_STATUSBAR_AWARE_WIDTH,
         SettingsRepository.KEY_ISLAND_STATUSBAR_IGNORE_NOTIFICATIONS,
@@ -114,6 +107,8 @@ internal object IslandRenderSettings {
             base == SettingsRepository.KEY_ISLAND_ANIMATION_SMOOTH_VARIANT ||
             base == SettingsRepository.KEY_ISLAND_PREVIEW_STAGE ||
             base == SettingsRepository.KEY_ISLAND_PREVIEW_RING ||
+            base == SettingsRepository.KEY_ISLAND_MEDIA_KEEP_EXPANDED ||
+            base == SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED ||
             base == SettingsRepository.KEY_ISLAND_DISMISSIBLE ||
             base == SettingsRepository.KEY_ISLAND_DISMISS_ON_OUTSIDE ||
             base == SettingsRepository.KEY_ISLAND_TAP_TO_OPEN_EXPANDED ||

@@ -64,6 +64,54 @@ class IslandPresentationCommandTest {
         assertEquals(0, destructiveCalls)
     }
 
+    @Test fun playgroundPreservesLiveHidesAndDismissalAndRejectsLateSamples() {
+        val message = item("notifications", content = "original")
+        controller.setItems("notifications", listOf(message))
+        assertEquals(IslandPresentationResult.APPLIED, apply(IslandPresentationAction.HIDE, "notifications"))
+        controller.dismissIsland()
+        controller.setPlayground(1L)
+        val sample = item("notifications", content = "example")
+        controller.setPlaygroundItems(1L, listOf(sample))
+        assertSame(sample, controller.state.value.items["notifications"])
+        assertFalse(controller.isDismissed)
+        assertEquals(IslandPresentationResult.BLOCKED, apply(IslandPresentationAction.RESTORE, "notifications"))
+        controller.setItems("notifications", listOf(message))
+        controller.setItems("media", listOf(item("song")))
+        assertEquals(setOf("notifications"), controller.state.value.items.keys)
+        controller.setPlayground(null)
+        controller.setPlaygroundItems(1L, listOf(sample))
+        assertTrue(controller.isDismissed)
+        assertEquals(setOf("song"), controller.state.value.items.keys)
+        assertEquals(0, destructiveCalls)
+    }
+
+    @Test fun playgroundDoesNotRestoreRemovedOrReplacedContentOrCarrySampleDismissal() {
+        controller.setItems("notifications", listOf(item("notifications", content = "old")))
+        apply(IslandPresentationAction.HIDE, "notifications")
+        controller.setPlayground(1L)
+        controller.dismissIsland()
+        controller.setItems("notifications", listOf(item("notifications", content = "new")))
+        controller.setPlayground(3L)
+        controller.setPlaygroundItems(1L, listOf(item("late")))
+        assertTrue(controller.state.value.items.isEmpty())
+        controller.setPlayground(null)
+        assertFalse(controller.isDismissed)
+        assertEquals("new", controller.state.value.items["notifications"]?.contentId)
+    }
+
+    @Test fun sampleBriefCannotReintroduceAnExplicitlyHiddenSource() {
+        val sample = item("timer", "timer")
+        controller.presentation = { _, _ -> com.sameerasw.essentials.island.model.Presentation.HIDDEN }
+        controller.setPlayground(1L)
+        controller.setPlaygroundItems(1L, listOf(sample))
+        assertTrue(controller.state.value.items.isEmpty())
+        assertFalse(controller.allowedInSampleBrief(sample))
+        controller.presentation = { _, _ -> com.sameerasw.essentials.island.model.Presentation.NORMAL }
+        assertTrue(controller.allowedInSampleBrief(sample))
+        controller.setPlayground(null)
+        assertFalse(controller.allowedInSampleBrief(sample))
+    }
+
     @Test fun presentationCommandsRespectCapabilityAndCurrentFocus() {
         controller.setItems("media", listOf(item("audio")))
         controller.setItems("notifications", listOf(item("message")))

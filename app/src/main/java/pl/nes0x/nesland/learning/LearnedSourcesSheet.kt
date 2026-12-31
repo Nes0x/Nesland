@@ -41,6 +41,8 @@ internal const val LEARN_SETTINGS_LINK = "learned_sources"
 
 @Composable
 internal fun LearnedSourcesEntry(source: LearnedSource? = null) {
+    val playground by pl.nes0x.nesland.playground.IslandPlayground.active.collectAsState()
+    if (playground) return
     var open by remember { mutableStateOf(false) }
     val title = if (source == null) R.string.learn_sources_title else R.string.learn_missing
     IconToggleItem(

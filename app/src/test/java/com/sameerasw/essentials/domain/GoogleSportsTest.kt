@@ -70,6 +70,13 @@ class GoogleSportsTest {
         assertEquals("Boston · Chicago", active(rows).single().teams)
     }
 
+    @Test fun unrelatedNumberRangeCannotBorrowTheFixtureFromAnotherField() {
+        val post = post("City vs United", "Round 2-3 • Live")
+        assertTrue(active(post).isEmpty())
+        post.notification.extras.putCharSequence(Notification.EXTRA_BIG_TEXT, "1-0 • 52'")
+        assertEquals("1-0", active(post).single().score)
+    }
+
     @Test fun aScoreInTheFixtureTitleDoesNotRepeatInTheTeamLabel() {
         val inline = post("City vs United 3-2 • 72'", "Premier League") { setProgress(90, 72, false) }
         val match = requireNotNull(GoogleSports.match(inline, locked = false))

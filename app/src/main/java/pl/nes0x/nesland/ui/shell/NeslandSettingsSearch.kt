@@ -86,7 +86,8 @@ internal data class SettingSearchEntry(
 internal fun SearchableItem.searchTarget(): DeepLinkTarget =
     when {
         featureKey == AppSettingsRegistry.FEATURE_KEY -> DeepLinkTarget.Settings(targetSettingHighlightKey)
-        featureKey == "Island" && (targetSettingHighlightKey == null || targetSettingHighlightKey == "island_enabled") -> DeepLinkTarget.Shell(NeslandTab.ISLAND, targetSettingHighlightKey)
+        featureKey == "Island" && com.sameerasw.essentials.ui.navigation.isIslandTabSetting(targetSettingHighlightKey) ->
+            DeepLinkTarget.Shell(NeslandTab.ISLAND, targetSettingHighlightKey)
         featureKey == "Island" && IslandDisplaySettingLinks.ownerFor(featureKey, targetSettingHighlightKey) == null ->
             DeepLinkTarget.Feature(ISLAND_ELEMENTS_FEATURE_ID, targetSettingHighlightKey)
         else -> DeepLinkTarget.Feature(featureKey, targetSettingHighlightKey)
@@ -126,6 +127,9 @@ internal fun settingsIndex(context: Context, permissions: List<PermissionItem>):
     }
 
     add(R.string.island_enable_title, DeepLinkTarget.Shell(NeslandTab.ISLAND, "island_enabled"), NeslandTab.ISLAND)
+    add(R.string.playground_mode_title,
+        DeepLinkTarget.Shell(NeslandTab.ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+        NeslandTab.ISLAND, R.string.playground_mode_desc)
     add(R.string.island_source_custom_items, DeepLinkTarget.Feature(ISLAND_BEHAVIOR_FEATURE_ID, "island_source_page:nesland_cards"), NeslandTab.ISLAND,
         R.string.creator_visibility_description)
     add(R.string.ux_search_media_visibility, DeepLinkTarget.Feature(ISLAND_BEHAVIOR_FEATURE_ID, "island_source_page:media"), NeslandTab.ISLAND,
