@@ -117,4 +117,4 @@ Enable the sections you want and change their order. Available live activity typ
 
 ## Local diagnostics
 
-Settings > Help > Crash reports saves recent uncaught application exceptions locally. Read, copy, share or clear the reports yourself. No automatic upload is performed. Android ANRs and native crashes may not be captured. The Diagnostics screen provides current Island, permission, element and overview state separately.
+Island > Errors and warnings > Reports and support contains local crash reports and issue reporting. Read, copy, share or clear recent uncaught application exceptions yourself. No automatic upload is performed. Android ANRs and native crashes may not be captured. Actual permission issues link to existing Settings permissions; the health panel does not duplicate that checklist.

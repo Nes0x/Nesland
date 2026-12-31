@@ -215,15 +215,15 @@ internal fun FeatureHelpBottomSheet(
                         SplitButtonDefaults.TrailingButton(
                             onClick = {
                                 HapticUtil.performUIHaptic(view)
-                                context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, "https://github.com/Nes0x/Nesland/issues".toUri()),
-                                )
+                                onDismissRequest()
+                                Destinations.openFeature(context, pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID,
+                                    com.sameerasw.essentials.domain.registry.AppSettingsRegistry.BUG_REPORT)
                             },
                             modifier = Modifier.height(40.dp),
                         ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.rounded_bug_report_24),
-                                contentDescription = stringResource(R.string.action_report_bug),
+                                painter = painterResource(id = R.drawable.rounded_monitor_heart_24),
+                                contentDescription = stringResource(R.string.health_title),
                                 modifier = Modifier.size(20.dp),
                             )
                         }

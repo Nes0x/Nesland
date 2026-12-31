@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Organize Errors and warnings around actual issues, diagnostic tools, and reports. Move crash reports and issue reporting out of Settings; redirect legacy links and contextual help shortcuts. Link missing permissions to their existing settings, and avoid duplicated capability and permission checklists.
+- Keep an unchanged, verified alarm visible during refresh; publish only when its presentation or actual action changes. Clear invalid or expired alarms and respect a lost privileged connection.
+
 - Centralize Island diagnostics in Errors and warnings, removing duplicate clock and custom-element tools and moving detailed blur checks to the health page. Legacy Creator diagnostic links open the health page.
 
 - Invalidate the verified alarm cache after clock changes and clock-app exit; keep an explicitly enabled recovery session active through alarm replacement, cancellation and transient read failures. Refresh the Island and daily overview consistently.

@@ -65,6 +65,9 @@ object Destinations {
         highlightKey: String? = null,
     ): AppRoute {
         if (featureId == AppSettingsRegistry.FEATURE_KEY) {
+            if (highlightKey in setOf(AppSettingsRegistry.BUG_REPORT, AppSettingsRegistry.CRASH_REPORTS)) {
+                return featureRoute(ISLAND_ISSUES_FEATURE_ID, highlightKey)
+            }
             return AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = AppSettingsRegistry.canonicalBackupKey(highlightKey))
         }
         val feature = feature(featureId)
@@ -85,7 +88,7 @@ object Destinations {
         when (target) {
             is DeepLinkTarget.Feature -> featureRoute(target.featureId, target.settingKey)
             is DeepLinkTarget.Tab -> AppRoute.HomeTab(target.tab)
-            is DeepLinkTarget.Settings -> AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = AppSettingsRegistry.canonicalBackupKey(target.key))
+            is DeepLinkTarget.Settings -> featureRoute(AppSettingsRegistry.FEATURE_KEY, target.key)
             is DeepLinkTarget.Shell -> if (target.tab == NeslandTab.BUILDER && target.settingKey == BUILDER_DIAGNOSTICS_LINK)
                 featureRoute(ISLAND_ISSUES_FEATURE_ID)
             else AppRoute.HomeTab(DIYTabs.ESSENTIALS, highlightSetting = target.settingKey, shellTab = target.tab)

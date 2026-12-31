@@ -80,7 +80,7 @@ class AlarmPlugin : BaseIslandPlugin() {
     private var registered = false
     private var lookup: Job? = null
     private var manualObserver: Job? = null
-    private var publishedTime: Long? = null
+    private var publishedAlarm: AlarmPresentation? = null
     private val recheck = Runnable { render() }
 
     private val receiver = object : BroadcastReceiver() {
@@ -91,7 +91,7 @@ class AlarmPlugin : BaseIslandPlugin() {
         val owner = ctx ?: return
         manualObserver = owner.scope.launch {
             combine(NextAlarm.manualRecovery, NextAlarm.refreshRevision) { manual, revision -> manual to revision }.drop(1).collect {
-                if (ctx === owner && settings.isIslandShowAlarmEnabled()) render(clear = true)
+                if (ctx === owner && settings.isIslandShowAlarmEnabled()) render()
             }
         }
         try {
@@ -113,7 +113,7 @@ class AlarmPlugin : BaseIslandPlugin() {
         manualObserver = null
         lookup?.cancel()
         lookup = null
-        publishedTime = null
+        publishedAlarm = null
         ctx?.mainHandler?.removeCallbacks(recheck)
         if (registered) {
             try {
@@ -132,16 +132,16 @@ class AlarmPlugin : BaseIslandPlugin() {
 
     override fun refresh() {
         ctx ?: return
-        render(clear = true)
+        render()
     }
 
-    private fun render(clear: Boolean = false) {
+    private fun render() {
         val owner = ctx ?: return
         owner.mainHandler.removeCallbacks(recheck)
         lookup?.cancel()
         lookup = null
         if (!settings.isIslandShowAlarmEnabled()) {
-            publishedTime = null
+            publishedAlarm = null
             publish(null)
             return
         }
@@ -157,8 +157,16 @@ class AlarmPlugin : BaseIslandPlugin() {
             renderResolved(null, masked = false)
             return
         }
-        if (clear || (publishedTime ?: 0L) <= System.currentTimeMillis()) {
-            publishedTime = null
+        // Keep the last verified presentation during a normal recheck. Removing it
+        // before every read causes a false exit/entrance animation when the alarm
+        // has not changed. Expired/out-of-window alarms or lost access still clear.
+        if (!canRetainAlarmDuringRefresh(
+                publishedAlarm?.alarm?.triggerTime,
+                System.currentTimeMillis(),
+                settings.getIslandAlarmWindowHours() * HOUR_MS,
+                AlarmPrivilegedReader.hasAccess(context),
+            )) {
+            publishedAlarm = null
             publish(null)
         }
         lookup = owner.scope.launch {
@@ -180,7 +188,7 @@ class AlarmPlugin : BaseIslandPlugin() {
             if (masked) minOf(ms, NextAlarm.verifiedRefreshIntervalMs()) else ms)
 
         if (info == null || info.triggerTime <= now) {
-            publishedTime = null
+            publishedAlarm = null
             publish(null)
             if (masked) c.mainHandler.postDelayed(recheck, NextAlarm.retryDelayMs())
             return
@@ -188,7 +196,7 @@ class AlarmPlugin : BaseIslandPlugin() {
         val untilWindow = info.triggerTime - windowMs - now
         if (untilWindow > 0) {
             recheckAfter(untilWindow + 1_000L)
-            publishedTime = null
+            publishedAlarm = null
             publish(null)
             return
         }
@@ -200,10 +208,18 @@ class AlarmPlugin : BaseIslandPlugin() {
             CalendarEventUtil.formatRelativeTimeCompact(context, info.triggerTime, now)
         } else null
         recheckAfter(untilAlarm % 60_000L + 50L)
-        publishedTime = info.triggerTime
         val title = context.getString(R.string.island_show_alarm_title)
         val remainingFull = CalendarEventUtil.formatRelativeTime(context, info.triggerTime, now)
         val compactText = remaining ?: shortTime.takeUnless { hideTime }
+        val lineEnd = listOfNotNull(
+            fullTime.takeUnless { hideTime },
+            remaining?.let { context.getString(R.string.status_glance_calendar_event_in_time, it) },
+        ).joinToString(" · ")
+        val presentation = AlarmPresentation(info, title, compactText, lineEnd, fullTime, remainingFull)
+        // Equality covers both the rendered text and the real alarm action. A
+        // countdown or new PendingIntent can still update the existing item.
+        if (publishedAlarm == presentation) return
+        publishedAlarm = presentation
         publish(
             IslandItem(
                 key = ITEM_KEY,
@@ -217,10 +233,7 @@ class AlarmPlugin : BaseIslandPlugin() {
                 line = LineContent(
                     icon = { IslandIcon(R.drawable.rounded_alarm_24, tint = islandAccent()) },
                     start = title,
-                    end = listOfNotNull(
-                        fullTime.takeUnless { hideTime },
-                        remaining?.let { context.getString(R.string.status_glance_calendar_event_in_time, it) },
-                    ).joinToString(" · "),
+                    end = lineEnd,
                 ),
                 expanded = ExpandedContent { scope ->
                     AlarmExpanded(title, fullTime, remainingFull, scope) { info.open(context) }
@@ -278,6 +291,18 @@ internal fun isAutomationAlarmSource(packageName: String?): Boolean =
 
 internal fun mayRecoverAlarm(hasPublicAlarm: Boolean, automationMasked: Boolean, manualRequest: Boolean, manualActive: Boolean): Boolean =
     automationMasked || (!hasPublicAlarm && (manualRequest || manualActive))
+
+internal fun canRetainAlarmDuringRefresh(triggerTime: Long?, now: Long, windowMs: Long, hasAccess: Boolean): Boolean =
+    hasAccess && triggerTime != null && triggerTime > now && triggerTime - now <= windowMs
+
+internal data class AlarmPresentation(
+    val alarm: ResolvedClockAlarm,
+    val title: String,
+    val compactText: String?,
+    val lineEnd: String,
+    val fullTime: String,
+    val remainingFull: String,
+)
 
 internal fun alarmRefreshIntervalMs(clockInForeground: Boolean): Long =
     if (clockInForeground) 5_000L else 60_000L

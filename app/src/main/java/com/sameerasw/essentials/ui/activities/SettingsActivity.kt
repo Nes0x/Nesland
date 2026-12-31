@@ -12,8 +12,6 @@ package com.sameerasw.essentials
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import com.sameerasw.essentials.ui.core.cards.MessageDialog
-import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
@@ -79,7 +77,6 @@ import com.sameerasw.essentials.ui.core.pickers.PrivilegedModePicker
 import com.sameerasw.essentials.ui.core.sheets.HiddenDebuggingHelpBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.InstructionsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.ResetAllInfoBottomSheet
-import com.sameerasw.essentials.ui.core.sheets.CrashReportsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.UpdateBottomSheet
 import com.sameerasw.essentials.ui.features.consciousgate.HoldToContinueButton
 import com.sameerasw.essentials.ui.features.system.AutoBackupSetting
@@ -218,7 +215,6 @@ fun SettingsContent(
     var showUpdateSheet by remember { mutableStateOf(false) }
     var showWhatsNewSheet by rememberSaveable { mutableStateOf(false) }
     var showResetAllInfo by remember { mutableStateOf(false) }
-    var showCrashReports by remember { mutableStateOf(false) }
     var showPresetCatalog by remember { mutableStateOf(false) }
     var backupAction by rememberSaveable { mutableStateOf<BackupAction?>(null) }
     var showHiddenDebuggingHelpSheet by remember { mutableStateOf(false) }
@@ -265,9 +261,6 @@ fun SettingsContent(
     backupAction?.let { action ->
         NeslandBackupWorkflow(action, onDismiss = { backupAction = null },
             onApplied = { viewModel.check(context) }, onEssentialsMigration = onOpenEssentialsMigration)
-    }
-    if (showCrashReports) {
-        CrashReportsBottomSheet(onDismissRequest = { showCrashReports = false })
     }
     if (showHiddenDebuggingHelpSheet) {
         HiddenDebuggingHelpBottomSheet(
@@ -688,31 +681,7 @@ fun SettingsContent(
                     showToggle = false,
                     onClick = { showInstructionsSheet = true },
                 )
-                IconToggleItem(
-                    pastelIcon = true,
-                    iconRes = R.drawable.rounded_description_24,
-                    title = stringResource(R.string.crash_reports_title),
-                    titleRes = R.string.crash_reports_title,
-                    modifier = Modifier.settingRow(AppSettingsRegistry.CRASH_REPORTS, highlightSetting),
-                    showToggle = false,
-                    onClick = { showCrashReports = true },
-                )
-                IconToggleItem(
-                    pastelIcon = true,
-                    iconRes = R.drawable.rounded_bug_report_24,
-                    title = stringResource(R.string.ns_settings_bug_report),
-                    titleRes = R.string.ns_settings_bug_report,
-                    modifier = Modifier.settingRow(AppSettingsRegistry.BUG_REPORT, highlightSetting),
-                    showToggle = false,
-                    onClick = {
-                        context.startActivity(
-                            Intent(
-                                Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/Nes0x/Nesland/issues"),
-                            ),
-                        )
-                    },
-                )
+
             }
         }
 

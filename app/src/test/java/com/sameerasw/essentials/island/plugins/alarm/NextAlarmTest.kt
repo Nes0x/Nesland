@@ -88,6 +88,24 @@ class NextAlarmTest {
         assertFalse(isAlarmCacheFresh(2L, 2L, 0L, 0L, false))
     }
 
+    @Test fun aNormalRefreshRetainsOnlyAnUnexpiredVerifiedAlarmWithinTheWindow() {
+        assertTrue(canRetainAlarmDuringRefresh(10_000L, 1_000L, 10_000L, true))
+        assertFalse(canRetainAlarmDuringRefresh(null, 1_000L, 10_000L, true))
+        assertFalse(canRetainAlarmDuringRefresh(1_000L, 1_000L, 10_000L, true))
+        assertFalse(canRetainAlarmDuringRefresh(10_000L, 1_000L, 5_000L, true))
+        assertFalse(canRetainAlarmDuringRefresh(10_000L, 1_000L, 10_000L, false))
+    }
+
+    @Test fun unchangedAlarmPresentationDoesNotRequirePublishingANewIslandItem() {
+        val alarm = ResolvedClockAlarm(10_000L, "clock")
+        val item = AlarmPresentation(alarm, "Alarm", "08:00", "08:00", "08:00", "In 1 hour")
+        assertEquals(item, item.copy(alarm = alarm.copy()))
+        assertNotEquals(item, item.copy(alarm = alarm.copy(triggerTime = 20_000L)))
+        assertNotEquals(item, item.copy(alarm = alarm.copy(sourcePackage = "other.clock")))
+        assertNotEquals(item, item.copy(remainingFull = "In 59 minutes"))
+        assertNotEquals(item, item.copy(compactText = null))
+    }
+
     @Test fun alarmReadCancellationIsNotSwallowed() = runBlocking {
         val result = runCatching { readAlarmSafely<Long> { throw CancellationException("closed") } }
         assertTrue(result.exceptionOrNull() is CancellationException)

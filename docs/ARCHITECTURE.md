@@ -69,7 +69,7 @@ The onboarding flow is hosted above the app shell only when needed; fresh setup 
 
 ## Diagnostics and data
 
-Settings and configuration files are local. Uncaught app exceptions generate local crash reports using LogManager; the Help section allows viewing, copying, sharing or clearing them. Reports are not sent automatically. Android ANRs and native process termination are not guaranteed to produce a report.
+Settings and configuration files are local. Uncaught app exceptions generate local crash reports using LogManager; Island > Errors and warnings allows viewing, copying, sharing or clearing them. Reports are not sent automatically. Android ANRs and native process termination are not guaranteed to produce a report.
 
 See [Structure](STRUCTURE.md), [Island](ISLAND.md) and [maintenance and regression checks](FORK.md).
 

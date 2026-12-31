@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
@@ -33,11 +34,12 @@ import com.sameerasw.essentials.ui.core.cards.MessageSeverity
 import com.sameerasw.essentials.ui.core.cards.MessageSeverityIcon
 import com.sameerasw.essentials.ui.core.sheets.CrashReportsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.BackdropBlurUnavailableBottomSheet
-import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.*
 import com.sameerasw.essentials.ui.modifiers.linkTarget
+import com.sameerasw.essentials.ui.modifiers.highlight
+import pl.nes0x.nesland.ui.design.NeslandDisclosure
+import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
 import com.sameerasw.essentials.ui.navigation.Destinations
-import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.BuildConfig
 import pl.nes0x.nesland.R
@@ -92,17 +94,18 @@ internal fun IslandHealthRootCard(viewModel: MainViewModel, onOpen: () -> Unit) 
 internal fun IslandHealthPage(viewModel: MainViewModel) {
     val context = LocalContext.current
     var refresh by remember { mutableIntStateOf(0) }
-    var permissions by remember { mutableStateOf<List<String>?>(null) }
     var crashes by remember { mutableStateOf(false) }
     var showBlurDetails by remember { mutableStateOf(false) }
     var checkingAlarm by remember { mutableStateOf(false) }
+    var showPerformance by remember { mutableStateOf(false) }
+    var showInformation by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snapshot = rememberIslandHealth(viewModel, refresh)
     fun reload() { viewModel.check(context); refresh++ }
     fun openAction(issue: IslandIssue) {
         when (issue.action) {
             HealthAction.NONE -> Unit
-            HealthAction.PERMISSIONS -> permissions = issue.permissions
+            HealthAction.PERMISSIONS -> Destinations.openFeature(context, AppSettingsRegistry.FEATURE_KEY, AppSettingsRegistry.PERMISSIONS)
             HealthAction.ACCESSIBILITY_SETTINGS -> com.sameerasw.essentials.utils.PermissionUtils.openAccessibilitySettings(context)
             HealthAction.NOTIFICATION_SETTINGS -> runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
             HealthAction.SOURCES -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID)
@@ -121,13 +124,6 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             HealthAction.CARDS -> context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
         }
     }
-    permissions?.let { keys ->
-        PermissionsBottomSheet(
-            onDismissRequest = { permissions = null; reload() },
-            featureTitle = stringResource(R.string.health_title),
-            permissions = PermissionUIHelper.getPermissionItems(keys, context, viewModel),
-        )
-    }
     if (crashes) CrashReportsBottomSheet { crashes = false; reload() }
     if (showBlurDetails && snapshot != null) {
         BackdropBlurUnavailableBottomSheet(status = snapshot.blurStatus, onDismissRequest = { showBlurDetails = false; reload() })
@@ -141,11 +137,14 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             Text(stringResource(R.string.health_checking))
             return@IslandSettingsPage
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SummaryCard(health.errors, R.string.health_errors, MessageSeverity.Error, Modifier.weight(1f))
-            SummaryCard(health.warnings, R.string.health_warnings, MessageSeverity.Warning, Modifier.weight(1f))
-        }
-        if (health.errors == 0 && health.warnings == 0) {
+        val mainIssues = health.issues.filter { it.severity != MessageSeverity.Information }
+        val information = health.issues.filter { it.severity == MessageSeverity.Information }
+        if (mainIssues.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SummaryCard(health.errors, R.string.health_errors, MessageSeverity.Error, Modifier.weight(1f))
+                SummaryCard(health.warnings, R.string.health_warnings, MessageSeverity.Warning, Modifier.weight(1f))
+            }
+        } else if (snapshot.facts.enabled && !snapshot.facts.paused) {
             Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
                 Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.rounded_check_24), null, tint = MaterialTheme.colorScheme.primary)
@@ -159,74 +158,67 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
         listOf(
             MessageSeverity.Error to R.string.health_errors,
             MessageSeverity.Warning to R.string.health_warnings,
-            MessageSeverity.Information to R.string.health_limits,
         ).forEach { (severity, heading) ->
-            val group = health.issues.filter { it.severity == severity }
+            val group = mainIssues.filter { it.severity == severity }
             if (group.isNotEmpty()) IslandSettingsSection(heading) {
                 group.forEach { issue -> IssueCard(issue) { openAction(issue) } }
             }
         }
-        IslandSettingsSection(R.string.health_tools_title) {
-            IconToggleItem(iconRes = R.drawable.rounded_refresh_24, title = stringResource(R.string.health_refresh),
-                titleRes = R.string.health_refresh, showToggle = false, onClick = ::reload)
-            IconToggleItem(iconRes = R.drawable.rounded_content_copy_24, title = stringResource(R.string.health_copy),
-                titleRes = R.string.health_copy, description = stringResource(R.string.health_copy_desc),
-                descriptionRes = R.string.health_copy_desc, showToggle = false, onClick = {
-                    copyHealth(context, snapshot)
-                })
-            IconToggleItem(iconRes = R.drawable.rounded_monitor_heart_24, title = stringResource(R.string.card_diag_title),
-                titleRes = R.string.card_diag_title, description = stringResource(R.string.ux_diagnostics_help),
-                showToggle = false, onClick = { context.startActivity(Intent(context, CardDiagnosticsActivity::class.java)) })
-            IconToggleItem(iconRes = R.drawable.rounded_filter_alt_24, title = stringResource(R.string.island_rule_check),
-                titleRes = R.string.island_rule_check, showToggle = false,
-                onClick = { Destinations.openFeature(context, ISLAND_BEHAVIOR_FEATURE_ID) })
-            IconToggleItem(iconRes = R.drawable.rounded_timer_24, title = stringResource(R.string.island_timer_diagnostic_title),
-                titleRes = R.string.island_timer_diagnostic_title, description = stringResource(R.string.island_timer_diagnostic_desc),
-                descriptionRes = R.string.island_timer_diagnostic_desc, showToggle = false, onClick = { copyClockDiagnostics(context) })
-            IconToggleItem(iconRes = R.drawable.rounded_alarm_24, title = stringResource(R.string.health_alarm_check),
-                titleRes = R.string.health_alarm_check, description = stringResource(if (checkingAlarm) R.string.health_checking else alarmStatusText(snapshot.facts.alarmStatus)),
-                showToggle = false, enabled = !checkingAlarm, onClick = {
-                    scope.launch {
-                        checkingAlarm = true
-                        try { NextAlarm.resolveTime(context, tryPrivilegedWhenMissing = true) } finally { checkingAlarm = false }
+        if (information.isNotEmpty()) {
+            if (!snapshot.facts.enabled || snapshot.facts.paused) {
+                IslandSettingsSection(R.string.health_limits) {
+                    information.forEach { issue -> IssueCard(issue) { openAction(issue) } }
+                }
+            } else {
+                IslandSettingsSection(R.string.health_limits) {
+                    IconToggleItem(iconRes = R.drawable.rounded_info_24, title = stringResource(R.string.health_information),
+                        titleRes = R.string.health_information, description = stringResource(R.string.health_information_count, information.size),
+                        showToggle = false, onClick = { showInformation = !showInformation },
+                        trailingContent = { NeslandDisclosureChevron(showInformation) })
+                    NeslandDisclosure(showInformation) {
+                        information.forEach { issue -> IssueCard(issue) { openAction(issue) } }
                     }
-                })
-            IconToggleItem(iconRes = R.drawable.rounded_bug_report_24, title = stringResource(R.string.crash_reports_title),
-                titleRes = R.string.crash_reports_title, description = stringResource(R.string.health_crash_count, snapshot.crashReports),
-                showToggle = false, onClick = { crashes = true })
-            VisualDiagnosticsCard()
+                }
+            }
         }
-        IslandSettingsSection(R.string.health_checks_title) {
-            CheckRow(R.string.island_title, snapshot.facts.enabled)
-            CheckRow(R.string.perm_accessibility_title, snapshot.facts.accessibility) { permissions = listOf("ACCESSIBILITY") }
-            CheckRow(R.string.health_accessibility_connected, snapshot.facts.accessibilityConnected)
-            CheckRow(R.string.perm_notif_listener_title, snapshot.facts.notificationAccess) { permissions = listOf("NOTIFICATION_LISTENER") }
-            CheckRow(R.string.health_notification_connected, snapshot.facts.notificationConnected)
-            CheckRow(R.string.perm_write_secure_title, snapshot.facts.secureSettings) { permissions = listOf("WRITE_SECURE_SETTINGS") }
-            CheckRow(R.string.health_privileged_access, snapshot.facts.privilegedAccess) { permissions = listOf("SHIZUKU") }
-            CheckRow(R.string.perm_usage_stats_title, snapshot.facts.usageAccess) { permissions = listOf("USAGE_STATS") }
-            CheckRow(R.string.island_show_calls_title, snapshot.callAccess) { permissions = listOf("READ_PHONE_STATE", "READ_CONTACTS") }
-            CheckRow(R.string.perm_calendar_title, snapshot.calendarAccess) { permissions = listOf("READ_CALENDAR") }
-            CheckRow(R.string.perm_nearby_devices_title, snapshot.bluetoothAccess) { permissions = listOf("BLUETOOTH_CONNECT") }
-        }
-        IslandSettingsSection(R.string.health_device_title) {
-            CheckRow(R.string.island_show_nfc_title, snapshot.hardware.nfcAvailable)
-            CheckRow(R.string.health_nfc_access, snapshot.facts.nfcAccess) { permissions = listOf("SHIZUKU") }
-            CheckRow(R.string.feat_flashlight_title, snapshot.hardware.flashAvailable?.let { it && !snapshot.hardware.flashlightRestricted })
-            CheckRow(R.string.island_show_devices_title, snapshot.hardware.bluetoothAvailable)
-            CheckRow(R.string.island_backdrop_blur_title, snapshot.blurStatus == com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport.Status.Available) { showBlurDetails = true }
-            CheckRow(R.string.island_haptics_title, snapshot.hapticStatus == null)
-        }
-        IslandSettingsSection(R.string.health_sources) {
-            DiagnosticTextRow(R.string.health_active_source_count, stringResource(R.string.health_fraction, snapshot.activeSources.size, snapshot.facts.configured.size))
-            DiagnosticTextRow(R.string.learn_sources_title, snapshot.facts.learnedRules.toString())
-            DiagnosticTextRow(R.string.health_providers, stringResource(R.string.health_fraction, snapshot.configuredProviders - snapshot.facts.unverifiedProviders, snapshot.configuredProviders))
-            DiagnosticTextRow(R.string.health_blocked_cards, snapshot.facts.blockedCards.toString())
-            DiagnosticTextRow(R.string.island_show_timers_title, stringResource(timerStatusText(snapshot.facts.timer)))
-            DiagnosticTextRow(R.string.island_show_navigation_title, stringResource(navigationStatusText(snapshot.facts.navigation)))
-            DiagnosticTextRow(R.string.island_show_alarm_title, stringResource(alarmStatusText(snapshot.facts.alarmStatus)))
-            DiagnosticTextRow(R.string.compatibility_title, stringResource(if (snapshot.facts.paused) R.string.health_paused_short else R.string.health_ready))
+        IslandSettingsSection(R.string.health_tools_title) {
+            DiagnosticAction(R.drawable.rounded_refresh_24, R.string.health_refresh, onClick = ::reload)
+            DiagnosticAction(R.drawable.rounded_content_copy_24, R.string.health_copy,
+                description = stringResource(R.string.health_copy_desc), descriptionRes = R.string.health_copy_desc) { copyHealth(context, snapshot) }
+            DiagnosticAction(R.drawable.rounded_alarm_24, R.string.health_alarm_check,
+                description = stringResource(if (checkingAlarm) R.string.health_checking else alarmStatusText(snapshot.facts.alarmStatus)),
+                enabled = !checkingAlarm) {
+                scope.launch {
+                    checkingAlarm = true
+                    try { NextAlarm.resolveTime(context, tryPrivilegedWhenMissing = true) } finally { checkingAlarm = false }
+                }
+            }
+            DiagnosticAction(R.drawable.rounded_timer_24, R.string.island_timer_diagnostic_title,
+                description = stringResource(R.string.island_timer_diagnostic_desc), descriptionRes = R.string.island_timer_diagnostic_desc) { copyClockDiagnostics(context) }
+            DiagnosticAction(R.drawable.rounded_monitor_heart_24, R.string.card_diag_title,
+                description = stringResource(R.string.ux_diagnostics_help), descriptionRes = R.string.ux_diagnostics_help) {
+                context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
+            }
+            DiagnosticAction(R.drawable.rounded_blur_on_24, R.string.island_backdrop_blur_title,
+                description = stringResource(if (snapshot.blurStatus == com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport.Status.Available)
+                    R.string.health_ready else R.string.health_unavailable)) { showBlurDetails = true }
             SourceStatusDisclosure(snapshot)
+            IconToggleItem(iconRes = R.drawable.rounded_speed_24, title = stringResource(R.string.label_visual_diagnostics),
+                titleRes = R.string.label_visual_diagnostics, showToggle = false, onClick = { showPerformance = !showPerformance },
+                trailingContent = { NeslandDisclosureChevron(showPerformance) })
+            NeslandDisclosure(showPerformance) { VisualDiagnosticsCard() }
+        }
+
+        IslandSettingsSection(R.string.health_reports_title) {
+            DiagnosticAction(R.drawable.rounded_description_24, R.string.crash_reports_title,
+                description = stringResource(R.string.health_crash_count, snapshot.crashReports),
+                modifier = Modifier.highlight(AppSettingsRegistry.CRASH_REPORTS)) { crashes = true }
+            DiagnosticAction(R.drawable.rounded_bug_report_24, R.string.ns_settings_bug_report,
+                description = stringResource(R.string.health_report_bug_desc), descriptionRes = R.string.health_report_bug_desc,
+                modifier = Modifier.highlight(AppSettingsRegistry.BUG_REPORT)) {
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Nes0x/Nesland/issues"))) }
+                    .onFailure { Toast.makeText(context, R.string.health_report_open_failed, Toast.LENGTH_SHORT).show() }
+            }
         }
     }
 }
@@ -246,7 +238,7 @@ private fun SummaryCard(count: Int, label: Int, severity: MessageSeverity, modif
 @Composable
 private fun IssueCard(issue: IslandIssue, onOpen: () -> Unit) {
     val tint = issueTint(issue.severity)
-    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+    Surface(Modifier.fillMaxWidth(),
         color = if (issue.severity == MessageSeverity.Information) MaterialTheme.colorScheme.surfaceContainerHigh
         else lerp(MaterialTheme.colorScheme.surfaceContainerHigh, tint, 0.09f)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -259,7 +251,6 @@ private fun IssueCard(issue: IslandIssue, onOpen: () -> Unit) {
                 Text(issue.affectedSources.mapNotNull { islandSourceLabels[it]?.title }.map { stringResource(it) }.joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text(stringResource(R.string.health_solution), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
             Text(stringResource(issue.resolution), style = MaterialTheme.typography.bodyMedium)
             if (issue.action != HealthAction.NONE) OutlinedButton(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
@@ -270,17 +261,25 @@ private fun IssueCard(issue: IslandIssue, onOpen: () -> Unit) {
 }
 
 @Composable
-private fun CheckRow(label: Int, ready: Boolean?, onClick: (() -> Unit)? = null) {
-    val state = when (ready) { true -> R.string.health_ready; false -> R.string.health_unavailable; null -> R.string.health_unknown }
+private fun DiagnosticAction(
+    iconRes: Int,
+    titleRes: Int,
+    description: String? = null,
+    descriptionRes: Int? = null,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
     IconToggleItem(
-        title = stringResource(label), titleRes = label,
-        description = stringResource(state), descriptionRes = state,
-        showToggle = false, onClick = onClick,
-        leadingIcon = {
-            Icon(painterResource(if (ready == true) R.drawable.rounded_check_24 else R.drawable.rounded_help_24),
-                null, tint = if (ready == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-        },
-        trailingContent = if (onClick != null) { { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) } } else null,
+        iconRes = iconRes,
+        title = stringResource(titleRes),
+        titleRes = titleRes,
+        description = description,
+        descriptionRes = descriptionRes,
+        modifier = modifier,
+        showToggle = false,
+        enabled = enabled,
+        onClick = onClick,
     )
 }
 
@@ -290,12 +289,15 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
     Column {
         IconToggleItem(
             iconRes = R.drawable.rounded_widgets_24, title = stringResource(R.string.health_all_sources),
-            titleRes = R.string.health_all_sources, showToggle = false, onClick = { expanded = !expanded },
+            titleRes = R.string.health_all_sources, description = stringResource(R.string.health_fraction, snapshot.activeSources.size, snapshot.facts.configured.size), showToggle = false, onClick = { expanded = !expanded },
             trailingContent = { pl.nes0x.nesland.ui.design.NeslandDisclosureChevron(expanded) },
         )
         pl.nes0x.nesland.ui.design.NeslandDisclosure(expanded) {
             val presence by com.sameerasw.essentials.island.state.IslandItemsState.presence.collectAsState()
-            islandSourceLabels.entries.sortedBy { it.key !in snapshot.facts.configured }.forEach { (id, label) ->
+            if (snapshot.facts.configured.isEmpty()) {
+                DiagnosticTextRow(R.string.health_all_sources, stringResource(R.string.health_no_configured_sources))
+            }
+            islandSourceLabels.entries.filter { it.key in snapshot.facts.configured }.sortedBy { it.key !in snapshot.activeSources }.forEach { (id, label) ->
                 val group = when (id) {
                     "calls" -> "call"
                     "live_updates" -> "progress"
@@ -304,10 +306,11 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
                 }
                 val state = when {
                     id in snapshot.facts.blockedHardware -> R.string.health_unavailable
-                    id !in snapshot.facts.configured -> R.string.health_inactive
                     id !in snapshot.activeSources -> R.string.health_unavailable
                     presence[group] == com.sameerasw.essentials.island.state.IslandPresence.Shown -> R.string.health_shown
                     presence[group] == com.sameerasw.essentials.island.state.IslandPresence.Hidden -> R.string.health_filtered
+                    id == "timer" -> timerStatusText(snapshot.facts.timer)
+                    id == "navigation" -> navigationStatusText(snapshot.facts.navigation)
                     else -> R.string.health_ready
                 }
                 DiagnosticTextRow(label.title, stringResource(state))
@@ -318,9 +321,11 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
 
 @Composable
 private fun DiagnosticTextRow(label: Int, value: String) {
-    Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

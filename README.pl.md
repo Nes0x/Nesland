@@ -41,7 +41,7 @@ W sekcji **Wyspa → Źródła → Wyuczone źródła i śledzenie** możesz nau
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
-- W sekcji **Wyspa → Błędy i ostrzeżenia** sprawdź brakujące uprawnienia, ograniczenia telefonu, możliwe rozwiązania i całą diagnostykę wyspy.
+- W sekcji **Wyspa → Błędy i ostrzeżenia** sprawdź problemy i ich rozwiązania, diagnostykę, raporty awarii i zgłaszanie błędów.
 - W sekcji Wyspa → Elementy użyj zębatki obok NFC, aby wybrać otwieranie ustawień lub wyłączanie NFC po uzyskaniu dostępu. Przy Google Sports wybierz drużyny, informacje o meczu i czas wyświetlania wyników końcowych. Osobna ikona oznacza aplikacje dostępne tylko w innym profilu.
 - Gdy wyspa zacznie się zwijać, możesz przejąć kontrolę nad animacją, przeciągając ją palcem.
 - Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.

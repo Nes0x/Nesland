@@ -397,6 +397,10 @@ object FeatureRegistry {
                 iconRes = R.drawable.rounded_monitor_heart_24,
                 category = R.string.cat_interface,
                 description = R.string.health_description,
+                searchableSettings = listOf(
+                    SearchSetting(R.string.crash_reports_title, R.string.health_crash_report_desc, AppSettingsRegistry.CRASH_REPORTS),
+                    SearchSetting(R.string.ns_settings_bug_report, R.string.health_report_bug_desc, AppSettingsRegistry.BUG_REPORT),
+                ),
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,

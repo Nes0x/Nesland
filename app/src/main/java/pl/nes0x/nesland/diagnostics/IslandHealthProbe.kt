@@ -40,15 +40,9 @@ import pl.nes0x.nesland.learning.LearnedSources
 
 internal data class IslandHealthSnapshot(
     val facts: IslandHealthFacts,
-    val hardware: IslandHardwareSupport,
     val activeSources: Set<String>,
-    val callAccess: Boolean,
-    val calendarAccess: Boolean,
-    val bluetoothAccess: Boolean,
-    val configuredProviders: Int,
     val crashReports: Int,
     val blurStatus: IslandBackdropBlurSupport.Status,
-    val hapticStatus: Int?,
 ) {
     val report: IslandHealth get() = IslandHealthEvaluator.evaluate(facts)
 }
@@ -115,9 +109,8 @@ internal object IslandHealthProbe {
             blockedCards = cardReport?.summary?.blocked ?: 0,
             competingAccessibility = cardReport?.state?.essentialsAccessibilityEnabled == true,
         )
-        return IslandHealthSnapshot(facts, hardware, IslandSourceAvailability.active(configured, prerequisites),
-            prerequisites.callAccess, prerequisites.calendarAccess, prerequisites.bluetoothAccess, paired.size,
-            runCatching { LogManager.getAllCrashReports(context).size }.getOrDefault(0), blurStatus, hapticStatus)
+        return IslandHealthSnapshot(facts, IslandSourceAvailability.active(configured, prerequisites),
+            runCatching { LogManager.getAllCrashReports(context).size }.getOrDefault(0), blurStatus)
     }
 }
 
