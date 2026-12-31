@@ -131,6 +131,8 @@ class NotificationListener : NotificationListenerService() {
         // The plugin reads a new snapshot only while enabled. No notification text is cached here.
         private val scoreChanges = MutableStateFlow(0L)
         internal val googleScoreChanges = scoreChanges.asStateFlow()
+        private val learnedChanges = MutableStateFlow(0L)
+        internal val learnedNotificationChanges = learnedChanges.asStateFlow()
 
         private val progressListeners = mutableListOf<ProgressNotificationListener>()
         private val alertListeners = mutableListOf<NotificationAlertListener>()
@@ -308,6 +310,7 @@ class NotificationListener : NotificationListenerService() {
 
     private val compatibilityListener: (Boolean) -> Unit = { paused ->
         scoreChanges.update { it + 1 }
+        learnedChanges.update { it + 1 }
         alertDeliveries.clear()
         dismissedGroupSummaries.clear()
         alertHandler.removeCallbacks(dndRerankRunnable)
@@ -493,6 +496,7 @@ class NotificationListener : NotificationListenerService() {
         connection++
         instance = this
         scoreChanges.update { it + 1 }
+        learnedChanges.update { it + 1 }
         CompatibilityRuntime.removeListener(compatibilityListener)
         CompatibilityRuntime.addListener(compatibilityListener)
         alertDeliveries.clear()
@@ -660,6 +664,7 @@ class NotificationListener : NotificationListenerService() {
         if (instance !== this) return
         instance = null
         scoreChanges.update { it + 1 }
+        learnedChanges.update { it + 1 }
         NotificationRepostFilter.clear()
         latestArtBitmap = null
         latestArtHash = -1L
@@ -1864,6 +1869,33 @@ class NotificationListener : NotificationListenerService() {
 
     private fun invalidateScores(sbn: StatusBarNotification) {
         if (sbn.packageName == GoogleSports.PACKAGE) scoreChanges.update { it + 1 }
+        learnedChanges.update { it + 1 }
+    }
+
+    /** Local learning reads only active ongoing notifications, and never saves their content. */
+    internal fun learnedSamples(
+        patterns: Set<pl.nes0x.nesland.learning.LearnedPattern>? = null,
+        packageFilter: String? = null,
+    ): List<pl.nes0x.nesland.learning.LearnedSample> {
+        val epoch = listenerEpoch()
+        if (!acceptsCompatibilityEpoch(epoch) ||
+            getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked != false
+        ) return emptyList()
+        val active = safeActiveNotifications() ?: return emptyList()
+        val candidates = (active.toList() + LiveUpdateSnoozer.snoozedNotifications()).asSequence()
+            .distinctBy { it.key }
+            .filter { packageFilter == null || it.packageName == packageFilter }
+            .filter { patterns == null || patterns.any { pattern ->
+                it.packageName == pattern.packageName && it.notification.channelId == pattern.channel &&
+                    it.notification.category == pattern.category
+            } }
+            .mapNotNull { pl.nes0x.nesland.learning.LearnedSample.read(it, packageName) }
+            .sortedByDescending { it.postTime }
+            .take(64)
+            .toList()
+        return if (acceptsCompatibilityEpoch(epoch) &&
+            getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked == false
+        ) candidates else emptyList()
     }
 
     internal fun googleMatches(locked: Boolean, options: SportsOptions): List<GoogleMatch> {

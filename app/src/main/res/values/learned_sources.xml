@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_sources_title">Learned sources</string>
+    <string name="learn_missing">Not showing on the Island?</string>
+    <string name="learn_sources_desc">Teach the Island to show a missing ongoing notification.</string>
+    <string name="learn_summary">Choose a source and an ongoing notification. Nesland remembers its type, not its contents. Native views take priority.</string>
+    <string name="learn_choose">Teach the Island</string>
+    <string name="learn_choose_desc">Start the activity you want to show, then choose its ongoing notification below.</string>
+    <string name="learn_add">Choose a notification</string>
+    <string name="learn_no_samples">No compatible ongoing notifications found. Start the activity and try again. Notifications without readable text cannot be learned.</string>
+    <string name="learn_notification_access">Allow notification access</string>
+    <string name="learn_refresh">Refresh</string>
+    <string name="learn_preview_title">Preview</string>
+    <string name="learn_title">Title</string>
+    <string name="learn_body">Details</string>
+    <string name="learn_both">Title and details</string>
+    <string name="learn_scope">Future ongoing notifications from this app with the same channel and category will match. Nesland shows their text only, not inferred timer controls, scores or progress. You can turn this off anytime.</string>
+    <string name="learn_replaces">This replaces the existing learned source: %1$s.</string>
+    <string name="learn_source_disabled">This source is off. Turn it on to see the learned notification.</string>
+    <string name="learn_save">Remember and show</string>
+    <string name="learn_forget">Forget type</string>
+    <string name="learn_sample_gone">This notification is no longer available. Choose another.</string>
+    <string name="learn_limit">You can remember up to 32 notification types. Forget one first.</string>
+    <string name="learn_sources_note">Teach the Island</string>
+    <string name="learn_sources_body">Select an ongoing notification to show its actual text when the native source cannot recognize it. Manage learned types in Sources.</string>
+    <string name="learn_edit">Change visible text</string>
+    <string name="learn_advanced">Extract a fragment (advanced)</string>
+    <string name="learn_advanced_desc">Use a regular expression and your own text.</string>
+    <string name="learn_regex">Regular expression</string>
+    <string name="learn_regex_example">Example: ([0-9]+) s</string>
+    <string name="learn_template">Display text</string>
+    <string name="learn_template_example">Use {0} for the whole match or {1}, {2}, etc. Example: Remaining {1} s</string>
+    <string name="learn_regex_invalid">Enter a valid expression and refer only to existing groups.</string>
+    <string name="learn_no_match">No matching text</string>
+    <string name="learn_sports_restriction">The text fallback is unavailable with team filters or hidden score fields. Native score views still use those settings.</string>
+    <string name="learn_presets">Ready-made examples</string>
+    <string name="learn_preset_seconds">Seconds from a timer (MM:SS)</string>
+    <string name="learn_preset_time">Time or ETA</string>
+    <string name="learn_preset_percent">Download or upload percentage</string>
+    <string name="learn_preset_distance">Distance (workout or navigation)</string>
+    <string name="learn_preset_heart">Heart rate (bpm)</string>
+    <string name="learn_preset_temp">Temperature (°C or °F)</string>
+    <string name="learn_preset_duration">Duration with units</string>
+    <string name="learn_short_text">Short live-update text</string>
+</resources>

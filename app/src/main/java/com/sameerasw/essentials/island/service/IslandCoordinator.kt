@@ -250,7 +250,16 @@ class IslandCoordinator(
         if (compatibilityBlocked()) return
         latestItems[pluginId] = items
         items.forEach { it.userPriority = userPriorities[it.priorityGroup ?: pluginId] }
-        controller.setItems(pluginId, items)
+        if (pluginId != learnedSources.id) controller.setItems(pluginId, items)
+        // A learned presentation is only a fallback. Native source data and controls always win.
+        // Re-evaluate when either publisher changes, not just when a notification is posted.
+        if (pluginId == learnedSources.id || pluginId in learnedSourceGroups) {
+            val nativeGroups = learnedSourceGroups.filterTo(hashSetOf()) { !latestItems[it].isNullOrEmpty() }
+            val fallback = latestItems[learnedSources.id].orEmpty().filter { item ->
+                pl.nes0x.nesland.learning.LearnedSources.fallbackAllowed(item.priorityGroup, nativeGroups)
+            }
+            controller.setItems(learnedSources.id, fallback)
+        }
         if (IslandLifecycleSource.fromPlugin(pluginId) != null) {
             lifecycleTracker.activity(pluginId, items.isNotEmpty(), ::canEmitLifecycleEvent)
                 ?.let { IslandLifecycleEvents.emit(service, it) }
@@ -270,7 +279,9 @@ class IslandCoordinator(
     private var foregroundPackage: String? = null
     private val otherProfile = OtherProfilePlugin { foregroundPackage }
     private val progress = ProgressPlugin()
+    private val learnedSourceGroups = pl.nes0x.nesland.learning.LearnedSource.entries.mapTo(hashSetOf()) { it.group }
     private val googleSports = GoogleSportsPlugin()
+    private val learnedSources = pl.nes0x.nesland.learning.LearnedSourcesPlugin()
     private val remoteProviders = RemoteProvidersPlugin().also { plugin ->
         plugin.canOpenForRule = { providerArrivalRequest(it) != null }
     }
@@ -296,6 +307,7 @@ class IslandCoordinator(
         NfcPlugin(),
         otherProfile,
         googleSports,
+        learnedSources,
         DeviceStatePlugin(),
         StarlinkPlugin(),
         DevicesPlugin(),
@@ -683,7 +695,15 @@ class IslandCoordinator(
                 else -> IslandPriorityEntries.all.firstOrNull { id in it.pluginIds }?.id ?: id
             }
             val source = item.sourcePackage ?: if (provider) IslandPriorityEntries.providerPackage(id) else null
-            if (plugin == notifications.id && item.key == NotificationsPlugin.ITEM_KEY) {
+            val learnedHidden = plugin == learnedSources.id && (
+                isContentSuppressed || isScreenOff || keyguardManager?.isKeyguardLocked != false ||
+                    learnedSources.notificationContent(item.key)?.let {
+                        policy.resolve("notifications", source, foregroundPackage, isLandscape, isFullscreenApp,
+                            defaults, it) == Presentation.HIDDEN
+                    } != false
+                )
+            if (learnedHidden) Presentation.HIDDEN
+            else if (plugin == notifications.id && item.key == NotificationsPlugin.ITEM_KEY) {
                 notifications.presentationForPublished(source) ?: presentation(group, source)
             } else presentation(group, source, providerItem = source?.takeIf { provider }?.let { item.providerRuleItem(it) })
         }

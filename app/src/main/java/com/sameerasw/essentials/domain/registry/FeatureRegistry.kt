@@ -404,6 +404,11 @@ object FeatureRegistry {
                         com.sameerasw.essentials.ui.navigation.ISLAND_SOURCE_SETTINGS_SEARCH,
                     ),
                     SearchSetting(
+                        R.string.learn_sources_title,
+                        R.string.learn_sources_desc,
+                        pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK,
+                    ),
+                    SearchSetting(
                         R.string.island_source_bulk_title,
                         R.string.island_source_bulk_description,
                         com.sameerasw.essentials.ui.navigation.ISLAND_SOURCE_BULK_SEARCH,

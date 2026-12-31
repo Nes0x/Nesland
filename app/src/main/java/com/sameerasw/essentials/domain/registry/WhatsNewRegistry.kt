@@ -352,6 +352,20 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_edit_note_24, R.string.island_audit_note, R.string.island_audit_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 74,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(ISLAND, "island_entry_navigation"),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, "island_entry_live_updates"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_sources_note, R.string.learn_sources_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

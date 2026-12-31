@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Teach the Island a notification type from Google Sports, navigation, timers or live updates, preview the actual text and optionally extract a fragment using a safe regular expression and a custom template. Manage, pause, edit or forget learned types locally. Native recognized views take precedence.
+- Evaluate alternative sports-score candidates instead of discarding the notification after the first unrelated number pair.
+
 ## 1.1.0
 
 - Choose standard, large or extra large images independently for native expanded views and overview cards, with matching Creator and Tasker configuration and previews.

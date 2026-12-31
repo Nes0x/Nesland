@@ -8,6 +8,8 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje → Style animacji. W tym samym panelu ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone na wyspie. Źródła wyłączonych narzędzi pojawią się dopiero po ich włączeniu. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
 
+W sekcji **Wyspa → Źródła → Wyuczone źródła** możesz nauczyć wyspę wyświetlać brakujące powiadomienia o trwających aktywnościach. Wybierz tekst, wydziel fragment wyrażeniem regularnym albo wykorzystaj gotowy przykład.
+
 ## Zrzuty ekranu
 
 <p align="center">

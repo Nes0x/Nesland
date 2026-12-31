@@ -182,6 +182,7 @@ dependencies {
 
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.gson)
+    implementation(libs.re2j)
     implementation("pl.nes0x.islandkit:island-sdk:1.0.0")
     implementation("pl.nes0x.islandkit:island-cards-core:1.0.0")
     implementation("pl.nes0x.islandkit:island-cards-ui:1.0.0")

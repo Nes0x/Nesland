@@ -466,6 +466,8 @@ fun IslandSettingsUI(
             }
         }
 
+        if (!reorderMode) pl.nes0x.nesland.learning.LearnedSourcesEntry()
+
         IslandProvidersSection(onChanged = { providerVersion++ })
 
         Spacer(modifier = Modifier.height(32.dp))

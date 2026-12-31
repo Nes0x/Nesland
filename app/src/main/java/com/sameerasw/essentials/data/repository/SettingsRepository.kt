@@ -1253,7 +1253,7 @@ class SettingsRepository(
             "whats_new_defaulted_release", "whats_new_last_shown_counter",
         )
         private val LOCAL_ONLY_KEYS = setOf(
-            NfcTap.KEY,
+            pl.nes0x.nesland.learning.LearnedSources.KEY, NfcTap.KEY,
             KEY_GITHUB_ACCESS_TOKEN, KEY_GITHUB_WORKFLOW_TOKEN, KEY_SHIZUKU_AUTH_TOKEN,
             KEY_EXTERNAL_CONTROL_TOKEN, KEY_UNSPLASH_ACCESS_KEY, KEY_SNOOZE_DISCOVERED_CHANNELS,
             KEY_MAPS_DISCOVERED_CHANNELS, KEY_SHUT_UP_ORIGINAL_SETTINGS, "airsync_mac_connected", "battery_history_points",

@@ -30,6 +30,7 @@ libsu = "6.0.0"
 ui = "1.13.1"
 foundation = "1.13.1"
 gson = "2.15.0"
+re2j = "1.9"
 json = "20250517"
 taskerPlugin = "0.4.10"
 material3 = "1.5.0-alpha24"
@@ -74,6 +75,7 @@ hiddenapibypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypa
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout", version.ref = "foundationLayout" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+re2j = { module = "com.google.re2j:re2j", version.ref = "re2j" }
 json = { group = "org.json", name = "json", version.ref = "json" }
 tasker-plugin = { group = "com.joaomgcd", name = "taskerpluginlibrary", version.ref = "taskerPlugin" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }

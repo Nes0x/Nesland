@@ -73,6 +73,7 @@ internal fun SportsOptionsSheet(settings: SettingsRepository, dismiss: () -> Uni
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             TranslatableText(stringResId = R.string.island_show_google_sports_title, style = MaterialTheme.typography.titleLarge)
+            pl.nes0x.nesland.learning.LearnedSourcesEntry(pl.nes0x.nesland.learning.LearnedSource.SPORTS)
             RoundedCardContainer {
                 TeamFilter(options.filter, settings::setSportsFilter)
                 SportsChoice(SportsTap.KEY, R.string.sports_tap, R.drawable.rounded_touch_app_24,

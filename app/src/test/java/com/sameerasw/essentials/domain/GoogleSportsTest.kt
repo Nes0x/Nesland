@@ -85,6 +85,14 @@ class GoogleSportsTest {
         assertEquals("City · United", active(inline).single().teams)
     }
 
+    @Test fun skipsEarlierUnrelatedPairsAndAllowsExplicitColonScores() {
+        val score = post("Boston 10:12 Chicago", "NBA • Q1") { setOngoing(true) }
+        assertEquals("10-12", active(score).single().score)
+        val later = post("Round 2-3", "Paris 2-1 London • 68'")
+        assertEquals("2-1", active(later).single().score)
+        assertTrue(active(post("City vs United", "Tomorrow 18:30")).isEmpty())
+    }
+
     @Test fun scoreWithGameTimeUsesOnlyTheDedicatedElementWhenEnabled() {
         val service = Robolectric.buildService(NotificationListener::class.java).create()
         val settings = SettingsRepository(RuntimeEnvironment.getApplication())
