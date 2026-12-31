@@ -6,6 +6,8 @@ A customizable Island for Android. See notifications, music, device status and y
 
 [Download](https://github.com/Nes0x/Nesland/releases) · [Changelog](CHANGELOG.md)
 
+Use **Island > Playground mode** to try presentation settings and sample activities directly on the Island, without saving test changes.
+
 ## Screenshots
 
 <p align="center">

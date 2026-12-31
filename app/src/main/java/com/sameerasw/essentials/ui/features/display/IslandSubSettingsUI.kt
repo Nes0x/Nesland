@@ -681,7 +681,7 @@ fun IslandVisualsSettingsUI(
             spacing = 2.dp,
             cornerRadius = 24.dp,
         ) {
-            val chipSettings = remember { SettingsRepository(context) }
+            val chipSettings = remember { SettingsRepository.islandEditor(context) }
             var chips by remember { mutableStateOf(chipSettings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false)) }
             IconToggleItem(
                 iconRes = R.drawable.rounded_palette_24,
@@ -1052,7 +1052,7 @@ fun IslandVisualsSettingsUI(
         }
 
         IslandSettingsSection(R.string.island_section_icon_color) {
-            val iconSettings = remember { SettingsRepository(context) }
+            val iconSettings = remember { SettingsRepository.islandEditor(context) }
             val colorMode by remember(iconSettings) { iconSettings.observeKeyChanges().map {
                 IslandIconColorMode.fromWire(iconSettings.getIslandIconColorSelection())
             } }.collectAsState(initial = IslandIconColorMode.fromWire(iconSettings.getIslandIconColorSelection()))
@@ -1159,7 +1159,7 @@ fun IslandVisualsSettingsUI(
                 spacing = 2.dp,
                 cornerRadius = 24.dp,
             ) {
-                val stillSettings = remember { SettingsRepository(context) }
+                val stillSettings = remember { SettingsRepository.islandEditor(context) }
                 var preferStill by remember { mutableStateOf(stillSettings.isIslandPreferStillEnabled()) }
                 IconToggleItem(
                     iconRes = R.drawable.rounded_motion_photos_paused_24,
@@ -1362,7 +1362,7 @@ fun IslandDurationSettingsUI(
             }
         }
 
-        val settings = remember(context) { SettingsRepository(context) }
+        val settings = remember(context) { SettingsRepository.islandEditor(context) }
         IslandSettingsSection(R.string.island_settings_app_timing) {
             NotificationTimingSettings(settings)
         }
@@ -1379,7 +1379,7 @@ internal fun IslandBehaviorDefaults(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val previewSettings = remember { SettingsRepository(context) }
+    val previewSettings = remember { SettingsRepository.islandEditor(context) }
     val displayConfiguration = androidx.compose.ui.platform.LocalConfiguration.current
     LaunchedEffect(displayConfiguration) { viewModel.refreshIslandCameraPlacement() }
     var showWhen by remember { mutableStateOf(previewSettings.getIslandShowWhen()) }
@@ -1712,7 +1712,7 @@ internal fun IslandBehaviorDefaults(
 fun IslandPreviewControls(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val view = LocalView.current
-    val previewSettings = remember { SettingsRepository(context) }
+    val previewSettings = remember { SettingsRepository.islandEditor(context) }
     var previewRing by remember { mutableStateOf(false) }
     var previewStage by remember { mutableStateOf(SettingsRepository.ISLAND_PREVIEW_STAGE_AUTO) }
     DisposableEffect(Unit) {
@@ -1787,7 +1787,7 @@ fun IslandNotificationSettingsUI(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val notificationSettings = remember(context) { SettingsRepository(context) }
+    val notificationSettings = remember(context) { SettingsRepository.islandEditor(context) }
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
     var gestures by remember(notificationSettings) { mutableStateOf(NotificationGestures.load(notificationSettings)) }
     var showHubSheet by remember {
@@ -1883,7 +1883,7 @@ internal fun IslandNotificationDisplayDefaults(
     var showFilterAppsSheet by remember { mutableStateOf(false) }
     var showExpandAppsSheet by remember { mutableStateOf(false) }
     var showSkipChatPicturesSheet by remember { mutableStateOf(false) }
-    val notificationSettings = remember(context) { SettingsRepository(context) }
+    val notificationSettings = remember(context) { SettingsRepository.islandEditor(context) }
     var showOtpPermissions by remember { mutableStateOf(false) }
     val notificationLockMode = remember(notificationSettings) {
         notificationSettings.observeKeyChanges()

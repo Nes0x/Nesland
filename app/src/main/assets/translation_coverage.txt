@@ -90874,6 +90874,12 @@ pl|personal_config_invalid
 pl|personal_config_name
 pl|personal_config_save
 pl|personal_config_section_count
+pl|playground_demo_active
+pl|playground_demo_caller
+pl|playground_mode_active
+pl|playground_mode_desc
+pl|playground_mode_note
+pl|playground_mode_title
 pl|plugin_active_entry_description
 pl|plugin_activestate
 pl|plugin_all

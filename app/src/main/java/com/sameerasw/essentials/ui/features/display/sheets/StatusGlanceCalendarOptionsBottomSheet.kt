@@ -88,7 +88,7 @@ fun StatusGlanceCalendarOptionsBottomSheet(
         "24h" -> 1440
         else -> Int.MAX_VALUE
     }
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var iconOnly by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_CALENDAR_ICON_ONLY, false)) }
     var priorityMinutes by remember { mutableIntStateOf(settings.getIslandCalendarPriorityMinutes()) }
     val priorityOptions = listOf(0, 5, 10, 15, 30, 60, 120).filter { it < timeframeMinutes }

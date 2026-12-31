@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playground_mode_title">Playground mode</string>
+    <string name="playground_mode_desc">Test sources and appearance directly on the Island. Enable the Island first. Changes are discarded when you turn this mode off or leave the app.</string>
+    <string name="playground_mode_active">Playground active. Island settings are temporary; system actions are not executed.</string>
+    <string name="playground_demo_active">Example activity</string>
+    <string name="playground_demo_caller">Example caller</string>
+    <string name="playground_mode_note">Turn on Playground mode and use the normal Island settings to test appearance and sample sources directly on the overlay. Turn it off to discard changes.</string>
+</resources>

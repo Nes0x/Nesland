@@ -63,7 +63,7 @@ internal fun IslandNotificationHubOptionsBottomSheet(
 ) {
     val view = LocalView.current
     val context = LocalContext.current
-    val settings = remember(context) { SettingsRepository(context) }
+    val settings = remember(context) { SettingsRepository.islandEditor(context) }
     val themedAppIcons = remember(settings) { settings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS, false) }
     val target = LocalHighlightSetting.current
     val hub = viewModel.isIslandNotifHub.value

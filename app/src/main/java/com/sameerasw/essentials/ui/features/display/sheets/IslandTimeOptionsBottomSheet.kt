@@ -56,7 +56,7 @@ fun IslandTimeOptionsBottomSheet(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var showSeconds by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_TIME_SHOW_SECONDS, false)) }
     var timeFormat by remember {
         mutableStateOf(settings.getString(SettingsRepository.KEY_ISLAND_TIME_FORMAT, null) ?: SettingsRepository.ISLAND_TIME_FORMAT_SYSTEM)

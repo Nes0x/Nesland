@@ -84,6 +84,17 @@ class IslandController(
     private var rotation: QueueRotation? = null
     private var pairedInputs: PairedInputs? = null
 
+    private var playground = false
+
+    internal fun setPlayground(active: Boolean) {
+        if (playground == active) return
+        playground = active
+        if (active && publishGlobalItems) {
+            IslandItemsState.publish(emptyMap(), emptySet(), emptySet())
+            IslandItemsState.publishPresence(emptyMap(), emptySet())
+        }
+    }
+
     fun setBubbledSources(sources: Set<String>) {
         if (bubbledSources == sources) return
         bubbledSources = sources
@@ -844,7 +855,7 @@ class IslandController(
             arrangement.visibleItems + listOfNotNull(bubbleOwner?.key, mediaItem?.key.takeIf { mediaBubble != null }, focusedKey) + chipKeys
         }
         val briefOnly = if (suppressed || briefOnlySources.isEmpty()) emptyMap() else allItems(includeBriefOnly = true) - items.keys
-        if (publishGlobalItems) {
+        if (publishGlobalItems && !playground) {
             IslandItemsState.publish(items + briefOnly, shownKeys, briefOnly.keys)
             IslandItemsState.publishPresence(itemsBySource, shownKeys)
         }

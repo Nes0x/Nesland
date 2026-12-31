@@ -8,7 +8,7 @@ import android.content.Context
  */
 object IslandHapticsTestSupport {
     fun testProfile(context: Context, type: IslandHapticType, intensity: Float) {
-        val settings = IslandHapticSettingsStore.get(context)
+        val settings = IslandHapticSettingsStore.get(context, pl.nes0x.nesland.playground.IslandPlayground.active.value)
         val capabilities = IslandHapticCapabilitiesReader.read(context)
         if (!settings.enabled || !capabilities.hasVibrator || !capabilities.systemHapticsEnabled) return
         val effective = if (type == IslandHapticType.DEFAULT) IslandHapticType.CLICK else type
@@ -16,7 +16,7 @@ object IslandHapticsTestSupport {
     }
 
     fun testTarget(context: Context, target: IslandHapticTarget, override: IslandHapticOverride? = null) {
-        val settings = IslandHapticSettingsStore.get(context)
+        val settings = IslandHapticSettingsStore.get(context, pl.nes0x.nesland.playground.IslandPlayground.active.value)
         val capabilities = IslandHapticCapabilitiesReader.read(context)
         val resolution = IslandHapticResolver.resolve(
             settings = settings,

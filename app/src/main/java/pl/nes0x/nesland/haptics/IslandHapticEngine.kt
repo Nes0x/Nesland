@@ -13,24 +13,24 @@ object IslandHapticSettingsStore {
     @Volatile
     private var cached: Pair<Context, IslandHapticSettings>? = null
 
-    private fun prefs(context: Context): SharedPreferences =
-        context.applicationContext.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
+    private fun prefs(context: Context, testing: Boolean): SharedPreferences =
+        if (testing) pl.nes0x.nesland.playground.IslandPlayground.editor(context) else context.applicationContext.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
 
-    fun get(context: Context): IslandHapticSettings {
+    fun get(context: Context, testing: Boolean = false): IslandHapticSettings {
         val app = context.applicationContext
-        cached?.takeIf { it.first === app }?.let { return it.second }
-        val prefs = prefs(app)
+        if (!testing) cached?.takeIf { it.first === app }?.let { return it.second }
+        val prefs = prefs(app, testing)
         val settings = IslandHapticCodec.decode { key -> prefs.getString(key, null) }
-        cached = app to settings
+        if (!testing) cached = app to settings
         return settings
     }
 
-    fun update(context: Context, transform: (IslandHapticSettings) -> IslandHapticSettings): IslandHapticSettings {
+    fun update(context: Context, testing: Boolean = false, transform: (IslandHapticSettings) -> IslandHapticSettings): IslandHapticSettings {
         synchronized(this) {
             val app = context.applicationContext
-            val updated = transform(get(app))
+            val updated = transform(get(app, testing))
             val map = IslandHapticCodec.encode(updated)
-            val editor = prefs(app).edit()
+            val editor = prefs(app, testing).edit()
             // Clear stale per-target keys omitted from the encoded map.
             IslandHapticTarget.entries.forEach { target ->
                 val key = IslandHapticCodec.targetKey(target)
@@ -38,7 +38,7 @@ object IslandHapticSettingsStore {
             }
             map.forEach { (key, value) -> editor.putString(key, value) }
             editor.apply()
-            cached = app to updated
+            if (!testing) cached = app to updated
             return updated
         }
     }
@@ -73,7 +73,7 @@ object IslandHapticEngine : IslandHapticHandler {
             HapticUtil.stopHoldHaptic(context)
             return
         }
-        val settings = IslandHapticSettingsStore.get(context)
+        val settings = IslandHapticSettingsStore.get(context, pl.nes0x.nesland.playground.IslandPlayground.active.value)
         val capabilities = IslandHapticCapabilitiesReader.read(context)
         val resolution = IslandHapticResolver.resolve(
             settings = settings,
@@ -116,7 +116,7 @@ object IslandHapticEngine : IslandHapticHandler {
     }
 
     fun test(context: Context, target: IslandHapticTarget, override: IslandHapticOverride? = null) {
-        val settings = IslandHapticSettingsStore.get(context)
+        val settings = IslandHapticSettingsStore.get(context, pl.nes0x.nesland.playground.IslandPlayground.active.value)
         val capabilities = IslandHapticCapabilitiesReader.read(context)
         val resolution = IslandHapticResolver.resolve(
             settings = settings,

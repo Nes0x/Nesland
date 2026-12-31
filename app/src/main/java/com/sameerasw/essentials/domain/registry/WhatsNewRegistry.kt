@@ -515,6 +515,11 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_palette_24, R.string.wallpaper_accent_note, R.string.wallpaper_accent_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 90,
+            items = listOf(WhatsNewItem(ISLAND, "island_playground_mode")),
+            notes = listOf(WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_mode_title, R.string.playground_mode_note)),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

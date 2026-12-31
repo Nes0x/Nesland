@@ -139,6 +139,13 @@ fun NeslandShell(
         )
     } else null
 
+    LaunchedEffect(selected) {
+        if (selected != NeslandTab.ISLAND && pl.nes0x.nesland.playground.IslandPlayground.active.value) {
+            pl.nes0x.nesland.playground.IslandPlayground.stop()
+            viewModel.check(context)
+        }
+    }
+
     LaunchedEffect(linkRequest) {
         linkRequest?.let { request ->
             temporaryTools = request.tab == NeslandTab.TOOLS && !showTools

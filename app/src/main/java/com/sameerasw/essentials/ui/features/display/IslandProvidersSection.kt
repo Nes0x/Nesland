@@ -47,7 +47,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 fun IslandProvidersSection(onChanged: () -> Unit = {}) {
     val context = LocalContext.current
     val view = LocalView.current
-    val trust = remember { ProviderTrustStore(SettingsRepository(context)) }
+    val trust = remember { ProviderTrustStore(SettingsRepository.islandEditor(context)) }
     var refresh by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         refresh++
@@ -60,7 +60,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
     var pending by remember { mutableStateOf<ProviderInfo?>(null) }
     val scope = rememberCoroutineScope()
 
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var expanded by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_APPS_EXPANDED, true)) }
     val installed = providers.map { it.packageName }.toSet()
     var seen by remember {
@@ -161,7 +161,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
 @Composable
 fun ProviderPairingFlow(provider: ProviderInfo, onChanged: () -> Unit, onDismissRequest: () -> Unit) {
     val context = LocalContext.current
-    val trust = remember { ProviderTrustStore(SettingsRepository(context)) }
+    val trust = remember { ProviderTrustStore(SettingsRepository.islandEditor(context)) }
     var attempt by remember(provider.packageName) { mutableStateOf<Job?>(null) }
     var failure by remember(provider.packageName) { mutableStateOf<PairingResult?>(null) }
     val scope = rememberCoroutineScope()

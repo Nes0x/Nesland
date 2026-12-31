@@ -106,9 +106,10 @@ fun IslandSettingsUI(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
+    val playground by pl.nes0x.nesland.playground.IslandPlayground.active.collectAsState()
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
     var pendingSourceActivation by remember { mutableStateOf<String?>(null) }
-    fun hasRequiredSourcePermissions(id: String): Boolean = when (id) {
+    fun hasRequiredSourcePermissions(id: String): Boolean = playground || when (id) {
         "calls" -> PermissionUtils.hasCallPermissions(context)
         "calendar" -> PermissionUtils.hasReadCalendarPermission(context)
         "devices" -> PermissionUtils.hasBluetoothPermission(context)
@@ -117,7 +118,7 @@ fun IslandSettingsUI(
     }
     val hasNotificationAccess = viewModel.isNotificationListenerEnabled.value
     val toggles = remember(viewModel) { viewModel.elementToggles() }
-    val prioritySettings = remember { SettingsRepository(context) }
+    val prioritySettings = remember { SettingsRepository.islandEditor(context) }
     val hardware = remember(context, viewModel.isShizukuAvailable.value, viewModel.isShizukuPermissionGranted.value,
         viewModel.privilegedMode.value) { IslandHardwareSupport.detect(context) }
     var attemptedEntries by remember { mutableStateOf(setOf<String>()) }
@@ -158,10 +159,10 @@ fun IslandSettingsUI(
     PredictiveBackAction(enabled = reorderMode) { cancelReorder() }
     var savedHidden by remember { mutableStateOf(prioritySettings.getIslandHiddenEntries()) }
     val isEntryAvailable: (String) -> Boolean = { entryId ->
-        FeatureDependencies.isIslandEntryAvailable(entryId, viewModel)
+        (playground && !IslandPriorityEntries.isProvider(entryId)) || FeatureDependencies.isIslandEntryAvailable(entryId, viewModel)
     }
     val setEntryEnabled: (String, Boolean) -> Unit = setEntry@{ id, enabled ->
-        if (enabled && hardware.block(id) != null) {
+        if (!playground && enabled && hardware.block(id) != null) {
             recordAttempt(id, true)
             blockedDialog = hardware.block(id)
             return@setEntry
@@ -172,6 +173,7 @@ fun IslandSettingsUI(
             providerVersion++
         } else {
             toggles[id]?.setEnabled?.invoke(enabled)
+            if (playground && enabled) pl.nes0x.nesland.playground.IslandPlayground.reveal(id)
         }
     }
 
@@ -236,14 +238,14 @@ fun IslandSettingsUI(
                 val toggle = toggles[entryId]
                 if (label != null && toggle != null) {
                     val requested = toggle.enabled.value
-                    val required = when (entryId) {
+                    val required = if (playground) null else when (entryId) {
                         "calls" -> if (!PermissionUtils.hasCallPermissions(context)) listOf("READ_PHONE_STATE", "ANSWER_PHONE_CALLS", "READ_CONTACTS") else null
                         "devices" -> if (!PermissionUtils.hasBluetoothPermission(context)) listOf("BLUETOOTH_CONNECT", "BLUETOOTH_SCAN") else null
                         "calendar" -> if (!viewModel.isCalendarPermissionGranted.value) listOf("READ_CALENDAR") else null
                         "live_updates", "google_sports", "notifications", "timer", "navigation" -> if (!hasNotificationAccess) listOf("NOTIFICATION_LISTENER") else null
                         else -> null
                     }
-                    val blocked = hardware.block(entryId)?.let { hardwareBlockMessage(it) }
+                    val blocked = if (playground) null else hardware.block(entryId)?.let { hardwareBlockMessage(it) }
                     val help = when (entryId) {
                         "nfc" -> R.string.island_nfc_desc
                         "other_profile" -> R.string.island_other_profile_desc
@@ -271,7 +273,7 @@ fun IslandSettingsUI(
                         enabled = blocked == null,
                         helpText = help?.let { stringResource(it) },
                         helpTextRes = help,
-                        isChecked = hardware.effectiveEnabled(entryId, requested) && required == null,
+                        isChecked = (if (playground) requested else hardware.effectiveEnabled(entryId, requested)) && required == null,
                         statusMessage = message,
                         unavailableReason = blocked?.text,
                         onCheckedChange = { checked ->

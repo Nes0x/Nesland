@@ -311,6 +311,16 @@ class MainActivity : AppCompatActivity() {
                         },
                 ) {
                     val backStack = navViewModel.backStack
+                    LaunchedEffect(backStack.lastOrNull()) {
+                        val target = backStack.lastOrNull()
+                        val inIsland = target == AppRoute.Home || target is AppRoute.IslandRulePage ||
+                            (target is AppRoute.FeatureSettings &&
+                                (target.featureId == "Island" || target.featureId in com.sameerasw.essentials.ui.features.display.ISLAND_SUB_PAGE_IDS))
+                        if (!inIsland && pl.nes0x.nesland.playground.IslandPlayground.active.value) {
+                            pl.nes0x.nesland.playground.IslandPlayground.stop()
+                            viewModel.check(this@MainActivity)
+                        }
+                    }
                     val topRoute = backStack.lastOrNull() ?: AppRoute.Home
                     val isAtHome = backStack.size <= 1
                     val paneLayout = rememberPaneLayout()
@@ -1084,6 +1094,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var skipNextResumeCheck = true
+
+    override fun onStop() {
+        pl.nes0x.nesland.playground.IslandPlayground.stop()
+        super.onStop()
+    }
 
     override fun onResume() {
         super.onResume()

@@ -120,3 +120,7 @@ Enable the sections you want and change their order. Available live activity typ
 ## Local diagnostics
 
 Island > Errors and warnings > Reports and support contains local crash reports and issue reporting. Read, copy, share or clear recent uncaught application exceptions yourself. No automatic upload is performed. Android ANRs and native crashes may not be captured. Actual permission issues link to existing Settings permissions; the health panel does not duplicate that checklist.
+
+### In-place Island Playground mode
+
+The Island tab owns a process-local on/off session. The standard Island settings editors share a temporary preference overlay; the real overlay reads only whitelisted presentation inputs from it. Native source providers, backups, compatibility/privacy settings and external automation remain based on persistent preferences. While testing, the real overlay renders synthetic sample activities in the existing Island controller and suppresses real item interactions, provider activity events and direct system controls. On exit, discard temporary values rather than restoring an old disk snapshot; late editors cannot commit across session generations. Leaving the Island navigation or backgrounding the activity ends the session. Hardware- and permission-dependent choices can be previewed as samples without requesting permissions. Actual system actions cannot be tested as device operations in this mode.

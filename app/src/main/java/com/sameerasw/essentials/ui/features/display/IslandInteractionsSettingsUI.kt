@@ -112,13 +112,13 @@ fun IslandInteractionsSettingsUI(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val previewSettings = remember { SettingsRepository(context) }
+    val previewSettings = remember { SettingsRepository.islandEditor(context) }
     var dismissDirection by remember { mutableStateOf(previewSettings.getIslandDismissDirection()) }
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
     var pickingGesture by remember { mutableStateOf<String?>(null) }
     var showSlideModeSheet by remember { mutableStateOf(false) }
     val soundModeHandler = remember { SoundModeHandler(context) }
-    val essentialsPrefs = remember { context.getSharedPreferences("essentials_prefs", android.content.Context.MODE_PRIVATE) }
+    val essentialsPrefs = remember { pl.nes0x.nesland.playground.IslandPlayground.editor(context) }
     var soundModeUseShizuku by remember { mutableStateOf(essentialsPrefs.getBoolean("sound_mode_use_shizuku", true)) }
 
     requestingPermissionsFor?.let { (titleRes, permKeys) ->
@@ -289,7 +289,7 @@ fun IslandInteractionsSettingsUI(
                         HapticUtil.performVirtualKeyHaptic(view)
                         soundModeUseShizuku = checked
                         essentialsPrefs.edit().putBoolean("sound_mode_use_shizuku", checked).apply()
-                        if (!soundModeHandler.canChangeMode() || (checked && !soundModeHandler.isShizukuReady())) {
+                        if (!pl.nes0x.nesland.playground.IslandPlayground.active.value && (!soundModeHandler.canChangeMode() || (checked && !soundModeHandler.isShizukuReady()))) {
                             viewModel.check(context)
                             requestingPermissionsFor =
                                 R.string.duo_action_horizontal_slide_sound_mode to

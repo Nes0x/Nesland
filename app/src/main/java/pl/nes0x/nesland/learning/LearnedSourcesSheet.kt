@@ -60,7 +60,7 @@ internal fun LearnedSourcesEntry(source: LearnedSource? = null) {
 @Composable
 private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Unit) {
     val context = LocalContext.current
-    val settings = remember(context) { SettingsRepository(context) }
+    val settings = remember(context) { SettingsRepository.islandEditor(context) }
     var rules by remember(settings) { mutableStateOf(LearnedSources.rules(settings)) }
     var source by remember { mutableStateOf<LearnedSource?>(null) }
     var original by remember { mutableStateOf<LearnedRule?>(null) }

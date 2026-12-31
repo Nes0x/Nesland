@@ -28,7 +28,7 @@ fun IslandPrefToggle(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var checked by remember { mutableStateOf(settings.getBoolean(settingKey, defaultValue)) }
     IconToggleItem(
         iconRes = iconRes,
@@ -50,5 +50,5 @@ fun IslandPrefToggle(
 @Composable
 fun rememberIslandShowsWhileLocked(): Boolean {
     val context = LocalContext.current
-    return remember { SettingsRepository(context).getIslandShowWhen() != SettingsRepository.ISLAND_SHOW_WHEN_UNLOCKED }
+    return remember { SettingsRepository.islandEditor(context).getIslandShowWhen() != SettingsRepository.ISLAND_SHOW_WHEN_UNLOCKED }
 }

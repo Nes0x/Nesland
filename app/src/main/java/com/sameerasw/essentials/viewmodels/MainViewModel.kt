@@ -1859,7 +1859,7 @@ class MainViewModel : ViewModel() {
      */
     fun check(context: Context) {
         appContext = context.applicationContext
-        settingsRepository = SettingsRepository(context)
+        settingsRepository = SettingsRepository.islandEditor(context)
         updateRepository = UpdateRepository()
         gitHubUser.value = settingsRepository.getGitHubUser()
 
@@ -5224,7 +5224,7 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandHideStatusBarInsetsEnabled(enabled)
         if (enabled) setIslandHideLiveUpdates(false)
         val appContext = context.applicationContext
-        viewModelScope.launch(Dispatchers.IO) {
+        if (!pl.nes0x.nesland.playground.IslandPlayground.active.value) viewModelScope.launch(Dispatchers.IO) {
             StatusBarInsetsUtils.apply(appContext, enabled)
         }
     }
@@ -5492,7 +5492,7 @@ class MainViewModel : ViewModel() {
             SettingsRepository.KEY_ISLAND_DYNAMIC_HIDE_STATUS_BAR,
             enabled,
         )
-        if (!enabled) {
+        if (!enabled && !pl.nes0x.nesland.playground.IslandPlayground.active.value) {
             IslandStatusBarHider.restore(context)
         }
     }
@@ -6032,6 +6032,10 @@ class MainViewModel : ViewModel() {
     }
 
     fun triggerIslandPreview(context: Context) {
+        if (pl.nes0x.nesland.playground.IslandPlayground.active.value) {
+            pl.nes0x.nesland.playground.IslandPlayground.reveal("notifications")
+            return
+        }
         val alert = TestNotificationUtil.generateRandomNotification(context)
         com.sameerasw.essentials.services.NotificationListener.notifyAlertPosted(alert)
     }

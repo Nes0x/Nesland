@@ -40,7 +40,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 fun IslandSignalOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var showPermissionSheet by remember { mutableStateOf(false) }
     var activity by remember { mutableStateOf(settings.isIslandNetworkActivityEnabled()) }
     var vpn by remember { mutableStateOf(settings.isIslandNetworkVpnEnabled()) }

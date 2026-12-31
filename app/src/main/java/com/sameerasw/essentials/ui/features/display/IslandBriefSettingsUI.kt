@@ -137,7 +137,7 @@ fun IslandBriefSettingsUI(
 ) {
     val view = LocalView.current
     val context = LocalContext.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var wifiName by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, false)) }
     var carouselPrefers by remember { mutableStateOf(settings.getIslandBriefCarouselPrefers()) }
     var requestingLocation by remember { mutableStateOf(false) }
@@ -417,7 +417,7 @@ private fun BriefLiveSourceOptions(available: Set<BriefPart>, visibility: BriefC
 private fun BriefSectionEditor(hasLiveSources: Boolean, calendarSourceEnabled: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     val providers = remember {
         val trust = ProviderTrustStore(settings)
         ProviderDiscovery.query(context)

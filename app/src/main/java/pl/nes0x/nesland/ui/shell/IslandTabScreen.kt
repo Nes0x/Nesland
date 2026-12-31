@@ -2,6 +2,7 @@ package pl.nes0x.nesland.ui.shell
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +49,7 @@ fun IslandTabScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
+    val playground by pl.nes0x.nesland.playground.IslandPlayground.active.collectAsState()
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
 
     if (requestingPermissionsFor != null) {
@@ -72,6 +74,7 @@ fun IslandTabScreen(
                 titleRes = R.string.island_enable_title,
                 modifier = Modifier.highlight("island_enabled"),
                 isChecked = viewModel.isIslandEnabled.value,
+                enabled = !playground,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
                     if (checked) {
@@ -85,6 +88,26 @@ fun IslandTabScreen(
                         viewModel.setIslandEnabled(false)
                     }
                 },
+            )
+        }
+
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = NeslandTokens.CardCorner) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_science_24,
+                pastelIcon = true,
+                title = stringResource(R.string.playground_mode_title),
+                titleRes = R.string.playground_mode_title,
+                description = stringResource(if (playground) R.string.playground_mode_active else R.string.playground_mode_desc),
+                isChecked = playground,
+                enabled = playground || (viewModel.isIslandEnabled.value && viewModel.isAccessibilityEnabled.value),
+                onCheckedChange = { enabled ->
+                    if (enabled) pl.nes0x.nesland.playground.IslandPlayground.start()
+                    else {
+                        pl.nes0x.nesland.playground.IslandPlayground.stop()
+                        viewModel.check(context)
+                    }
+                },
+                modifier = Modifier.whatsNewSetting("island_playground_mode", "Island"),
             )
         }
 

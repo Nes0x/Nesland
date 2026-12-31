@@ -32,7 +32,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 fun IslandLiveUpdatesOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var count by remember { mutableIntStateOf(settings.getIslandLiveUpdatesCount()) }
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {

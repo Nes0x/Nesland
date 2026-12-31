@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playground_mode_title">Tryb placu zabaw</string>
+    <string name="playground_mode_desc">Testuj źródła i wygląd bezpośrednio na wyspie. Najpierw włącz wyspę. Zmiany znikną po wyłączeniu trybu lub wyjściu z aplikacji.</string>
+    <string name="playground_mode_active">Tryb testowy aktywny. Ustawienia są tymczasowe, akcje systemowe nie są wykonywane.</string>
+    <string name="playground_demo_active">Przykładowa aktywność</string>
+    <string name="playground_demo_caller">Przykładowy rozmówca</string>
+    <string name="playground_mode_note">Włącz tryb placu zabaw i używaj zwykłych ustawień wyspy, aby testować wygląd i przykładowe źródła bezpośrednio na wyspie. Wyłącz tryb, aby odrzucić zmiany.</string>
+</resources>

@@ -3149,6 +3149,12 @@ personal_config_invalid|app/src/main/res/values/personal_configs.xml
 personal_config_name|app/src/main/res/values/personal_configs.xml
 personal_config_save|app/src/main/res/values/personal_configs.xml
 personal_config_section_count|app/src/main/res/values/personal_configs.xml
+playground_demo_active|app/src/main/res/values/playground_mode.xml
+playground_demo_caller|app/src/main/res/values/playground_mode.xml
+playground_mode_active|app/src/main/res/values/playground_mode.xml
+playground_mode_desc|app/src/main/res/values/playground_mode.xml
+playground_mode_note|app/src/main/res/values/playground_mode.xml
+playground_mode_title|app/src/main/res/values/playground_mode.xml
 plugin_active_entry_description|app/src/main/res/values/nesland_host_strings.xml
 plugin_activestate|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
 plugin_all|nesland-island-kit/island-cards-ui/src/main/res/values/strings.xml
