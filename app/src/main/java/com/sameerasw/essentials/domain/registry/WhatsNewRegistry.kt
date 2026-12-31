@@ -481,6 +481,24 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.health_flashlight_privileged_off_note, R.string.health_flashlight_privileged_off_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 87,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_brief_show_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_preview_note, R.string.learn_preview_body),
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_reliability_note, R.string.health_reliability_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

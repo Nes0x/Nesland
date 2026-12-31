@@ -17,10 +17,8 @@
     <string name="learn_scope">Matches the app, channel and category. Add a text filter to narrow the rule. Only the rule is saved, not the sample notification.</string>
     <string name="learn_replaces">This replaces the existing learned source: %1$s.</string>
     <string name="learn_source_disabled">This source is off. Turn it on to see the learned notification.</string>
-    <string name="learn_save">Remember and show</string>
-    <string name="learn_forget">Forget type</string>
     <string name="learn_sample_gone">This notification is no longer available. Choose another.</string>
-    <string name="learn_limit">You can remember up to 32 notification types. Forget one first.</string>
+    <string name="learn_limit">Not enough room for this rule. Shorten it or remove a rule. You can save up to 32 rules.</string>
     <string name="learn_sources_note">Teach the Island</string>
     <string name="learn_sources_body">Select an ongoing notification to show its actual text when the native source cannot recognize it. Manage learned types in Sources.</string>
     <string name="learn_edit">Edit rule</string>
@@ -83,4 +81,6 @@
     <string name="learn_icon_warning">Warning</string>
     <string name="learn_custom_options_note">Custom notification controls</string>
     <string name="learn_custom_options_body">Choose the icon for your own tracking rule and decide whether tapping opens the notification.</string>
+    <string name="learn_preview_note">Tracking rule previews</string>
+    <string name="learn_preview_body">Presets now apply the expression and display text together. Editing a rule previews a matching notification.</string>
 </resources>

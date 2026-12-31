@@ -88779,6 +88779,8 @@ pl|health_ready
 pl|health_reconnect_accessibility
 pl|health_reconnect_listener
 pl|health_refresh
+pl|health_reliability_body
+pl|health_reliability_note
 pl|health_report_bug_desc
 pl|health_report_open_failed
 pl|health_reports_title
@@ -90415,7 +90417,6 @@ pl|learn_custom_title
 pl|learn_edit
 pl|learn_empty_rules
 pl|learn_field_title
-pl|learn_forget
 pl|learn_icon_calendar
 pl|learn_icon_done
 pl|learn_icon_download
@@ -90455,6 +90456,8 @@ pl|learn_preset_seconds
 pl|learn_preset_temp
 pl|learn_preset_time
 pl|learn_presets
+pl|learn_preview_body
+pl|learn_preview_note
 pl|learn_preview_title
 pl|learn_refresh
 pl|learn_regex
@@ -90463,7 +90466,6 @@ pl|learn_regex_invalid
 pl|learn_replaces
 pl|learn_rule_type
 pl|learn_sample_gone
-pl|learn_save
 pl|learn_saved_rules
 pl|learn_scope
 pl|learn_short_text

@@ -17,10 +17,8 @@
     <string name="learn_scope">Reguła dopasowuje aplikację, kanał i kategorię. Filtr tekstu pozwala ograniczyć dopasowanie. Zapisujemy regułę, nie treść przykładu.</string>
     <string name="learn_replaces">To zastąpi zapisane wcześniej źródło: %1$s.</string>
     <string name="learn_source_disabled">To źródło jest wyłączone. Włącz je, aby zobaczyć wyuczone powiadomienie.</string>
-    <string name="learn_save">Zapamiętaj i wyświetlaj</string>
-    <string name="learn_forget">Zapomnij typ</string>
     <string name="learn_sample_gone">To powiadomienie nie jest już dostępne. Wybierz inne.</string>
-    <string name="learn_limit">Możesz zapamiętać do 32 typów powiadomień. Najpierw usuń jeden z nich.</string>
+    <string name="learn_limit">Brakuje miejsca na tę regułę. Skróć ją lub usuń inną. Możesz zapisać maksymalnie 32 reguły.</string>
     <string name="learn_sources_note">Naucz wyspę</string>
     <string name="learn_sources_body">Wybierz powiadomienie o trwającej aktywności, by pokazywać jego treść, kiedy wbudowane źródło go nie rozpoznaje. Zarządzaj typami w Źródłach.</string>
     <string name="learn_edit">Edytuj regułę</string>
@@ -47,7 +45,7 @@
     <string name="learn_empty_rules">Nie masz jeszcze reguł. Dodaj powiadomienie, które chcesz śledzić.</string>
     <string name="learn_saved_rules">Twoje reguły</string>
     <string name="learn_source_suggestions">Naucz wbudowane źródło</string>
-    <string name="learn_suggested">Dopasowane powiadomienia</string>
+    <string name="learn_suggested">Sugerowane powiadomienia</string>
     <string name="learn_other_notifications">Pozostałe powiadomienia</string>
     <string name="learn_no_search_results">Brak wyników wyszukiwania.</string>
     <string name="learn_match_title">Warunki dopasowania</string>
@@ -65,7 +63,7 @@
     <string name="learn_choose_icon">Ikona na wyspie</string>
     <string name="learn_open_notification">Dotknięcie otwiera powiadomienie</string>
     <string name="learn_open_notification_desc">Otwiera powiadomienie po dotknięciu kapsułki, jeśli ma taką akcję.</string>
-    <string name="learn_icon_notification">Powiadomienie (domyślna)</string>
+    <string name="learn_icon_notification">Powiadomienie (ikona domyślna)</string>
     <string name="learn_icon_timer">Minutnik</string>
     <string name="learn_icon_time">Czas</string>
     <string name="learn_icon_sports">Sport</string>
@@ -83,4 +81,6 @@
     <string name="learn_icon_warning">Ostrzeżenie</string>
     <string name="learn_custom_options_note">Własne reguły powiadomień</string>
     <string name="learn_custom_options_body">Wybierz ikonę własnej reguły śledzenia i zdecyduj, czy dotknięcie otwiera powiadomienie.</string>
+    <string name="learn_preview_note">Podgląd reguł śledzenia</string>
+    <string name="learn_preview_body">Gotowe przykłady ustawiają jednocześnie wyrażenie i tekst. Podczas edycji reguły zobaczysz pasujące powiadomienie.</string>
 </resources>

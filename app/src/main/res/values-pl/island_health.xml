@@ -8,7 +8,7 @@
     <string name="health_warnings">Ostrzeżenia</string>
     <string name="health_limits">Informacje</string>
     <string name="health_no_issues">Nie wykryto problemów</string>
-    <string name="health_not_guarantee">Te sprawdzenia nie obejmują działania wszystkich aplikacji i powiadomień.</string>
+    <string name="health_not_guarantee">Diagnostyka nie obejmuje wszystkich aplikacji i powiadomień.</string>
     <string name="health_island_disabled_short">Wyspa jest wyłączona</string>
     <string name="health_island_disabled">Wyspa jest obecnie wyłączona.</string>
     <string name="health_enable_island">Jeśli chcesz używać wyspy, włącz ją w głównej zakładce.</string>
@@ -16,9 +16,9 @@
     <string name="health_paused">Tryb zgodności wstrzymał działanie Nesland.</string>
     <string name="health_resume_island">Sprawdź wstrzymanie i aplikacje w trybie zgodności.</string>
     <string name="health_grant_permissions">Zezwól na wymagany dostęp, a następnie sprawdź ponownie.</string>
-    <string name="health_service_disconnected">Dostęp jest włączony, ale usługa ułatwień dostępu nie odpowiada.</string>
+    <string name="health_service_disconnected">Usługa ułatwień dostępu jest włączona, ale nie jest połączona.</string>
     <string name="health_reconnect_accessibility">W ustawieniach Androida wyłącz i ponownie włącz usługę Nesland.</string>
-    <string name="health_notification_disconnected">Dostęp do powiadomień jest przyznany, ale usługa nie odpowiada.</string>
+    <string name="health_notification_disconnected">Zezwolono na dostęp do powiadomień, ale usługa nie jest połączona.</string>
     <string name="health_reconnect_listener">W ustawieniach Androida wyłącz i ponownie włącz dostęp Nesland do powiadomień.</string>
     <string name="health_hardware_resolution">To ograniczenie urządzenia. Pozostaw nieobsługiwane źródło wyłączone.</string>
     <string name="health_flashlight_resolution">Zamknij aplikacje korzystające z aparatu i spróbuj ponownie. Jeśli problem nie ustąpi, sprawdź źródło latarki.</string>
@@ -87,10 +87,12 @@
     <string name="health_flashlight_read_only_resolution">Spróbuj przełączyć latarkę w szybkich ustawieniach Androida. Jeśli telefon nie udostępnia jej stanu, pozostaw źródło wyłączone.</string>
     <string name="health_flashlight_fallback_note">Wykrywanie latarki bez sterowania</string>
     <string name="health_flashlight_fallback_body">Na obsługiwanych telefonach Shizuku lub Porter może odczytać stan latarki bez otwierania aparatu. Przy blokadzie aparatu sterowanie pozostaje niedostępne.</string>
-    <string name="health_flashlight_privileged_resolution">Wybierz Shizuku lub Porter i zezwól na dostęp, aby spróbować odczytu stanu. Sterowanie latarką na tym telefonie pozostanie niedostępne.</string>
+    <string name="health_flashlight_privileged_resolution">Wybierz Shizuku lub Porter i zezwól na dostęp, aby spróbować odczytu stanu. Bezpośrednie sterowanie aparatem pozostanie zablokowane.</string>
     <string name="health_source_icons_note">Czytelny stan źródeł</string>
     <string name="health_source_icons_body">Panel korzysta z ikon źródeł i nie powtarza opisu ze swojej pomocy.</string>
     <string name="health_flashlight_privileged_off_resolution">Wyłącz latarkę w szybkich ustawieniach. Jeśli eksperymentalna akcja nie działa na Twoim telefonie, wybierz inną akcję dotknięcia.</string>
     <string name="health_flashlight_privileged_off_note">Eksperymentalne wyłączanie latarki</string>
     <string name="health_flashlight_privileged_off_body">Po zaakceptowaniu ostrzeżenia Shizuku lub Porter może spróbować wyłączyć potwierdzoną aktywną latarkę bez uruchamiania obsługi aparatu przez Nesland.</string>
+    <string name="health_reliability_note">Alarmy i stan źródeł</string>
+    <string name="health_reliability_body">Wyspa i podsumowanie dnia wspólnie odświeżają alarmy. W sekcji Błędy i ostrzeżenia sprawdzisz rozłączone usługi i niedostępne źródła. Utrata dostępu przerywa wyłączanie NFC i latarki.</string>
 </resources>

@@ -87,10 +87,12 @@
     <string name="health_flashlight_read_only_resolution">Try switching the flashlight in Android Quick Settings. If the device does not report its state, leave the Island source off.</string>
     <string name="health_flashlight_fallback_note">Read-only flashlight detection</string>
     <string name="health_flashlight_fallback_body">On supported devices, Shizuku or Porter can verify flashlight state without opening the camera. Controls remain unavailable when camera access is restricted.</string>
-    <string name="health_flashlight_privileged_resolution">Choose Shizuku or Porter and grant access to try read-only detection. Flashlight controls remain disabled on restricted devices.</string>
+    <string name="health_flashlight_privileged_resolution">Choose Shizuku or Porter and grant access to try read-only detection. Direct camera controls remain disabled on restricted devices.</string>
     <string name="health_source_icons_note">Clearer source status</string>
     <string name="health_source_icons_body">The health panel uses the source icons and no longer repeats its introductory description.</string>
     <string name="health_flashlight_privileged_off_resolution">Turn the flashlight off in Quick Settings. If the experimental action is unreliable on your device, choose a different tap action.</string>
     <string name="health_flashlight_privileged_off_note">Experimental flashlight turn-off</string>
     <string name="health_flashlight_privileged_off_body">An explicitly accepted Shizuku or Porter action can attempt to turn off a verified active torch without initializing camera control in Nesland.</string>
+    <string name="health_reliability_note">Alarm and source status</string>
+    <string name="health_reliability_body">The Island and daily overview share alarm updates. Errors and warnings shows disconnected services and unavailable sources. NFC and flashlight actions stop if access is lost.</string>
 </resources>

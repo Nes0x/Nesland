@@ -1054,6 +1054,8 @@ health_ready|app/src/main/res/values/island_health.xml
 health_reconnect_accessibility|app/src/main/res/values/island_health.xml
 health_reconnect_listener|app/src/main/res/values/island_health.xml
 health_refresh|app/src/main/res/values/island_health.xml
+health_reliability_body|app/src/main/res/values/island_health.xml
+health_reliability_note|app/src/main/res/values/island_health.xml
 health_report_bug_desc|app/src/main/res/values/island_health.xml
 health_report_open_failed|app/src/main/res/values/island_health.xml
 health_reports_title|app/src/main/res/values/island_health.xml
@@ -2690,7 +2692,6 @@ learn_custom_title|app/src/main/res/values/learned_sources.xml
 learn_edit|app/src/main/res/values/learned_sources.xml
 learn_empty_rules|app/src/main/res/values/learned_sources.xml
 learn_field_title|app/src/main/res/values/learned_sources.xml
-learn_forget|app/src/main/res/values/learned_sources.xml
 learn_icon_calendar|app/src/main/res/values/learned_sources.xml
 learn_icon_done|app/src/main/res/values/learned_sources.xml
 learn_icon_download|app/src/main/res/values/learned_sources.xml
@@ -2730,6 +2731,8 @@ learn_preset_seconds|app/src/main/res/values/learned_sources.xml
 learn_preset_temp|app/src/main/res/values/learned_sources.xml
 learn_preset_time|app/src/main/res/values/learned_sources.xml
 learn_presets|app/src/main/res/values/learned_sources.xml
+learn_preview_body|app/src/main/res/values/learned_sources.xml
+learn_preview_note|app/src/main/res/values/learned_sources.xml
 learn_preview_title|app/src/main/res/values/learned_sources.xml
 learn_refresh|app/src/main/res/values/learned_sources.xml
 learn_regex|app/src/main/res/values/learned_sources.xml
@@ -2738,7 +2741,6 @@ learn_regex_invalid|app/src/main/res/values/learned_sources.xml
 learn_replaces|app/src/main/res/values/learned_sources.xml
 learn_rule_type|app/src/main/res/values/learned_sources.xml
 learn_sample_gone|app/src/main/res/values/learned_sources.xml
-learn_save|app/src/main/res/values/learned_sources.xml
 learn_saved_rules|app/src/main/res/values/learned_sources.xml
 learn_scope|app/src/main/res/values/learned_sources.xml
 learn_short_text|app/src/main/res/values/learned_sources.xml

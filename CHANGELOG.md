@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Apply extraction presets in one edit, preview the matching notification and require a direct tap to open it. Respect parent channel visibility rules.
+- Share alarm reads and refresh timing across the Island and daily overview. Stop showing expired alarms even during a slow lookup and reject contradictory alarm records.
+- Centralize source status and alarm diagnostics in Errors and warnings. Reflect actual service connections and recheck access when confirming NFC and flashlight changes.
+
 - Offer an explicitly confirmed experimental OFF-only Shizuku/Porter flashlight tap action for camera-restricted or read-only devices. Verify the current physical camera and torch state, send at most one compatible privileged request, and verify OFF; retain the camera and brightness safety blocks and report actual failed attempts in Island health.
 
 - Present the complete multimedia source settings in the same swipe-dismissable panel as other sources. Keep the original media style carousel, existing options, preview action, and compatible deep links.

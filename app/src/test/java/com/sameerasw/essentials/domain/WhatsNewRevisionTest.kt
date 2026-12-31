@@ -108,4 +108,13 @@ class WhatsNewRevisionTest {
         val scopes = NeslandTab.entries.map(WhatsNewRegistry::scope)
         assertEquals(scopes.size, scopes.distinct().size)
     }
+
+    @Test fun trackingAndHealthFixesRemainVisibleAfterEarlierNotesWereCleared() {
+        val changes = WhatsNewRegistry.highlightsAfter(86)
+        assertTrue("Island issues" in changes.features)
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_entry_alarm"))
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_flashlight_options_tap"))
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.learn_tracking_note })
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.health_reliability_note })
+    }
 }
