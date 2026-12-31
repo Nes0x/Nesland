@@ -2,6 +2,10 @@ package com.sameerasw.essentials.ui.features.display
 
 import pl.nes0x.nesland.ui.design.resourceSelectionOption
 import com.sameerasw.essentials.island.model.IslandIconColorMode
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
+import com.sameerasw.essentials.island.ui.rememberIslandWallpaperPalette
+import com.sameerasw.essentials.island.ui.readableOnDark
+import androidx.compose.foundation.shape.CircleShape
 
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.filter
@@ -1098,6 +1102,42 @@ fun IslandVisualsSettingsUI(
                     },
                     modifier = Modifier.highlight("island_icon_material_you_title", highlightSetting),
                 )
+            }
+            val wallpaperTone by remember(iconSettings) { iconSettings.observeKeyChanges().map {
+                iconSettings.getIslandWallpaperTone()
+            } }.collectAsState(initial = iconSettings.getIslandWallpaperTone())
+            var tonePickerOpen by rememberSaveable { mutableStateOf(false) }
+            val wallpaperActive = colorMode == IslandIconColorMode.Wallpaper ||
+                (colorMode == IslandIconColorMode.Dynamic && materialYou)
+            if (wallpaperActive || highlightSetting == SettingsRepository.KEY_ISLAND_WALLPAPER_TONE) {
+                ConfigPickerItem(
+                    title = stringResource(R.string.island_wallpaper_tone_title),
+                    titleRes = R.string.island_wallpaper_tone_title,
+                    selectedValue = stringResource(wallpaperTone.titleRes),
+                    iconRes = R.drawable.rounded_palette_24,
+                    modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_WALLPAPER_TONE, ISLAND_VISUALS_FEATURE_ID)
+                        .highlight(SettingsRepository.KEY_ISLAND_WALLPAPER_TONE, highlightSetting),
+                    onOpenPicker = { tonePickerOpen = true },
+                ) {}
+                if (tonePickerOpen) {
+                    val roleColors = rememberIslandWallpaperPalette()
+                    NeslandChoiceSheet(
+                        title = stringResource(R.string.island_wallpaper_tone_title),
+                        titleRes = R.string.island_wallpaper_tone_title,
+                        options = IslandWallpaperTone.entries.map { role -> resourceSelectionOption(role, role.titleRes) },
+                        selected = setOf(wallpaperTone),
+                        style = SelectionStyle.SINGLE,
+                        onDismissRequest = { tonePickerOpen = false },
+                        onChoose = { role ->
+                            iconSettings.setIslandWallpaperTone(role.wire)
+                            tonePickerOpen = false
+                        },
+                        header = { TranslatableText(R.string.island_wallpaper_tone_desc) },
+                        leadingContent = { role ->
+                            Box(Modifier.size(24.dp).background(readableOnDark(roleColors.color(role)), CircleShape))
+                        },
+                    )
+                }
             }
             AnimatedVisibility(
                 visible = colorMode == IslandIconColorMode.Custom,

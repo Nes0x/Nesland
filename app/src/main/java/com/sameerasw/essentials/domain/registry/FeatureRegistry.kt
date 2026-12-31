@@ -518,6 +518,7 @@ object FeatureRegistry {
                             "island_pulse_shadow_on_notification",
                         ),
                         SearchSetting(R.string.island_section_icon_color, R.string.island_icon_colors_from_wallpaper_desc, "island_icon_color_mode"),
+                        SearchSetting(R.string.island_wallpaper_tone_title, R.string.island_wallpaper_tone_desc, "island_wallpaper_tone"),
                         SearchSetting(R.string.island_themed_app_icons_title, R.string.island_icon_colors_themed_apps_desc, "island_themed_app_icons_title"),
                         SearchSetting(R.string.island_animation_styles_title, R.string.island_animation_style_help, "island_animation_styles"),
                         SearchSetting(R.string.island_animation_default_title, R.string.island_animation_style_help, "island_animation_style"),

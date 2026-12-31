@@ -260,11 +260,17 @@ fun IslandSettingsUI(
                         }
                         featureMessage(reason, MessageSeverity.Warning)
                     } else null
-                    val openOptions: (() -> Unit)? = when (entryId) {
+                    val sourceOptions: (() -> Unit)? = when (entryId) {
                         "hotspot", "travel", "other_profile" -> null
                         "notifications" -> ({ Destinations.openFeature(context, ISLAND_NOTIFICATIONS_FEATURE_ID) })
                         "conscious_gate" -> ({ Destinations.openFeature(context, CONSCIOUS_GATE_FEATURE_ID) })
                         else -> ({ optionsFor = entryId })
+                    }
+                    val openOptions: (() -> Unit)? = sourceOptions?.let { open ->
+                        {
+                            if (playground && requested) pl.nes0x.nesland.playground.IslandPlayground.reveal(entryId)
+                            open()
+                        }
                     }
                     IconToggleItem(
                         dragHandle = handle,
@@ -282,7 +288,7 @@ fun IslandSettingsUI(
                                 requestSourcePermissions(entryId, required)
                             } else {
                                 setEntryEnabled(entryId, checked)
-                                if (checked && entryId == "hotspot") {
+                                if (!playground && checked && entryId == "hotspot") {
                                     val missing = buildList {
                                         if (!PermissionUtils.hasUsageStatsPermission(context)) add("USAGE_STATS")
                                         if (!ShellUtils.isAvailable(context) || !ShellUtils.hasPermission(context)) add("SHIZUKU")

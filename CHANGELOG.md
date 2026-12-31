@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Recover unexpected overlay detachment using existing registered layers and bounded retries. Preserve current layout after a failed reattachment, remove stale touch windows, and retry after wake without overriding visibility or compatibility settings.
+
+- Use native source presentations with representative local sample activities and isolated simulated interactions in Playground mode.
+
+- Choose an automatic wallpaper color, primary, secondary, accent or neutral system palette role for Island icons and themed surfaces. The setting is shared by previews, automation and the in-place Playground. Older Android versions use available wallpaper and default palette colors.
+
 - Add an in-place Island Playground switch. Existing Island settings edit an ephemeral preference view; only allowlisted presentation inputs affect the live overlay. Synthetic sample sources replace real Island content during the session, and switching off or leaving the app discards edits. System controls, external automation and native source services retain their original persistent configuration.
 
 - Reconcile selected status bar icon masks and static hiding after screen wake or unlock without clearing unrelated requests or repeating the density workaround. On an unlocked SystemUI that still visibly shows a requested hidden icon, replay that icon flag once. Respect the locked-only setting.

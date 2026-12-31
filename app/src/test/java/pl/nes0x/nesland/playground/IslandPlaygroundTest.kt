@@ -91,6 +91,64 @@ class IslandPlaygroundTest {
         val snapshot = PlaygroundItems.snapshot(editor)
         assertTrue("flashlight" in snapshot.enabled)
         assertTrue("notifications" in snapshot.enabled)
-        assertTrue(PlaygroundItems.create(app, snapshot).all { it.key.startsWith("playground:") && it.onOpen == null })
+        val session = PlaygroundItems.Session(app, editor, onChange = {})
+        val items = session.items(snapshot.copy(enabled = setOf("flashlight", "notifications")))
+        assertEquals(setOf("flashlight", "notifications"), items.map { it.key }.toSet())
+        assertTrue(items.all { it.expanded != null && it.onOpen == null })
+        session.close()
+    }
+
+    @Test fun sampleCallUsesLiveCallPresentationAndOnlySessionState() {
+        val app = RuntimeEnvironment.getApplication()
+        val editor = SettingsRepository.islandEditor(app)
+        IslandPlayground.start()
+        editor.setIslandShowCallsEnabled(true)
+        var now = 100_000L
+        var changes = 0
+        val session = PlaygroundItems.Session(app, editor, onChange = { changes++ }, clock = { now })
+        val snapshot = PlaygroundItems.snapshot(editor).copy(enabled = setOf("calls"))
+        val ringing = session.items(snapshot).single()
+        assertEquals("call", ringing.key)
+        assertEquals(com.sameerasw.essentials.island.model.IslandPriority.CALL, ringing.priority)
+        assertEquals("call.ringing", ringing.compact.last().key)
+        assertNotNull(ringing.expanded)
+        assertNotNull(ringing.line?.endSlot)
+        assertNull(ringing.onOpen)
+        assertFalse(session.needsTick(snapshot))
+
+        session.answerCall()
+        now += 5_000L
+        val connected = session.items(snapshot).single()
+        assertEquals("call.timer", connected.compact.last().key)
+        assertEquals("00:05", connected.line?.end)
+        assertTrue(session.needsTick(snapshot))
+        session.endCall()
+        assertTrue(session.items(snapshot).isEmpty())
+        assertFalse(session.needsTick(snapshot))
+        assertEquals(2, changes)
+
+        session.close()
+        session.answerCall()
+        assertEquals(2, changes)
+        assertTrue(session.items(snapshot).isEmpty())
+        assertFalse(session.needsTick(snapshot))
+    }
+
+    @Test fun onlyChangingSampleNeedsARebuiltItemWithoutRealSourceAccess() {
+        val app = RuntimeEnvironment.getApplication()
+        val editor = SettingsRepository.islandEditor(app)
+        IslandPlayground.start()
+        var now = 100_000L
+        val session = PlaygroundItems.Session(app, editor, onChange = {}, clock = { now })
+        val snapshot = PlaygroundItems.snapshot(editor).copy(enabled = setOf("timer", "nfc"))
+        val first = session.items(snapshot).associateBy { it.key }
+        assertEquals("2:35", first.getValue("timer").line?.end)
+        assertNull(first.getValue("nfc").expanded)
+        now += 1_000L
+        val second = session.items(snapshot).associateBy { it.key }
+        assertEquals("2:34", second.getValue("timer").line?.end)
+        assertSame(first.getValue("nfc"), second.getValue("nfc"))
+        assertNotSame(first.getValue("timer"), second.getValue("timer"))
+        session.close()
     }
 }

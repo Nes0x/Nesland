@@ -211,44 +211,44 @@ class AlarmPlugin : BaseIslandPlugin() {
         )
     }
 
-    @Composable
-    private fun AlarmExpanded(title: String, time: String, remaining: String, scope: IslandExpandedScope, open: () -> Unit) {
-        val spec = scope.spec
-        val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
-        Box(propagateMinConstraints = true) {
-            Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
-                Spacer(Modifier.height(spec.expandedTopPadding))
-                scope.CameraRow(
-                    title = title,
-                    start = {
-                        IslandIcon(R.drawable.rounded_alarm_24, size = 20.dp, tint = islandAccent())
-                    },
-                    end = { Text(time, style = IslandTextStyles.title) },
-                )
-                Spacer(Modifier.height(4.dp))
-                MarqueeText(
-                    text = remaining,
-                    style = IslandTextStyles.body,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
-                )
-                Spacer(Modifier.height(16.dp))
-                ConnectedButtonRow(
-                    height = 44.dp,
-                    modifier = Modifier.padding(horizontal = sidePadding).padding(bottom = spec.expandedBottomPadding),
-                    container = Color.White.copy(alpha = 0.2f),
-                    items = listOf(
-                        ConnectedItem({
-                            open()
-                            scope.collapse()
-                        }) { ConnectedTextLabel(stringResource(R.string.island_progress_open)) },
-                    ),
-                )
-            }
-        }
-    }
-
     companion object {
         const val ITEM_KEY = "alarm"
         private const val HOUR_MS = 3_600_000L
+    }
+}
+
+@Composable
+internal fun AlarmExpanded(title: String, time: String, remaining: String, scope: IslandExpandedScope, open: () -> Unit) {
+    val spec = scope.spec
+    val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
+    Box(propagateMinConstraints = true) {
+        Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
+            Spacer(Modifier.height(spec.expandedTopPadding))
+            scope.CameraRow(
+                title = title,
+                start = {
+                    IslandIcon(R.drawable.rounded_alarm_24, size = 20.dp, tint = islandAccent())
+                },
+                end = { Text(time, style = IslandTextStyles.title) },
+            )
+            Spacer(Modifier.height(4.dp))
+            MarqueeText(
+                text = remaining,
+                style = IslandTextStyles.body,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
+            )
+            Spacer(Modifier.height(16.dp))
+            ConnectedButtonRow(
+                height = 44.dp,
+                modifier = Modifier.padding(horizontal = sidePadding).padding(bottom = spec.expandedBottomPadding),
+                container = Color.White.copy(alpha = 0.2f),
+                items = listOf(
+                    ConnectedItem({
+                        open()
+                        scope.collapse()
+                    }) { ConnectedTextLabel(stringResource(R.string.island_progress_open)) },
+                ),
+            )
+        }
     }
 }

@@ -667,9 +667,15 @@ class IslandCoordinator(
                 }
                 else -> return
             }
-            if (!running) return
+            if (!running) {
+                if (!isScreenOff) updateState()
+                return
+            }
             applySuppression()
             applyVisibilityRules()
+            if (!isScreenOff && !hiding && settings.isIslandEnabled() && !compatibilityBlocked()) {
+                windowHost.revalidate(onWake = true)
+            }
             plugins.forEach { it.onScreenStateChanged() }
         }
     }
@@ -688,6 +694,7 @@ class IslandCoordinator(
             if (running) {
                 applyConfig()
                 applySuppression()
+                if (shouldRun && !hiding) windowHost.revalidate()
                 plugins.forEach { it.refresh() }
             }
         }
@@ -769,7 +776,7 @@ class IslandCoordinator(
         )
         service.registerReceiver(powerSaveReceiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
         controller.fallbackTapKey = {
-            if (playgroundActive) "playground:brief".takeIf { it in controller.state.value.items }
+            if (playgroundActive) BriefPlugin.ITEM_KEY.takeIf { it in controller.state.value.items }
             else BriefPlugin.ITEM_KEY.takeIf { settings.isIslandBriefEnabled() }
         }
         controller.opensOnExpandedTap = { it.key != BriefPlugin.ITEM_KEY && settings.isIslandTapToOpenExpandedEnabled() }
@@ -1234,6 +1241,7 @@ class IslandCoordinator(
             running = false
             notificationEdge.remove()
             revealing = false
+            runCatching { service.contentResolver.unregisterContentObserver(animationScaleObserver) }
             newScope.cancel()
             scope = null
             scheduleAttachRetry()
@@ -1317,7 +1325,7 @@ class IslandCoordinator(
                 }
         }
         controller.onAutoExpand = { autoExpandedAt = SystemClock.uptimeMillis() }
-        controller.onManualExpand = { key -> if (key == NotificationsPlugin.ITEM_KEY) notifications.beginManualExpansion() }
+        controller.onManualExpand = { key -> if (!playgroundActive && key == NotificationsPlugin.ITEM_KEY) notifications.beginManualExpansion() }
         newScope.launch {
             pl.nes0x.nesland.playground.IslandPlayground.revision.collect { refreshPlayground() }
         }
@@ -1329,6 +1337,40 @@ class IslandCoordinator(
 
     private var playgroundItemsActive = false
     private var playgroundSnapshot: pl.nes0x.nesland.playground.PlaygroundItems.Snapshot? = null
+    private var playgroundSession: pl.nes0x.nesland.playground.PlaygroundItems.Session? = null
+    private var playgroundTicker: Job? = null
+
+    private fun closePlaygroundSamples() {
+        playgroundTicker?.cancel()
+        playgroundTicker = null
+        playgroundSession?.close()
+        playgroundSession = null
+        playgroundSnapshot = null
+    }
+
+    private fun updatePlaygroundSamples() {
+        if (!playgroundActive || !playgroundItemsActive || compatibilityBlocked()) return
+        val session = playgroundSession ?: return
+        val snapshot = playgroundSnapshot ?: return
+        controller.setItems("playground", session.items(snapshot))
+        if (session.needsTick(snapshot)) {
+            if (playgroundTicker?.isActive != true) {
+                playgroundTicker = scope?.launch {
+                    // Only an active sample call or timer needs a clock, and no real source is read.
+                    while (isActive && playgroundActive && playgroundSession === session &&
+                        playgroundSnapshot?.let(session::needsTick) == true) {
+                        delay(1000)
+                        if (!playgroundActive || playgroundSession !== session || compatibilityBlocked()) break
+                        playgroundSnapshot?.let { controller.setItems("playground", session.items(it)) }
+                    }
+                }
+            }
+        } else {
+            playgroundTicker?.cancel()
+            playgroundTicker = null
+        }
+    }
+
     private val playgroundActive: Boolean get() = pl.nes0x.nesland.playground.IslandPlayground.active.value
 
     private fun refreshPlayground() {
@@ -1336,7 +1378,7 @@ class IslandCoordinator(
         if (!playgroundActive) {
             if (!playgroundItemsActive) return
             playgroundItemsActive = false
-            playgroundSnapshot = null
+            closePlaygroundSamples()
             controller.collapseImmediately()
             controller.setItems("playground", emptyList())
             controller.setPlayground(false)
@@ -1349,6 +1391,11 @@ class IslandCoordinator(
         }
         if (!playgroundItemsActive) {
             playgroundItemsActive = true
+            playgroundSession = pl.nes0x.nesland.playground.PlaygroundItems.Session(
+                service, playgroundSettings,
+                onChange = { mainHandler.post { updatePlaygroundSamples() } },
+                onExpand = { key -> if (playgroundActive && playgroundItemsActive) controller.expand(key, manual = true) },
+            )
             lifecycleTracker.reset()
             closePanelOnContextChange()
             controller.collapseImmediately()
@@ -1361,19 +1408,32 @@ class IslandCoordinator(
             syncNotificationEdge()
         }
         val snapshot = pl.nes0x.nesland.playground.PlaygroundItems.snapshot(playgroundSettings)
-        if (playgroundSnapshot != snapshot) {
+        val reveal = pl.nes0x.nesland.playground.IslandPlayground.takeReveal()
+        if (reveal != null) playgroundSession?.restart(reveal)
+        if (playgroundSnapshot != snapshot || reveal != null) {
             playgroundSnapshot = snapshot
-            controller.setItems("playground", pl.nes0x.nesland.playground.PlaygroundItems.create(service, snapshot))
+            updatePlaygroundSamples()
             controller.setBubbledSources(snapshot.bubbles)
         }
-        val reveal = pl.nes0x.nesland.playground.IslandPlayground.takeReveal()
         if (reveal != null) {
-            val key = "playground:$reveal".takeIf { it in controller.state.value.items }
-                ?: controller.state.value.items.keys.firstOrNull()
+            val group = com.sameerasw.essentials.island.model.islandSourceGroup(reveal)
+            val requested = pl.nes0x.nesland.playground.PlaygroundItems.itemKey(reveal)
+            val key = requested.takeIf { it in controller.state.value.items }
+                ?: controller.state.value.items.values.firstOrNull { it.priorityGroup == group }?.key
             if (key != null) {
+                val item = controller.state.value.items[key]
                 controller.collapseImmediately()
-                if (playgroundSettings.isIslandLineStageEnabled()) controller.peek(key, playgroundSettings.getIslandPeekDurationMs(), force = true)
-                else controller.expand(key, manual = true)
+                val callMode = if (reveal == "calls") playgroundSettings.getString(
+                    SettingsRepository.KEY_ISLAND_CALL_SHOW_MODE, SettingsRepository.ISLAND_CALL_SHOW_PEEK,
+                ) else null
+                val sticky = reveal == "calls" && playgroundSettings.getBoolean(SettingsRepository.KEY_ISLAND_CALL_STICKY, false)
+                when {
+                    callMode == SettingsRepository.ISLAND_CALL_SHOW_COMPACT -> Unit
+                    callMode == SettingsRepository.ISLAND_CALL_SHOW_EXPANDED -> controller.expand(key, sticky = sticky, manual = true)
+                    playgroundSettings.isIslandLineStageEnabled() && item?.line != null ->
+                        controller.peek(key, playgroundSettings.getIslandPeekDurationMs(), sticky = sticky, force = true)
+                    item?.expanded != null -> controller.expand(key, sticky = sticky, manual = true)
+                }
             }
         }
         val preview = playgroundSettings.getIslandPreviewStage()
@@ -1527,7 +1587,7 @@ class IslandCoordinator(
     private fun stop(animate: Boolean = false) {
         if (playgroundActive) pl.nes0x.nesland.playground.IslandPlayground.stop()
         playgroundItemsActive = false
-        playgroundSnapshot = null
+        closePlaygroundSamples()
         controller.setItems("playground", emptyList())
         controller.setPlayground(false)
         mainHandler.removeCallbacks(applyForegroundPackage)
@@ -1709,7 +1769,7 @@ class IslandCoordinator(
         controller.swipeSwitch = settings.isIslandSwipeSwitchBubblesEnabled()
         controller.relayout()
         controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
-        controller.managesOwnTimeout = { it == NotificationsPlugin.ITEM_KEY && notifications.ownsExpandedTimeout }
+        controller.managesOwnTimeout = { !playgroundActive && it == NotificationsPlugin.ITEM_KEY && notifications.ownsExpandedTimeout }
         controller.keepExpanded = {
             (it == MediaPlugin.ITEM_KEY && settings.isIslandMediaKeepExpandedEnabled()) ||
                 (it == BriefPlugin.ITEM_KEY && settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED, false)) ||

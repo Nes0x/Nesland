@@ -27,6 +27,7 @@ internal object IslandRenderSettings {
         SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE,
         SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM,
         SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU,
+        SettingsRepository.KEY_ISLAND_WALLPAPER_TONE,
         SettingsRepository.KEY_ISLAND_THEMED_TEXT,
         SettingsRepository.KEY_ISLAND_CHIPS,
         SettingsRepository.KEY_ISLAND_BORDER_OUTLINE_ENABLED,

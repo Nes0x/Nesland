@@ -4,6 +4,25 @@
     <string name="playground_mode_desc">Test sources and appearance directly on the Island. Enable the Island first. Changes are discarded when you turn this mode off or leave the app.</string>
     <string name="playground_mode_active">Playground active. Island settings are temporary; system actions are not executed.</string>
     <string name="playground_demo_active">Example activity</string>
-    <string name="playground_demo_caller">Example caller</string>
+    <string name="playground_demo_caller">Anna Kowalska</string>
     <string name="playground_mode_note">Turn on Playground mode and use the normal Island settings to test appearance and sample sources directly on the overlay. Turn it off to discard changes.</string>
+    <string name="playground_sample_clock">Clock</string>
+    <string name="playground_sample_pause">Pause</string>
+    <string name="playground_sample_resume">Resume</string>
+    <string name="playground_sample_track">After the Rain</string>
+    <string name="playground_sample_track_next">New Horizons</string>
+    <string name="playground_sample_messages">Messages</string>
+    <string name="playground_sample_message">Hey! Are we still meeting at 6?</string>
+    <string name="playground_sample_mark_read">Mark as read</string>
+    <string name="playground_sample_download">Downloading update</string>
+    <string name="playground_sample_navigation">Turn right onto Park Street</string>
+    <string name="playground_sample_eta">Arrival in 12 min</string>
+    <string name="playground_sample_calendar">Coffee with Anna</string>
+    <string name="playground_sample_location">City Center</string>
+    <string name="playground_sample_calendar_name">Personal</string>
+    <string name="playground_sample_calendar_details">Meet at the cafe near the park.</string>
+    <string name="playground_sample_work_profile">Work profile app</string>
+    <string name="playground_sample_travel">Home</string>
+    <string name="playground_sample_travel_time">Arrival in 8 min</string>
+    <string name="playground_sample_charging">Charging</string>
 </resources>

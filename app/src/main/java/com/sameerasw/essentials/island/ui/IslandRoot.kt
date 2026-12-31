@@ -682,7 +682,7 @@ fun IslandRoot(
     showCameraRing: Boolean = false,
     cameraGeometry: CameraGeometry? = null,
 ) {
-    val wallpaperAccent = rememberIslandWallpaperAccent(targetSpec.iconMaterialYou)
+    val wallpaperAccent = rememberIslandWallpaperAccent(targetSpec.iconMaterialYou, targetSpec.wallpaperTone)
     fun iconFor(accent: Color?): Color = resolveIslandIconColor(targetSpec, wallpaperAccent, accent)
     val compactAccent = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.accent }

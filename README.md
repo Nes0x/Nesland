@@ -50,7 +50,7 @@ Use **Island > Playground mode** to try presentation settings and sample activit
 - Use timer controls from your clock notification and follow downloads and installations when apps share their progress with Android.
 - Create Island elements without writing code. Choose image sizes independently for expanded views and overview cards, and test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
-- Choose icon colors from content, your home wallpaper or a fixed color. App icon theming is optional.
+- Choose icon colors from content, your home wallpaper and system palette roles, or a fixed color. App icon theming is optional.
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings.
 - Choose the clock app opened by the Island time and daily overview in the clock source options.
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).

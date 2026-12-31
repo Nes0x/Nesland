@@ -1,0 +1,11 @@
+<resources>
+    <string name="island_wallpaper_tone_title">Kolor motywu</string>
+    <string name="island_wallpaper_tone_desc">Wybierz odcień z palety systemu. Próbki pokazują, jak będzie wyglądał na wyspie. Na starszych wersjach Androida używane są dostępne kolory tapety i kolory domyślne.</string>
+    <string name="island_wallpaper_tone_auto">Automatyczny</string>
+    <string name="island_wallpaper_tone_primary">Główny</string>
+    <string name="island_wallpaper_tone_secondary">Uzupełniający</string>
+    <string name="island_wallpaper_tone_tertiary">Akcent</string>
+    <string name="island_wallpaper_tone_neutral">Neutralny</string>
+    <string name="island_wallpaper_tone_note">Wybór koloru wyspy z motywu</string>
+    <string name="island_wallpaper_tone_note_body">Wybierz odcień główny, uzupełniający, akcent lub neutralny na podstawie próbki. Wybrany odcień dopasowuje się do zmian palety systemu.</string>
+</resources>

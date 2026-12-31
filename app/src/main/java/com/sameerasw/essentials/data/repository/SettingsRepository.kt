@@ -15,6 +15,7 @@ import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.IslandAnimationConfig
 import com.sameerasw.essentials.island.model.IslandIconColorMode
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
 import com.sameerasw.essentials.island.model.settingKey
 
@@ -734,6 +735,7 @@ class SettingsRepository private constructor(
         const val KEY_ISLAND_ICON_COLOR_CUSTOM = "island_icon_color_custom"
         const val KEY_ISLAND_ICON_MATERIAL_YOU = "island_icon_material_you"
         const val KEY_ISLAND_ICON_COLOR_FALLBACK = "island_icon_color_fallback"
+        const val KEY_ISLAND_WALLPAPER_TONE = "island_wallpaper_tone"
         const val ISLAND_ICON_COLOR_DYNAMIC = "dynamic"
         const val ISLAND_ICON_COLOR_CUSTOM = "custom"
         const val KEY_ISLAND_TIME_FORMAT = "island_time_format"
@@ -4636,6 +4638,12 @@ class SettingsRepository private constructor(
     fun isIslandHideOnShadeEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_ON_SHADE, false)
 
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
+
+    fun getIslandWallpaperTone(): IslandWallpaperTone =
+        IslandWallpaperTone.fromStored(getString(KEY_ISLAND_WALLPAPER_TONE))
+
+    fun setIslandWallpaperTone(value: String) =
+        putString(KEY_ISLAND_WALLPAPER_TONE, IslandWallpaperTone.fromStored(value).wire)
 
     fun getIslandIconColorSelection(): String =
         IslandIconColorMode.fromStored(

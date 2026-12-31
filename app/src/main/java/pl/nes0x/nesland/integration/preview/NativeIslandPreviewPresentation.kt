@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandItem
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.island.ui.IslandLayoutSpec
 import com.sameerasw.essentials.island.ui.pastelOf
 import com.sameerasw.essentials.island.ui.rememberIslandWallpaperAccent
@@ -46,6 +47,7 @@ internal data class PreviewPreferences(
     val expandedCorner: Float,
     val iconCustomMode: Boolean,
     val iconMaterialYou: Boolean,
+    val wallpaperTone: IslandWallpaperTone,
     val iconCustom: Color?,
     val themedText: Boolean,
     val briefShape: String?,
@@ -63,6 +65,7 @@ private fun SettingsRepository.previewPreferences(): PreviewPreferences {
         expandedCorner = getIslandExpandedRoundness(),
         iconCustomMode = customMode,
         iconMaterialYou = materialYou,
+        wallpaperTone = getIslandWallpaperTone(),
         iconCustom = if (customMode && !materialYou) runCatching {
             Color(AndroidColor.parseColor(getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, null) ?: "#FFFFFF"))
         }.getOrDefault(Color.White) else null,
@@ -122,9 +125,10 @@ internal fun rememberNativePreviewAppearance(configuration: IslandConfiguration,
         iconDynamic = !preferences.iconCustomMode,
         iconColorCustom = preferences.iconCustom,
         iconMaterialYou = preferences.iconMaterialYou,
+        wallpaperTone = preferences.wallpaperTone,
         themedText = preferences.themedText,
     )
-    val wallpaperColor = rememberIslandWallpaperAccent(spec.iconMaterialYou)
+    val wallpaperColor = rememberIslandWallpaperAccent(spec.iconMaterialYou, spec.wallpaperTone)
     val iconColor = resolveIslandIconColor(spec, wallpaperColor, item?.accent ?: colorOf(configuration["accent"]))
     return NativePreviewAppearance(
         capsule = resolved.capsule,

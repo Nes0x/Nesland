@@ -164,10 +164,10 @@ internal class GoogleSportsPlugin : BaseIslandPlugin() {
 }
 
 @Composable
-private fun ScoreIcon() = IslandIcon(R.drawable.rounded_sports_score_24, tint = islandAccent())
+internal fun ScoreIcon() = IslandIcon(R.drawable.rounded_sports_score_24, tint = islandAccent())
 
 @Composable
-private fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, fields: Set<ScoreField>, open: (GoogleMatch) -> Unit) {
+internal fun ScorePanel(scope: IslandExpandedScope, matches: List<GoogleMatch>, fields: Set<ScoreField>, open: (GoogleMatch) -> Unit) {
     val spec = scope.spec
     val side = spec.expandedPadding + spec.expandedCorner * 0.35f
     Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {

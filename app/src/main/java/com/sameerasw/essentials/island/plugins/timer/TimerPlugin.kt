@@ -253,132 +253,18 @@ class TimerPlugin : BaseIslandPlugin() {
         } else {
             format(entry.displayMillis(now), entry.countDown)
         }
-        val icon = if (entry.countDown) R.drawable.rounded_timer_24 else R.drawable.rounded_av_timer_24
-        val label = TimerLabels.title(entry.isScreenRecording, entry.countDown, entry.title)
-            ?.let { strings.getString(it) } ?: entry.title.orEmpty()
-        return IslandItem(
-            key = key,
-            priority = IslandPriority.TIMER,
-            priorityOverride = IslandPriority.TIMER_OVERRIDE.takeIf { isUrgent(entry) },
-            placement = CompactPlacement.Dynamic,
-            compact = listOf(
-                CompactCell("$key.icon") {
-                    TimerGlyph(entry, icon, 18.dp, if (entry.running) islandAccent() else Color.White.copy(alpha = 0.6f))
-                },
-                CompactCell("$key.time", edgePadded = true) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        RollingText(time)
-                        if (entry.timers.isNotEmpty()) Box(Modifier.size(6.dp).clip(CircleShape).background(islandAccent()))
-                    }
-                },
-            ),
-            line = LineContent(
-                icon = { TimerGlyph(entry, icon, 24.dp, islandAccent()) },
-                start = label,
-                end = time,
-                counter = true,
-            ),
-            expanded = ExpandedContent { scope ->
-                val spec = scope.spec
-                val side = spec.expandedPadding + spec.expandedCorner * 0.35f
-                Box(propagateMinConstraints = true) {
-                    Column(Modifier.padding(spec.expandedOutset)) {
-                        Spacer(Modifier.height(spec.expandedTopPadding))
-                        scope.CameraRow(
-                            title = if (entry.timers.isNotEmpty()) null else if (more > 0) "$label  +$more" else label,
-                            start = {
-                                Box(Modifier.padding(horizontal = 4.dp)) { TimerGlyph(entry, icon, 20.dp, islandAccent()) }
-                            },
-                            end = {
-                                entry.appName?.takeUnless { entry.isScreenRecording }?.let {
-                                    MarqueeText(it, IslandTextStyles.body, Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.End)
-                                }
-                            },
-                        )
-                        if (entry.timers.isEmpty()) {
-                            RollingText(
-                                text = time,
-                                style = IslandTextStyles.compact.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
-                                modifier = Modifier.padding(horizontal = side),
-                            )
-                        } else {
-                            TimerList(entry.timers, now, label.takeIf { entry.isScreenRecording }, Modifier.padding(horizontal = side))
-                        }
-                        if (entry.actions.isNotEmpty()) {
-                            Spacer(Modifier.height(14.dp))
-                            ConnectedButtonRow(
-                                height = 36.dp,
-                                modifier = Modifier.padding(horizontal = side),
-                                container = Color.White.copy(alpha = 0.2f),
-                                items = entry.actions.take(3).map { action ->
-                                    val title = if (entry.isScreenRecording) {
-                                        TimerLabels.recordingAction(action.title)?.let { strings.getString(it) }
-                                    } else null
-                                    ConnectedItem({
-                                        if (!scope.isolatedPreview && ctx != null && settings.isIslandShowTimersEnabled() &&
-                                            !ChronometerRepository.performAction(context, action)) {
-                                            Toast.makeText(context, strings.getString(R.string.island_timer_action_failed), Toast.LENGTH_SHORT).show()
-                                        }
-                                    }) { ConnectedTextLabel(title ?: action.title) }
-                                },
-                            )
-                        }
-                        Spacer(Modifier.height(spec.expandedBottomPadding))
-                    }
+        return timerIslandItem(key, entry, more, strings, now, isUrgent(entry), time,
+            onAction = { action, isolated ->
+                if (!isolated && ctx != null && settings.isIslandShowTimersEnabled() &&
+                    !ChronometerRepository.performAction(context, action)) {
+                    Toast.makeText(context, strings.getString(R.string.island_timer_action_failed), Toast.LENGTH_SHORT).show()
                 }
             },
             onOpen = { if (!sendPendingIntent(context, entry.contentIntent)) launchPackage(context, entry.packageName) },
-            chipLabel = time,
-            chipStacked = entry.timers.isNotEmpty(),
-            holdsExpanded = entry.ringing,
-            liveCards = entry.timers.mapIndexed { index, timer ->
-                IslandLiveCard(
-                    key = "$key#$index",
-                    icon = { TimerGlyph(entry, icon, 36.dp, islandAccent()) },
-                    value = format(timer.displayMillis(now), timer.countDown),
-                    label = if (entry.isScreenRecording) label else timer.label ?: label,
-                )
-            },
-            bypassLauncherOnly = entry.ringing,
-            sourcePackage = entry.packageName,
         )
     }
 
-    @androidx.compose.runtime.Composable
-    private fun TimerList(timers: List<ChronometerTimer>, now: Long, recordingLabel: String?, modifier: Modifier) {
-        Column(modifier.heightIn(max = TIMER_LIST_MAX_HEIGHT).verticalScroll(rememberScrollState())) {
-            timers.forEach { timer ->
-                val millis = timer.displayMillis(now)
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    MarqueeText(
-                        recordingLabel ?: timer.label ?: textContext().getString(if (timer.countDown) R.string.island_timer_default else R.string.island_stopwatch_default),
-                        IslandTextStyles.body,
-                        Modifier.weight(1f),
-                    )
-                    RollingText(
-                        text = format(millis, timer.countDown),
-                        style = IslandTextStyles.compact.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
-                        modifier = Modifier.alpha(if (timer.running) 1f else 0.6f),
-                    )
-                }
-            }
-        }
-    }
-
-    @androidx.compose.runtime.Composable
-    private fun TimerGlyph(entry: ChronometerEntry, fallback: Int, size: androidx.compose.ui.unit.Dp, tint: Color) {
-        if (entry.glyph != null) IslandBitmap(entry.glyph, size, tint = tint)
-        else IslandIcon(fallback, size = size, tint = tint)
-    }
-
-    private fun format(millis: Long, countDown: Boolean = false): String {
-        val total = timerSeconds(millis, countDown)
-        val h = total / 3600
-        val m = (total % 3600) / 60
-        val s = total % 60
-        return if (h > 0) String.format(context.islandLocale, "%d:%02d:%02d", h, m, s)
-        else String.format(context.islandLocale, "%d:%02d", m, s)
-    }
+    private fun format(millis: Long, countDown: Boolean = false): String = formatTimer(textContext(), millis, countDown)
 
     companion object {
         const val ITEM_KEY = "timer"
@@ -386,6 +272,142 @@ class TimerPlugin : BaseIslandPlugin() {
         internal val observation = status.asStateFlow()
         private const val URGENT_MS = 60_000L
         private const val EXPIRED_GRACE_MS = 10_000L
-        private val TIMER_LIST_MAX_HEIGHT = 200.dp
     }
+}
+
+/** Runtime timer renderer with source-independent action callbacks. */
+internal fun timerIslandItem(
+    key: String,
+    entry: ChronometerEntry,
+    more: Int,
+    strings: Context,
+    now: Long,
+    urgent: Boolean,
+    time: String,
+    onAction: (com.sameerasw.essentials.utils.chronometer.ChronometerAction, Boolean) -> Unit,
+    onOpen: (() -> Unit)?,
+): IslandItem {
+    val icon = if (entry.countDown) R.drawable.rounded_timer_24 else R.drawable.rounded_av_timer_24
+    val label = TimerLabels.title(entry.isScreenRecording, entry.countDown, entry.title)
+        ?.let { strings.getString(it) } ?: entry.title.orEmpty()
+    return IslandItem(
+        key = key,
+        priority = IslandPriority.TIMER,
+        priorityOverride = IslandPriority.TIMER_OVERRIDE.takeIf { urgent },
+        placement = CompactPlacement.Dynamic,
+        compact = listOf(
+            CompactCell("$key.icon") {
+                TimerGlyph(entry, icon, 18.dp, if (entry.running) islandAccent() else Color.White.copy(alpha = 0.6f))
+            },
+            CompactCell("$key.time", edgePadded = true) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    RollingText(time)
+                    if (entry.timers.isNotEmpty()) Box(Modifier.size(6.dp).clip(CircleShape).background(islandAccent()))
+                }
+            },
+        ),
+        line = LineContent(
+            icon = { TimerGlyph(entry, icon, 24.dp, islandAccent()) },
+            start = label,
+            end = time,
+            counter = true,
+        ),
+        expanded = ExpandedContent { scope ->
+            val spec = scope.spec
+            val side = spec.expandedPadding + spec.expandedCorner * 0.35f
+            Box(propagateMinConstraints = true) {
+                Column(Modifier.padding(spec.expandedOutset)) {
+                    Spacer(Modifier.height(spec.expandedTopPadding))
+                    scope.CameraRow(
+                        title = if (entry.timers.isNotEmpty()) null else if (more > 0) "$label  +$more" else label,
+                        start = {
+                            Box(Modifier.padding(horizontal = 4.dp)) { TimerGlyph(entry, icon, 20.dp, islandAccent()) }
+                        },
+                        end = {
+                            entry.appName?.takeUnless { entry.isScreenRecording }?.let {
+                                MarqueeText(it, IslandTextStyles.body, Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                            }
+                        },
+                    )
+                    if (entry.timers.isEmpty()) {
+                        RollingText(
+                            text = time,
+                            style = IslandTextStyles.compact.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold),
+                            modifier = Modifier.padding(horizontal = side),
+                        )
+                    } else {
+                        TimerList(strings, entry.timers, now, label.takeIf { entry.isScreenRecording }, Modifier.padding(horizontal = side))
+                    }
+                    if (entry.actions.isNotEmpty()) {
+                        Spacer(Modifier.height(14.dp))
+                        ConnectedButtonRow(
+                            height = 36.dp,
+                            modifier = Modifier.padding(horizontal = side),
+                            container = Color.White.copy(alpha = 0.2f),
+                            items = entry.actions.take(3).map { action ->
+                                val title = if (entry.isScreenRecording) {
+                                    TimerLabels.recordingAction(action.title)?.let { strings.getString(it) }
+                                } else null
+                                ConnectedItem({
+                                    onAction(action, scope.isolatedPreview)
+                                }) { ConnectedTextLabel(title ?: action.title) }
+                            },
+                        )
+                    }
+                    Spacer(Modifier.height(spec.expandedBottomPadding))
+                }
+            }
+        },
+        onOpen = onOpen,
+        priorityGroup = "timer",
+        chipLabel = time,
+        chipStacked = entry.timers.isNotEmpty(),
+        holdsExpanded = entry.ringing,
+        liveCards = entry.timers.mapIndexed { index, timer ->
+            IslandLiveCard(
+                key = "$key#$index",
+                icon = { TimerGlyph(entry, icon, 36.dp, islandAccent()) },
+                value = formatTimer(strings, timer.displayMillis(now), timer.countDown),
+                label = if (entry.isScreenRecording) label else timer.label ?: label,
+            )
+        },
+        bypassLauncherOnly = entry.ringing,
+        sourcePackage = entry.packageName,
+    )
+}
+
+@androidx.compose.runtime.Composable
+private fun TimerList(strings: Context, timers: List<ChronometerTimer>, now: Long, recordingLabel: String?, modifier: Modifier) {
+    Column(modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())) {
+        timers.forEach { timer ->
+            val millis = timer.displayMillis(now)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                MarqueeText(
+                    recordingLabel ?: timer.label ?: strings.getString(if (timer.countDown) R.string.island_timer_default else R.string.island_stopwatch_default),
+                    IslandTextStyles.body,
+                    Modifier.weight(1f),
+                )
+                RollingText(
+                    text = formatTimer(strings, millis, timer.countDown),
+                    style = IslandTextStyles.compact.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                    modifier = Modifier.alpha(if (timer.running) 1f else 0.6f),
+                )
+            }
+        }
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun TimerGlyph(entry: ChronometerEntry, fallback: Int, size: androidx.compose.ui.unit.Dp, tint: Color) {
+    if (entry.glyph != null) IslandBitmap(entry.glyph, size, tint = tint)
+    else IslandIcon(fallback, size = size, tint = tint)
+}
+
+internal fun formatTimer(strings: Context, millis: Long, countDown: Boolean = false): String {
+    val total = timerSeconds(millis, countDown)
+    val h = total / 3600
+    val m = (total % 3600) / 60
+    val s = total % 60
+    return if (h > 0) String.format(strings.islandLocale, "%d:%02d:%02d", h, m, s)
+    else String.format(strings.islandLocale, "%d:%02d", m, s)
 }

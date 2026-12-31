@@ -122,5 +122,6 @@ internal fun SettingsRepository.islandLayoutSpec(environment: IslandLayoutEnviro
         themedText = settings.getBoolean(SettingsRepository.KEY_ISLAND_THEMED_TEXT, false),
         chips = settings.getBoolean(SettingsRepository.KEY_ISLAND_CHIPS, false),
         iconMaterialYou = iconMaterialYou,
+        wallpaperTone = settings.getIslandWallpaperTone(),
     )
 }

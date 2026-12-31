@@ -371,7 +371,7 @@ class DevicesPlugin : BaseIslandPlugin() {
 }
 
 @Composable
-private fun DeviceBattery(level: Int, iconStyle: Boolean, showLevel: Boolean, color: Color?) {
+internal fun DeviceBattery(level: Int, iconStyle: Boolean, showLevel: Boolean, color: Color?) {
     if (iconStyle) {
         BatteryGlyph(level, color ?: islandAccent(), showLevel = showLevel)
     } else {

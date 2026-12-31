@@ -547,7 +547,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
 }
 
 @Composable
-private fun TorchBeam(
+internal fun TorchBeam(
     level: Float,
     adjustable: Boolean,
     color: Color,

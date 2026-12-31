@@ -4,6 +4,25 @@
     <string name="playground_mode_desc">Testuj źródła i wygląd bezpośrednio na wyspie. Najpierw włącz wyspę. Zmiany znikną po wyłączeniu trybu lub wyjściu z aplikacji.</string>
     <string name="playground_mode_active">Tryb testowy aktywny. Ustawienia są tymczasowe, akcje systemowe nie są wykonywane.</string>
     <string name="playground_demo_active">Przykładowa aktywność</string>
-    <string name="playground_demo_caller">Przykładowy rozmówca</string>
+    <string name="playground_demo_caller">Anna Kowalska</string>
     <string name="playground_mode_note">Włącz tryb placu zabaw i używaj zwykłych ustawień wyspy, aby testować wygląd i przykładowe źródła bezpośrednio na wyspie. Wyłącz tryb, aby odrzucić zmiany.</string>
+    <string name="playground_sample_clock">Zegar</string>
+    <string name="playground_sample_pause">Wstrzymaj</string>
+    <string name="playground_sample_resume">Wznów</string>
+    <string name="playground_sample_track">After the Rain</string>
+    <string name="playground_sample_track_next">New Horizons</string>
+    <string name="playground_sample_messages">Wiadomości</string>
+    <string name="playground_sample_message">Hej! Widzimy się o 18?</string>
+    <string name="playground_sample_mark_read">Oznacz jako przeczytane</string>
+    <string name="playground_sample_download">Pobieranie aktualizacji</string>
+    <string name="playground_sample_navigation">Skręć w prawo w ulicę Parkową</string>
+    <string name="playground_sample_eta">Dotrzesz za 12 min</string>
+    <string name="playground_sample_calendar">Kawa z Anną</string>
+    <string name="playground_sample_location">Centrum miasta</string>
+    <string name="playground_sample_calendar_name">Osobiste</string>
+    <string name="playground_sample_calendar_details">Spotkanie w kawiarni przy parku.</string>
+    <string name="playground_sample_work_profile">Aplikacja z profilu służbowego</string>
+    <string name="playground_sample_travel">Dom</string>
+    <string name="playground_sample_travel_time">Dotrzesz za 8 min</string>
+    <string name="playground_sample_charging">Ładowanie</string>
 </resources>

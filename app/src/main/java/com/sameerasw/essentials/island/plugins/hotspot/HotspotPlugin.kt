@@ -207,7 +207,7 @@ class HotspotPlugin : BaseIslandPlugin() {
 
 @OptIn(ExperimentalTextApi::class)
 @Composable
-private fun HotspotIcon(count: Int?) {
+internal fun HotspotIcon(count: Int?) {
     Box(
         modifier = Modifier
             .size(24.dp)

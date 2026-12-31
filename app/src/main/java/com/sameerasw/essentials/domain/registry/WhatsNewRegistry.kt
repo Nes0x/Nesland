@@ -520,6 +520,19 @@ object WhatsNewRegistry {
             items = listOf(WhatsNewItem(ISLAND, "island_playground_mode")),
             notes = listOf(WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_mode_title, R.string.playground_mode_note)),
         ),
+        WhatsNewBatch(
+            revision = 91,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_playground_mode"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_wallpaper_tone"),
+                WhatsNewItem(ISLAND),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_realistic_note, R.string.playground_realistic_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.island_wallpaper_tone_note, R.string.island_wallpaper_tone_note_body),
+                WhatsNewNote(R.drawable.rounded_refresh_24, R.string.island_window_recovery_note, R.string.island_window_recovery_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

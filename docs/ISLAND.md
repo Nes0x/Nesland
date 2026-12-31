@@ -342,3 +342,11 @@ While a text field is open (inline reply), the drawing window becomes focusable 
 | Line peek | Enables the Line stage at all. |
 
 All of these flow through `IslandCoordinator.applyConfig()` into `IslandLayoutSpec` and `CameraGeometry`.
+
+### Icon palette roles
+
+For wallpaper colors (or the wallpaper fallback in content mode), select Automatic, Primary, Secondary, Accent, or Neutral. Automatic preserves the original wallpaper primary color; on Android 12 and later, explicit roles use the dark system theme palette. Older systems use available wallpaper metadata with default palette fallbacks. The selected role is stored, not an RGB snapshot. Runtime and previews share the same color resolver, and app icon tinting remains optional.
+
+### Overlay recovery
+
+A lost platform overlay root is recovered without unregistering its requested layers. The bounded recovery budget is renewed on screen wake, while deliberate removal and compatibility protection cancel recovery. Touch and gesture windows are retired during detachment. Existing visibility rules and eligible source state are still authoritative.
