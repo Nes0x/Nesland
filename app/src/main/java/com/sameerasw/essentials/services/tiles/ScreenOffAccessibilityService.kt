@@ -57,6 +57,7 @@ import com.sameerasw.essentials.utils.StatusBarLayoutUtil
 import com.sameerasw.essentials.utils.StatusBarInsetsUtils
 import com.sameerasw.essentials.utils.StatusBarManager
 import com.sameerasw.essentials.utils.StatusBarWakeTicket
+import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
 import com.sameerasw.essentials.utils.VolumePanelDetector
 import com.sameerasw.essentials.utils.performHapticFeedback
 import kotlinx.coroutines.CoroutineScope
@@ -217,7 +218,7 @@ class ScreenOffAccessibilityService :
                 key == SettingsRepository.KEY_ISLAND_HIDE_LIVE_UPDATES -> LiveUpdateSnoozer.onSettingChanged()
                 key == SettingsRepository.KEY_STATUS_BAR_ICON_CONTROL_ENABLED || key == null -> refreshOptionalHandlers()
                 key == "smart_wifi_enabled" || key == "smart_data_enabled" ||
-                    key == "battery_percent_mode" || key?.startsWith("icon_") == true ->
+                    key == "battery_percent_mode" || key == StatusBarIconViewModel.PREF_SELECTED_NETWORK_TYPES || key?.startsWith("icon_") == true ->
                     statusBarIconHandler?.updateAll()
                 key == "button_remap_enabled" || key == "button_remap_use_shizuku" ||
                     key == SettingsRepository.KEY_BUTTON_REMAP_POWER_HOLD_CHOICE_OFF ||

@@ -30,6 +30,7 @@ import com.sameerasw.essentials.domain.StatusBarIconRegistry
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
 import com.sameerasw.essentials.utils.resetAllIconVisibilities
+import com.sameerasw.essentials.utils.statusBarIntSettingMatches
 import com.sameerasw.essentials.utils.updateIconBlacklistSetting
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -617,6 +618,7 @@ class StatusBarIconViewModel : ViewModel() {
         key: String,
         value: Int,
     ) {
+        if (statusBarIntSettingMatches(context, key, value)) return
         var success = false
         // Try System first
         try {

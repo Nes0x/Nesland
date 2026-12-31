@@ -32,6 +32,9 @@ private data class SecureSettingRead(
     val value: String?,
 )
 
+internal fun statusBarIntSettingMatches(context: Context, key: String, value: Int): Boolean =
+    runCatching { Settings.System.getInt(context.contentResolver, key) == value }.getOrDefault(false)
+
 fun writeSecureSetting(
     context: Context,
     key: String,
@@ -63,6 +66,7 @@ fun updateIconBlacklistSetting(
     context: Context,
     blacklistNames: Set<String>,
     motorolaImsHiddenOverride: Boolean? = null,
+    verifyWrite: Boolean = false,
 ): Boolean {
     val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
     val isEnabled =
@@ -111,7 +115,9 @@ fun updateIconBlacklistSetting(
             managedNames = managedNames,
             desiredNames = desiredNames,
         )
-    val succeeded = updated == current.value || writeSecureSetting(context, ICON_BLACKLIST_KEY, updated)
+    val succeeded = updated == current.value ||
+        (writeSecureSetting(context, ICON_BLACKLIST_KEY, updated) &&
+            (!verifyWrite || readIconBlacklistSetting(context).let { it.succeeded && it.value == updated }))
     if (succeeded && managesMotorolaIms && !isEnabled) {
         prefs.edit { remove(baselineKey) }
     }

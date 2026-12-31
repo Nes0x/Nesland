@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.utils.statusBarIntSettingMatches
 import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
 
 class StatusBarAutomationReceiver : BroadcastReceiver() {
@@ -54,6 +55,7 @@ class StatusBarAutomationReceiver : BroadcastReceiver() {
         value: Int,
     ) {
         val key = "status_bar_show_battery_percent"
+        if (statusBarIntSettingMatches(context, key, value)) return
         var success = false
         try {
             success = Settings.System.putInt(context.contentResolver, key, value)
