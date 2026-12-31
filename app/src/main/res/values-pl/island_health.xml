@@ -79,4 +79,6 @@
     <string name="health_alarm_resolution">Upewnij się, że alarm jest włączony w zegarze, i sprawdź ponownie. Zobacz też przedział wyświetlania alarmów na wyspie.</string>
     <string name="health_alarm_profile_note">Alarmy z własnego profilu</string>
     <string name="health_alarm_profile_body">Poprawiono wykrywanie alarmów przez Shizuku na telefonach z profilem służbowym lub dodatkowym.</string>
+    <string name="health_alarm_refresh_note">Odświeżanie alarmu</string>
+    <string name="health_alarm_refresh_body">Wyspa odświeża najbliższy alarm po jego zmianie, także przy odczycie przez Shizuku.</string>
 </resources>

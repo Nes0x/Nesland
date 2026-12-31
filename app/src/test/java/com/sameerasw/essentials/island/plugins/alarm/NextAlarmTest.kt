@@ -60,6 +60,34 @@ class NextAlarmTest {
         assertTrue(mayRecoverAlarm(true, true, false, false))
     }
 
+    @Test fun verifiedManualRecoverySurvivesDeletingAndReplacingAnAlarm() {
+        var active = keepManualRecovery(false, explicitCheck = true, verifiedRecovery = true)
+        assertTrue(active)
+        active = keepManualRecovery(active, explicitCheck = false, verifiedRecovery = false)
+        assertTrue(active)
+        assertTrue(mayRecoverAlarm(false, false, false, active))
+        assertTrue(keepManualRecovery(active, explicitCheck = false, verifiedRecovery = true))
+    }
+
+    @Test fun failedOrAutomaticLookupDoesNotOptInToMissingPublicAlarmRecovery() {
+        assertFalse(keepManualRecovery(false, explicitCheck = true, verifiedRecovery = false))
+        assertFalse(keepManualRecovery(false, explicitCheck = false, verifiedRecovery = true))
+    }
+
+    @Test fun hiddenAlarmsOnlyUseFrequentPollingWhileEditingTheClock() {
+        assertEquals(5_000L, alarmRefreshIntervalMs(true))
+        assertEquals(60_000L, alarmRefreshIntervalMs(false))
+    }
+
+    @Test fun clockChangeOrExplicitCheckInvalidatesEvenFreshFallbackCache() {
+        assertTrue(isAlarmCacheFresh(2L, 2L, 100L, 5_000L, false))
+        assertFalse(isAlarmCacheFresh(2L, 3L, 100L, 5_000L, false))
+        assertFalse(isAlarmCacheFresh(2L, 2L, 100L, 5_000L, true))
+        assertFalse(isAlarmCacheFresh(2L, 2L, 5_000L, 5_000L, false))
+        assertFalse(isAlarmCacheFresh(2L, 2L, -1L, 5_000L, false))
+        assertFalse(isAlarmCacheFresh(2L, 2L, 0L, 0L, false))
+    }
+
     @Test fun alarmReadCancellationIsNotSwallowed() = runBlocking {
         val result = runCatching { readAlarmSafely<Long> { throw CancellationException("closed") } }
         assertTrue(result.exceptionOrNull() is CancellationException)

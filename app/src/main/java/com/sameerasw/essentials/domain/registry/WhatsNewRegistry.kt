@@ -407,6 +407,16 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_touch_app_24, R.string.learn_custom_options_note, R.string.learn_custom_options_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 79,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_alarm_24, R.string.health_alarm_refresh_note, R.string.health_alarm_refresh_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

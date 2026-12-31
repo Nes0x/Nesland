@@ -79,4 +79,6 @@
     <string name="health_alarm_resolution">Check that the alarm is enabled in your clock app, then check again. Review the Island alarm display window.</string>
     <string name="health_alarm_profile_note">Alarms from your own profile</string>
     <string name="health_alarm_profile_body">Improved Shizuku alarm detection on phones with work or additional profiles.</string>
+    <string name="health_alarm_refresh_note">Reliable alarm updates</string>
+    <string name="health_alarm_refresh_body">Refreshes the next alarm after editing it, including alarms read through Shizuku.</string>
 </resources>

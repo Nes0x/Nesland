@@ -54,6 +54,7 @@ W sekcji **Wyspa → Źródła → Wyuczone źródła i śledzenie** możesz nau
 - W ustawieniach źródła zegara wybierz aplikację otwieraną przez godzinę na wyspie i podsumowaniu.
 - Wybierz jeden z 41 języków. W trybie tłumaczenia przytrzymaj element, aby zmienić jego nazwę na telefonie. Zmiany możesz zgłosić w [jednym PR](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Przenieś zgodne ustawienia z Essentials.
+- Wyświetlaj najbliższy alarm także z odczytu przez Shizuku, jeśli Android go pomija, wyłącznie z własnego profilu.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
 
 - Wybierz kolory ikon z zawartości, tapety Androida lub własny kolor.

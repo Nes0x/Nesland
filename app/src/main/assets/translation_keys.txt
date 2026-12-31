@@ -991,6 +991,8 @@ health_alarm_profile|app/src/main/res/values/island_health.xml
 health_alarm_profile_body|app/src/main/res/values/island_health.xml
 health_alarm_profile_note|app/src/main/res/values/island_health.xml
 health_alarm_read_failed|app/src/main/res/values/island_health.xml
+health_alarm_refresh_body|app/src/main/res/values/island_health.xml
+health_alarm_refresh_note|app/src/main/res/values/island_health.xml
 health_alarm_resolution|app/src/main/res/values/island_health.xml
 health_all_sources|app/src/main/res/values/island_health.xml
 health_blocked_cards|app/src/main/res/values/island_health.xml

@@ -53,6 +53,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - Choose the clock app opened by the Island time and daily overview in the clock source options.
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.
+- Show your next alarm with verified local-profile recovery through Shizuku when Android omits it.
 - Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.
 
 ## Get started

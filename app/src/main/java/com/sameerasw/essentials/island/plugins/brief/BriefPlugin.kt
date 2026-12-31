@@ -32,7 +32,6 @@ import com.sameerasw.essentials.island.remote.LocalRemotePaused
 import com.sameerasw.essentials.island.remote.RemoteExpanded
 import com.sameerasw.essentials.island.ui.SurfaceBackdrop
 import android.Manifest
-import android.app.AlarmManager
 import android.content.SharedPreferences
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -720,28 +719,19 @@ private fun BriefOverview(
         batteryState = readBatteryStatus(context, sticky)
         onDispose { context.unregisterReceiver(receiver) }
     }
-    var alarmRevision by remember { mutableLongStateOf(0L) }
-    if (preview == null) DisposableEffect(context, showAlarm) {
-        if (!showAlarm) {
-            onDispose { }
-        } else {
-            val receiver = object : BroadcastReceiver() {
-                override fun onReceive(c: Context?, intent: Intent?) { alarmRevision++ }
-            }
-            val registered = runCatching {
-                context.registerReceiver(receiver, IntentFilter().apply {
-                    addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
-                    addAction(Intent.ACTION_TIME_CHANGED)
-                    addAction(Intent.ACTION_TIMEZONE_CHANGED)
-                })
-            }.isSuccess
-            onDispose { if (registered) runCatching { context.unregisterReceiver(receiver) } }
-        }
-    }
+    val alarmRevision = if (preview != null || !showAlarm) 0L else NextAlarm.refreshRevision.collectAsState().value
     // Brief shows the next clock alarm, not the standalone alarm plugin's advance window.
     val manualAlarmRecovery = if (preview != null || !showAlarm) false else NextAlarm.manualRecovery.collectAsState().value
     val alarmTime = if (preview != null) preview.alarmTime else produceState<Long?>(null, now, showAlarm, alarmRevision, manualAlarmRecovery) {
-        value = if (showAlarm) NextAlarm.resolveTime(context) else null
+        if (!showAlarm) {
+            value = null
+        } else {
+            do {
+                value = NextAlarm.resolveTime(context)
+                if (!NextAlarm.canUsePrivilegedFallback(context)) break
+                delay(NextAlarm.retryDelayMs())
+            } while (true)
+        }
     }.value
     val devices = if (preview != null) emptyList() else produceState(BriefDevicesCache.devices, now) {
         if (BriefDevicesCache.isFresh()) return@produceState

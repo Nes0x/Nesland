@@ -88716,6 +88716,8 @@ pl|health_alarm_profile
 pl|health_alarm_profile_body
 pl|health_alarm_profile_note
 pl|health_alarm_read_failed
+pl|health_alarm_refresh_body
+pl|health_alarm_refresh_note
 pl|health_alarm_resolution
 pl|health_all_sources
 pl|health_blocked_cards

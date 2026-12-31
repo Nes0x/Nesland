@@ -86,6 +86,7 @@ import com.sameerasw.essentials.island.ui.IslandShadeLayer
 import com.sameerasw.essentials.island.ui.IslandSurfaceBridge
 import androidx.compose.runtime.Composable
 import com.sameerasw.essentials.island.plugins.alarm.AlarmPlugin
+import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.caffeinate.CaffeinatePlugin
 import com.sameerasw.essentials.island.plugins.calendar.CalendarPlugin
@@ -898,6 +899,7 @@ class IslandCoordinator(
         val wasSuppressed = isWindowSuppressed
         notifications.endReading()
         closePanelOnContextChange()
+        if (running) NextAlarm.onForegroundChanged(packageName)
         foregroundPackage = packageName
         if (running) otherProfile.refresh()
         refreshRules()
@@ -1225,6 +1227,7 @@ class IslandCoordinator(
         mainHandler.postDelayed(endReveal, REVEAL_DELAY_MS)
         latestItems.clear()
         userPriorities = resolvePriorities()
+        NextAlarm.onForegroundChanged(foregroundPackage)
         plugins.forEach { plugin ->
             fun syncItems(items: List<IslandItem>) {
                 if (latestItems[plugin.id] !== items) publishItems(plugin.id, items)
