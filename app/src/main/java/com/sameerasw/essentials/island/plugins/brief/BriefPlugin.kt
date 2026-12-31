@@ -739,7 +739,8 @@ private fun BriefOverview(
         }
     }
     // Brief shows the next clock alarm, not the standalone alarm plugin's advance window.
-    val alarmTime = if (preview != null) preview.alarmTime else produceState<Long?>(null, now, showAlarm, alarmRevision) {
+    val manualAlarmRecovery = if (preview != null || !showAlarm) false else NextAlarm.manualRecovery.collectAsState().value
+    val alarmTime = if (preview != null) preview.alarmTime else produceState<Long?>(null, now, showAlarm, alarmRevision, manualAlarmRecovery) {
         value = if (showAlarm) NextAlarm.resolveTime(context) else null
     }.value
     val devices = if (preview != null) emptyList() else produceState(BriefDevicesCache.devices, now) {

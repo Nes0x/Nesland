@@ -392,6 +392,19 @@ object FeatureRegistry {
                 ) = viewModel.setIslandEnabled(enabled)
             },
             object : Feature(
+                id = pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID,
+                title = R.string.health_title,
+                iconRes = R.drawable.rounded_monitor_heart_24,
+                category = R.string.cat_interface,
+                description = R.string.health_description,
+                showToggle = false,
+                parentFeatureId = "Island",
+                isVisibleInMain = false,
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = true
+                override fun onToggle(viewModel: MainViewModel, context: Context, enabled: Boolean) {}
+            },
+            object : Feature(
                 id = ISLAND_ELEMENTS_FEATURE_ID,
                 title = R.string.island_sources_title,
                 iconRes = R.drawable.rounded_widgets_24,

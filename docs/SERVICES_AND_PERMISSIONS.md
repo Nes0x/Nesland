@@ -21,7 +21,7 @@ Quick Settings tiles were removed from Nesland. Use the in-app Settings screen a
 
 The normal `com.android.alarm.permission.SET_ALARM` permission is used to open the alarm list in clock apps that require it for `ACTION_SHOW_ALARMS`. Nesland does not set or alter alarms through this permission. Package visibility is scoped to the Show alarms intent for the clock picker.
 
-The NFC permission reads adapter state. The local turn-off option uses the existing Shizuku or Porter session on an unlocked phone. It sends only the fixed Android command `svc nfc disable` and falls back to system settings if access is missing or the change cannot be confirmed. Holds still open settings. Backup import and automation cannot select the turn-off action. Google Sports only reads accessible Google notifications for the current Android user. It never requests a Google account or fetches results.
+The NFC permission reads adapter state. The local turn-off option uses the existing Shizuku or Porter session on an unlocked phone. It requests persistent NFC disable through the authorized Android NFC service, using the matching shell/root identity. If the interface is unavailable, the only alternatives are fixed Android NFC shell commands. It checks the actual adapter state, does not retry a denied or uncertain request, and opens system settings if access is missing or the change cannot be confirmed. Holds still open settings. Backup import and automation cannot select the turn-off action. Google Sports only reads accessible Google notifications for the current Android user. It never requests a Google account or fetches results.
 
 For the external control receivers, content provider and their permission and token model, refer to [EXTERNAL_CONTROL.md](EXTERNAL_CONTROL.md).
 

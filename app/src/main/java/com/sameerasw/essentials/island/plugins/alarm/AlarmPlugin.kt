@@ -4,6 +4,7 @@ import com.sameerasw.essentials.island.ui.components.islandAccent
 
 import com.sameerasw.essentials.island.IslandTimeFormat
 import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -45,8 +46,13 @@ import com.sameerasw.essentials.island.ui.components.ConnectedTextLabel
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.MarqueeText
 import com.sameerasw.essentials.utils.CalendarEventUtil
-import com.sameerasw.essentials.utils.ShellUtils
+import com.sameerasw.essentials.utils.ClockLauncher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
@@ -70,13 +76,22 @@ class AlarmPlugin : BaseIslandPlugin() {
     )
 
     private var registered = false
+    private var lookup: Job? = null
+    private var manualObserver: Job? = null
+    private var publishedTime: Long? = null
     private val recheck = Runnable { render() }
 
     private val receiver = object : BroadcastReceiver() {
-        override fun onReceive(c: Context?, intent: Intent?) = render()
+        override fun onReceive(c: Context?, intent: Intent?) = render(clear = true)
     }
 
     override fun onStart() {
+        val owner = ctx ?: return
+        manualObserver = owner.scope.launch {
+            NextAlarm.manualRecovery.drop(1).collect {
+                if (ctx === owner && settings.isIslandShowAlarmEnabled()) render(clear = true)
+            }
+        }
         try {
             context.registerReceiver(
                 receiver,
@@ -92,6 +107,11 @@ class AlarmPlugin : BaseIslandPlugin() {
     }
 
     override fun onStop() {
+        manualObserver?.cancel()
+        manualObserver = null
+        lookup?.cancel()
+        lookup = null
+        publishedTime = null
         ctx?.mainHandler?.removeCallbacks(recheck)
         if (registered) {
             try {
@@ -104,26 +124,63 @@ class AlarmPlugin : BaseIslandPlugin() {
 
     override fun refresh() {
         ctx ?: return
-        render()
+        render(clear = true)
     }
 
-    private fun render() {
-        val c = ctx ?: return
-        c.mainHandler.removeCallbacks(recheck)
+    private fun render(clear: Boolean = false) {
+        val owner = ctx ?: return
+        owner.mainHandler.removeCallbacks(recheck)
+        lookup?.cancel()
+        lookup = null
         if (!settings.isIslandShowAlarmEnabled()) {
+            publishedTime = null
             publish(null)
             return
         }
-        val windowMs = settings.getIslandAlarmWindowHours() * HOUR_MS
-        val info = NextAlarm.get(context)
-        val now = System.currentTimeMillis()
-        if (info == null || info.triggerTime <= now) {
+        // Public API remains immediate. A verified Tasker-masked recovery is shared
+        // with Brief, but its privileged work must never block the accessibility thread.
+        val immediate = NextAlarm.publicAlarm(context)
+        if (immediate != null) {
+            renderResolved(immediate, masked = false)
+            return
+        }
+        if (!NextAlarm.canUsePrivilegedFallback(context)) {
+            NextAlarm.noteNoAlarm()
+            renderResolved(null, masked = false)
+            return
+        }
+        if (clear || (publishedTime ?: 0L) <= System.currentTimeMillis()) {
+            publishedTime = null
             publish(null)
+        }
+        lookup = owner.scope.launch {
+            val info = NextAlarm.resolveAlarm(context)
+            if (ctx === owner && settings.isIslandShowAlarmEnabled()) {
+                renderResolved(info, masked = NextAlarm.canUsePrivilegedFallback(context))
+            }
+        }
+    }
+
+    private fun renderResolved(info: ResolvedClockAlarm?, masked: Boolean) {
+        val c = ctx ?: return
+        c.mainHandler.removeCallbacks(recheck)
+        val windowMs = settings.getIslandAlarmWindowHours() * HOUR_MS
+        val now = System.currentTimeMillis()
+        // The earliest public event may stay unchanged when another clock alarm is
+        // added or removed behind Tasker, so check only the active masked source each minute.
+        fun recheckAfter(ms: Long) = c.mainHandler.postDelayed(recheck,
+            if (masked) minOf(ms, 60_000L) else ms)
+
+        if (info == null || info.triggerTime <= now) {
+            publishedTime = null
+            publish(null)
+            if (masked) c.mainHandler.postDelayed(recheck, NextAlarm.retryDelayMs())
             return
         }
         val untilWindow = info.triggerTime - windowMs - now
         if (untilWindow > 0) {
-            c.mainHandler.postDelayed(recheck, untilWindow + 1_000L)
+            recheckAfter(untilWindow + 1_000L)
+            publishedTime = null
             publish(null)
             return
         }
@@ -134,7 +191,8 @@ class AlarmPlugin : BaseIslandPlugin() {
         val remaining = if (settings.isIslandAlarmShowRemainingEnabled()) {
             CalendarEventUtil.formatRelativeTimeCompact(context, info.triggerTime, now)
         } else null
-        c.mainHandler.postDelayed(recheck, untilAlarm % 60_000L + 50L)
+        recheckAfter(untilAlarm % 60_000L + 50L)
+        publishedTime = info.triggerTime
         val title = context.getString(R.string.island_show_alarm_title)
         val remainingFull = CalendarEventUtil.formatRelativeTime(context, info.triggerTime, now)
         val compactText = remaining ?: shortTime.takeUnless { hideTime }
@@ -157,9 +215,9 @@ class AlarmPlugin : BaseIslandPlugin() {
                     ).joinToString(" · "),
                 ),
                 expanded = ExpandedContent { scope ->
-                    AlarmExpanded(title, fullTime, remainingFull, scope) { sendPendingIntent(context, info.showIntent) }
+                    AlarmExpanded(title, fullTime, remainingFull, scope) { info.open(context) }
                 },
-                onOpen = { sendPendingIntent(context, info.showIntent) },
+                onOpen = { info.open(context) },
             ),
         )
     }
@@ -210,18 +268,23 @@ class AlarmPlugin : BaseIslandPlugin() {
 internal fun isAutomationAlarmSource(packageName: String?): Boolean =
     packageName == "net.dinglisch.android.taskerm"
 
+internal fun mayRecoverAlarm(hasPublicAlarm: Boolean, automationMasked: Boolean, manualRequest: Boolean, manualActive: Boolean): Boolean =
+    automationMasked || (!hasPublicAlarm && (manualRequest || manualActive))
+
 internal fun displayableAlarmTime(triggerTime: Long, source: String?, now: Long): Long? =
     triggerTime.takeIf { it > now && !isAutomationAlarmSource(source) }
 
 /** An optional device service or its output must not terminate the Island or its settings. */
-internal suspend fun readAlarmSafely(read: suspend () -> Long?): Long? = try {
+internal suspend fun <T> readAlarmSafely(onFailure: () -> Unit = {}, read: suspend () -> T?): T? = try {
     read()
 } catch (cancelled: CancellationException) {
     throw cancelled
 } catch (_: Exception) {
+    onFailure()
     null
 } catch (_: LinkageError) {
     // Vendor builds or different privileged-service versions can lack an API.
+    onFailure()
     null
 }
 
@@ -237,7 +300,39 @@ internal fun alarmDay(triggerTime: Long, now: Long, zone: ZoneId): AlarmDay {
     }
 }
 
+internal data class ResolvedClockAlarm(
+    val triggerTime: Long,
+    val sourcePackage: String?,
+    val showIntent: PendingIntent? = null,
+) {
+    fun open(context: Context) {
+        if (showIntent != null && sendPendingIntent(context, showIntent)) return
+        sourcePackage?.let { ClockLauncher.openAlarmSource(context, it) }
+    }
+}
+
+/** Diagnostics contain only an outcome, never the source package, time or raw dump. */
+internal enum class AlarmReadStatus {
+    NOT_CHECKED, NO_ALARM, FOUND, SHIZUKU_REQUIRED, PROFILE_UNVERIFIED,
+    NO_CLOCK_APP, READ_FAILED, NO_VERIFIED_ALARM,
+}
+
 object NextAlarm {
+    private val diagnosticState = MutableStateFlow(AlarmReadStatus.NOT_CHECKED)
+    internal val diagnostic = diagnosticState.asStateFlow()
+    private val manualState = MutableStateFlow(false)
+    internal val manualRecovery = manualState.asStateFlow()
+
+    internal fun canUsePrivilegedFallback(context: Context): Boolean {
+        val current = systemAlarm(context)
+        return mayRecoverAlarm(current != null, isAutomationAlarmSource(current?.showIntent?.creatorPackage), false, manualState.value)
+    }
+
+    internal fun retryDelayMs(): Long = when (diagnosticState.value) {
+        AlarmReadStatus.FOUND, AlarmReadStatus.NO_VERIFIED_ALARM -> 60_000L
+        else -> 5 * 60_000L
+    }
+
     private fun systemAlarm(context: Context): AlarmManager.AlarmClockInfo? =
         try {
             context.getSystemService(AlarmManager::class.java)?.nextAlarmClock
@@ -253,8 +348,6 @@ object NextAlarm {
 
     fun get(context: Context): AlarmManager.AlarmClockInfo? {
         val info = systemAlarm(context) ?: return null
-        // Android exposes only the earliest alarm-clock event. Do not invent a
-        // later alarm when a scheduler masks it, and do not alter its settings.
         return try {
             info.takeIf {
                 displayableAlarmTime(it.triggerTime, it.showIntent?.creatorPackage, System.currentTimeMillis()) != null
@@ -264,66 +357,128 @@ object NextAlarm {
         }
     }
 
+    internal fun publicAlarm(context: Context): ResolvedClockAlarm? = runCatching {
+        get(context)?.let {
+            ResolvedClockAlarm(it.triggerTime, it.showIntent?.creatorPackage, it.showIntent)
+        }
+    }.getOrNull()?.also {
+        manualState.value = false
+        diagnosticState.value = AlarmReadStatus.FOUND
+    }
+
+    internal fun noteNoAlarm() {
+        diagnosticState.value = AlarmReadStatus.NO_ALARM
+    }
+
     private val fallbackMutex = Mutex()
-    private data class FallbackCache(val key: Long, val zone: ZoneId, val checked: Long, val time: Long?)
+    private data class Recovery(val alarm: ResolvedClockAlarm?, val status: AlarmReadStatus)
+    private data class FallbackCache(val key: Long?, val zone: ZoneId, val checked: Long, val recovery: Recovery)
     private var fallbackCache: FallbackCache? = null
 
     /**
-     * Recover a genuine clock alarm only when Tasker masks the public API.
-     * The diagnostic fallback is read-only and never requests privileges.
+     * Recover a genuine clock alarm when Tasker masks the public API, or on an
+     * explicit request when no public alarm exists. Never request privileges.
      */
-    suspend fun resolveTime(context: Context): Long? = readAlarmSafely {
-        resolveTimeOnIo(context)
+    suspend fun resolveTime(context: Context, tryPrivilegedWhenMissing: Boolean = false): Long? =
+        resolveAlarm(context, tryPrivilegedWhenMissing)?.triggerTime
+
+    internal suspend fun resolveAlarm(context: Context, tryPrivilegedWhenMissing: Boolean = false): ResolvedClockAlarm? =
+        readAlarmSafely(onFailure = { unavailable(AlarmReadStatus.READ_FAILED) }) {
+            resolveOnIo(context, tryPrivilegedWhenMissing)
+        }
+
+    private fun unavailable(status: AlarmReadStatus): ResolvedClockAlarm? {
+        manualState.value = false
+        diagnosticState.value = status
+        return null
     }
 
-    private suspend fun resolveTimeOnIo(context: Context): Long? = withContext(Dispatchers.IO) {
-        get(context)?.let { return@withContext it.triggerTime }
-        if (Process.myUserHandle() != UserHandle.getUserHandleForUid(0) ||
-            !ShellUtils.usesShizukuBinder(context) ||
-            !ShellUtils.hasPermission(context)) return@withContext null
-        fallbackMutex.withLock {
-            get(context)?.let { return@withLock it.triggerTime }
-            val masked = systemAlarm(context)?.takeIf {
-                isAutomationAlarmSource(it.showIntent?.creatorPackage)
-            } ?: return@withLock null
-            val zone = ZoneId.systemDefault()
-            val now = SystemClock.elapsedRealtime()
-            fallbackCache?.let {
-                if (it.key == masked.triggerTime && it.zone == zone && now - it.checked < 5_000L) {
-                    return@withLock it.time?.takeIf { time -> time > System.currentTimeMillis() }
+    private suspend fun resolveOnIo(context: Context, manualRequest: Boolean): ResolvedClockAlarm? =
+        withContext(Dispatchers.IO) {
+            publicAlarm(context)?.let { return@withContext it }
+            val initial = systemAlarm(context)
+            if (!mayRecoverAlarm(initial != null, isAutomationAlarmSource(initial?.showIntent?.creatorPackage),
+                    manualRequest, manualState.value))
+                return@withContext unavailable(AlarmReadStatus.NO_ALARM)
+            if (Process.myUserHandle() != UserHandle.getUserHandleForUid(0))
+                return@withContext unavailable(AlarmReadStatus.PROFILE_UNVERIFIED)
+            if (!AlarmPrivilegedReader.hasAccess(context))
+                return@withContext unavailable(AlarmReadStatus.SHIZUKU_REQUIRED)
+
+            fallbackMutex.withLock {
+                publicAlarm(context)?.let { return@withLock it }
+                val masked = systemAlarm(context)
+                if (!mayRecoverAlarm(masked != null, isAutomationAlarmSource(masked?.showIntent?.creatorPackage),
+                        manualRequest, manualState.value))
+                    return@withLock unavailable(AlarmReadStatus.NO_ALARM)
+                val key = masked?.triggerTime
+                if (!AlarmPrivilegedReader.hasAccess(context)) {
+                    fallbackCache = null
+                    return@withLock unavailable(AlarmReadStatus.SHIZUKU_REQUIRED)
                 }
-            }
-            val time = recoverClockTime(context, zone)
-            fallbackCache = FallbackCache(masked.triggerTime, zone, SystemClock.elapsedRealtime(), time)
-            get(context)?.triggerTime ?: time?.takeIf {
+                val zone = ZoneId.systemDefault()
+                val now = SystemClock.elapsedRealtime()
+                // A failed/unavailable read contains no private data and can be
+                // cached longer. An explicit health check can always retry it.
+                val cached = fallbackCache?.takeIf {
+                    val ttl = when (it.recovery.status) {
+                        AlarmReadStatus.FOUND, AlarmReadStatus.NO_VERIFIED_ALARM -> 5_000L
+                        else -> 5 * 60_000L
+                    }
+                    it.key == key && it.zone == zone && now - it.checked < ttl &&
+                        (!manualRequest || ttl == 5_000L)
+                }?.recovery
+                if (cached != null && cached.status !in setOf(AlarmReadStatus.FOUND, AlarmReadStatus.NO_VERIFIED_ALARM))
+                    return@withLock unavailable(cached.status)
+
+                if (AlarmPrivilegedReader.profiles(context) != AlarmPrivilegedReader.ProfileCheck.OwnerOnly) {
+                    fallbackCache = FallbackCache(key, zone, now, Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED))
+                    return@withLock unavailable(AlarmReadStatus.PROFILE_UNVERIFIED)
+                }
+                val recovery = cached ?: recoverClock(context, zone)
+
+                // Do not publish a result for a changed user list, revoked permission, changed
+                // public alarm or timezone. A real public alarm always wins over a recovered one.
+                publicAlarm(context)?.let { return@withLock it }
+                if (!AlarmPrivilegedReader.hasAccess(context)) {
+                    fallbackCache = null
+                    return@withLock unavailable(AlarmReadStatus.SHIZUKU_REQUIRED)
+                }
+                if (AlarmPrivilegedReader.profiles(context) != AlarmPrivilegedReader.ProfileCheck.OwnerOnly) {
+                    fallbackCache = FallbackCache(key, zone, now, Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED))
+                    return@withLock unavailable(AlarmReadStatus.PROFILE_UNVERIFIED)
+                }
                 val current = systemAlarm(context)
-                current != null && isAutomationAlarmSource(current.showIntent?.creatorPackage) &&
-                    current.triggerTime == masked.triggerTime
+                val unchanged = if (key == null) current == null else current != null && current.triggerTime == key &&
+                    isAutomationAlarmSource(current.showIntent?.creatorPackage)
+                if (!unchanged || zone != ZoneId.systemDefault()) {
+                    fallbackCache = null
+                    return@withLock unavailable(AlarmReadStatus.NOT_CHECKED)
+                }
+                if (cached == null) fallbackCache = FallbackCache(
+                    key, zone, SystemClock.elapsedRealtime(), recovery,
+                )
+                val alarm = recovery.alarm?.takeIf { it.triggerTime > System.currentTimeMillis() }
+                diagnosticState.value = if (alarm == null && recovery.status == AlarmReadStatus.FOUND)
+                    AlarmReadStatus.NO_VERIFIED_ALARM else recovery.status
+                manualState.value = key == null && alarm != null
+                alarm
             }
         }
-    }
 
-    private fun recoverClockTime(context: Context, zone: ZoneId): Long? {
-        fun commandOutput(command: String): String? {
-            if (!ShellUtils.usesShizukuBinder(context) || !ShellUtils.hasPermission(context)) return null
-            return ShellUtils.runCommandWithOutput(
-                context, "$command && printf '\nESSENTIALS_ALARM_READ_COMPLETE\n'",
-                notifyOnError = false,
-            )?.takeIf { it.endsWith("\nESSENTIALS_ALARM_READ_COMPLETE") }
-                ?.removeSuffix("\nESSENTIALS_ALARM_READ_COMPLETE")
-        }
-
-        if (commandOutput("cmd user list --all")?.let(PendingClockAlarm::isSingleOwner) != true) return null
+    private suspend fun recoverClock(context: Context, zone: ZoneId): Recovery {
         val clockPackages = runCatching {
             fun handlers(action: String) = context.packageManager.queryIntentActivities(Intent(action), 0)
                 .map { it.activityInfo.packageName }.toSet()
             handlers(AlarmClock.ACTION_SHOW_ALARMS).intersect(handlers(AlarmClock.ACTION_SET_ALARM))
-        }.getOrNull().orEmpty()
-        if (clockPackages.isEmpty()) return null
-        val dump = commandOutput("dumpsys -t 3 alarm") ?: return null
-        // Do not attribute a record to this profile if the user list has changed.
-        if (commandOutput("cmd user list --all")?.let(PendingClockAlarm::isSingleOwner) != true) return null
-        return PendingClockAlarm.earliest(dump, clockPackages, System.currentTimeMillis(), zone)
+        }.getOrNull().orEmpty().filterNot(::isAutomationAlarmSource).toSet()
+        if (clockPackages.isEmpty()) return Recovery(null, AlarmReadStatus.NO_CLOCK_APP)
+        val dump = AlarmPrivilegedReader.dump(context)
+            ?: return Recovery(null, AlarmReadStatus.READ_FAILED)
+        val scan = PendingClockAlarm.scan(dump, clockPackages, System.currentTimeMillis(), zone)
+            ?: return Recovery(null, AlarmReadStatus.READ_FAILED)
+        val clock = scan.alarm ?: return Recovery(null, AlarmReadStatus.NO_VERIFIED_ALARM)
+        return Recovery(ResolvedClockAlarm(clock.triggerTime, clock.sourcePackage), AlarmReadStatus.FOUND)
     }
 
     fun format(context: Context, millis: Long, withPeriod: Boolean): String =

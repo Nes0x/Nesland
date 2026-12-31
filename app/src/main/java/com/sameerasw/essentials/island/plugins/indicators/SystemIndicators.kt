@@ -28,16 +28,12 @@ import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.islandAccent
-import com.sameerasw.essentials.shizuku.ShizukuProcessHelper
-import com.sameerasw.essentials.utils.ShellUtils
-import com.sameerasw.essentials.utils.ShizukuUtils
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import pl.nes0x.nesland.R
 
 /** Register only while opted in. Broadcasts invalidate state, their payload never controls the icon. */
@@ -113,6 +109,11 @@ internal class NfcPlugin : SystemIndicator(
     override val settingKeys = super.settingKeys + NfcTap.KEY
     private var action: Job? = null
 
+    companion object {
+        private val disableFailure = MutableStateFlow(false)
+        val lastDisableFailed = disableFailure.asStateFlow()
+    }
+
     override fun enabled() = settings.isIslandShowNfcEnabled()
 
     override fun cancel() {
@@ -125,7 +126,11 @@ internal class NfcPlugin : SystemIndicator(
     }.getOrNull()
 
     override fun update() {
-        if (active() != true) return publish(null)
+        if (active() != true) {
+            disableFailure.value = false
+            return publish(null)
+        }
+        if (settings.nfcTap() != NfcTap.DISABLE) disableFailure.value = false
         val owner = ctx ?: return
         val interactions = when (settings.nfcTap()) {
             NfcTap.SETTINGS -> InteractionOverrides(openOnTap = true)
@@ -157,28 +162,23 @@ internal class NfcPlugin : SystemIndicator(
         if (action?.isActive == true || !enabled() || owner.isContentSuppressed()) return
         if (!unlocked()) return explain(R.string.nfc_unlock)
         if (settings.nfcTap() != NfcTap.DISABLE) return openSettings()
+        disableFailure.value = false
         action = owner.scope.launch {
             val result = withContext(Dispatchers.IO) {
-                val access = runCatching {
-                    ShellUtils.usesShizukuBinder(context) && ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission()
-                }.getOrDefault(false)
-                if (!access) return@withContext R.string.nfc_access_missing
-                ensureActive()
-                if (ctx !== owner || owner.isContentSuppressed() || !unlocked() || !enabled() ||
-                    settings.nfcTap() != NfcTap.DISABLE || active() != true
-                ) return@withContext null
-                // Keep this request on the authorized binder even if the preferred backend changes.
-                val process = ShizukuProcessHelper.newProcess(arrayOf("svc", "nfc", "disable"))
-                    ?: return@withContext R.string.nfc_disable_failed
-                runCatching { process.waitFor(5, TimeUnit.SECONDS) }
-                runCatching { process.destroy() }
-                // A successful shell exit does not confirm the asynchronous adapter transition.
-                delay(1_500)
-                if (active() == false) null else R.string.nfc_disable_failed
+                if (!NfcDisableController.hasAccess(context)) return@withContext R.string.nfc_access_missing
+                val result = NfcDisableController.disable(context) {
+                    ctx === owner && !owner.isContentSuppressed() && unlocked() && enabled() &&
+                        settings.nfcTap() == NfcTap.DISABLE
+                }
+                when (result) {
+                    NfcDisableResult.Disabled, NfcDisableResult.Cancelled -> null
+                    NfcDisableResult.Failed -> R.string.nfc_disable_failed
+                }
             }
             if (ctx !== owner || !enabled() || owner.isContentSuppressed() || !unlocked()) return@launch
             update()
             if (result != null && settings.nfcTap() == NfcTap.DISABLE) {
+                disableFailure.value = result == R.string.nfc_disable_failed && active() == true
                 explain(result)
                 openSettings()
             }

@@ -28,8 +28,14 @@ internal object PendingClockAlarm {
         return lines.size == 2 && lines.first() == "Users:" && users.matches(lines.last())
     }
 
-    /** Parse only complete active store records, never historical or deferred alarms. */
-    fun earliest(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): Long? {
+    internal data class ClockAlarm(val triggerTime: Long, val sourcePackage: String)
+    internal data class Scan(val alarm: ClockAlarm?)
+
+    fun earliest(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): Long? =
+        scan(dump, clockPackages, now, zone)?.alarm?.triggerTime
+
+    /** Null means an unverifiable dump, distinct from a complete store with no matching clock. */
+    fun scan(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): Scan? {
         val lines = dump.lines()
         val sections = lines.indices.filter { section.matches(lines[it].trim()) }
         if (sections.size != 1) return null
@@ -40,8 +46,8 @@ internal object PendingClockAlarm {
             lines[it].isNotBlank() && lines[it].indexOfFirst { ch -> !ch.isWhitespace() } <= indentation
         } ?: return null
         val headers = (start + 1 until end).filter { record.matches(lines[it].trim()) }
-        if (headers.size != expected || headers.isEmpty()) return null
-        return headers.mapIndexedNotNull { index, header ->
+        if (headers.size != expected) return null
+        val alarms = headers.mapIndexedNotNull { index, header ->
             val match = record.matchEntire(lines[header].trim()) ?: return null
             val (kind, number, type, original, source) = match.destructured
             if (number.toIntOrNull() != index + 1) return null
@@ -50,15 +56,20 @@ internal object PendingClockAlarm {
             val time = original.toLongOrNull()?.takeIf { it > now } ?: return@mapIndexedNotNull null
             val block = lines.subList(header + 1, headers.getOrElse(index + 1) { end }).map(String::trim)
             val marker = block.indexOf("Alarm clock:")
-            if (marker < 0 || block.count { it == "Alarm clock:" } != 1) return@mapIndexedNotNull null
-            val triggerLine = block.getOrNull(marker + 1) ?: return@mapIndexedNotNull null
-            val showIntent = block.getOrNull(marker + 2) ?: return@mapIndexedNotNull null
+            if (marker < 0) return@mapIndexedNotNull null
+            if (block.count { it == "Alarm clock:" } != 1) return null
+            val triggerLine = block.getOrNull(marker + 1) ?: return null
+            val showIntent = block.getOrNull(marker + 2) ?: return null
             val localTime = runCatching { Instant.ofEpochMilli(time).atZone(zone) }
                 .getOrNull() ?: return@mapIndexedNotNull null
-            if (dates.none { triggerLine == "triggerTime=${it.format(localTime)}" } ||
+            val normalizedTrigger = triggerLine.map { char ->
+                Character.digit(char, 10).takeIf { it >= 0 }?.let { ('0'.code + it).toChar() } ?: char
+            }.joinToString("")
+            if (dates.none { normalizedTrigger == "triggerTime=${it.format(localTime)}" } ||
                 !showIntent.startsWith("showIntent=") ||
-                pendingIntent.find(showIntent)?.groupValues?.get(1) != source) return@mapIndexedNotNull null
-            time
-        }.minOrNull()
+                pendingIntent.find(showIntent)?.groupValues?.get(1) != source) return null
+            ClockAlarm(time, source)
+        }
+        return Scan(alarms.minByOrNull(ClockAlarm::triggerTime))
     }
 }

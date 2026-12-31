@@ -75,4 +75,32 @@ class PendingClockAlarmTest {
             record(1, clock, time(23, 10, 0))
         assertNull(PendingClockAlarm.earliest(data, setOf(clock), now, zone))
     }
+
+    @Test fun resultCarriesVerifiedClockSourceAndDistinguishesCompleteEmptyStore() {
+        val tomorrow = time(23, 10, 0)
+        val data = dump(record(1, tasker, time(22, 13, 26)), record(2, clock, tomorrow))
+        val recovered = requireNotNull(PendingClockAlarm.scan(data, setOf(clock, tasker), now, zone))
+        assertEquals(PendingClockAlarm.ClockAlarm(tomorrow, clock), recovered.alarm)
+        val noClock = requireNotNull(PendingClockAlarm.scan(dump(), setOf(clock), now, zone))
+        assertNull(noClock.alarm)
+        assertNull(PendingClockAlarm.scan(data.replace("2 pending alarms:", "3 pending alarms:"), setOf(clock), now, zone))
+    }
+
+    @Test fun doesNotChooseLaterClockIfEarlierClockRecordCannotBeVerified() {
+        val tomorrow = time(23, 10, 0)
+        val data = dump(
+            record(1, clock, tomorrow, showPackage = "unknown.clock"),
+            record(2, clock, time(24, 10, 0)),
+        )
+        assertNull(PendingClockAlarm.scan(data, setOf(clock), now, zone))
+    }
+
+    @Test fun acceptsLocalizedDigitsForTheVerifiedWallTime() {
+        val tomorrow = time(23, 10, 0)
+        val local = "2026-12-23 10:00:00.000"
+        val arabicDigits = local.map { if (it in '0'..'9') ('٠'.code + it.digitToInt()).toChar() else it }
+            .joinToString("")
+        val data = dump(record(1, clock, tomorrow)).replace("triggerTime=$local", "triggerTime=$arabicDigits")
+        assertEquals(tomorrow, PendingClockAlarm.earliest(data, setOf(clock), now, zone))
+    }
 }

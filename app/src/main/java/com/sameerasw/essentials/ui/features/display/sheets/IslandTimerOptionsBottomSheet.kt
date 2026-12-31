@@ -140,18 +140,7 @@ fun IslandTimerOptionsBottomSheet(
                     description = stringResource(R.string.island_timer_diagnostic_desc),
                     descriptionRes = R.string.island_timer_diagnostic_desc,
                     showToggle = false,
-                    onClick = {
-                        val report = NotificationListener.instance?.clockNotificationsDiagnostic()
-                        if (report != null) {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.island_timer_diagnostic_title), report))
-                        }
-                        Toast.makeText(
-                            context,
-                            if (report == null) R.string.island_status_notification_access_missing
-                            else R.string.island_timer_diagnostic_copied,
-                            Toast.LENGTH_SHORT,
-                        ).show()
+                    onClick = { pl.nes0x.nesland.diagnostics.copyClockDiagnostics(context)
                     },
                 )
             }

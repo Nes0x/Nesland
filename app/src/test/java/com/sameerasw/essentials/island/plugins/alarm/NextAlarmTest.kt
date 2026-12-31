@@ -34,14 +34,34 @@ class NextAlarmTest {
     }
 
     @Test fun privilegedReadFailureLeavesTheAlarmUnavailable() = runBlocking {
-        assertNull(readAlarmSafely { throw SecurityException("binder permission changed") })
-        assertNull(readAlarmSafely { throw IllegalStateException("binder unavailable") })
-        assertNull(readAlarmSafely { throw NoSuchMethodError("unsupported vendor API") })
+        assertNull(readAlarmSafely<Long> { throw SecurityException("binder permission changed") })
+        assertNull(readAlarmSafely<Long> { throw IllegalStateException("binder unavailable") })
+        assertNull(readAlarmSafely<Long> { throw NoSuchMethodError("unsupported vendor API") })
         assertEquals(123L, readAlarmSafely { 123L })
     }
 
+    @Test fun readErrorsReportFailureWithoutTurningCancellationIntoAnError() = runBlocking {
+        var failures = 0
+        assertNull(readAlarmSafely<Long>(onFailure = { failures++ }) { throw SecurityException("denied") })
+        assertEquals(1, failures)
+        assertEquals("alarm", readAlarmSafely(onFailure = { failures++ }) { "alarm" })
+        val cancelled = runCatching {
+            readAlarmSafely<Long>(onFailure = { failures++ }) { throw CancellationException("closed") }
+        }
+        assertTrue(cancelled.exceptionOrNull() is CancellationException)
+        assertEquals(1, failures)
+    }
+
+    @Test fun missingPublicAlarmRequiresExplicitRecoveryOrAnActiveVerifiedRecovery() {
+        assertFalse(mayRecoverAlarm(false, false, false, false))
+        assertTrue(mayRecoverAlarm(false, false, true, false))
+        assertTrue(mayRecoverAlarm(false, false, false, true))
+        assertFalse(mayRecoverAlarm(true, false, true, true))
+        assertTrue(mayRecoverAlarm(true, true, false, false))
+    }
+
     @Test fun alarmReadCancellationIsNotSwallowed() = runBlocking {
-        val result = runCatching { readAlarmSafely { throw CancellationException("closed") } }
+        val result = runCatching { readAlarmSafely<Long> { throw CancellationException("closed") } }
         assertTrue(result.exceptionOrNull() is CancellationException)
     }
 }

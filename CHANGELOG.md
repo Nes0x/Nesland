@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add an Island health panel with read-only capability and source checks, categorized errors, warnings and intentional restrictions, direct recovery actions, local crash reports, clock/element/frame diagnostics and a copyable summary without notification content.
+- Use the verified next-alarm recovery path in both the standalone alarm indicator and daily overview, and allow a deliberate read-only Shizuku check when the standard API reports no alarm.
+- Request NFC disable through the authorized Shizuku/Porter NFC service, fall back only when the interface is unavailable, and verify actual OFF rather than treating a transition as success.
 - Add a dedicated three-step notification tracking rule editor, recommended and other notifications, optional matching text and ongoing-only filters, and per-rule previews. Existing learned source rules retain their behavior.
 - Teach the Island a notification type from Google Sports, navigation, timers or live updates, preview the actual text and optionally extract a fragment using a safe regular expression and a custom template. Manage, pause, edit or forget learned types locally. Native recognized views take precedence.
 - Evaluate alternative sports-score candidates instead of discarding the notification after the first unrelated number pair.

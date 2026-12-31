@@ -68,6 +68,11 @@ object ClockLauncher {
         }
     }
 
+    /** Opens the verified source of a recovered system alarm without inventing its PendingIntent. */
+    internal fun openAlarmSource(context: Context, packageName: String): Boolean =
+        isAvailable(context, packageName) && packageName != ClockAppPreference.SYSTEM &&
+            launch(context, systemIntent().setPackage(packageName))
+
     private fun launch(context: Context, intent: Intent): Boolean = try {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         true

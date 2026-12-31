@@ -48,12 +48,6 @@ fun IslandTabScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val hasNotificationAccess = viewModel.isNotificationListenerEnabled.value
-    val missingIslandPermissions =
-        listOfNotNull(
-            "ACCESSIBILITY".takeUnless { viewModel.isAccessibilityEnabled.value },
-            "NOTIFICATION_LISTENER".takeUnless { hasNotificationAccess },
-        )
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
 
     if (requestingPermissionsFor != null) {
@@ -92,24 +86,10 @@ fun IslandTabScreen(
                     }
                 },
             )
-            if (viewModel.isIslandEnabled.value && missingIslandPermissions.isNotEmpty()) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_open_in_new_24,
-                    title = stringResource(R.string.island_status_permissions_title),
-                    titleRes = R.string.island_status_permissions_title,
-                    infoText =
-                        stringResource(
-                            if (!viewModel.isAccessibilityEnabled.value) {
-                                R.string.island_status_accessibility_missing
-                            } else {
-                                R.string.island_status_notification_access_missing
-                            },
-                        ),
-                    infoWarning = true,
-                    showToggle = false,
-                    onClick = { requestingPermissionsFor = R.string.island_title to missingIslandPermissions },
-                )
-            }
+        }
+
+        pl.nes0x.nesland.diagnostics.IslandHealthRootCard(viewModel) {
+            onOpenFeature(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID)
         }
 
         // Personalization: look, size and placement of the island.

@@ -1,0 +1,6 @@
+# Island health
+The Island tab has a dedicated **Errors and warnings** entry. Errors are confirmed failures affecting an enabled feature; warnings cover missing optional access or known device restrictions. Deliberate pause, disabled Island and active filters are information, not errors. Idle or waiting sources are not reported as broken.
+
+A shared read-only probe checks permissions, connected services, device support, configured sources, add-on trust and aggregate custom-element state on entry, relevant preference changes and manual refresh. Existing runtime observation flows provide flashlight, NFC, timer and navigation feedback. The page never starts a service, executes a shell command or changes permissions on its own.
+
+Diagnostic tools include existing custom-element diagnostics, clock notification metadata, a user-requested read-only next-alarm check, local crash reports and app-window frame timing. The explicit alarm check may query the authorized Shizuku/Porter alarm service. No alarm time, appointment text or notification content is copied in the summary. The copyable summary includes basic Android/device and feature states, not actual notification text, device IDs or app lists. Frame timing measures the app window, not the Island overlay. No data leaves the device unless a person explicitly copies or shares it.

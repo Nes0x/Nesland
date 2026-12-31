@@ -507,6 +507,10 @@ private fun FeatureSettingsContent(
                                     )
                                 }
 
+                                pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID -> {
+                                    pl.nes0x.nesland.diagnostics.IslandHealthPage(viewModel)
+                                }
+
                                 "Island", ISLAND_ELEMENTS_FEATURE_ID -> {
                                     IslandSettingsUI(viewModel = viewModel, highlightSetting = highlightSetting)
                                 }
