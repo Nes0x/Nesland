@@ -17,7 +17,7 @@ import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
 import java.io.ByteArrayOutputStream
 
-/** No service dump is read before a complete user-list check. Never expose raw diagnostic output. */
+/** Bounded, read-only service diagnostics. Never expose raw diagnostic output. */
 internal object AlarmPrivilegedReader {
     private const val MAX_BYTES = 2_000_000
     private const val TIMEOUT_MS = 3_000L
@@ -59,7 +59,18 @@ internal object AlarmPrivilegedReader {
         if (!hasAccess(context)) return null
         // Forward the same permission-checked Binder dump transaction as dumpsys. The
         // wrapper's dump() method itself delegates to the original (unprivileged) binder.
-        return binderDump(context) ?: commandOutput(context, "dumpsys -t 3 alarm")
+        return binderDump(context, Context.ALARM_SERVICE, emptyArray(), "Current Alarm Manager state:")
+            ?: commandOutput(context, "dumpsys -t 3 alarm")
+    }
+
+    suspend fun pendingIntentOwners(context: Context, packageName: String): Map<String, Int>? {
+        // Only installed clock packages chosen by the resolver are passed here.
+        if (!packageName.matches(Regex("[A-Za-z0-9_.]+"))) return null
+        val dump = binderDump(
+            context, Context.ACTIVITY_SERVICE, arrayOf("-a", "intents", packageName),
+            "ACTIVITY MANAGER PENDING INTENTS (dumpsys activity intents)",
+        ) ?: commandOutput(context, "dumpsys -t 3 activity -a intents $packageName") ?: return null
+        return ClockPendingIntentOwners.parse(dump, packageName)
     }
 
     private fun commandOutput(context: Context, command: String): String? {
@@ -70,10 +81,12 @@ internal object AlarmPrivilegedReader {
         )?.takeIf { it.endsWith("\n$END_MARKER") }?.removeSuffix("\n$END_MARKER")
     }
 
-    private suspend fun binderDump(context: Context): String? {
+    private suspend fun binderDump(
+        context: Context, service: String, args: Array<String>, expectedHeader: String,
+    ): String? {
         if (!hasAccess(context)) return null
         return try {
-            val binder = SystemServiceHelper.getSystemService(Context.ALARM_SERVICE) ?: return null
+            val binder = SystemServiceHelper.getSystemService(service) ?: return null
             val pipe = ParcelFileDescriptor.createPipe()
             val read = pipe[0]
             val write = pipe[1]
@@ -81,7 +94,7 @@ internal object AlarmPrivilegedReader {
                 val data = Parcel.obtain()
                 try {
                     data.writeFileDescriptor(write.fileDescriptor)
-                    data.writeStringArray(emptyArray<String>())
+                    data.writeStringArray(args)
                     if (!ShizukuBinderWrapper(binder).transact(
                             IBinder.DUMP_TRANSACTION, data, null, IBinder.FLAG_ONEWAY,
                         )
@@ -111,7 +124,7 @@ internal object AlarmPrivilegedReader {
                     }
                 }
                 output.toString(Charsets.UTF_8.name()).takeIf {
-                    it.startsWith("Current Alarm Manager state:") &&
+                    it.startsWith(expectedHeader) &&
                         !it.contains("Exception occurred while dumping:") &&
                         !it.contains("Permission Denial:")
                 }

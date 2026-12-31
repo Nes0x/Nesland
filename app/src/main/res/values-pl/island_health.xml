@@ -77,4 +77,6 @@
     <string name="health_alarm_read_failed">Nesland nie mógł odczytać usługi alarmów.</string>
     <string name="health_alarm_no_verified">Nie znaleziono potwierdzonego alarmu zegara.</string>
     <string name="health_alarm_resolution">Upewnij się, że alarm jest włączony w zegarze, i sprawdź ponownie. Zobacz też przedział wyświetlania alarmów na wyspie.</string>
+    <string name="health_alarm_profile_note">Alarmy z własnego profilu</string>
+    <string name="health_alarm_profile_body">Poprawiono wykrywanie alarmów przez Shizuku na telefonach z profilem służbowym lub dodatkowym.</string>
 </resources>

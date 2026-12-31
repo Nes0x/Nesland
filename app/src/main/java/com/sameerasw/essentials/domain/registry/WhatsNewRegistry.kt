@@ -387,6 +387,26 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_whats_new_title, R.string.health_whats_new_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 77,
+            items = listOf(
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_alarm_24, R.string.health_alarm_profile_note, R.string.health_alarm_profile_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 78,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_touch_app_24, R.string.learn_custom_options_note, R.string.learn_custom_options_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

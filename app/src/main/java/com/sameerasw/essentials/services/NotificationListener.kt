@@ -1897,6 +1897,26 @@ class NotificationListener : NotificationListenerService() {
         ) candidates else emptyList()
     }
 
+    /** Explicit custom-pill tap only. Revalidate the live notification and use its actual click action. */
+    internal fun openLearnedNotification(
+        rule: pl.nes0x.nesland.learning.LearnedRule,
+        previous: pl.nes0x.nesland.learning.LearnedSample,
+    ): Boolean {
+        val epoch = listenerEpoch()
+        fun safe() = acceptsCompatibilityEpoch(epoch) &&
+            getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked == false &&
+            getSystemService(android.os.PowerManager::class.java)?.isInteractive == true
+        if (!safe() || !rule.canOpen(previous)) return false
+        val active = safeActiveNotifications() ?: return false
+        val sbn = (active.toList() + LiveUpdateSnoozer.snoozedNotifications())
+            .firstOrNull { it.key == previous.key } ?: return false
+        val sample = pl.nes0x.nesland.learning.LearnedSample.read(sbn, packageName) ?: return false
+        if (sample != previous || !rule.canOpen(sample) || !safe()) return false
+        val intent = sbn.notification.contentIntent ?: return false
+        if (intent.creatorUserHandle != android.os.Process.myUserHandle() || !safe()) return false
+        return com.sameerasw.essentials.island.plugins.sendPendingIntent(this, intent)
+    }
+
     internal fun googleMatches(locked: Boolean, options: SportsOptions): List<GoogleMatch> {
         val epoch = listenerEpoch()
         if (!acceptsCompatibilityEpoch(epoch)) return emptyList()

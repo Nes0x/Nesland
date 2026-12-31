@@ -297,7 +297,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                             Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) {
                                 if (preview == null) Text(stringResource(if (selected == null) R.string.learn_no_preview else R.string.learn_no_match))
                                 else Surface(color = Color.Black, shape = MaterialTheme.shapes.extraLarge) {
-                                    Box(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) { LearnedCompact(rule.source, preview) }
+                                    Box(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) { LearnedCompact(rule, preview) }
                                 }
                             }
                         }
@@ -305,6 +305,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                             label = { Text(stringResource(R.string.island_rule_name)) }, modifier = Modifier.fillMaxWidth(),
                             singleLine = true, shape = MaterialTheme.shapes.medium,
                             leadingIcon = { RuleAccentIcon(R.drawable.rounded_edit_note_24) })
+                        if (rule.isCustom) LearnedCustomAppearance(rule) { draft = it }
                         Text(stringResource(R.string.learn_field_title), style = MaterialTheme.typography.titleMedium)
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             LearnedField.entries.forEach { choice ->
@@ -380,6 +381,13 @@ private fun LearnedRuleCard(rule: LearnedRule, label: String, onEdit: () -> Unit
             DetailLine(R.string.learn_app_label, label)
             DetailLine(R.string.learn_rule_type, stringResource(rule.source.label))
             DetailLine(R.string.learn_field_title, stringResource(rule.field.label))
+            if (rule.isCustom) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RuleAccentIcon(rule.iconRes)
+                    Text(stringResource(rule.customIcon.label), style = MaterialTheme.typography.bodyMedium)
+                }
+                if (rule.opensNotification) Text(stringResource(R.string.learn_open_notification), style = MaterialTheme.typography.bodySmall)
+            }
             if (rule.matchingText.isNotBlank()) DetailLine(R.string.learn_match_text, rule.matchingText)
         }
     }
@@ -398,6 +406,32 @@ private fun appLabel(context: android.content.Context, packageName: String): Str
     val pm = context.packageManager
     pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
 }.getOrDefault(packageName)
+
+@Composable
+private fun LearnedCustomAppearance(rule: LearnedRule, onChange: (LearnedRule) -> Unit) {
+    var choosing by remember { mutableStateOf(false) }
+    NeslandSelectionRow(
+        title = stringResource(R.string.learn_choose_icon), titleRes = R.string.learn_choose_icon,
+        description = stringResource(rule.customIcon.label), descriptionRes = rule.customIcon.label,
+        selected = false, style = SelectionStyle.ACTION, leading = { RuleAccentIcon(rule.iconRes) },
+        onClick = { choosing = true },
+    )
+    IconToggleItem(
+        iconRes = R.drawable.rounded_touch_app_24,
+        title = stringResource(R.string.learn_open_notification), titleRes = R.string.learn_open_notification,
+        description = stringResource(R.string.learn_open_notification_desc),
+        descriptionRes = R.string.learn_open_notification_desc,
+        isChecked = rule.openNotificationOnTap,
+        onCheckedChange = { onChange(rule.copy(openNotificationOnTap = it)) },
+    )
+    if (choosing) NeslandChoiceSheet(
+        title = stringResource(R.string.learn_choose_icon), titleRes = R.string.learn_choose_icon,
+        options = LearnedIcon.entries.map { resourceSelectionOption(it, it.label, iconRes = it.drawable) },
+        selected = setOf(rule.customIcon), style = SelectionStyle.SINGLE,
+        onDismissRequest = { choosing = false },
+        onChoose = { onChange(rule.copy(customIcon = it)); choosing = false },
+    )
+}
 
 @Composable
 private fun LearnedRegexEditor(

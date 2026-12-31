@@ -62,4 +62,25 @@
     <string name="learn_no_preview">Podgląd pojawi się, gdy nadejdzie pasujące powiadomienie.</string>
     <string name="learn_tracking_note">Własne śledzenie powiadomień</string>
     <string name="learn_tracking_body">Śledź wybrane aktywne powiadomienia. Nowy kreator oferuje sugestie, filtry tekstowe i podgląd.</string>
+    <string name="learn_choose_icon">Ikona na wyspie</string>
+    <string name="learn_open_notification">Dotknięcie otwiera powiadomienie</string>
+    <string name="learn_open_notification_desc">Otwiera powiadomienie po dotknięciu kapsułki, jeśli ma taką akcję.</string>
+    <string name="learn_icon_notification">Powiadomienie (domyślna)</string>
+    <string name="learn_icon_timer">Minutnik</string>
+    <string name="learn_icon_time">Czas</string>
+    <string name="learn_icon_sports">Sport</string>
+    <string name="learn_icon_location">Lokalizacja</string>
+    <string name="learn_icon_download">Pobieranie</string>
+    <string name="learn_icon_music">Muzyka</string>
+    <string name="learn_icon_mail">Poczta</string>
+    <string name="learn_icon_shopping">Zakupy</string>
+    <string name="learn_icon_calendar">Kalendarz</string>
+    <string name="learn_icon_health">Zdrowie</string>
+    <string name="learn_icon_travel">Podróż</string>
+    <string name="learn_icon_favorite">Serce</string>
+    <string name="learn_icon_star">Gwiazdka</string>
+    <string name="learn_icon_done">Gotowe</string>
+    <string name="learn_icon_warning">Ostrzeżenie</string>
+    <string name="learn_custom_options_note">Własne reguły powiadomień</string>
+    <string name="learn_custom_options_body">Wybierz ikonę własnej reguły śledzenia i zdecyduj, czy dotknięcie otwiera powiadomienie.</string>
 </resources>

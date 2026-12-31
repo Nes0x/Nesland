@@ -39,7 +39,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - Read, reply to and group notifications straight from the Island.
 - In Island → Elements, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
 - Check **Island → Errors and warnings** for device limitations, missing permissions, recovery actions and local diagnostics.
-- Teach a missing source or track a notification through **Island → Sources → Learned sources and tracking**. Use the rule editor to filter notification text, preview it or extract a fragment with a regular expression.
+- Teach a missing source or track a notification through **Island → Sources → Learned sources and tracking**. Use the rule editor to filter notification text, preview it or extract a fragment with a regular expression. Custom tracking rules can also choose an icon and open the notification on tap.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
 - Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.

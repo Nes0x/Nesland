@@ -95,6 +95,16 @@ class PendingClockAlarmTest {
         assertNull(PendingClockAlarm.scan(data, setOf(clock), now, zone))
     }
 
+    @Test fun capturesBothPendingIntentRecordIdentitiesForProfileVerification() {
+        val tomorrow = time(23, 10, 0)
+        val data = dump(record(1, clock, tomorrow))
+        val candidate = requireNotNull(PendingClockAlarm.candidates(data, setOf(clock), now, zone)).single()
+        assertEquals("PendingIntentRecord{def $clock startActivity}", candidate.showRecord)
+        assertEquals("PendingIntentRecord{456 $clock broadcastIntent}", candidate.operationRecord)
+        val noOperation = data.replace("operation=PendingIntent", "unverified=PendingIntent")
+        assertNull(requireNotNull(PendingClockAlarm.candidates(noOperation, setOf(clock), now, zone)).single().operationRecord)
+    }
+
     @Test fun acceptsLocalizedDigitsForTheVerifiedWallTime() {
         val tomorrow = time(23, 10, 0)
         val local = "2026-12-23 10:00:00.000"

@@ -69,19 +69,29 @@ internal data class LearnedRule(
     val matchingText: String = "",
     val allowOtherNotifications: Boolean = false,
     val ongoingOnly: Boolean = false,
+    val customIcon: LearnedIcon = LearnedIcon.DEFAULT,
+    val openNotificationOnTap: Boolean = false,
 ) {
+    val isCustom: Boolean get() = source == LearnedSource.CUSTOM
+    val iconRes: Int get() = if (isCustom) customIcon.drawable else source.icon
+    val opensNotification: Boolean get() = isCustom && openNotificationOnTap
+
     val identity: LearnedRuleKey get() = LearnedRuleKey(pattern,
         matchingText.trim().lowercase(Locale.ROOT).takeIf { source == LearnedSource.CUSTOM })
 
     fun valid() = pattern.valid() && source.acceptsPackage(pattern.packageName) &&
         transform?.valid() != false && name.length <= 80 && matchingText.length <= 256 &&
-        name.none(Char::isISOControl) && matchingText.none(Char::isISOControl)
+        name.none(Char::isISOControl) && matchingText.none(Char::isISOControl) &&
+        (isCustom || (customIcon == LearnedIcon.DEFAULT && !openNotificationOnTap))
 
     fun accepts(sample: LearnedSample): Boolean =
         sample.pattern == pattern && (source.accepts(sample) ||
             (allowOtherNotifications && source.acceptsPackage(sample.pattern.packageName) && !sample.transientCategory)) &&
             (!ongoingOnly || sample.ongoing) &&
             (matchingText.isBlank() || sample.compact(LearnedField.BOTH).contains(matchingText.trim(), ignoreCase = true))
+    fun canOpen(sample: LearnedSample): Boolean =
+        enabled && opensNotification && valid() && accepts(sample) && render(sample) != null
+
     fun render(sample: LearnedSample): String? = sample.compact(field).takeIf(String::isNotBlank)?.let {
         if (transform == null) it else transform.render(it)
     }
@@ -166,8 +176,10 @@ internal object LearnedSources {
             (0 until minOf(array.length(), MAX_RULES)).mapNotNull { i ->
                 runCatching {
                     val obj = array.getJSONObject(i)
+                    val source = LearnedSource.valueOf(obj.getString("source"))
+                    val custom = source == LearnedSource.CUSTOM
                     LearnedRule(
-                        LearnedSource.valueOf(obj.getString("source")),
+                        source,
                         LearnedPattern(obj.getString("package"), obj.getString("channel"),
                             if (obj.isNull("category")) null else obj.getString("category")),
                         LearnedField.valueOf(obj.getString("field")),
@@ -179,6 +191,9 @@ internal object LearnedSources {
                         obj.optString("matchingText"),
                         obj.optBoolean("allowOtherNotifications"),
                         obj.optBoolean("ongoingOnly"),
+                        if (custom) LearnedIcon.entries.firstOrNull { it.name == obj.optString("customIcon") }
+                            ?: LearnedIcon.DEFAULT else LearnedIcon.DEFAULT,
+                        custom && obj.optBoolean("openNotificationOnTap"),
                     ).takeIf(LearnedRule::valid)
                 }.getOrNull()
             }.distinctBy { it.identity }
@@ -192,7 +207,13 @@ internal object LearnedSources {
                 .put("field", rule.field.name).put("enabled", rule.enabled)
                 .put("name", rule.name).put("matchingText", rule.matchingText)
                 .put("allowOtherNotifications", rule.allowOtherNotifications).put("ongoingOnly", rule.ongoingOnly)
-                .apply { rule.transform?.let { put("transform", JSONObject().put("regex", it.regex).put("template", it.template)) } })
+                .apply {
+                    if (rule.isCustom) {
+                        put("customIcon", rule.customIcon.name)
+                        put("openNotificationOnTap", rule.openNotificationOnTap)
+                    }
+                    rule.transform?.let { put("transform", JSONObject().put("regex", it.regex).put("template", it.template)) }
+                })
         }
     }.toString()
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Choose an icon and opt in to opening the current notification by tapping a custom tracking pill; native learned sources remain unchanged.
+
+- Recover genuine clock alarms on multi-profile devices only after verifying both pending-intent creators against the local clock app UID. Keep ambiguous and foreign-profile alarms hidden.
+
 - Add an Island health panel with read-only capability and source checks, categorized errors, warnings and intentional restrictions, direct recovery actions, local crash reports, clock/element/frame diagnostics and a copyable summary without notification content.
 - Use the verified next-alarm recovery path in both the standalone alarm indicator and daily overview, and allow a deliberate read-only Shizuku check when the standard API reports no alarm.
 - Request NFC disable through the authorized Shizuku/Porter NFC service, fall back only when the interface is unavailable, and verify actual OFF rather than treating a transition as success.

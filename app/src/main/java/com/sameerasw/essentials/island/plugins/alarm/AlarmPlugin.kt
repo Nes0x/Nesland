@@ -371,8 +371,12 @@ object NextAlarm {
     }
 
     private val fallbackMutex = Mutex()
-    private data class Recovery(val alarm: ResolvedClockAlarm?, val status: AlarmReadStatus)
-    private data class FallbackCache(val key: Long?, val zone: ZoneId, val checked: Long, val recovery: Recovery)
+    private data class Recovery(
+        val alarm: ResolvedClockAlarm?, val status: AlarmReadStatus, val creatorUid: Int? = null,
+    )
+    private data class FallbackCache(
+        val key: Long?, val zone: ZoneId, val checked: Long, val ownerOnly: Boolean, val recovery: Recovery,
+    )
     private var fallbackCache: FallbackCache? = null
 
     /**
@@ -400,8 +404,6 @@ object NextAlarm {
             if (!mayRecoverAlarm(initial != null, isAutomationAlarmSource(initial?.showIntent?.creatorPackage),
                     manualRequest, manualState.value))
                 return@withContext unavailable(AlarmReadStatus.NO_ALARM)
-            if (Process.myUserHandle() != UserHandle.getUserHandleForUid(0))
-                return@withContext unavailable(AlarmReadStatus.PROFILE_UNVERIFIED)
             if (!AlarmPrivilegedReader.hasAccess(context))
                 return@withContext unavailable(AlarmReadStatus.SHIZUKU_REQUIRED)
 
@@ -416,6 +418,8 @@ object NextAlarm {
                     fallbackCache = null
                     return@withLock unavailable(AlarmReadStatus.SHIZUKU_REQUIRED)
                 }
+                val ownerOnly = Process.myUserHandle() == UserHandle.getUserHandleForUid(0) &&
+                    AlarmPrivilegedReader.profiles(context) == AlarmPrivilegedReader.ProfileCheck.OwnerOnly
                 val zone = ZoneId.systemDefault()
                 val now = SystemClock.elapsedRealtime()
                 // A failed/unavailable read contains no private data and can be
@@ -425,17 +429,13 @@ object NextAlarm {
                         AlarmReadStatus.FOUND, AlarmReadStatus.NO_VERIFIED_ALARM -> 5_000L
                         else -> 5 * 60_000L
                     }
-                    it.key == key && it.zone == zone && now - it.checked < ttl &&
+                    it.key == key && it.zone == zone && it.ownerOnly == ownerOnly && now - it.checked < ttl &&
                         (!manualRequest || ttl == 5_000L)
                 }?.recovery
                 if (cached != null && cached.status !in setOf(AlarmReadStatus.FOUND, AlarmReadStatus.NO_VERIFIED_ALARM))
                     return@withLock unavailable(cached.status)
 
-                if (AlarmPrivilegedReader.profiles(context) != AlarmPrivilegedReader.ProfileCheck.OwnerOnly) {
-                    fallbackCache = FallbackCache(key, zone, now, Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED))
-                    return@withLock unavailable(AlarmReadStatus.PROFILE_UNVERIFIED)
-                }
-                val recovery = cached ?: recoverClock(context, zone)
+                val recovery = cached ?: recoverClock(context, zone, ownerOnly)
 
                 // Do not publish a result for a changed user list, revoked permission, changed
                 // public alarm or timezone. A real public alarm always wins over a recovered one.
@@ -444,8 +444,10 @@ object NextAlarm {
                     fallbackCache = null
                     return@withLock unavailable(AlarmReadStatus.SHIZUKU_REQUIRED)
                 }
-                if (AlarmPrivilegedReader.profiles(context) != AlarmPrivilegedReader.ProfileCheck.OwnerOnly) {
-                    fallbackCache = FallbackCache(key, zone, now, Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED))
+                if (ownerOnly && AlarmPrivilegedReader.profiles(context) != AlarmPrivilegedReader.ProfileCheck.OwnerOnly ||
+                    !ownerOnly && recovery.alarm != null &&
+                    (recovery.creatorUid == null || recovery.alarm.sourcePackage?.let { installedUid(context, it) } != recovery.creatorUid)) {
+                    fallbackCache = null
                     return@withLock unavailable(AlarmReadStatus.PROFILE_UNVERIFIED)
                 }
                 val current = systemAlarm(context)
@@ -456,7 +458,7 @@ object NextAlarm {
                     return@withLock unavailable(AlarmReadStatus.NOT_CHECKED)
                 }
                 if (cached == null) fallbackCache = FallbackCache(
-                    key, zone, SystemClock.elapsedRealtime(), recovery,
+                    key, zone, SystemClock.elapsedRealtime(), ownerOnly, recovery,
                 )
                 val alarm = recovery.alarm?.takeIf { it.triggerTime > System.currentTimeMillis() }
                 diagnosticState.value = if (alarm == null && recovery.status == AlarmReadStatus.FOUND)
@@ -466,7 +468,11 @@ object NextAlarm {
             }
         }
 
-    private suspend fun recoverClock(context: Context, zone: ZoneId): Recovery {
+    private fun installedUid(context: Context, packageName: String): Int? =
+        runCatching { context.packageManager.getApplicationInfo(packageName, 0).uid }
+            .getOrNull()?.takeIf { UserHandle.getUserHandleForUid(it) == Process.myUserHandle() }
+
+    private suspend fun recoverClock(context: Context, zone: ZoneId, ownerOnly: Boolean): Recovery {
         val clockPackages = runCatching {
             fun handlers(action: String) = context.packageManager.queryIntentActivities(Intent(action), 0)
                 .map { it.activityInfo.packageName }.toSet()
@@ -475,10 +481,43 @@ object NextAlarm {
         if (clockPackages.isEmpty()) return Recovery(null, AlarmReadStatus.NO_CLOCK_APP)
         val dump = AlarmPrivilegedReader.dump(context)
             ?: return Recovery(null, AlarmReadStatus.READ_FAILED)
-        val scan = PendingClockAlarm.scan(dump, clockPackages, System.currentTimeMillis(), zone)
+        val now = System.currentTimeMillis()
+        val candidates = PendingClockAlarm.candidates(dump, clockPackages, now, zone)
             ?: return Recovery(null, AlarmReadStatus.READ_FAILED)
-        val clock = scan.alarm ?: return Recovery(null, AlarmReadStatus.NO_VERIFIED_ALARM)
-        return Recovery(ResolvedClockAlarm(clock.triggerTime, clock.sourcePackage), AlarmReadStatus.FOUND)
+        if (candidates.isEmpty()) return Recovery(null, AlarmReadStatus.NO_VERIFIED_ALARM)
+        if (ownerOnly) {
+            val clock = candidates.minBy { it.alarm.triggerTime }.alarm
+            return Recovery(ResolvedClockAlarm(clock.triggerTime, clock.sourcePackage), AlarmReadStatus.FOUND)
+        }
+
+        // A system with work/private/secondary profiles may contain the same clock
+        // package several times. Verify both PendingIntent creators against the local
+        // package UID, never infer a profile from the package or profile list alone.
+        val groups = candidates.groupBy { it.alarm.sourcePackage }
+        if (groups.size > 8) return Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED)
+        val verified = mutableListOf<Pair<PendingClockAlarm.ClockAlarm, Int>>()
+        for ((source, records) in groups) {
+            val uid = installedUid(context, source) ?: return Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED)
+            val owners = AlarmPrivilegedReader.pendingIntentOwners(context, source)
+                ?: return Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED)
+            for (record in records) {
+                when (ClockPendingIntentOwners.profile(record, owners, uid)) {
+                    ClockPendingIntentOwners.Profile.Current -> verified += record.alarm to uid
+                    ClockPendingIntentOwners.Profile.Other -> Unit
+                    ClockPendingIntentOwners.Profile.Unverified -> return Recovery(null, AlarmReadStatus.PROFILE_UNVERIFIED)
+                }
+            }
+        }
+        // Verify the store again after correlating the transient record identities.
+        // On expiry or concurrent replacement, discard instead of displaying stale data.
+        val confirmed = AlarmPrivilegedReader.dump(context)?.let {
+            PendingClockAlarm.candidates(it, clockPackages, now, zone)
+        }
+        if (confirmed == null || confirmed.toSet() != candidates.toSet())
+            return Recovery(null, AlarmReadStatus.READ_FAILED)
+        val (clock, uid) = verified.minByOrNull { it.first.triggerTime }
+            ?: return Recovery(null, AlarmReadStatus.NO_VERIFIED_ALARM)
+        return Recovery(ResolvedClockAlarm(clock.triggerTime, clock.sourcePackage), AlarmReadStatus.FOUND, uid)
     }
 
     fun format(context: Context, millis: Long, withPeriod: Boolean): String =

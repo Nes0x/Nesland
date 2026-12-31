@@ -62,4 +62,25 @@
     <string name="learn_no_preview">A live preview will appear when a matching notification arrives.</string>
     <string name="learn_tracking_note">Custom notification tracking</string>
     <string name="learn_tracking_body">Follow any readable active notification with a dedicated rule editor, suggestions, text filters and a live preview.</string>
+    <string name="learn_choose_icon">Island icon</string>
+    <string name="learn_open_notification">Tap to open notification</string>
+    <string name="learn_open_notification_desc">Opens the notification on tap if it has an open action.</string>
+    <string name="learn_icon_notification">Notification (default)</string>
+    <string name="learn_icon_timer">Timer</string>
+    <string name="learn_icon_time">Time</string>
+    <string name="learn_icon_sports">Sports</string>
+    <string name="learn_icon_location">Location</string>
+    <string name="learn_icon_download">Download</string>
+    <string name="learn_icon_music">Music</string>
+    <string name="learn_icon_mail">Mail</string>
+    <string name="learn_icon_shopping">Shopping</string>
+    <string name="learn_icon_calendar">Calendar</string>
+    <string name="learn_icon_health">Health</string>
+    <string name="learn_icon_travel">Travel</string>
+    <string name="learn_icon_favorite">Heart</string>
+    <string name="learn_icon_star">Star</string>
+    <string name="learn_icon_done">Done</string>
+    <string name="learn_icon_warning">Warning</string>
+    <string name="learn_custom_options_note">Custom notification controls</string>
+    <string name="learn_custom_options_body">Choose the icon for your own tracking rule and decide whether tapping opens the notification.</string>
 </resources>

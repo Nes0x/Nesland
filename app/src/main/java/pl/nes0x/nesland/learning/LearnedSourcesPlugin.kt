@@ -26,6 +26,7 @@ import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.ExpandedContent
+import com.sameerasw.essentials.island.model.InteractionOverrides
 import com.sameerasw.essentials.island.model.IslandItem
 import com.sameerasw.essentials.island.model.LineContent
 import com.sameerasw.essentials.island.model.NotificationContent
@@ -142,21 +143,32 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             sourcePackage = sample.pattern.packageName,
             contentId = sample.key,
             compact = listOf(CompactCell("learned.${rule.source.group}", edgePadded = true) {
-                LearnedCompact(rule.source, text)
+                LearnedCompact(rule, text)
             }),
-            line = LineContent(icon = { IslandIcon(rule.source.icon, tint = islandAccent()) },
+            line = LineContent(icon = { IslandIcon(rule.iconRes, tint = islandAccent()) },
                 start = text, end = ""),
             expanded = ExpandedContent { scope ->
                 Column(Modifier.fillMaxWidth().padding(scope.spec.expandedOutset)
                     .padding(horizontal = scope.spec.expandedPadding)) {
                     Spacer(Modifier.height(scope.spec.expandedTopPadding))
-                    Text(rule.name.ifBlank { stringResource(rule.source.label) }, style = IslandTextStyles.title)
+                    if (rule.isCustom) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            IslandIcon(rule.iconRes, tint = islandAccent())
+                            Text(rule.name.ifBlank { stringResource(rule.source.label) }, style = IslandTextStyles.title)
+                        }
+                    } else Text(rule.name.ifBlank { stringResource(rule.source.label) }, style = IslandTextStyles.title)
                     Text(text, style = IslandTextStyles.body,
                         modifier = Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState()))
                     Spacer(Modifier.height(scope.spec.expandedBottomPadding))
                 }
             },
             chipLabel = text,
+            interactions = if (rule.opensNotification) InteractionOverrides(onTap = {
+                // Use the live rule and the same eligible notification, not a stored PendingIntent.
+                val liveRule = LearnedSources.rules(settings).firstOrNull { it.identity == rule.identity }
+                liveRule != null && allowed() && liveRule.canOpen(sample) &&
+                    NotificationListener.instance?.openLearnedNotification(liveRule, sample) == true
+            }) else InteractionOverrides.Default,
         )
     }
 
@@ -165,9 +177,9 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
 }
 
 @Composable
-internal fun LearnedCompact(source: LearnedSource, text: String) {
+internal fun LearnedCompact(rule: LearnedRule, text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IslandIcon(source.icon, tint = islandAccent())
+        IslandIcon(rule.iconRes, tint = islandAccent())
         Text(text, Modifier.widthIn(max = 108.dp), style = IslandTextStyles.compact,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

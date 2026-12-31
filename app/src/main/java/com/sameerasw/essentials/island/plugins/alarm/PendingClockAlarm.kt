@@ -6,8 +6,8 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * AOSP AlarmStore text dumps contain package names but not user IDs. Only use
- * this diagnostic data when the caller has verified that there is one user.
+ * AOSP AlarmStore text dumps contain package names but not user IDs.
+ * Candidates are not profile-verified until their PendingIntent creators are checked.
  */
 internal object PendingClockAlarm {
     // Android uses ICU regex syntax, which rejects unescaped literal closing
@@ -17,7 +17,7 @@ internal object PendingClockAlarm {
     private val record = Regex(
         """(RTC_WAKEUP|RTC|ELAPSED_WAKEUP|ELAPSED) #(\d+): Alarm\{[0-9a-fA-F]+ type (\d+) origWhen (-?\d+) whenElapsed -?\d+ ([\w.]+)\}""",
     )
-    private val pendingIntent = Regex("""PendingIntentRecord\{[0-9a-fA-F]+ ([\w.]+)(?:/[^\s\}]+)? [^\}]+\}""")
+    private val pendingIntent = Regex("""PendingIntentRecord\{([0-9a-fA-F]+) ([\w.]+)(?:/[^\s\}]+)? [^\}]+\}""")
     private val dates = listOf(
         DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.SSS", Locale.ROOT),
         DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss", Locale.ROOT),
@@ -30,12 +30,22 @@ internal object PendingClockAlarm {
 
     internal data class ClockAlarm(val triggerTime: Long, val sourcePackage: String)
     internal data class Scan(val alarm: ClockAlarm?)
+    internal data class Candidate(
+        val alarm: ClockAlarm,
+        val showRecord: String,
+        val operationRecord: String?,
+    )
 
     fun earliest(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): Long? =
         scan(dump, clockPackages, now, zone)?.alarm?.triggerTime
 
     /** Null means an unverifiable dump, distinct from a complete store with no matching clock. */
-    fun scan(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): Scan? {
+    fun scan(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): Scan? =
+        candidates(dump, clockPackages, now, zone)?.let { candidates ->
+            Scan(candidates.minByOrNull { it.alarm.triggerTime }?.alarm)
+        }
+
+    fun candidates(dump: String, clockPackages: Set<String>, now: Long, zone: ZoneId): List<Candidate>? {
         val lines = dump.lines()
         val sections = lines.indices.filter { section.matches(lines[it].trim()) }
         if (sections.size != 1) return null
@@ -65,11 +75,15 @@ internal object PendingClockAlarm {
             val normalizedTrigger = triggerLine.map { char ->
                 Character.digit(char, 10).takeIf { it >= 0 }?.let { ('0'.code + it).toChar() } ?: char
             }.joinToString("")
+            val show = pendingIntent.find(showIntent)
             if (dates.none { normalizedTrigger == "triggerTime=${it.format(localTime)}" } ||
                 !showIntent.startsWith("showIntent=") ||
-                pendingIntent.find(showIntent)?.groupValues?.get(1) != source) return null
-            ClockAlarm(time, source)
+                show?.groupValues?.get(2) != source) return null
+            val operations = block.filter { it.startsWith("operation=") }
+            val operation = operations.singleOrNull()?.let { pendingIntent.find(it) }
+                ?.takeIf { it.groupValues[2] == source }?.value
+            Candidate(ClockAlarm(time, source), requireNotNull(show).value, operation)
         }
-        return Scan(alarms.minByOrNull(ClockAlarm::triggerTime))
+        return alarms
     }
 }

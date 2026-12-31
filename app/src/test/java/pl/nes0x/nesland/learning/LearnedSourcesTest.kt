@@ -152,4 +152,36 @@ class LearnedSourcesTest {
         assertEquals(listOf(rule, other), LearnedSources.match(listOf(sample("London")), rules).map { it.first })
         assertEquals(4, LearnedSources.upsert(rules, match.copy(matchingText = "PARIS"))?.size)
     }
+
+    @Test fun customAppearanceRoundTripsAndExistingRulesKeepDefaultTap() {
+        val custom = LearnedRule(LearnedSource.CUSTOM, pattern)
+        assertFalse(custom.opensNotification)
+        assertEquals(LearnedIcon.DEFAULT.drawable, custom.iconRes)
+        val configured = custom.copy(customIcon = LearnedIcon.SPORTS, openNotificationOnTap = true)
+        val restored = LearnedSources.decode(LearnedSources.encode(listOf(configured))).single()
+        assertEquals(configured, restored)
+        assertEquals(LearnedIcon.SPORTS.drawable, restored.iconRes)
+        assertTrue(restored.canOpen(sample()))
+        assertFalse(restored.copy(enabled = false).canOpen(sample()))
+        assertFalse(restored.copy(matchingText = "unmatched").canOpen(sample()))
+        assertFalse(restored.canOpen(sample().copy(pattern = pattern.copy(channel = "other"))))
+        val legacy = LearnedSources.encode(listOf(custom))
+            .replace(",\"customIcon\":\"DEFAULT\"", "")
+            .replace(",\"openNotificationOnTap\":false", "")
+        assertEquals(custom, LearnedSources.decode(legacy).single())
+        assertEquals(LearnedIcon.DEFAULT, LearnedSources.decode(
+            LearnedSources.encode(listOf(configured)).replace("SPORTS", "UNKNOWN_ICON")
+        ).single().customIcon)
+    }
+
+    @Test fun nativeFallbacksCannotAcquireCustomAppearanceOrTapThroughStorage() {
+        val altered = rule.copy(customIcon = LearnedIcon.MUSIC, openNotificationOnTap = true)
+        assertFalse(altered.valid())
+        assertFalse(altered.opensNotification)
+        assertFalse(altered.canOpen(sample()))
+        assertEquals(rule.source.icon, altered.iconRes)
+        val raw = LearnedSources.encode(listOf(rule)).replace("\"enabled\":true",
+            "\"enabled\":true,\"customIcon\":\"MUSIC\",\"openNotificationOnTap\":true")
+        assertEquals(rule, LearnedSources.decode(raw).single())
+    }
 }
