@@ -411,19 +411,6 @@ object FeatureRegistry {
                 override fun onToggle(viewModel: MainViewModel, context: Context, enabled: Boolean) {}
             },
             object : Feature(
-                id = pl.nes0x.nesland.ui.playground.ISLAND_PLAYGROUND_FEATURE_ID,
-                title = R.string.playground_title,
-                iconRes = R.drawable.rounded_science_24,
-                category = R.string.cat_interface,
-                description = R.string.playground_description,
-                showToggle = false,
-                parentFeatureId = "Island",
-                isVisibleInMain = false,
-            ) {
-                override fun isEnabled(viewModel: MainViewModel) = true
-                override fun onToggle(viewModel: MainViewModel, context: Context, enabled: Boolean) {}
-            },
-            object : Feature(
                 id = ISLAND_ELEMENTS_FEATURE_ID,
                 title = R.string.island_sources_title,
                 iconRes = R.drawable.rounded_widgets_24,

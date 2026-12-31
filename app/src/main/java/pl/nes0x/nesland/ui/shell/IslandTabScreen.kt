@@ -92,8 +92,6 @@ fun IslandTabScreen(
             onOpenFeature(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID)
         }
 
-        NeslandFeatureRow(pl.nes0x.nesland.ui.playground.ISLAND_PLAYGROUND_FEATURE_ID, onOpenFeature)
-
         // Personalization: look, size and placement of the island.
         NeslandPageGroup(
             titleRes = R.string.ux_island_look_title,

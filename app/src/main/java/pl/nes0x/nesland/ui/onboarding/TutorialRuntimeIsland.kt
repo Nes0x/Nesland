@@ -34,8 +34,6 @@ import com.sameerasw.essentials.island.gestures.CompactGestures
 import com.sameerasw.essentials.island.service.CameraGeometryResolver
 import com.sameerasw.essentials.island.state.*
 import com.sameerasw.essentials.island.ui.IslandActions
-import com.sameerasw.essentials.island.ui.IslandMotion
-import com.sameerasw.essentials.island.ui.IslandMotionProfile
 import com.sameerasw.essentials.island.ui.IslandLayoutEnvironment
 import com.sameerasw.essentials.island.ui.islandLayoutSpec
 import kotlinx.coroutines.flow.conflate
@@ -58,8 +56,6 @@ internal sealed interface TutorialIslandExample {
         val alarm: Boolean = false,
         val signal: Boolean = false,
         val sound: Boolean = false,
-        val extraSamples: Set<String> = emptySet(),
-        val playground: Boolean = false,
     ) : TutorialIslandExample
 }
 
@@ -73,39 +69,28 @@ internal fun TutorialIslandExample.forTutorialSample(sampleOnly: Boolean): Tutor
 
 /** Exactly the live renderer and controller, with only synthetic items in the session. */
 @Composable
-internal fun TutorialRuntimeIsland(
-    example: TutorialIslandExample,
-    previewSettings: SettingsRepository? = null,
-    previewRevision: Int = 0,
-    playgroundMaxHeight: androidx.compose.ui.unit.Dp = 260.dp,
-) {
+internal fun TutorialRuntimeIsland(example: TutorialIslandExample) {
     val context = LocalContext.current
-    val settings = remember(context, previewSettings) { previewSettings ?: SettingsRepository(context) }
-    val observedRevision by produceState(0, settings) {
-        if (!settings.isPreview) settings.observeKeyChanges().conflate().collect { value++ }
+    val settings = remember(context) { SettingsRepository(context) }
+    val revision by produceState(0, settings) {
+        settings.observeKeyChanges().conflate().collect { value++ }
     }
-    val revision = if (settings.isPreview) previewRevision else observedRevision
-    val motion = remember(settings) {
-        if (settings.isPreview) IslandMotionProfile(settings.islandAnimationConfig()) else IslandMotion
-    }
-    if (settings.isPreview) SideEffect { motion.updateConfiguration(settings.islandAnimationConfig()) }
     var sampleOnly by remember(example::class) { mutableStateOf(false) }
     val displayedExample = example.forTutorialSample(sampleOnly)
     val preset = displayedExample as? TutorialIslandExample.Preset
-    val playground = preset?.playground == true
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(NeslandTokens.CardCorner),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            TutorialExampleHeader(if (playground) R.string.playground_preview else if (preset == null) R.string.tutorial_sample_label else R.string.preset_preview_label)
+            TutorialExampleHeader(if (preset == null) R.string.tutorial_sample_label else R.string.preset_preview_label)
             BoxWithConstraints(
                 Modifier.fillMaxWidth(),
             ) {
                 val density = LocalDensity.current
                 val widthPx = with(density) { maxWidth.roundToPx() }
-                val sampleHeight = if (playground) playgroundMaxHeight else 330.dp
+                val sampleHeight = 330.dp
                 val heightPx = with(density) { sampleHeight.roundToPx() }
                 val geometry = remember(widthPx, density, revision) {
                     val real = CameraGeometryResolver.resolve(context, context.getSystemService(Context.WINDOW_SERVICE) as WindowManager, settings)
@@ -113,8 +98,7 @@ internal fun TutorialRuntimeIsland(
                     // layout settings, but move the physical screen anchor to its local origin.
                     real.copy(
                         centerX = (real.centerX / real.screenWidth.coerceAtLeast(1) * widthPx).coerceIn(0f, widthPx.toFloat()),
-                        centerY = if (playground) (real.centerY / real.screenHeight.coerceAtLeast(1) * heightPx).coerceIn(real.radius, maxOf(real.radius, heightPx * .35f))
-                        else real.radius + real.verticalGap + with(density) { 8.dp.toPx() },
+                        centerY = real.radius + real.verticalGap + with(density) { 8.dp.toPx() },
                         screenWidth = widthPx,
                         screenHeight = heightPx,
                     )
@@ -127,10 +111,9 @@ internal fun TutorialRuntimeIsland(
                         ),
                     ).copy(maxExpandedHeight = sampleHeight - 22.dp, backdropBlur = false)
                 }
-                val currentGeometry by rememberUpdatedState(geometry)
-                val handler = remember(settings) { Handler(Looper.getMainLooper()) }
-                val controller = remember(settings) {
-                    IslandController(handler.delayScheduler(), publishGlobalItems = false) { currentGeometry.anchor }
+                val handler = remember { Handler(Looper.getMainLooper()) }
+                val controller = remember(geometry.anchor) {
+                    IslandController(handler.delayScheduler(), publishGlobalItems = false) { geometry.anchor }
                 }
                 val onExpand = remember(controller) { { key: String -> controller.expand(key, manual = true); Unit } }
                 val items = tutorialIslandItems(displayedExample, settings, revision, onExpand)
@@ -138,16 +121,15 @@ internal fun TutorialRuntimeIsland(
                 val foreground = items.firstOrNull { it.line != null && it.expanded != null }
                 val state by controller.state.collectAsState()
                 val primaryKey = TUTORIAL_OVERVIEW_KEY.takeIf { availableOverview }
-                val actions = remember(controller, primaryKey, availableOverview, playground) {
-                    TutorialIslandActions(controller, primaryKey, availableOverview,
-                        previewOffset = { if (playground) currentGeometry.centerX - currentGeometry.screenWidth / 2f else 0f })
+                val actions = remember(controller, primaryKey, availableOverview) {
+                    TutorialIslandActions(controller, primaryKey, availableOverview)
                 }
                 LaunchedEffect(items, revision, spec) {
                     controller.lineStageEnabled = settings.isIslandLineStageEnabled()
                     controller.expandedTimeoutMs = settings.getIslandExpandedTimeoutMs()
                     controller.opensOnExpandedTap = { it.key != TUTORIAL_OVERVIEW_KEY && settings.isIslandTapToOpenExpandedEnabled() }
                     controller.inlinePeekEnabled = settings.isIslandInlinePeekEnabled()
-                    controller.maxCells = (if (playground) settings.getIslandMaxItems() else preset?.maxItems ?: settings.getIslandMaxItems()) * 2
+                    controller.maxCells = (preset?.maxItems ?: settings.getIslandMaxItems()) * 2
                     controller.balanceCompact = spec.balanceCompact
                     controller.chipsEnabled = spec.chips
                     controller.secondaryBubbleEnabled = settings.isIslandSecondaryBubbleEnabled()
@@ -164,7 +146,7 @@ internal fun TutorialRuntimeIsland(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 TutorialStage {
-                if (items.isEmpty() && !playground) {
+                if (items.isEmpty()) {
                     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         TranslatableText(stringResId = R.string.tutorial_sample_disabled, style = MaterialTheme.typography.bodyMedium)
                         HostActionTarget(R.string.tutorial_try_sample) { target ->
@@ -182,8 +164,7 @@ internal fun TutorialRuntimeIsland(
                             frame = IslandPreviewViewportFrame(state, spec, geometry, targetHeight),
                             actions = actions,
                             registerCollapseAnimator = { controller.collapseAnimator = it },
-                            modifier = Modifier.testTag(if (playground) "playground_runtime_island_viewport" else "tutorial_runtime_island_viewport"),
-                            motion = motion,
+                            modifier = Modifier.testTag("tutorial_runtime_island_viewport"),
                         )
                         if (preset == null && (state.stage == IslandStage.Hidden || state.stage == IslandStage.Compact)) {
                             val cue = when (displayedExample) {
@@ -199,26 +180,7 @@ internal fun TutorialRuntimeIsland(
                     }
                 }
                 }
-                if (playground) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        val target = foreground ?: items.firstOrNull { it.expanded != null }
-                        TextButton(onClick = { target?.let { controller.expand(it.key, manual = true) } },
-                            enabled = target != null) { Text(stringResource(R.string.tutorial_expand_action)) }
-                        TextButton(onClick = {
-                            items.firstOrNull { it.line != null }?.let {
-                                controller.collapseImmediately()
-                                controller.peek(it.key, settings.getIslandPeekDurationMs())
-                            }
-                        }, enabled = settings.isIslandLineStageEnabled() && items.any { it.line != null }) {
-                            Text(stringResource(R.string.tutorial_sample_show_line))
-                        }
-                        TextButton(onClick = controller::collapse,
-                            enabled = state.stage == IslandStage.Expanded || state.stage == IslandStage.Line) {
-                            Text(stringResource(R.string.tutorial_collapse_action))
-                        }
-                    }
-                }
-                if (items.isNotEmpty() && !playground) {
+                if (items.isNotEmpty()) {
                     TutorialEntrance(Modifier.fillMaxWidth()) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             val stageLabel = when (state.stage) {
@@ -284,9 +246,7 @@ internal class TutorialIslandActions(
     private val controller: IslandController,
     private val primaryKey: String?,
     private val overview: Boolean,
-    private val previewOffset: () -> Float = { 0f },
 ) : IslandActions {
-    override val previewHorizontalOffset: Float get() = previewOffset()
     override val isolatedPreview = true
     override val compactGestures: CompactGestures = object : CompactGestures by CompactGestures.None {
         override val hasLongPress = overview

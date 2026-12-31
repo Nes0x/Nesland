@@ -57,19 +57,16 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-class SettingsRepository private constructor(
+class SettingsRepository(
     private val context: Context,
-    private val prefs: SharedPreferences,
-    internal val isPreview: Boolean,
 ) {
-    constructor(context: Context) : this(
-        context, context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE), false,
-    )
+    private val prefs: SharedPreferences =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     private val gson = sharedGson
     private val islandHardwareSupport by lazy { com.sameerasw.essentials.island.model.IslandHardwareSupport.detect(context) }
 
     init {
-        if (!isPreview && migrationsDone.compareAndSet(false, true)) {
+        if (migrationsDone.compareAndSet(false, true)) {
             migrateUsageAccessKey()
             migrateRemapStringToAction()
             migratePixelSearchbarType()
@@ -78,38 +75,6 @@ class SettingsRepository private constructor(
             removeRetiredAppPreferences()
             migrateWallpaperAlbumArtFromAod()
         }
-    }
-
-    /** Only explicit Playground confirmation may transfer approved, changed presentation values. */
-    internal fun previewChangedKeys(allowedKeys: Set<String>): Set<String> {
-        check(isPreview)
-        return (prefs as PreviewPreferences).changes().keys
-            .filter { it.substringBefore('@') in allowedKeys }.toSet()
-    }
-
-    internal fun applyPreview(allowedKeys: Set<String>): Boolean {
-        check(isPreview)
-        val changes = (prefs as PreviewPreferences).changes()
-            .filterKeys { it.substringBefore('@') in allowedKeys }
-        if (changes.isEmpty()) return true
-        val live = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val current = live.all
-        // Never silently overwrite changes made by another screen or automation during the test.
-        if (changes.any { (key, change) -> current[key] != change.before && current[key] != change.after }) return false
-        val editor = live.edit()
-        changes.forEach { (key, change) ->
-            when (val value = change.after) {
-                null -> editor.remove(key)
-                is Boolean -> editor.putBoolean(key, value)
-                is Int -> editor.putInt(key, value)
-                is Float -> editor.putFloat(key, value)
-                is Long -> editor.putLong(key, value)
-                is String -> editor.putString(key, value)
-                else -> return false
-            }
-        }
-        editor.apply()
-        return true
     }
 
     private fun migrateWallpaperAlbumArtFromAod() {
@@ -277,13 +242,6 @@ class SettingsRepository private constructor(
         private val migrationsDone = java.util.concurrent.atomic.AtomicBoolean(false)
 
         const val PREFS_NAME = "essentials_prefs"
-
-        /** Copy only explicitly approved presentation preferences; writes remain in memory. */
-        internal fun preview(context: Context, keys: Set<String>): SettingsRepository {
-            val initial = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).all
-                .filterKeys { it.substringBefore('@') in keys }
-            return SettingsRepository(context, PreviewPreferences(initial), true)
-        }
 
         // Keys
         const val KEY_DEBUGGING_TILE_TAP_ACTION = "debugging_tile_tap_action"

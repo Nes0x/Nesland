@@ -120,8 +120,3 @@ Enable the sections you want and change their order. Available live activity typ
 ## Local diagnostics
 
 Island > Errors and warnings > Reports and support contains local crash reports and issue reporting. Read, copy, share or clear recent uncaught application exceptions yourself. No automatic upload is performed. Android ANRs and native crashes may not be captured. Actual permission issues link to existing Settings permissions; the health panel does not duplicate that checklist.
-
-
-### Island Playground
-
-The Playground is a page-owned simulated session. It copies only explicitly allowlisted presentation preferences into an in-memory repository, reuses the typed setting accessors, ordinary Material settings components and tutorial/runtime renderer, and never starts native source observers. Example activities are synthetic and never persist or dispatch actions to apps or the OS. Several sources demonstrate compact and line content only. Main Island animation phases and liquid physics use a separate motion profile; no live profile binding or global queue mutation takes place. Transfer is an explicit confirmation of changed, allowlisted presentation keys in one preference edit; a conflicting live preference change aborts transfer rather than silently overwriting it. Do not add system permissions, raw settings, app data, or automation credentials to the preview catalog.
