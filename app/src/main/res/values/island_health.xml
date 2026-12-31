@@ -92,5 +92,5 @@
     <string name="health_source_icons_body">The health panel uses the source icons and no longer repeats its introductory description.</string>
     <string name="health_flashlight_privileged_off_resolution">Turn the flashlight off in Quick Settings. If the experimental action is unreliable on your device, choose a different tap action.</string>
     <string name="health_flashlight_privileged_off_note">Experimental flashlight turn-off</string>
-    <string name="health_flashlight_privileged_off_body">An explicitly accepted Shizuku or Porter action can attempt to turn off a verified active torch without initializing Nesland's camera controller.</string>
+    <string name="health_flashlight_privileged_off_body">An explicitly accepted Shizuku or Porter action can attempt to turn off a verified active torch without initializing camera control in Nesland.</string>
 </resources>
