@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 class StatusBarIconHandler(
     private val context: Context,
 ) {
-    private val scope = CoroutineScope(Dispatchers.Main + Job())
+    private val scope = CoroutineScope(Dispatchers.IO.limitedParallelism(1) + Job())
     private var smartDataJob: Job? = null
 
     private val connectivityManager =
@@ -68,7 +68,7 @@ class StatusBarIconHandler(
                 context: Context,
                 intent: Intent,
             ) {
-                updateBatteryPercentage()
+                scope.launch { updateBatteryPercentage() }
             }
         }
 
@@ -115,14 +115,16 @@ class StatusBarIconHandler(
             val isSmartDataEnabled =
                 prefs.getBoolean(StatusBarIconViewModel.PREF_SMART_DATA_ENABLED, false)
 
-            updateNetworkIcons(isSmartWiFiEnabled, isSmartDataEnabled)
-            updateBatteryPercentage()
+            if (!stillEligible()) return@launch
+            updateNetworkIcons(isSmartWiFiEnabled, isSmartDataEnabled, stillEligible)
+            if (stillEligible()) updateBatteryPercentage()
         }
     }
 
     private fun updateNetworkIcons(
         isSmartWiFiEnabled: Boolean,
         isSmartDataEnabled: Boolean,
+        stillEligible: () -> Boolean,
     ) {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
 
@@ -171,7 +173,7 @@ class StatusBarIconHandler(
 
         // 5. Update system settings
         val blacklistNames = StatusBarIconRegistry.getBlacklistNames(visibilities)
-        updateIconBlacklistSetting(context, blacklistNames)
+        if (stillEligible()) updateIconBlacklistSetting(context, blacklistNames)
     }
 
     private fun updateBatteryPercentage() {

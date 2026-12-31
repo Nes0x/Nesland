@@ -20,6 +20,12 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.controller.StatusBarServiceController
 import java.util.concurrent.Executors
 
+/** A deferred wake refresh is valid only for the same screen and compatibility session. */
+internal data class StatusBarWakeTicket(val generation: Long, val compatibilityEpoch: Long) {
+    fun isCurrent(generation: Long, compatibilityEpoch: Long, eligible: Boolean): Boolean =
+        eligible && this.generation == generation && this.compatibilityEpoch == compatibilityEpoch
+}
+
 object StatusBarManager {
     // Disable request flags (Official flags from AOSP StatusBarShellCommand)
     const val FLAG_NONE = "none"
@@ -108,6 +114,24 @@ object StatusBarManager {
             "cmd statusbar send-disable-flag ${flags.joinToString(" ")}"
         }
 
+    private val iconFlags = setOf(FLAG_SYSTEM_ICONS, FLAG_NOTIFICATION_ICONS, FLAG_CLOCK)
+
+    internal fun commandForWakeReplay(flags: Set<String>, visible: Set<String>): String {
+        // Only a positively observed and currently requested icon flag is temporarily removed.
+        // The second command runs immediately, even if the first fails.
+        val replay = flags intersect visible intersect iconFlags
+        return if (replay.isEmpty()) commandFor(flags)
+        else "${commandFor(flags - replay)}; ${commandFor(flags)}"
+    }
+
+    /** Avoid inspecting SystemUI at wake if none of our current requests hides its icons. */
+    fun hasIconHidingRequests(context: Context): Boolean = synchronized(stateLock) {
+        val flags = mutableSetOf<String>()
+        disableRequests.values.forEach { flags.addAll(it) }
+        addPersistentFlags(context, flags)
+        flags.any { it in iconFlags }
+    }
+
     internal fun toPrimaryMask(flags: Set<String>): Int =
         flags.fold(StatusBarServiceController.DISABLE_NONE) { mask, flag ->
             mask or
@@ -158,6 +182,7 @@ object StatusBarManager {
         context: Context,
         force: Boolean,
         stillEligible: () -> Boolean = { true },
+        visibleIconFlags: Set<String> = emptySet(),
     ) {
         synchronized(ipcLock) {
             if (!stillEligible()) return
@@ -189,7 +214,15 @@ object StatusBarManager {
             if (!shouldDispatchFlags(allFlags, prevFlags, shouldReconcile, force, prevTransport != preferredTransport)) return
 
             if (!stillEligible()) return
-            val usedTransport = dispatchFlags(context, allFlags, prevTransport, canUseBinder, force = force || shouldReconcile)
+            // AOSP only dispatches changed _aggregate_ masks. If SystemUI visibly failed to
+            // honor our unchanged shell mask, replay just those observed icon flags once.
+            val replay = if (force && !shouldReconcile && allFlags == prevFlags &&
+                preferredTransport == Transport.SHELL && prevTransport == Transport.SHELL
+            ) visibleIconFlags else emptySet()
+            val usedTransport = dispatchFlags(
+                context, allFlags, prevTransport, canUseBinder, force = force || shouldReconcile,
+                visibleIconFlags = replay,
+            )
             synchronized(stateLock) {
                 if (dispatchEpoch == stateEpoch) {
                     activeTransport = usedTransport
@@ -226,6 +259,7 @@ object StatusBarManager {
         prevTransport: Transport?,
         useShizukuBinder: Boolean,
         force: Boolean,
+        visibleIconFlags: Set<String> = emptySet(),
     ): Transport {
         if (useShizukuBinder &&
             StatusBarServiceController.applyMasks(
@@ -260,7 +294,7 @@ object StatusBarManager {
 
         ShellUtils.runCommand(
             context,
-            commandFor(flags),
+            commandForWakeReplay(flags, visibleIconFlags),
             featureName = context.getString(R.string.feat_statusbar_icons_title),
             notifyOnError = false,
         )
@@ -290,13 +324,13 @@ object StatusBarManager {
         }
     }
 
-    /** SystemUI may rebuild its status bar on wake even though our requested masks did not change.
-     * Re-send the current union once, without briefly restoring hidden icons or changing preferences.
+    /** Re-send the current union once. If unchanged and a native icon is still visible,
+     * replay that requested icon flag without clearing unrelated requests.
      */
-    fun reassertFlags(context: Context, stillEligible: () -> Boolean) {
+    fun reassertFlags(context: Context, visibleIconFlags: Set<String>, stillEligible: () -> Boolean) {
         val appContext = context.applicationContext ?: context
         dispatchExecutor.execute {
-            applySynchronized(appContext, force = true, stillEligible = stillEligible)
+            applySynchronized(appContext, force = true, stillEligible = stillEligible, visibleIconFlags = visibleIconFlags)
         }
     }
 

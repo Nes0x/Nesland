@@ -81,6 +81,21 @@ object StatusBarLayoutUtil {
         return null
     }
 
+    /** Only affirmative evidence inside a real SystemUI status-bar window, never notification text. */
+    fun visibleIconFlags(service: AccessibilityService): Set<String> {
+        val root = statusBarRoot(service)?.takeIf { it.isVisibleToUser } ?: return emptySet()
+        val bounds = Rect().also { root.getBoundsInScreen(it) }
+        if (!isStatusBarFrame(bounds.top, bounds.bottom, bounds.width())) return emptySet()
+        fun visible(rects: List<Rect>) = rects.any { Rect.intersects(bounds, it) }
+        return buildSet {
+            if (visible(visibleBounds(root, "clock"))) add(StatusBarManager.FLAG_CLOCK)
+            if (visible(visibleBounds(root, "battery"))) add(StatusBarManager.FLAG_SYSTEM_ICONS)
+            if (visible(START_ICON_CONTAINERS.flatMap { childBounds(root, it) })) {
+                add(StatusBarManager.FLAG_NOTIFICATION_ICONS)
+            }
+        }
+    }
+
     fun sections(service: AccessibilityService, ids: List<String> = DEBUG_IDS): List<Section> {
         val root = statusBarRoot(service) ?: return emptyList()
         return ids.flatMap { id -> visibleBounds(root, id).map { Section(id, it) } }
