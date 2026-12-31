@@ -7,6 +7,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.Shadows.shadowOf
+import android.content.Context
+import android.content.ContextWrapper
 import android.os.Looper
 
 @RunWith(RobolectricTestRunner::class)
@@ -41,6 +43,36 @@ class CompatibilityEventRuntimeTest {
         assertFalse(trigger.onApp(selected, config.copy(ownAccessibilityDisabled = true)))
         trigger.reset()
         assertTrue(trigger.onApp(selected, config))
+    }
+
+    @Test fun reconnectObservesOnlyTheCurrentPausePreferences() {
+        val app = RuntimeEnvironment.getApplication()
+        val previous = object : ContextWrapper(app) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int) =
+                super.getSharedPreferences("previous_$name", mode)
+        }
+        val runtime = CompatibilityRuntime
+        val owner = Any()
+        val transitions = mutableListOf<Boolean>()
+        CompatibilitySettings.setManualPaused(previous, true)
+        CompatibilitySettings.setManualPaused(app, false)
+        try {
+            runtime.connect(previous, owner) { transitions.add(it) }
+            runtime.disconnect(owner)
+            runtime.connect(app, owner) { transitions.add(it) }
+            CompatibilitySettings.setManualPaused(app, true)
+            shadowOf(Looper.getMainLooper()).idle()
+            assertTrue(runtime.isPaused)
+            CompatibilitySettings.setManualPaused(previous, false)
+            shadowOf(Looper.getMainLooper()).idle()
+            assertTrue(runtime.isPaused)
+            assertEquals(listOf(true, false, true), transitions)
+        } finally {
+            runtime.disconnect(owner)
+            CompatibilitySettings.setManualPaused(app, false)
+            CompatibilitySettings.setManualPaused(previous, false)
+        }
     }
 
     @Test fun configuredAppsAndOwnServiceMarkerDoNotPauseNotificationData() {
