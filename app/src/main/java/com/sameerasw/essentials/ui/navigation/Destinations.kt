@@ -51,7 +51,7 @@ object Destinations {
             return context.getString(R.string.feature_device_unsupported_desc)
         }
         val source = when (highlightKey) {
-            SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT -> "flashlight"
+            SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT, com.sameerasw.essentials.domain.model.FlashlightTap.KEY -> "flashlight"
             SettingsRepository.KEY_ISLAND_SHOW_NFC, com.sameerasw.essentials.domain.model.NfcTap.KEY -> "nfc"
             SettingsRepository.KEY_ISLAND_SHOW_DEVICES -> "devices"
             else -> sourceOptionsForHighlight(highlightKey)?.takeIf { it == "devices" }

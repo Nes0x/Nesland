@@ -88,4 +88,6 @@
     <string name="health_flashlight_fallback_note">Read-only flashlight detection</string>
     <string name="health_flashlight_fallback_body">On supported devices, Shizuku or Porter can verify flashlight state without opening the camera. Controls remain unavailable when camera access is restricted.</string>
     <string name="health_flashlight_privileged_resolution">Choose Shizuku or Porter and grant access to try read-only detection. Flashlight controls remain disabled on restricted devices.</string>
+    <string name="health_source_icons_note">Clearer source status</string>
+    <string name="health_source_icons_body">The health panel uses the source icons and no longer repeats its introductory description.</string>
 </resources>

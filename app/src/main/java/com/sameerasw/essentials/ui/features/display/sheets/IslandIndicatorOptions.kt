@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.model.FinalWindow
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.SportsTap
@@ -54,6 +55,30 @@ internal fun NfcOptions(settings: SettingsRepository, dismiss: () -> Unit) {
         onDismissRequest = dismiss,
         onChoose = {
             settings.setNfcTap(it)
+            dismiss()
+        },
+    )
+}
+
+@Composable
+internal fun FlashlightOptions(settings: SettingsRepository, canControl: Boolean, dismiss: () -> Unit) {
+    NeslandChoiceSheet(
+        title = stringResource(R.string.island_flashlight_tap),
+        titleRes = R.string.island_flashlight_tap,
+        options = listOf(
+            resourceSelectionOption(FlashlightTap.EXPAND, FlashlightTap.EXPAND.label,
+                iconRes = R.drawable.rounded_touch_app_24),
+            resourceSelectionOption(FlashlightTap.TURN_OFF, FlashlightTap.TURN_OFF.label,
+                if (canControl) null else R.string.island_flashlight_tap_unavailable,
+                iconRes = R.drawable.rounded_power_settings_new_24, enabled = canControl),
+            resourceSelectionOption(FlashlightTap.QUICK_SETTINGS, FlashlightTap.QUICK_SETTINGS.label,
+                iconRes = R.drawable.rounded_settings_24),
+        ),
+        selected = setOf(settings.flashlightTap().effective(canControl)),
+        style = SelectionStyle.SINGLE,
+        onDismissRequest = dismiss,
+        onChoose = {
+            if (it != FlashlightTap.TURN_OFF || canControl) settings.setFlashlightTap(it)
             dismiss()
         },
     )

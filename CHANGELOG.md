@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a local flashlight capsule/line tap preference: expand, turn off on devices with safe native control, or open Quick Settings. Restrict destructive actions to actual source taps, and retain read-only hardware safeguards.
+- Remove the redundant health-page introduction and use matching source icons in the detailed source status list.
+
 - Add an optional authorized, read-only SystemUI flashlight state fallback for camera-restricted or unavailable native observation. Reject unknown states, retain hardware safety blocks on camera controls, and report unavailable privileged observation in Island health.
 
 - Organize Errors and warnings around actual issues, diagnostic tools, and reports. Move crash reports and issue reporting out of Settings; redirect legacy links and contextual help shortcuts. Link missing permissions to their existing settings, and avoid duplicated capability and permission checklists.

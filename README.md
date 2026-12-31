@@ -54,7 +54,7 @@ A customizable Island for Android. See notifications, music, device status and y
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.
 - Show your next alarm with verified local-profile recovery through Shizuku when Android omits it.
-- On compatible devices, observe flashlight state through authorized Shizuku when direct camera observation is unavailable.
+- On compatible devices, observe flashlight state through authorized Shizuku when direct camera observation is unavailable. Choose a flashlight tap action, including direct turn-off when safe or opening Quick Settings.
 - Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.
 
 ## Get started

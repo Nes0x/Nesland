@@ -20,6 +20,7 @@ import com.sameerasw.essentials.island.model.settingKey
 
 import com.sameerasw.essentials.domain.model.FinalWindow
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.SportsTap
@@ -1253,7 +1254,7 @@ class SettingsRepository(
             "whats_new_defaulted_release", "whats_new_last_shown_counter",
         )
         private val LOCAL_ONLY_KEYS = setOf(
-            pl.nes0x.nesland.learning.LearnedSources.KEY, NfcTap.KEY,
+            pl.nes0x.nesland.learning.LearnedSources.KEY, NfcTap.KEY, FlashlightTap.KEY,
             KEY_GITHUB_ACCESS_TOKEN, KEY_GITHUB_WORKFLOW_TOKEN, KEY_SHIZUKU_AUTH_TOKEN,
             KEY_EXTERNAL_CONTROL_TOKEN, KEY_UNSPLASH_ACCESS_KEY, KEY_SNOOZE_DISCOVERED_CHANNELS,
             KEY_MAPS_DISCOVERED_CHANNELS, KEY_SHUT_UP_ORIGINAL_SETTINGS, "airsync_mac_connected", "battery_history_points",
@@ -4103,6 +4104,10 @@ class SettingsRepository(
     fun setIslandShowFlashlightEnabled(enabled: Boolean) {
         if (!enabled || currentFlashlightHardwareSupport().block("flashlight") == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
     }
+
+    internal fun flashlightTap(): FlashlightTap = FlashlightTap.fromWire(getString(FlashlightTap.KEY))
+
+    internal fun setFlashlightTap(tap: FlashlightTap) = putString(FlashlightTap.KEY, tap.wire)
 
     fun isIslandShowTimeBatteryEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, false)
     fun setIslandShowTimeBatteryEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, enabled)

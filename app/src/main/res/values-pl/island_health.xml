@@ -88,4 +88,6 @@
     <string name="health_flashlight_fallback_note">Wykrywanie latarki bez sterowania</string>
     <string name="health_flashlight_fallback_body">Na obsługiwanych telefonach Shizuku lub Porter może odczytać stan latarki bez otwierania aparatu. Przy blokadzie aparatu sterowanie pozostaje niedostępne.</string>
     <string name="health_flashlight_privileged_resolution">Wybierz Shizuku lub Porter i zezwól na dostęp, aby spróbować odczytu stanu. Sterowanie latarką na tym telefonie pozostanie niedostępne.</string>
+    <string name="health_source_icons_note">Czytelny stan źródeł</string>
+    <string name="health_source_icons_body">Panel korzysta z ikon źródeł i nie powtarza opisu ze swojej pomocy.</string>
 </resources>

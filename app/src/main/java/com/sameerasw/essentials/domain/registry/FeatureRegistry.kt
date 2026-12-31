@@ -11,6 +11,7 @@ package com.sameerasw.essentials.domain.registry
 
 import com.sameerasw.essentials.domain.model.FinalWindow
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.SportsTap
@@ -298,6 +299,7 @@ object FeatureRegistry {
                             "island_show_google_sports",
                         ),
                         SearchSetting(R.string.nfc_tap, R.string.nfc_access_help, NfcTap.KEY),
+                        SearchSetting(R.string.island_flashlight_tap, R.string.island_flashlight_tap_help, FlashlightTap.KEY),
                         SearchSetting(R.string.sports_filter, R.string.sports_filter_help, SportsOptions.FILTER),
                         SearchSetting(R.string.sports_finished, R.string.sports_finished_help, SportsOptions.FINISHED),
                         SearchSetting(R.string.sports_duration, R.string.sports_finished_help, FinalWindow.KEY),

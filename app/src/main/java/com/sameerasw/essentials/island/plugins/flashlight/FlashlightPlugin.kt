@@ -4,6 +4,7 @@ import com.sameerasw.essentials.island.ui.components.islandAccent
 
 import com.sameerasw.essentials.utils.DeviceUtils
 import androidx.compose.material3.MaterialTheme
+import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.database.ContentObserver
 import android.os.PowerManager
@@ -59,6 +60,10 @@ import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.island.ui.components.CameraRow
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.utils.FlashlightUtil
+import com.sameerasw.essentials.domain.model.FlashlightTap
+import com.sameerasw.essentials.island.model.PluginRequest
+import com.sameerasw.essentials.island.islandTextContext
+import android.widget.Toast
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -78,6 +83,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT,
+        FlashlightTap.KEY,
         SettingsRepository.KEY_PRIVILEGED_MODE,
     )
 
@@ -87,6 +93,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
     private var torchOn = false
     private var nativeStatusKnown = false
     private var readOnlyObservation = false
+    private var publishedReadOnlyTap: FlashlightTap? = null
     private var fallbackJob: Job? = null
     private var fallbackObserver: ContentObserver? = null
     private val fallbackRequests = Channel<Unit>(Channel.CONFLATED)
@@ -148,6 +155,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
         stopFallback()
         stopObservingTorch()
         status.value = IslandFlashlightStatus.Idle
+        publishedReadOnlyTap = null
     }
 
     private fun stopObservingTorch() {
@@ -329,7 +337,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
         val id = cameraId
         if (ctx != null && id != null && torchOn && nativeStatusKnown && !readOnlyObservation)
             percent = toPercent(FlashlightUtil.getCurrentLevel(context, id))
-        if (readOnlyObservation && status.value == IslandFlashlightStatus.ReadOnlyOn && torchOn) return
+        if (readOnlyObservation && status.value == IslandFlashlightStatus.ReadOnlyOn && torchOn &&
+            publishedReadOnlyTap == settings.flashlightTap().effective(false)) return
         render()
     }
 
@@ -339,6 +348,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     private fun render() {
         if (ctx == null || !torchOn || !settings.isIslandShowFlashlightEnabled()) {
+            publishedReadOnlyTap = null
             publish(null)
             return
         }
@@ -347,7 +357,9 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 publish(null)
                 return
             }
-            // No strength value, camera actions, or dismiss/long-press controls.
+            // No strength value or camera controls. A user may opt in to opening
+            // Android Quick Settings instead of an unsupported direct torch command.
+            publishedReadOnlyTap = settings.flashlightTap().effective(false)
             publish(IslandItem(
                 key = ITEM_KEY,
                 priority = IslandPriority.FLASHLIGHT,
@@ -357,6 +369,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 }),
                 line = LineContent(icon = { IslandIcon(R.drawable.rounded_flashlight_on_24, tint = islandAccent()) },
                     start = context.getString(R.string.feat_flashlight_title), end = context.getString(R.string.island_flashlight_read_only_short)),
+                interactions = tapInteractions(canControl = false),
             ))
             return
         }
@@ -364,6 +377,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
             publish(null)
             return
         }
+        publishedReadOnlyTap = null
         val levels = maxLevel() > 1
         val value = percent
         val percentText = "$value%"
@@ -405,8 +419,45 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 },
                 dismissible = true,
                 onDismiss = { turnOff() },
-                interactions = InteractionOverrides(onLongPress = { turnOff() }),
+                interactions = tapInteractions(canControl = true),
             ),
+        )
+    }
+
+    private fun tapInteractions(canControl: Boolean): InteractionOverrides {
+        val owner = ctx ?: return InteractionOverrides()
+        val tap = settings.flashlightTap().effective(canControl)
+        val onTap: (() -> Boolean)? = if (tap == FlashlightTap.EXPAND) null else {
+            {
+                // A previously rendered action must not survive disabling a source,
+                // changing its preference, suppression, or switching to read-only observation.
+                val controlsAvailable = nativeStatusKnown && !readOnlyObservation && cameraId != null &&
+                    !DeviceUtils.isTorchRestrictedDevice()
+                if (ctx !== owner || !torchOn || !settings.isIslandShowFlashlightEnabled() ||
+                    owner.isContentSuppressed() || settings.flashlightTap().effective(controlsAvailable) != tap ||
+                    context.getSystemService(PowerManager::class.java)?.isInteractive != true
+                ) false
+                else when (tap) {
+                    FlashlightTap.TURN_OFF -> {
+                        if (!turnOff()) Toast.makeText(context, context.islandTextContext().getString(R.string.island_flashlight_tap_failed), Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    FlashlightTap.QUICK_SETTINGS -> {
+                        val opened = runCatching { owner.service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS) }
+                            .getOrDefault(false)
+                        if (opened) owner.request(PluginRequest.Collapse(id))
+                        else Toast.makeText(context, context.islandTextContext().getString(R.string.island_flashlight_quick_settings_failed), Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    FlashlightTap.EXPAND -> false
+                }
+            }
+        }
+        return InteractionOverrides(
+            onTap = onTap,
+            onLineTap = onTap,
+            onLongPress = if (canControl) ({ turnOff(); Unit }) else null,
+            directTapOnly = true,
         )
     }
 
@@ -422,18 +473,20 @@ class FlashlightPlugin : BaseIslandPlugin() {
         }
     }
 
-    private fun turnOff() {
-        if (ctx == null || readOnlyObservation || !nativeStatusKnown || DeviceUtils.isTorchRestrictedDevice()) return
-        val id = cameraId ?: return
+    private fun turnOff(): Boolean {
+        if (ctx == null || readOnlyObservation || !nativeStatusKnown || DeviceUtils.isTorchRestrictedDevice()) return false
+        val id = cameraId ?: return false
         val fade = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE).getBoolean("flashlight_fade_enabled", false)
         if (fade && FlashlightUtil.isIntensitySupported(context, id)) {
             fadeJob?.cancel()
             fadeJob = ctx?.scope?.launch { FlashlightUtil.fadeFlashlight(context, id, targetOn = false) }
-            return
+            return fadeJob != null
         }
-        try {
+        return try {
             cameraManager.setTorchMode(id, false)
+            true
         } catch (_: Exception) {
+            false
         }
     }
 

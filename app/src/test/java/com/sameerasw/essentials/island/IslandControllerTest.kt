@@ -321,6 +321,35 @@ class IslandControllerTest {
         assertEquals(IslandStage.Expanded, stage)
     }
 
+    @Test fun flashlightTapCannotBeInvokedByAnotherSourceOrAnEmptyCapsuleTap() {
+        var turnedOff = 0
+        val torch = item("flashlight", interactions = InteractionOverrides(
+            onTap = { turnedOff++; true },
+            onLineTap = { turnedOff++; true },
+            directTapOnly = true,
+        ))
+        val indicator = IslandItem(
+            key = "indicator", priority = 30, placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("indicator.icon") {}),
+        )
+        controller.fallbackTapKey = { "flashlight" }
+        controller.setItems("flashlight", listOf(torch))
+        controller.setItems("indicator", listOf(indicator))
+        assertTrue(controller.onTap("indicator"))
+        assertEquals(0, turnedOff)
+        assertEquals(IslandStage.Expanded, stage)
+        controller.collapse()
+        assertTrue(controller.onTap(null))
+        assertEquals(0, turnedOff)
+        controller.collapse()
+        assertTrue(controller.onTap("flashlight"))
+        assertEquals(1, turnedOff)
+        assertEquals(IslandStage.Compact, stage)
+        controller.peek("flashlight", 3000)
+        assertTrue(controller.onTap(null))
+        assertEquals(2, turnedOff)
+    }
+
     @Test fun ordinaryCompactOnlySourceKeepsOverviewFallback() {
         var opens = 0
         val indicator = IslandItem(

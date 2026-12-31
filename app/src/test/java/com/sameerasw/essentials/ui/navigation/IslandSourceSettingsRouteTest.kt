@@ -38,6 +38,7 @@ class IslandSourceSettingsRouteTest {
             "island_device_state_options_keep_until_dismiss" to "device_state",
             "island_live_updates_options_count" to "live_updates",
             com.sameerasw.essentials.domain.model.NfcTap.KEY to "nfc",
+            com.sameerasw.essentials.domain.model.FlashlightTap.KEY to "flashlight",
             com.sameerasw.essentials.domain.model.FinalWindow.KEY to "google_sports",
         )) {
             val nav = AppNavigationViewModel()

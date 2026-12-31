@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.domain.registry
 
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.SportsOptions
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.nesland.R
@@ -445,6 +446,18 @@ object WhatsNewRegistry {
             ),
             notes = listOf(
                 WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.health_flashlight_fallback_note, R.string.health_flashlight_fallback_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 83,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.island_flashlight_tap_note, R.string.island_flashlight_tap_body),
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_source_icons_note, R.string.health_source_icons_body),
             ),
         ),
     )

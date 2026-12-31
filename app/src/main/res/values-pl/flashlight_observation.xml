@@ -3,4 +3,14 @@
     <string name="island_flashlight_read_only">Odczyt stanu przez Shizuku lub Porter. Sterowanie latarką pozostaje wyłączone.</string>
     <string name="island_flashlight_read_only_short">Tylko odczyt</string>
     <string name="island_flashlight_read_only_unavailable">Nie udało się potwierdzić stanu latarki przez Shizuku lub Porter.</string>
+    <string name="island_flashlight_tap">Dotknięcie latarki</string>
+    <string name="island_flashlight_tap_expand">Rozwiń wyspę</string>
+    <string name="island_flashlight_tap_off">Wyłącz latarkę</string>
+    <string name="island_flashlight_tap_quick_settings">Otwórz szybkie ustawienia</string>
+    <string name="island_flashlight_tap_unavailable">Sterowanie latarką jest zablokowane na tym telefonie, aby chronić aparat. Użyj szybkich ustawień.</string>
+    <string name="island_flashlight_tap_help">Wybierz, co ma się stać po dotknięciu ikony latarki.</string>
+    <string name="island_flashlight_tap_failed">Nie udało się wyłączyć latarki.</string>
+    <string name="island_flashlight_tap_note">Akcja po dotknięciu latarki</string>
+    <string name="island_flashlight_tap_body">Wybierz, czy dotknięcie rozwija wyspę, wyłącza latarkę na zgodnym telefonie lub otwiera szybkie ustawienia.</string>
+    <string name="island_flashlight_quick_settings_failed">Android nie zdołał otworzyć szybkich ustawień.</string>
 </resources>

@@ -131,7 +131,6 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
     }
 
     IslandSettingsPage {
-        Text(stringResource(R.string.health_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val health = snapshot?.report
         if (snapshot == null || health == null) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -296,7 +295,7 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
         pl.nes0x.nesland.ui.design.NeslandDisclosure(expanded) {
             val presence by com.sameerasw.essentials.island.state.IslandItemsState.presence.collectAsState()
             if (snapshot.facts.configured.isEmpty()) {
-                DiagnosticTextRow(R.string.health_all_sources, stringResource(R.string.health_no_configured_sources))
+                DiagnosticTextRow(R.string.health_all_sources, stringResource(R.string.health_no_configured_sources), R.drawable.rounded_widgets_24)
             }
             islandSourceLabels.entries.filter { it.key in snapshot.facts.configured }.sortedBy { it.key !in snapshot.activeSources }.forEach { (id, label) ->
                 val group = when (id) {
@@ -316,18 +315,23 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
                     id == "navigation" -> navigationStatusText(snapshot.facts.navigation)
                     else -> R.string.health_ready
                 }
-                DiagnosticTextRow(label.title, stringResource(state))
+                DiagnosticTextRow(label.title, stringResource(state), label.icon, state == R.string.health_unavailable)
             }
         }
     }
 }
 
 @Composable
-private fun DiagnosticTextRow(label: Int, value: String) {
+private fun DiagnosticTextRow(label: Int, value: String, iconRes: Int, unavailable: Boolean = false) {
     Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painterResource(iconRes), contentDescription = null, modifier = Modifier.size(24.dp),
+                tint = if (unavailable) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+            )
             Text(stringResource(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.bodySmall,
+                color = if (unavailable) warningColor else MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

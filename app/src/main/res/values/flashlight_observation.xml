@@ -3,4 +3,14 @@
     <string name="island_flashlight_read_only">Read-only observation through Shizuku or Porter. Flashlight controls remain disabled.</string>
     <string name="island_flashlight_read_only_short">Read-only</string>
     <string name="island_flashlight_read_only_unavailable">Shizuku or Porter could not confirm the flashlight state.</string>
+    <string name="island_flashlight_tap">Tap flashlight</string>
+    <string name="island_flashlight_tap_expand">Expand Island</string>
+    <string name="island_flashlight_tap_off">Turn off flashlight</string>
+    <string name="island_flashlight_tap_quick_settings">Open Quick Settings</string>
+    <string name="island_flashlight_tap_unavailable">Direct flashlight control is blocked on this device to protect the camera. Use Quick Settings instead.</string>
+    <string name="island_flashlight_tap_help">Choose what happens when you tap the flashlight indicator.</string>
+    <string name="island_flashlight_tap_failed">Could not turn off the flashlight.</string>
+    <string name="island_flashlight_tap_note">Flashlight tap action</string>
+    <string name="island_flashlight_tap_body">Choose whether to expand the Island, turn off a controllable flashlight or open Quick Settings.</string>
+    <string name="island_flashlight_quick_settings_failed">Android could not open Quick Settings.</string>
 </resources>

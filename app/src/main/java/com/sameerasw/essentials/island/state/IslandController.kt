@@ -417,7 +417,9 @@ class IslandController(
                 val target = tapped?.takeIf { it.expanded != null }
                     ?: fallbackTapKey?.invoke()?.let { current.items[it] }?.takeIf { it.expanded != null }
                     ?: return IslandTapOutcome.Rejected
-                if (target.interactions.onTap?.invoke() == true) return IslandTapOutcome.Handled
+                if ((!target.interactions.directTapOnly || tapped?.key == target.key) &&
+                    target.interactions.onTap?.invoke() == true
+                ) return IslandTapOutcome.Handled
                 expand(target.key, manual = true)
                 if (_state.value.stage == IslandStage.Expanded) IslandTapOutcome.Expanded else IslandTapOutcome.Handled
             }
