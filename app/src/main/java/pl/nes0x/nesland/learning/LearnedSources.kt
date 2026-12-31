@@ -76,7 +76,7 @@ internal data class LearnedRule(
     val iconRes: Int get() = if (isCustom) customIcon.drawable else source.icon
     val opensNotification: Boolean get() = isCustom && openNotificationOnTap
 
-    val identity: LearnedRuleKey get() = LearnedRuleKey(pattern,
+    val identity: LearnedRuleKey = LearnedRuleKey(pattern,
         matchingText.trim().lowercase(Locale.ROOT).takeIf { source == LearnedSource.CUSTOM })
 
     fun valid() = pattern.valid() && source.acceptsPackage(pattern.packageName) &&
@@ -105,14 +105,20 @@ internal data class LearnedSample(
     val critical: String = "",
     val sportsLive: Boolean = false,
     val hasProgress: Boolean = false,
+    val displayChannel: String = pattern.channel,
 ) {
-    val transientCategory: Boolean get() = pattern.category in setOf(Notification.CATEGORY_CALL, Notification.CATEGORY_MESSAGE, Notification.CATEGORY_PROMO)
+    val transientCategory: Boolean get() = when (pattern.category) {
+        Notification.CATEGORY_CALL, Notification.CATEGORY_MESSAGE, Notification.CATEGORY_PROMO -> true
+        else -> false
+    }
+
+    private val combined by lazy { listOf(title, body, critical).filter(String::isNotBlank).distinct().joinToString(" · ") }
 
     fun compact(field: LearnedField): String = when (field) {
         LearnedField.TITLE -> title
         LearnedField.BODY -> body
         LearnedField.CRITICAL -> critical
-        LearnedField.BOTH -> listOf(title, body, critical).filter(String::isNotBlank).distinct().joinToString(" · ")
+        LearnedField.BOTH -> combined
     }
 
     companion object {
@@ -147,30 +153,38 @@ internal data class LearnedSample(
     }
 }
 
+internal data class LearnedMatch(val rule: LearnedRule, val sample: LearnedSample, val text: String)
+
 internal object LearnedSources {
     const val KEY = "island_learned_sources_local"
     const val MAX_RULES = 32
+    private const val MAX_ENCODED_LENGTH = 65_536
+
+    val nativeGroups = LearnedSource.entries.filterNot { it == LearnedSource.CUSTOM }.mapTo(hashSetOf()) { it.group }
 
     fun fallbackAllowed(sourceGroup: String?, activeNativeGroups: Set<String>): Boolean =
-        sourceGroup == LearnedSource.CUSTOM.group || (sourceGroup != null && LearnedSource.entries.any { it.group == sourceGroup } &&
-            sourceGroup !in activeNativeGroups)
+        sourceGroup == LearnedSource.CUSTOM.group || (sourceGroup in nativeGroups && sourceGroup !in activeNativeGroups)
 
     fun rules(settings: SettingsRepository): List<LearnedRule> = decode(settings.getString(KEY, null))
 
-    fun save(settings: SettingsRepository, rules: List<LearnedRule>) {
-        require(rules.size <= MAX_RULES && rules.all(LearnedRule::valid))
-        settings.putString(KEY, encode(rules))
+    fun save(settings: SettingsRepository, rules: List<LearnedRule>): Boolean {
+        if (rules.size > MAX_RULES || !rules.all(LearnedRule::valid)) return false
+        val encoded = encode(rules)
+        if (encoded.length > MAX_ENCODED_LENGTH) return false
+        settings.putString(KEY, encoded)
+        return true
     }
 
     fun upsert(rules: List<LearnedRule>, rule: LearnedRule): List<LearnedRule>? {
         if (!rule.valid()) return null
         // One native fallback per type and one custom rule per type + filter.
         val next = rules.filterNot { it.identity == rule.identity } + rule
-        return next.takeIf { it.size <= MAX_RULES && encode(it).length <= 65_536 }
+        // JSON false is one character longer than true. Leave room for disabling every rule.
+        return next.takeIf { it.size <= MAX_RULES && encode(it).length + it.count(LearnedRule::enabled) <= MAX_ENCODED_LENGTH }
     }
 
     fun decode(raw: String?): List<LearnedRule> {
-        if (raw.isNullOrBlank() || raw.length > 65_536) return emptyList()
+        if (raw.isNullOrBlank() || raw.length > MAX_ENCODED_LENGTH) return emptyList()
         return runCatching {
             val array = JSONArray(raw)
             (0 until minOf(array.length(), MAX_RULES)).mapNotNull { i ->
@@ -217,18 +231,41 @@ internal object LearnedSources {
         }
     }.toString()
 
-    fun match(samples: List<LearnedSample>, rules: List<LearnedRule>): List<Pair<LearnedRule, LearnedSample>> {
+    fun match(samples: List<LearnedSample>, rules: List<LearnedRule>): List<LearnedMatch> {
         val byPattern = rules.filter { it.enabled && it.valid() }.groupBy { it.pattern }
-        return samples.sortedByDescending { it.postTime }.distinctBy { it.key }.flatMap { sample ->
-            val matching = byPattern[sample.pattern].orEmpty().filter {
-                it.accepts(sample) && it.render(sample) != null
+        return buildList {
+            val seen = hashSetOf<String>()
+            for (sample in samples.sortedByDescending { it.postTime }) {
+                if (!seen.add(sample.key)) continue
+                var custom: LearnedMatch? = null
+                var bestLength = -1
+                for (rule in byPattern[sample.pattern] ?: continue) {
+                    if (!rule.accepts(sample)) continue
+                    val text = rule.render(sample) ?: continue
+                    if (!rule.isCustom) {
+                        add(LearnedMatch(rule, sample, text))
+                    } else if (rule.matchingText.trim().length > bestLength) {
+                        bestLength = rule.matchingText.trim().length
+                        custom = LearnedMatch(rule, sample, text)
+                    }
+                }
+                custom?.let(::add)
             }
-            // Specific custom filters take precedence over a broad tracking rule for
-            // the same notification, while different notifications remain independent.
-            listOfNotNull(
-                matching.firstOrNull { it.source != LearnedSource.CUSTOM },
-                matching.filter { it.source == LearnedSource.CUSTOM }.maxByOrNull { it.matchingText.trim().length },
-            ).map { it to sample }
         }
+    }
+
+    /** Keep the newest eligible sample per owner, after applying source-specific restrictions. */
+    fun visibleMatches(samples: List<LearnedSample>, rules: List<LearnedRule>, showRecorder: Boolean): List<LearnedMatch> =
+        match(samples, rules).asSequence().filter { (rule, sample) ->
+            when (rule.source) {
+                LearnedSource.SPORTS -> !GoogleSports.hasFinishedMarker(sample.compact(LearnedField.BOTH))
+                LearnedSource.TIMER -> showRecorder || !sample.screenRecording
+                else -> true
+            }
+        }.distinctBy { if (it.rule.isCustom) it.rule.identity else it.rule.source }.toList()
+
+    fun previewSample(samples: List<LearnedSample>, rule: LearnedRule, selectedKey: String?): LearnedSample? {
+        if (selectedKey != null) return samples.firstOrNull { it.key == selectedKey && it.pattern == rule.pattern }
+        return samples.firstOrNull { rule.accepts(it) && rule.render(it) != null }
     }
 }

@@ -45,9 +45,24 @@ class LearnedSourcesTest {
         assertFalse(SettingsRepository.isBackupKey(LearnedSources.KEY))
     }
 
+    @Test fun oversizedEncodedRulesCannotReplaceThePreviouslySavedConfiguration() {
+        val settings = SettingsRepository(RuntimeEnvironment.getApplication())
+        assertTrue(LearnedSources.save(settings, listOf(rule)))
+        val escaped = "\\".repeat(LearnedTransform.MAX_REGEX)
+        val large = List(LearnedSources.MAX_RULES) { index ->
+            LearnedRule(LearnedSource.CUSTOM, LearnedPattern("com.example.app$index", escaped, null),
+                name = escaped.take(80), matchingText = escaped,
+                transform = LearnedTransform(escaped, escaped.take(160)))
+        }
+        assertTrue(large.all(LearnedRule::valid))
+        assertTrue(LearnedSources.encode(large).length > 65_536)
+        assertFalse(LearnedSources.save(settings, large))
+        assertEquals(listOf(rule), LearnedSources.rules(settings))
+    }
+
     @Test fun changedTextUpdatesAndDisabledOrRemovedRulesDoNotShow() {
         val next = sample("Paris 3-2 London")
-        assertEquals(next, LearnedSources.match(listOf(next), listOf(rule)).single().second)
+        assertEquals(next, LearnedSources.match(listOf(next), listOf(rule)).single().sample)
         assertTrue(LearnedSources.match(listOf(next), listOf(rule.copy(enabled = false))).isEmpty())
         assertTrue(LearnedSources.match(emptyList(), listOf(rule)).isEmpty())
         assertTrue(LearnedSources.match(listOf(next.copy(title = "", body = "")), listOf(rule)).isEmpty())
@@ -148,8 +163,8 @@ class LearnedSourcesTest {
         val rules = requireNotNull(LearnedSources.upsert(listOf(rule, any, match), other))
         assertEquals(4, rules.size)
         assertEquals(rules, LearnedSources.decode(LearnedSources.encode(rules)))
-        assertEquals(listOf(rule, match), LearnedSources.match(listOf(sample("Paris")), rules).map { it.first })
-        assertEquals(listOf(rule, other), LearnedSources.match(listOf(sample("London")), rules).map { it.first })
+        assertEquals(listOf(rule, match), LearnedSources.match(listOf(sample("Paris")), rules).map { it.rule })
+        assertEquals(listOf(rule, other), LearnedSources.match(listOf(sample("London")), rules).map { it.rule })
         assertEquals(4, LearnedSources.upsert(rules, match.copy(matchingText = "PARIS"))?.size)
     }
 
@@ -183,5 +198,45 @@ class LearnedSourcesTest {
         val raw = LearnedSources.encode(listOf(rule)).replace("\"enabled\":true",
             "\"enabled\":true,\"customIcon\":\"MUSIC\",\"openNotificationOnTap\":true")
         assertEquals(rule, LearnedSources.decode(raw).single())
+    }
+
+    @Test fun previewUsesTheMatchingExampleAndNeverSubstitutesAnExplicitSelection() {
+        val edited = LearnedRule(LearnedSource.CUSTOM, pattern, matchingText = "order",
+            transform = LearnedTransform("([0-9]+) s", "{1}"))
+        val selected = sample("Order", "ready in 15 s", "older")
+        val unrelated = sample("Order", "accepted", "newer")
+        val samples = listOf(unrelated, selected)
+        assertEquals(selected, LearnedSources.previewSample(samples, edited, null))
+        assertEquals(unrelated, LearnedSources.previewSample(samples, edited, "newer"))
+        assertNull(LearnedSources.previewSample(samples, edited, "removed"))
+    }
+
+    @Test fun latestEligibleNotificationWinsPerRuleWithSpecificFiltersFirst() {
+        val custom = LearnedRule(LearnedSource.CUSTOM, pattern, customIcon = LearnedIcon.DOWNLOAD)
+        val specific = custom.copy(matchingText = "London", transform = LearnedPreset.PERCENT.transform)
+        val older = sample("London", "41%", "older")
+        val current = sample("London", "75%", "current").copy(postTime = 3)
+        val another = sample("London", "Finished", "missing").copy(postTime = 2)
+        val matches = LearnedSources.visibleMatches(listOf(older, current, another), listOf(custom, specific), false)
+        assertEquals(listOf(current, another), matches.map { it.sample })
+        assertEquals(listOf("75%", "London · Finished"), matches.map { it.text })
+        assertEquals(listOf(specific, custom), matches.map { it.rule })
+        assertEquals(LearnedIcon.DOWNLOAD.drawable, matches.first().rule.iconRes)
+    }
+
+    @Test fun recorderPreferenceReevaluatesTheSameRuleWithoutAnotherNotification() {
+        val timer = rule.copy(source = LearnedSource.TIMER)
+        val recorder = sample(key = "recorder").copy(screenRecording = true, postTime = 2)
+        val clock = sample(key = "clock")
+        val samples = listOf(clock, recorder)
+        assertEquals(recorder, LearnedSources.visibleMatches(samples, listOf(timer), true).single().sample)
+        assertEquals(clock, LearnedSources.visibleMatches(samples, listOf(timer), false).single().sample)
+    }
+
+    @Test fun oversizedCaptureReferencesAreInvalidAndCapturedTextRemainsLiteral() {
+        assertFalse(LearnedTransform("(a)", "{1000}").valid())
+        assertFalse(LearnedTransform("(a)", "{999999999999999999999}").valid())
+        assertEquals("$1 {0}", LearnedTransform("(.+)", "{1}").render("$1 {0}"))
+        assertEquals("12", LearnedTransform("([0-9]+)( s)?", "{1}{2}").render("12"))
     }
 }

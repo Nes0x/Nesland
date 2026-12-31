@@ -1,7 +1,7 @@
 package pl.nes0x.nesland.learning
 
-import android.provider.Settings
 import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -12,30 +12,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.services.NotificationListener
-import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.cards.MessageSeverity
-import com.sameerasw.essentials.ui.modifiers.highlight
-import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.RuleAccentIcon
 import com.sameerasw.essentials.ui.features.display.RuleEditorSection
-import com.sameerasw.essentials.ui.features.display.RuleStepSelector
 import com.sameerasw.essentials.ui.features.display.RuleSourceIcon
+import com.sameerasw.essentials.ui.features.display.RuleStepSelector
 import com.sameerasw.essentials.ui.features.display.notificationCategoryChoices
 import com.sameerasw.essentials.ui.features.display.notificationChannelChoices
+import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.utils.PermissionUtils
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.nes0x.nesland.R
 import pl.nes0x.nesland.ui.design.*
+import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 
 internal const val LEARN_SETTINGS_LINK = "learned_sources"
 
@@ -76,19 +76,27 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val editing = source != null
-    val snapshot by produceState(emptyList<LearnedSample>(), editing, refresh) {
-        value = emptyList()
-        if (editing) NotificationListener.learnedNotificationChanges.collectLatest {
+    var resumed by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(context) {
+        resumed = true
+        onPauseOrDispose { resumed = false }
+    }
+    // Drop live text and unsubscribe on pause. Keep only the rule draft and selected key.
+    val snapshot = if (editing && resumed) produceState(emptyList<LearnedSample>(), refresh) {
+        NotificationListener.learnedNotificationChanges.collectLatest {
             value = withContext(Dispatchers.IO) { NotificationListener.instance?.learnedSamples().orEmpty() }
         }
+    }.value else emptyList()
+    val packages = remember(snapshot, rules) {
+        (snapshot.map { it.pattern.packageName } + rules.map { it.pattern.packageName }).toSet()
     }
-    val packages = remember(snapshot) { snapshot.map { it.pattern.packageName }.distinct().sorted() }
     val labels by produceState(emptyMap<String, String>(), packages, context) {
         value = withContext(Dispatchers.IO) { packages.associateWith { appLabel(context, it) } }
     }
-    val selected = draft?.let { rule ->
-        snapshot.firstOrNull { it.key == selectedKey && it.pattern == rule.pattern }
-            ?: snapshot.firstOrNull { original != null && it.pattern == rule.pattern }
+    fun label(rule: LearnedRule) = labels[rule.pattern.packageName] ?: rule.pattern.packageName
+    val rule = draft
+    val selected = remember(snapshot, rule, selectedKey) {
+        rule?.let { LearnedSources.previewSample(snapshot, it, selectedKey) }
     }
     val visible = remember(snapshot, labels, query) {
         snapshot.filter { sample ->
@@ -96,15 +104,23 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                 sample.compact(LearnedField.BOTH).contains(query, true)
         }
     }
-    val suggested = visible.filter { source?.recommends(it) == true }
-    val others = visible - suggested.toSet()
-    val rule = draft
-    val valid = rule?.valid() == true
-    val preview = selected?.let { sample -> rule?.takeIf { it.accepts(sample) }?.render(sample) }
-    val canSave = valid && (original != null || preview != null) && !saving
-    fun write(next: List<LearnedRule>) {
-        LearnedSources.save(settings, next)
+    val (suggested, others) = remember(visible, source) {
+        visible.partition { source?.recommends(it) == true }
+    }
+    val needsLive = original == null || original?.pattern != rule?.pattern || selectedKey != null
+    val preview = remember(rule, selected) {
+        if (rule != null && selected != null && rule.accepts(selected)) rule.render(selected) else null
+    }
+    val canSave = rule?.valid() == true && (!needsLive || preview != null) && !saving
+
+    fun write(next: List<LearnedRule>?): Boolean {
+        if (next == null || !LearnedSources.save(settings, next)) {
+            error = R.string.learn_limit
+            return false
+        }
+        error = null
         rules = next
+        return true
     }
     fun reset() {
         source = null; original = null; draft = null; selectedKey = null
@@ -127,6 +143,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
         step = RuleEditorSection.WHEN
     }
     fun requestClose() {
+        if (saving) return
         if (editing && draft != original) confirmDiscard = true
         else if (editing) reset() else dismiss()
     }
@@ -138,21 +155,24 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
         target == RuleEditorSection.CONTENT || draft != null
     fun save() {
         val current = draft ?: return
-        if (!canSave) return
+        if (!canSave || saving) return
+        val key = selectedKey
         saving = true
         // Run the live check off the UI thread, never persist the sample text.
         scope.launch {
-            val live = if (original == null || original?.pattern != current.pattern)
+            val live = if (needsLive)
                 withContext(Dispatchers.IO) {
-                    NotificationListener.instance?.learnedSamples(setOf(current.pattern))?.firstOrNull { it.key == selectedKey }
+                    NotificationListener.instance?.learnedSamples(setOf(current.pattern))?.firstOrNull { it.key == key }
                 } else null
-            val needsLive = original == null || original?.pattern != current.pattern
+            if (draft != current || selectedKey != key) {
+                saving = false
+                return@launch
+            }
             if (needsLive && (live == null || !current.accepts(live) || current.render(live) == null)) {
                 error = R.string.learn_sample_gone
             } else {
                 val next = LearnedSources.upsert(LearnedSources.rules(settings).filterNot { it.identity == original?.identity }, current)
-                if (next == null) error = R.string.learn_limit
-                else { write(next); reset() }
+                if (write(next)) reset()
             }
             saving = false
         }
@@ -204,9 +224,11 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                 }
             } else item("saved_heading") { LearnHeading(R.string.learn_saved_rules) }
             items(current, key = { it.identity.toString() }) { saved ->
-                LearnedRuleCard(saved, appLabel(context, saved.pattern.packageName),
+                LearnedRuleCard(saved, label(saved),
                     onEdit = { start(saved.source, saved) },
-                    onToggle = { enabled -> write(rules.map { if (it.identity == saved.identity) it.copy(enabled = enabled) else it }) })
+                    onToggle = { enabled ->
+                        write(LearnedSources.rules(settings).map { if (it.identity == saved.identity) it.copy(enabled = enabled) else it })
+                    })
             }
             if (initialSource == null) {
                 item("native_heading") { LearnHeading(R.string.learn_source_suggestions) }
@@ -232,7 +254,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(stringResource(R.string.learn_choose_desc), style = MaterialTheme.typography.bodyMedium)
                             if (original != null && rule != null) {
-                                LearnedRuleCard(rule, appLabel(context, rule.pattern.packageName),
+                                LearnedRuleCard(rule, label(rule),
                                     onEdit = { step = RuleEditorSection.WHEN }, onToggle = null)
                             }
                             NeslandSelectionSearch(query, { query = it }, stringResource(R.string.action_search),
@@ -270,7 +292,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                         val categories = notificationCategoryChoices(rule.pattern.category)
                         Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                DetailLine(R.string.learn_app_label, appLabel(context, rule.pattern.packageName))
+                                DetailLine(R.string.learn_app_label, label(rule))
                                 DetailLine(R.string.learn_channel_label, channels[rule.pattern.channel] ?: rule.pattern.channel)
                                 rule.pattern.category?.let { DetailLine(R.string.learn_category_label, categories[it] ?: it) }
                                 DetailLine(R.string.learn_rule_type, stringResource(rule.source.label))
@@ -314,10 +336,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                                     onClick = { draft = rule.copy(field = choice) })
                             }
                         }
-                        LearnedRegexEditor(rule.transform != null, rule.transform?.regex.orEmpty(), rule.transform?.template ?: "{0}",
-                            { draft = rule.copy(transform = if (it) LearnedTransform("") else null) },
-                            { draft = rule.copy(transform = LearnedTransform(it, rule.transform?.template ?: "{0}")) },
-                            { draft = rule.copy(transform = LearnedTransform(rule.transform?.regex.orEmpty(), it)) })
+                        LearnedRegexEditor(rule.transform) { draft = rule.copy(transform = it) }
                         if (!rule.source.enabled(settings)) Text(stringResource(R.string.learn_source_disabled), color = MaterialTheme.colorScheme.error)
                         if (rule.source == LearnedSource.SPORTS && settings.sportsOptions().let {
                                 it.filter.isNotBlank() || it.fields != com.sameerasw.essentials.domain.model.ScoreField.entries.toSet()
@@ -325,16 +344,16 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                         rules.firstOrNull { it.identity == rule.identity && it.identity != original?.identity }?.let {
                             Text(stringResource(R.string.learn_replaces, stringResource(it.source.label)), color = MaterialTheme.colorScheme.error)
                         }
-                        if (original != null) TextButton(onClick = { confirmDelete = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
+                        if (original != null) TextButton(enabled = !saving, onClick = { confirmDelete = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
                             Icon(painterResource(R.drawable.rounded_delete_24), null)
                             Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_delete))
                         }
                     }
                 }
             }
-            error?.let { res -> item("error") { Text(stringResource(res), color = MaterialTheme.colorScheme.error) } }
-            item("bottom_gap") { Spacer(Modifier.height(16.dp)) }
         }
+        error?.let { res -> item("error") { Text(stringResource(res), color = MaterialTheme.colorScheme.error) } }
+        item("bottom_gap") { Spacer(Modifier.height(16.dp)) }
     }
     if (confirmDiscard) NeslandDialog(
         severity = MessageSeverity.Warning, onDismissRequest = { confirmDiscard = false },
@@ -347,8 +366,8 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
         severity = MessageSeverity.Warning, onDismissRequest = { confirmDelete = false },
         title = { Text(stringResource(R.string.island_rule_delete_confirm)) },
         confirmButton = { NeslandDialogPrimaryButton(onClick = {
-            write(LearnedSources.rules(settings).filterNot { it.identity == original?.identity })
-            confirmDelete = false; reset()
+            confirmDelete = false
+            if (write(LearnedSources.rules(settings).filterNot { it.identity == original?.identity })) reset()
         }, destructive = true) { Text(stringResource(R.string.action_delete)) } },
         dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
     )
@@ -434,21 +453,18 @@ private fun LearnedCustomAppearance(rule: LearnedRule, onChange: (LearnedRule) -
 }
 
 @Composable
-private fun LearnedRegexEditor(
-    enabled: Boolean, regex: String, template: String,
-    onEnabled: (Boolean) -> Unit, onRegex: (String) -> Unit, onTemplate: (String) -> Unit,
-) {
-    val config = remember(regex, template) { LearnedTransform(regex, template) }
+private fun LearnedRegexEditor(config: LearnedTransform?, onChange: (LearnedTransform?) -> Unit) {
     IconToggleItem(
         iconRes = R.drawable.rounded_edit_note_24,
         title = stringResource(R.string.learn_advanced),
         titleRes = R.string.learn_advanced,
         description = stringResource(R.string.learn_advanced_desc),
         descriptionRes = R.string.learn_advanced_desc,
-        isChecked = enabled,
-        onCheckedChange = onEnabled,
+        isChecked = config != null,
+        onCheckedChange = { onChange(if (it) LearnedTransform("") else null) },
     )
-    if (enabled) {
+    if (config != null) {
+        val (regex, template) = config
         var showPresets by remember { mutableStateOf(false) }
         TextButton(onClick = { showPresets = true }) { Text(stringResource(R.string.learn_presets)) }
         if (showPresets) NeslandChoiceSheet(
@@ -457,15 +473,14 @@ private fun LearnedRegexEditor(
             selected = emptySet(), style = SelectionStyle.SINGLE,
             onDismissRequest = { showPresets = false },
             onChoose = {
-                onRegex(it.transform.regex)
-                onTemplate(it.transform.template)
+                onChange(it.transform)
                 showPresets = false
             },
         )
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             value = regex,
-            onValueChange = { if (it.length <= LearnedTransform.MAX_REGEX) onRegex(it) },
+            onValueChange = { if (it.length <= LearnedTransform.MAX_REGEX) onChange(config.copy(regex = it)) },
             label = { Text(stringResource(R.string.learn_regex)) },
             singleLine = true,
             isError = regex.isNotBlank() && !config.valid(),
@@ -474,7 +489,7 @@ private fun LearnedRegexEditor(
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             value = template,
-            onValueChange = { if (it.length <= LearnedTransform.MAX_TEMPLATE) onTemplate(it) },
+            onValueChange = { if (it.length <= LearnedTransform.MAX_TEMPLATE) onChange(config.copy(template = it)) },
             label = { Text(stringResource(R.string.learn_template)) },
             singleLine = true,
             supportingText = { Text(stringResource(R.string.learn_template_example)) },

@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.domain.model.GoogleSports
 import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.island.model.CompactCell
@@ -59,9 +58,8 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
     ) + SportsOptions.keys
 
     private var observer: Job? = null
-    private var activeRules = emptyList<LearnedRule>()
-    private var samples = emptyMap<String, LearnedSample>()
-    private var current = emptyList<Pair<LearnedRule, LearnedSample>>()
+    private var current = emptyList<LearnedMatch>()
+    private var contents = emptyMap<String, NotificationContent>()
 
     private fun allowed() = ctx?.isContentSuppressed?.invoke() == false &&
         context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false &&
@@ -75,66 +73,76 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             LearnedSource.SPORTS -> settings.sportsOptions().let {
                 it.fields == ScoreField.entries.toSet() && it.filter.isBlank()
             }
-            LearnedSource.NAVIGATION -> !settings.isIslandNavigationHideWhileDrivingEnabled() ||
-                !AppUtil.isAndroidAutoRunning(context)
             LearnedSource.TIMER -> !settings.isIslandTimersFilterAppsEnabled() || settings.loadIslandTimersSelectedApps()
                 .any { it.isEnabled && it.packageName == rule.pattern.packageName }
-            LearnedSource.PROGRESS, LearnedSource.CUSTOM -> true
+            LearnedSource.NAVIGATION, LearnedSource.PROGRESS, LearnedSource.CUSTOM -> true
         }
     }
 
     override fun onStop() {
         observer?.cancel()
         observer = null
-        activeRules = emptyList()
-        samples = emptyMap()
         current = emptyList()
+        contents = emptyMap()
+        publishedRules = null
     }
 
     override fun onSuppressionChanged(suppressed: Boolean) = refresh()
 
     override fun refresh() {
         val owner = ctx ?: return
-        val rules = if (allowed()) LearnedSources.rules(settings).filter(::eligible) else emptyList()
-        if (rules == activeRules && observer?.isActive == true) return
-        onStop()
-        publish(null)
-        if (rules.isEmpty()) return
-        activeRules = rules
+        val raw = settings.getString(LearnedSources.KEY, null)
+        if (raw.isNullOrBlank() || !allowed()) {
+            onStop()
+            publish(null)
+            return
+        }
+        // Settings such as the screen recorder filter can change without changing a rule.
+        observer?.cancel()
         observer = owner.scope.launch {
+            val rules = withContext(Dispatchers.Default) { LearnedSources.decode(raw).filter(::eligible) }
+            if (rules.isEmpty()) {
+                update(emptyList(), raw)
+                return@launch
+            }
             val patterns = rules.mapTo(hashSetOf()) { it.pattern }
+            val hideWhileDriving = rules.any { it.source == LearnedSource.NAVIGATION } &&
+                settings.isIslandNavigationHideWhileDrivingEnabled()
+            val drivingRules = if (hideWhileDriving) rules.filterNot { it.source == LearnedSource.NAVIGATION } else rules
+            val showRecorder = settings.isIslandTimersShowScreenRecorderEnabled()
             NotificationListener.learnedNotificationChanges.collectLatest {
-                val snapshot = withContext(Dispatchers.IO) {
-                    NotificationListener.instance?.learnedSamples(patterns).orEmpty()
+                val listener = NotificationListener.instance
+                val matches = if (listener == null || !allowed()) emptyList() else withContext(Dispatchers.IO) {
+                    val active = if (hideWhileDriving && AppUtil.isAndroidAutoRunning(owner.service)) drivingRules else rules
+                    if (active.isEmpty()) emptyList()
+                    else LearnedSources.visibleMatches(listener.learnedSamples(patterns), active, showRecorder)
                 }
-                if (ctx !== owner || !allowed()) {
-                    samples = emptyMap()
-                    current = emptyList()
-                    publish(null)
-                    return@collectLatest
-                }
-                val matches = LearnedSources.match(snapshot, rules)
-                    .filter { (rule, sample) ->
-                        eligible(rule) &&
-                            (rule.source != LearnedSource.SPORTS || !GoogleSports.hasFinishedMarker(sample.compact(LearnedField.BOTH))) &&
-                            (rule.source != LearnedSource.TIMER || !sample.screenRecording || settings.isIslandTimersShowScreenRecorderEnabled())
-                    }
-                    .groupBy { (rule, _) -> if (rule.source == LearnedSource.CUSTOM) rule.identity else rule.source }
-                    .values.mapNotNull { it.firstOrNull() }
-                if (matches == current) return@collectLatest
-                current = matches
-                samples = matches.associate { (rule, sample) -> key(rule, sample) to sample }
-                publish(matches.map { (rule, sample) -> item(rule, sample) })
+                if (ctx !== owner || raw != settings.getString(LearnedSources.KEY, null)) return@collectLatest
+                update(if (listener === NotificationListener.instance && allowed()) matches else emptyList(), raw)
             }
         }
     }
 
-    fun notificationContent(key: String): NotificationContent? = samples[key]?.let {
-        NotificationContent(it.title, listOf(it.body, it.critical).filter(String::isNotBlank).joinToString(" · "), it.pattern.channel, it.pattern.category)
+    private var publishedRules: String? = null
+
+    private fun update(matches: List<LearnedMatch>, raw: String) {
+        if (matches == current && publishedRules == raw) return
+        publishedRules = raw
+        current = matches
+        contents = matches.associate { (rule, sample) ->
+            key(rule, sample) to NotificationContent(
+                sample.title, listOf(sample.body, sample.critical).filter(String::isNotBlank).joinToString(" · "),
+                sample.displayChannel, sample.pattern.category,
+            )
+        }
+        publish(matches.map { item(it, raw) })
     }
 
-    private fun item(rule: LearnedRule, sample: LearnedSample): IslandItem {
-        val text = requireNotNull(rule.render(sample))
+    fun notificationContent(key: String) = contents[key]
+
+    private fun item(match: LearnedMatch, raw: String): IslandItem {
+        val (rule, sample, text) = match
+        val owner = ctx
         return IslandItem(
             key = key(rule, sample),
             priority = rule.source.priority,
@@ -163,11 +171,11 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
                 }
             },
             chipLabel = text,
-            interactions = if (rule.opensNotification) InteractionOverrides(onTap = {
+            interactions = if (rule.opensNotification) InteractionOverrides(directTapOnly = true, onTap = {
                 // Use the live rule and the same eligible notification, not a stored PendingIntent.
-                val liveRule = LearnedSources.rules(settings).firstOrNull { it.identity == rule.identity }
-                liveRule != null && allowed() && liveRule.canOpen(sample) &&
-                    NotificationListener.instance?.openLearnedNotification(liveRule, sample) == true
+                ctx === owner && allowed() && match in current &&
+                    settings.getString(LearnedSources.KEY, null) == raw &&
+                    NotificationListener.instance?.openLearnedNotification(rule, sample) == true
             }) else InteractionOverrides.Default,
         )
     }
