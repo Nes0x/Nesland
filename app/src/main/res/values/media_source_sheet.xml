@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_source_sheet_note">Media source options</string>
+    <string name="media_source_sheet_body">Media playback opens a swipe-dismissable settings panel and retains the original style previews.</string>
+</resources>

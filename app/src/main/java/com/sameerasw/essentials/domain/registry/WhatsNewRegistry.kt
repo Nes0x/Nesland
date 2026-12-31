@@ -461,13 +461,13 @@ object WhatsNewRegistry {
             ),
         ),
         WhatsNewBatch(
-            revision = 84,
+            revision = 85,
             items = listOf(
                 WhatsNewItem("Island media"),
-                WhatsNewItem("Island media", com.sameerasw.essentials.data.repository.SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE),
+                WhatsNewItem(ISLAND, "island_entry_media"),
             ),
             notes = listOf(
-                WhatsNewNote(R.drawable.rounded_music_note_24, R.string.media_player_style_sheet_note, R.string.media_player_style_sheet_body),
+                WhatsNewNote(R.drawable.rounded_music_note_24, R.string.media_source_sheet_note, R.string.media_source_sheet_body),
             ),
         ),
     )

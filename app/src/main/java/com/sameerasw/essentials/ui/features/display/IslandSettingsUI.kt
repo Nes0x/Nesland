@@ -305,7 +305,6 @@ fun IslandSettingsUI(
                     val openOptions: (() -> Unit)? = when (entryId) {
                         "hotspot", "travel", "other_profile" -> null
                         "notifications" -> ({ Destinations.openFeature(context, ISLAND_NOTIFICATIONS_FEATURE_ID) })
-                        "media" -> ({ Destinations.openFeature(context, ISLAND_MEDIA_FEATURE_ID) })
                         "conscious_gate" -> ({ Destinations.openFeature(context, CONSCIOUS_GATE_FEATURE_ID) })
                         else -> ({ optionsFor = entryId })
                     }
@@ -492,6 +491,7 @@ fun IslandSettingsUI(
         val dismiss = { optionsFor = null }
         when (id) {
             "nfc" -> NfcOptions(prioritySettings, dismiss)
+            "media" -> com.sameerasw.essentials.ui.features.display.sheets.IslandMediaOptionsBottomSheet(viewModel, highlightSetting, dismiss)
             "flashlight" -> FlashlightOptions(prioritySettings, !hardware.flashlightRestricted && hardware.flashAvailable != false, dismiss)
             "google_sports" -> SportsOptionsSheet(prioritySettings, dismiss)
             "live_updates" -> IslandLiveUpdatesOptionsBottomSheet(onDismissRequest = dismiss)
@@ -556,6 +556,8 @@ internal fun sourceOptionsForHighlight(key: String?): String? = when {
     key.startsWith("battery_color_options_") -> "battery"
     key.startsWith("island_call_options_") -> "calls"
     key.startsWith("island_signal_options_") -> "network"
+    key in setOf("island_media_bubble", "island_media_bubble_wide", "island_media_bubble_fill_art") -> null
+    key.startsWith("island_media_") || key.startsWith("media_chip_") || key == "duo_media_skip_apps_title" -> "media"
     else -> listOf("sound_mode", "time", "starlink", "battery", "timer", "caffeinate", "alarm", "navigation", "device_state", "live_updates", "nfc", "google_sports", "flashlight")
         .firstOrNull { key.startsWith("island_${it}_options_") }
 }

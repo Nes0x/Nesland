@@ -28,6 +28,26 @@ class IslandSourceSettingsRouteTest {
         }
     }
 
+    @Test fun mediaSettingsOpenTheWholeSourceSheetAndPreserveDisplayRoutes() {
+        val feature = com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
+        assertEquals(
+            AppRoute.IslandRuleSources(showElements = true, highlightSetting = ISLAND_MEDIA_OPTIONS_LINK),
+            islandDisplaySettingsRoute(feature, null),
+        )
+        for (highlight in listOf("island_media_player_style", "island_media_keep_expanded",
+            "island_media_button_shuffle", "duo_media_skip_apps_title", "media_chip_enabled")) {
+            assertEquals(
+                AppRoute.IslandRuleSources(showElements = true, highlightSetting = highlight),
+                islandDisplaySettingsRoute(feature, highlight),
+            )
+            assertEquals("media", sourceOptionsForHighlight(highlight))
+        }
+        assertEquals("media", sourceOptionsForHighlight(ISLAND_MEDIA_OPTIONS_LINK))
+        assertEquals(AppRoute.IslandRuleSource("media", "island_media_bubble"),
+            islandDisplaySettingsRoute(feature, "island_media_bubble"))
+        assertNull(sourceOptionsForHighlight("island_media_bubble"))
+    }
+
     @Test fun exactElementLinksOpenOneOptionsSheetAndCapsulesStayInDisplay() {
         for ((key, id) in mapOf(
             "island_time_options_island_time_tap_opens_clock_title" to "time",

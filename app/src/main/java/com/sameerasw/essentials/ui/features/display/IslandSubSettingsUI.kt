@@ -2334,6 +2334,7 @@ fun IslandMediaSettingsUI(
     viewModel: MainViewModel,
     modifier: Modifier = Modifier,
     highlightSetting: String? = null,
+    contentPadding: PaddingValues = IslandSettingsPagePadding,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -2365,14 +2366,17 @@ fun IslandMediaSettingsUI(
         )
     }
 
-    IslandSettingsPage(modifier = modifier) {
-        RoundedCardContainer {
-            com.sameerasw.essentials.ui.features.display.sheets.MediaPlayerStylePicker(
-                selected = viewModel.islandMediaPlayerStyle.value,
-                onSelect = viewModel::setIslandMediaPlayerStyle,
-                modifier = Modifier.highlight(SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE, highlightSetting),
-                initiallyOpen = highlightSetting == SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE,
-            )
+    IslandSettingsPage(modifier = modifier, contentPadding = contentPadding) {
+        CopyLinkHost(modifier = Modifier.highlight("island_media_player_style", highlightSetting)) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                IslandSettingsHeading(R.string.island_media_player_style_title)
+                com.sameerasw.essentials.ui.features.display.sheets.MediaPlayerStylePicker(
+                    selected = viewModel.islandMediaPlayerStyle.value,
+                    onSelect = viewModel::setIslandMediaPlayerStyle,
+                )
+            }
         }
         RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
             AnimatedVisibility(

@@ -123,11 +123,11 @@ class MediaSnapshot(
     val sessionToken: MediaSession.Token? = null,
 )
 
-enum class MediaPlayerStyle(val key: String, val titleRes: Int, val descriptionRes: Int) {
-    Default("default", R.string.media_player_style_default, R.string.media_player_style_default_desc),
-    ArtControls("art_controls", R.string.media_player_style_art_controls, R.string.media_player_style_art_controls_desc),
-    Tall("tall", R.string.media_player_style_tall, R.string.media_player_style_tall_desc),
-    Square("square", R.string.media_player_style_square, R.string.media_player_style_square_desc),
+enum class MediaPlayerStyle(val key: String) {
+    Default("default"),
+    ArtControls("art_controls"),
+    Tall("tall"),
+    Square("square"),
     ;
 
     companion object {

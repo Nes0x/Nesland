@@ -1,10 +1,12 @@
 package com.sameerasw.essentials.ui.features.display.sheets
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,68 +14,69 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.island.plugins.media.MediaPlayerStyle
 import com.sameerasw.essentials.island.ui.components.EqualizerBars
-import com.sameerasw.essentials.translation.translatedStringResource as stringResource
-import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
-import pl.nes0x.nesland.ui.design.NeslandChoiceSheet
-import pl.nes0x.nesland.ui.design.SelectionStyle
-import pl.nes0x.nesland.ui.design.resourceSelectionOption
+import com.sameerasw.essentials.utils.HapticUtil
 
-/** Show only the current style on the page; previews belong to the shared dismissible picker. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MediaPlayerStylePicker(
     selected: String,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
-    initiallyOpen: Boolean = false,
 ) {
-    var open by rememberSaveable(initiallyOpen) { mutableStateOf(initiallyOpen) }
+    val view = LocalView.current
+    val styles = MediaPlayerStyle.entries
+    val state = rememberCarouselState { styles.size }
     val selectedStyle = MediaPlayerStyle.from(selected)
-    ConfigPickerItem(
-        title = stringResource(R.string.island_media_player_style_title),
-        titleRes = R.string.island_media_player_style_title,
-        selectedValue = stringResource(selectedStyle.titleRes),
-        iconRes = R.drawable.rounded_music_note_24,
-        modifier = modifier,
-        onOpenPicker = { open = true },
-    ) {}
-    if (open) {
-        NeslandChoiceSheet(
-            title = stringResource(R.string.island_media_player_style_title),
-            titleRes = R.string.island_media_player_style_title,
-            options = MediaPlayerStyle.entries.map { style ->
-                resourceSelectionOption(style, style.titleRes, style.descriptionRes)
-            },
-            selected = setOf(selectedStyle),
-            style = SelectionStyle.SINGLE,
-            onDismissRequest = { open = false },
-            onChoose = { style ->
-                if (selectedStyle != style) onSelect(style.key)
-                open = false
-            },
-            leadingContent = { style ->
-                PlayerStylePreview(style, Modifier.width(124.dp).height(88.dp))
-            },
+    HorizontalMultiBrowseCarousel(
+        state = state,
+        preferredItemWidth = 240.dp,
+        itemSpacing = 8.dp,
+        contentPadding = PaddingValues(horizontal = 4.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(150.dp),
+    ) { index ->
+        val style = styles[index]
+        val isSelected = style == selectedStyle
+        val container by animateColorAsState(
+            if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceBright,
+            label = "playerStyleContainer",
         )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .maskClip(RoundedCornerShape(24.dp))
+                .background(container)
+                .clickable {
+                    HapticUtil.performVirtualKeyHaptic(view)
+                    onSelect(style.key)
+                }
+                .padding(12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            PlayerStylePreview(style = style, modifier = Modifier.fillMaxSize())
+        }
     }
 }
 
