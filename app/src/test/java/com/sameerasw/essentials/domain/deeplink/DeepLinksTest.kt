@@ -174,6 +174,20 @@ class DeepLinksTest {
     }
 
     @Test
+    fun legacyCreatorDiagnosticsLinkOpensIslandHealth() {
+        val target = DeepLinkTarget.Shell(NeslandTab.BUILDER, "builder_diagnostics")
+        val health = pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
+        assertEquals(
+            com.sameerasw.essentials.ui.navigation.AppRoute.FeatureSettings(health),
+            com.sameerasw.essentials.ui.navigation.Destinations.route(target),
+        )
+        assertEquals(
+            DeepLinkTarget.Feature(health),
+            com.sameerasw.essentials.ui.navigation.Destinations.linkTarget(com.sameerasw.essentials.ui.navigation.AppRoute.BuilderDiagnostics),
+        )
+    }
+
+    @Test
     fun appSettingsRoundTrip() {
         val keys = AppSettingsRegistry.ALL.map { it.key }
         assertEquals("Duplicate app setting keys", keys.size, keys.toSet().size)

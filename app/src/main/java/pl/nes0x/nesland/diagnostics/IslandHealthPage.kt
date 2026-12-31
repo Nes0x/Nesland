@@ -32,6 +32,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.cards.MessageSeverity
 import com.sameerasw.essentials.ui.core.cards.MessageSeverityIcon
 import com.sameerasw.essentials.ui.core.sheets.CrashReportsBottomSheet
+import com.sameerasw.essentials.ui.core.sheets.BackdropBlurUnavailableBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PermissionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.*
 import com.sameerasw.essentials.ui.modifiers.linkTarget
@@ -93,6 +94,7 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
     var refresh by remember { mutableIntStateOf(0) }
     var permissions by remember { mutableStateOf<List<String>?>(null) }
     var crashes by remember { mutableStateOf(false) }
+    var showBlurDetails by remember { mutableStateOf(false) }
     var checkingAlarm by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snapshot = rememberIslandHealth(viewModel, refresh)
@@ -127,6 +129,9 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
         )
     }
     if (crashes) CrashReportsBottomSheet { crashes = false; reload() }
+    if (showBlurDetails && snapshot != null) {
+        BackdropBlurUnavailableBottomSheet(status = snapshot.blurStatus, onDismissRequest = { showBlurDetails = false; reload() })
+    }
 
     IslandSettingsPage {
         Text(stringResource(R.string.health_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -209,7 +214,7 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             CheckRow(R.string.health_nfc_access, snapshot.facts.nfcAccess) { permissions = listOf("SHIZUKU") }
             CheckRow(R.string.feat_flashlight_title, snapshot.hardware.flashAvailable?.let { it && !snapshot.hardware.flashlightRestricted })
             CheckRow(R.string.island_show_devices_title, snapshot.hardware.bluetoothAvailable)
-            CheckRow(R.string.island_backdrop_blur_title, snapshot.blurStatus == com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport.Status.Available)
+            CheckRow(R.string.island_backdrop_blur_title, snapshot.blurStatus == com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport.Status.Available) { showBlurDetails = true }
             CheckRow(R.string.island_haptics_title, snapshot.hapticStatus == null)
         }
         IslandSettingsSection(R.string.health_sources) {
@@ -364,7 +369,7 @@ private fun copyHealth(context: Context, snapshot: IslandHealthSnapshot) {
     Toast.makeText(context, R.string.health_copied, Toast.LENGTH_SHORT).show()
 }
 
-internal fun copyClockDiagnostics(context: Context) {
+private fun copyClockDiagnostics(context: Context) {
     val report = NotificationListener.instance?.clockNotificationsDiagnostic()
     if (report != null) {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager

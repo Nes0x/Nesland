@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Centralize Island diagnostics in Errors and warnings, removing duplicate clock and custom-element tools and moving detailed blur checks to the health page. Legacy Creator diagnostic links open the health page.
+
 - Invalidate the verified alarm cache after clock changes and clock-app exit; keep an explicitly enabled recovery session active through alarm replacement, cancellation and transient read failures. Refresh the Island and daily overview consistently.
 
 - Choose an icon and opt in to opening the current notification by tapping a custom tracking pill; native learned sources remain unchanged.

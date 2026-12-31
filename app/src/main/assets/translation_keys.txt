@@ -999,6 +999,8 @@ health_blocked_cards|app/src/main/res/values/island_health.xml
 health_blur_resolution|app/src/main/res/values/island_health.xml
 health_cards_problem|app/src/main/res/values/island_health.xml
 health_cards_resolution|app/src/main/res/values/island_health.xml
+health_central_body|app/src/main/res/values/island_health.xml
+health_central_note|app/src/main/res/values/island_health.xml
 health_checking|app/src/main/res/values/island_health.xml
 health_checks_title|app/src/main/res/values/island_health.xml
 health_conflict_detail|app/src/main/res/values/island_health.xml

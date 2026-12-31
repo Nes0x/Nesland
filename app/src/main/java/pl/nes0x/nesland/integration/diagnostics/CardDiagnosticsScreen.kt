@@ -64,8 +64,7 @@ import com.sameerasw.essentials.ui.core.sheets.FeatureHelpBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.FeatureHelpPage
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.ui.navigation.Destinations
-import pl.nes0x.nesland.ui.shell.NeslandTab
-import pl.nes0x.nesland.ui.shell.BUILDER_DIAGNOSTICS_LINK
+import pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
 
 private val ServiceDiagnosticCodes = setOf(
     DiagnosticCode.ISLAND_DISABLED,
@@ -101,7 +100,7 @@ fun CardDiagnosticsScreen(onClose: () -> Unit) {
                 title = stringResource(R.string.card_diag_title),
                 iconRes = R.drawable.rounded_monitor_heart_24,
                 descriptionRes = R.string.ux_diagnostics_help,
-                link = DeepLinkTarget.Shell(NeslandTab.BUILDER, BUILDER_DIAGNOSTICS_LINK),
+                link = DeepLinkTarget.Feature(ISLAND_ISSUES_FEATURE_ID),
             ),
             extraAction = {
                 TextButton(modifier = Modifier.translationEditTarget(R.string.card_diag_refresh), onClick = { refresh++; showHelp = false }) { Text(stringResource(R.string.card_diag_refresh)) }
@@ -111,7 +110,7 @@ fun CardDiagnosticsScreen(onClose: () -> Unit) {
 
     val route = LocalHostedDetailRoute.current
     val title = stringResource(R.string.card_diag_title)
-    val copyLink = { Destinations.copyLink(context, DeepLinkTarget.Shell(NeslandTab.BUILDER, BUILDER_DIAGNOSTICS_LINK)) }
+    val copyLink = { Destinations.copyLink(context, DeepLinkTarget.Feature(ISLAND_ISSUES_FEATURE_ID)) }
     if (route != null) ProvideBottomBar(route, BottomBarSpec(title = title, titleRes = R.string.card_diag_title, onBack = onClose, onHelpClick = { showHelp = true }, onCopyLink = copyLink))
     var backProgress by remember { mutableStateOf(0f) }
     PredictiveBackAction(enabled = route == null && !showHelp && pendingDelete == null, onProgress = { backProgress = it }, onBack = onClose)

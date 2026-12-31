@@ -24,6 +24,8 @@ import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.utils.BiometricSecurityHelper
 import pl.nes0x.nesland.ui.shell.NeslandTab
+import pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
+import pl.nes0x.nesland.ui.shell.BUILDER_DIAGNOSTICS_LINK
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandHardwareSupport
 import com.sameerasw.essentials.ui.features.display.hardwareBlockReasonRes
@@ -84,7 +86,9 @@ object Destinations {
             is DeepLinkTarget.Feature -> featureRoute(target.featureId, target.settingKey)
             is DeepLinkTarget.Tab -> AppRoute.HomeTab(target.tab)
             is DeepLinkTarget.Settings -> AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = AppSettingsRegistry.canonicalBackupKey(target.key))
-            is DeepLinkTarget.Shell -> AppRoute.HomeTab(DIYTabs.ESSENTIALS, highlightSetting = target.settingKey, shellTab = target.tab)
+            is DeepLinkTarget.Shell -> if (target.tab == NeslandTab.BUILDER && target.settingKey == BUILDER_DIAGNOSTICS_LINK)
+                featureRoute(ISLAND_ISSUES_FEATURE_ID)
+            else AppRoute.HomeTab(DIYTabs.ESSENTIALS, highlightSetting = target.settingKey, shellTab = target.tab)
         }
 
     fun linkTarget(route: AppRoute): DeepLinkTarget? =
@@ -92,7 +96,7 @@ object Destinations {
             is AppRoute.FeatureSettings -> DeepLinkTarget.Feature(route.featureId)
             is AppRoute.TabPage -> DeepLinkTarget.Tab(route.tab)
             is AppRoute.HomeTab -> route.shellTab?.let { DeepLinkTarget.Shell(it, route.highlightSetting) } ?: DeepLinkTarget.Tab(route.tab)
-            AppRoute.BuilderDiagnostics -> DeepLinkTarget.Shell(NeslandTab.BUILDER, pl.nes0x.nesland.ui.shell.BUILDER_DIAGNOSTICS_LINK)
+            AppRoute.BuilderDiagnostics -> DeepLinkTarget.Feature(ISLAND_ISSUES_FEATURE_ID)
             AppRoute.Home, is AppRoute.IslandRulePage -> null
         }
 

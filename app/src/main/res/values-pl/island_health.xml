@@ -81,4 +81,6 @@
     <string name="health_alarm_profile_body">Poprawiono wykrywanie alarmów przez Shizuku na telefonach z profilem służbowym lub dodatkowym.</string>
     <string name="health_alarm_refresh_note">Odświeżanie alarmu</string>
     <string name="health_alarm_refresh_body">Wyspa odświeża najbliższy alarm po jego zmianie, także przy odczycie przez Shizuku.</string>
+    <string name="health_central_note">Diagnostyka w jednym miejscu</string>
+    <string name="health_central_body">Sprawdzanie powiadomień zegara, własnych elementów i rozmycia znajdziesz w sekcji Błędy i ostrzeżenia.</string>
 </resources>

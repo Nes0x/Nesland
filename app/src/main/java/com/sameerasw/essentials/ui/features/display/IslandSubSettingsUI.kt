@@ -110,7 +110,6 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.utils.PermissionUtils
 import com.sameerasw.essentials.ui.core.sheets.InlinePeekInfoBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PersistentOrderInfoBottomSheet
-import com.sameerasw.essentials.ui.core.sheets.BackdropBlurUnavailableBottomSheet
 import com.sameerasw.essentials.utils.ShellUtils
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import com.sameerasw.essentials.ui.features.mediachip.MediaChipSettingsUI
@@ -655,7 +654,6 @@ fun IslandVisualsSettingsUI(
     var showGlowSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_glow_options_") == true) }
     var showShadowSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_shadow_options_") == true) }
     var showPulseShadowSheet by remember { mutableStateOf(highlightSetting?.startsWith("island_pulse_shadow_options_") == true) }
-    var showBackdropBlurInfo by remember { mutableStateOf(false) }
     var windowBlurEnabled by remember { mutableStateOf(IslandBackdropBlurSupport.windowBlurEnabled(context)) }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         DisposableEffect(context) {
@@ -667,10 +665,6 @@ fun IslandVisualsSettingsUI(
     }
     val backdropBlurStatus = IslandBackdropBlurSupport.status(context, windowBlurEnabled)
     val backdropBlurAvailable = backdropBlurStatus == IslandBackdropBlurSupport.Status.Available
-
-    if (showBackdropBlurInfo) {
-        BackdropBlurUnavailableBottomSheet(status = backdropBlurStatus, onDismissRequest = { showBackdropBlurInfo = false })
-    }
 
     var showPersistentOrderInfo by remember { mutableStateOf(false) }
 
@@ -832,7 +826,7 @@ fun IslandVisualsSettingsUI(
                                 HapticUtil.performVirtualKeyHaptic(view)
                                 viewModel.setIslandBackdropBlur(checked)
                             },
-                            onInfoClick = { showBackdropBlurInfo = true },
+                            onInfoClick = { Destinations.openFeature(context, pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID) },
                             infoWarning = !backdropBlurAvailable,
                             modifier = Modifier.highlight("island_backdrop_blur", highlightSetting),
                         )

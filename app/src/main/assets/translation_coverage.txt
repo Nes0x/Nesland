@@ -88724,6 +88724,8 @@ pl|health_blocked_cards
 pl|health_blur_resolution
 pl|health_cards_problem
 pl|health_cards_resolution
+pl|health_central_body
+pl|health_central_note
 pl|health_checking
 pl|health_checks_title
 pl|health_conflict_detail

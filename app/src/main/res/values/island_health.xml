@@ -81,4 +81,6 @@
     <string name="health_alarm_profile_body">Improved Shizuku alarm detection on phones with work or additional profiles.</string>
     <string name="health_alarm_refresh_note">Reliable alarm updates</string>
     <string name="health_alarm_refresh_body">Refreshes the next alarm after editing it, including alarms read through Shizuku.</string>
+    <string name="health_central_note">One place for Island diagnostics</string>
+    <string name="health_central_body">Find clock notifications, custom-element checks and blur details in Errors and warnings.</string>
 </resources>
