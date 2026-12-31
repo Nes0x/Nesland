@@ -2,6 +2,7 @@ package com.sameerasw.essentials.domain.configshare
 
 import com.google.gson.JsonParser
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -72,6 +73,16 @@ class SharedSettingSchemaTest {
         val gestures = "\"QUICK,DEFAULT,SELECTED,DEFAULT,100,false\""
         assertNull(clean(key, gestures))
         assertNull(clean("$key@0", gestures))
+    }
+
+    @Test
+    fun wallpaperToneSharesOnlyTheSupportedPaletteRoles() {
+        val key = SettingsRepository.KEY_ISLAND_WALLPAPER_TONE
+        IslandWallpaperTone.entries.forEach { tone ->
+            assertEquals(tone.wire, SharedSettingSchema.clean(key, com.google.gson.JsonPrimitive(tone.wire)))
+        }
+        assertNull(clean(key, "\"unknown\""))
+        assertNull(clean(key, "42"))
     }
 
     @Test
