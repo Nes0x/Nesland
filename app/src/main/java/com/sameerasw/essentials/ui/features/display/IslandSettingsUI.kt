@@ -133,7 +133,8 @@ fun IslandSettingsUI(
     val presenceMap by IslandItemsState.presence.collectAsState()
     val toggles = remember(viewModel) { viewModel.elementToggles() }
     val prioritySettings = remember { SettingsRepository(context) }
-    val hardware = remember(context) { IslandHardwareSupport.detect(context) }
+    val hardware = remember(context, viewModel.isShizukuAvailable.value, viewModel.isShizukuPermissionGranted.value,
+        viewModel.privilegedMode.value) { IslandHardwareSupport.detect(context) }
     var attemptedEntries by remember { mutableStateOf(setOf<String>()) }
     var blockedDialog by remember { mutableStateOf<IslandHardwareBlock?>(null) }
 
@@ -157,6 +158,10 @@ fun IslandSettingsUI(
             featureMessage(R.string.island_flashlight_no_flash, MessageSeverity.Warning)
         flashlightStatus == IslandFlashlightStatus.CannotObserve ->
             featureMessage(R.string.island_flashlight_observation_failed, MessageSeverity.Error)
+        flashlightStatus == IslandFlashlightStatus.ReadOnlyUnavailable ->
+            featureMessage(R.string.island_flashlight_read_only_unavailable, MessageSeverity.Warning)
+        flashlightStatus == IslandFlashlightStatus.ReadOnlyOn || flashlightStatus == IslandFlashlightStatus.ReadOnlyOff ->
+            featureMessage(R.string.island_flashlight_read_only, MessageSeverity.Information)
         flashlightStatus == IslandFlashlightStatus.Unavailable ->
             featureMessage(R.string.island_flashlight_unavailable, MessageSeverity.Warning)
         else -> null

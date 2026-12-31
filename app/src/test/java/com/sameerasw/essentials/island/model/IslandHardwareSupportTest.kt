@@ -17,6 +17,17 @@ class IslandHardwareSupportTest {
         assertEquals(IslandHardwareBlock.FlashlightSafetyRestriction, support.block("flashlight"))
         assertFalse(support.effectiveEnabled("flashlight", true))
     }
+    @Test fun restrictedFlashlightCanOnlyExposeAReadOnlySourceWithAuthorizedFallback() {
+        val support = IslandHardwareSupport(true, true, true, flashlightReadOnlyAvailable = true)
+        assertTrue(support.flashlightRestricted)
+        assertNull(support.block("flashlight"))
+        assertTrue(support.effectiveEnabled("flashlight", true))
+        assertFalse(support.effectiveEnabled("flashlight", false))
+        assertEquals(IslandHardwareBlock.NoFlash, support.copy(flashAvailable = false).block("flashlight"))
+        assertEquals(IslandHardwareBlock.FlashlightSafetyRestriction,
+            support.copy(flashlightReadOnlyAvailable = false).block("flashlight"))
+    }
+
     @Test fun missingSupportedHardwareIsBlocked() {
         val support = IslandHardwareSupport(false, false, false)
         assertEquals(IslandHardwareBlock.NoFlash, support.block("flashlight"))

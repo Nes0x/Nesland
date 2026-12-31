@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an optional authorized, read-only SystemUI flashlight state fallback for camera-restricted or unavailable native observation. Reject unknown states, retain hardware safety blocks on camera controls, and report unavailable privileged observation in Island health.
+
 - Organize Errors and warnings around actual issues, diagnostic tools, and reports. Move crash reports and issue reporting out of Settings; redirect legacy links and contextual help shortcuts. Link missing permissions to their existing settings, and avoid duplicated capability and permission checklists.
 - Keep an unchanged, verified alarm visible during refresh; publish only when its presentation or actual action changes. Clear invalid or expired alarms and respect a lost privileged connection.
 

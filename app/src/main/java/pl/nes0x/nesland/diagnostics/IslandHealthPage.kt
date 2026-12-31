@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.plugins.alarm.AlarmReadStatus
 import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
+import com.sameerasw.essentials.island.plugins.flashlight.IslandFlashlightStatus
 import kotlinx.coroutines.launch
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
@@ -307,6 +308,8 @@ private fun SourceStatusDisclosure(snapshot: IslandHealthSnapshot) {
                 val state = when {
                     id in snapshot.facts.blockedHardware -> R.string.health_unavailable
                     id !in snapshot.activeSources -> R.string.health_unavailable
+                    id == "flashlight" && snapshot.facts.flashlight in setOf(IslandFlashlightStatus.CannotObserve,
+                        IslandFlashlightStatus.ReadOnlyUnavailable, IslandFlashlightStatus.Unavailable) -> R.string.health_unavailable
                     presence[group] == com.sameerasw.essentials.island.state.IslandPresence.Shown -> R.string.health_shown
                     presence[group] == com.sameerasw.essentials.island.state.IslandPresence.Hidden -> R.string.health_filtered
                     id == "timer" -> timerStatusText(snapshot.facts.timer)

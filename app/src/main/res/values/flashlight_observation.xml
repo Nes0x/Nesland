@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_flashlight_read_only">Read-only observation through Shizuku or Porter. Flashlight controls remain disabled.</string>
+    <string name="island_flashlight_read_only_short">Read-only</string>
+    <string name="island_flashlight_read_only_unavailable">Shizuku or Porter could not confirm the flashlight state.</string>
+</resources>

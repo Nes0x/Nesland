@@ -1218,7 +1218,7 @@
     <string name="island_progress_notifications_desc">Pokazuj postęp pobierania i instalacji, gdy aplikacja udostępnia go w powiadomieniu.</string>
     <string name="live_updates_android_version_desc">Systemowe aktualizacje na żywo działają od Androida 16. Na starszym systemie wyspa nadal może pokazywać zwykłe powiadomienia z paskiem postępu.</string>
     <string name="live_updates_permissions_missing">Zezwól Nesland na odczyt i wysyłanie powiadomień, aby widzieć postęp na żywo.</string>
-    <string name="island_flashlight_device_blocked">Nesland nie może bezpiecznie monitorować latarki na tym telefonie, ponieważ mogłoby to powodować problemy z aparatem.</string>
+    <string name="island_flashlight_device_blocked">Bezpośredni odczyt stanu latarki jest zablokowany dla ochrony aparatu. Shizuku lub Porter pozwala spróbować odczytać stan bez sterowania latarką.</string>
     <string name="island_flashlight_no_flash">Android nie wykrywa lampy błyskowej w tym telefonie.</string>
     <string name="island_flashlight_observation_failed">Nie udało się odczytać stanu latarki.</string>
     <string name="island_flashlight_unavailable">Android zgłasza, że latarka jest niedostępna. Spróbuj zamknąć aplikacje korzystające z aparatu.</string>

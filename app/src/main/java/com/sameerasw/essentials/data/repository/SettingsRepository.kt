@@ -4092,9 +4092,16 @@ class SettingsRepository(
     fun isIslandShowConsciousGateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_CONSCIOUS_GATE, true)
     fun setIslandShowConsciousGateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_CONSCIOUS_GATE, enabled)
 
-    fun isIslandShowFlashlightEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("flashlight", getBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, true))
+    fun isIslandShowFlashlightRequested(): Boolean = getBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, true)
+    private fun currentFlashlightHardwareSupport() = islandHardwareSupport.let { hardware ->
+        if (!hardware.flashlightRestricted || hardware.flashAvailable == false) hardware
+        else hardware.copy(flashlightReadOnlyAvailable =
+            com.sameerasw.essentials.utils.ShizukuServiceDump.hasAccess(context))
+    }
+    fun isIslandShowFlashlightEnabled(): Boolean =
+        currentFlashlightHardwareSupport().effectiveEnabled("flashlight", isIslandShowFlashlightRequested())
     fun setIslandShowFlashlightEnabled(enabled: Boolean) {
-        if (!enabled || islandHardwareSupport.block("flashlight") == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
+        if (!enabled || currentFlashlightHardwareSupport().block("flashlight") == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
     }
 
     fun isIslandShowTimeBatteryEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, false)

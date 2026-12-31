@@ -61,6 +61,21 @@ class IslandHealthEvaluatorTest {
         assertEquals(setOf("torch", "nfc_failure", "blur"), result.issues.map { it.id }.toSet())
     }
 
+    @Test fun restrictedTorchLinksToPrivilegedReadOnlySetupInsteadOfUnsafeControl() {
+        val issue = report(ready.copy(blockedHardware = mapOf("flashlight" to IslandHardwareBlock.FlashlightSafetyRestriction))).issues.single()
+        assertEquals(HealthAction.PRIVILEGED_MODE, issue.action)
+    }
+
+    @Test fun readOnlyTorchReportsUnknownAsWarningAndDoesNotTreatOffAsFailure() {
+        val configured = ready.copy(configured = setOf("flashlight"))
+        assertTrue(report(configured.copy(flashlight = IslandFlashlightStatus.ReadOnlyOn)).issues.isEmpty())
+        assertTrue(report(configured.copy(flashlight = IslandFlashlightStatus.ReadOnlyOff)).issues.isEmpty())
+        val issue = report(configured.copy(flashlight = IslandFlashlightStatus.ReadOnlyUnavailable)).issues.single()
+        assertEquals("torch_read_only", issue.id)
+        assertEquals(MessageSeverity.Warning, issue.severity)
+        assertTrue(report(ready.copy(flashlight = IslandFlashlightStatus.ReadOnlyUnavailable)).issues.isEmpty())
+    }
+
     @Test fun nfcAccessDoesNotWarnForPlainSettingsTap() {
         assertTrue(report(ready.copy(configured = setOf("nfc"), nfcAccess = false)).issues.isEmpty())
         val issue = report(ready.copy(configured = setOf("nfc"), nfcDisable = true, nfcAccess = false, privilegedAccess = false)).issues.single()

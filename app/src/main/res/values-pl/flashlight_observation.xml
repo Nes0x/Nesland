@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_flashlight_read_only">Odczyt stanu przez Shizuku lub Porter. Sterowanie latarką pozostaje wyłączone.</string>
+    <string name="island_flashlight_read_only_short">Tylko odczyt</string>
+    <string name="island_flashlight_read_only_unavailable">Nie udało się potwierdzić stanu latarki przez Shizuku lub Porter.</string>
+</resources>

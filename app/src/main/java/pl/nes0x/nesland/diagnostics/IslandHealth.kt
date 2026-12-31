@@ -110,8 +110,10 @@ internal object IslandHealthEvaluator {
             }
         }
         f.blockedHardware.forEach { (source, block) ->
+            val restrictedFlashlight = source == "flashlight" && block == IslandHardwareBlock.FlashlightSafetyRestriction
             issue("hardware:$source", warning, islandSourceLabels.getValue(source).title, hardwareBlockReasonRes(block),
-                R.string.health_hardware_resolution, HealthAction.SOURCES)
+                if (restrictedFlashlight) R.string.health_flashlight_privileged_resolution else R.string.health_hardware_resolution,
+                if (restrictedFlashlight) HealthAction.PRIVILEGED_MODE else HealthAction.SOURCES)
         }
         f.missingSourcePermissions.minus(f.blockedHardware.keys).forEach { source ->
             val permissions = sourcePermissions[source] ?: return@forEach
@@ -122,6 +124,8 @@ internal object IslandHealthEvaluator {
             when (f.flashlight) {
                 IslandFlashlightStatus.CannotObserve -> issue("torch", error, R.string.feat_flashlight_title,
                     R.string.island_flashlight_observation_failed, R.string.health_flashlight_resolution, HealthAction.SOURCES)
+                IslandFlashlightStatus.ReadOnlyUnavailable -> issue("torch_read_only", warning, R.string.feat_flashlight_title,
+                    R.string.island_flashlight_read_only_unavailable, R.string.health_flashlight_read_only_resolution, HealthAction.SOURCES)
                 IslandFlashlightStatus.Unavailable -> issue("torch", warning, R.string.feat_flashlight_title,
                     R.string.island_flashlight_unavailable, R.string.health_flashlight_resolution, HealthAction.SOURCES)
                 IslandFlashlightStatus.NoFlash, IslandFlashlightStatus.BlockedByDevice -> issue("torch", warning, R.string.feat_flashlight_title,

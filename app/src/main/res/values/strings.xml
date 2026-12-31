@@ -1370,7 +1370,7 @@
     <string name="island_progress_notifications_desc">Show download and installation progress when the app shares it in a notification.</string>
     <string name="live_updates_android_version_desc">System Live Updates need Android 16 or later. Island can still show standard progress notifications.</string>
     <string name="live_updates_permissions_missing">Allow Nesland to read and send notifications to create Live Updates.</string>
-    <string name="island_flashlight_device_blocked">Nesland cannot safely monitor the flashlight on this device because it could interfere with the camera.</string>
+    <string name="island_flashlight_device_blocked">Direct flashlight observation is blocked on this device to protect the camera. Authorized Shizuku or Porter access allows read-only observation.</string>
     <string name="island_flashlight_no_flash">Android did not report a camera flash on this device.</string>
     <string name="island_flashlight_observation_failed">Nesland could not read the flashlight state from Android.</string>
     <string name="island_flashlight_unavailable">Android reports that the flashlight is unavailable. Try closing apps that use the camera.</string>

@@ -2,20 +2,10 @@ package com.sameerasw.essentials.island.plugins.alarm
 
 import android.content.Context
 import android.os.IBinder
-import android.os.Parcel
-import android.os.ParcelFileDescriptor
-import android.os.SystemClock
-import android.system.Os
-import android.system.OsConstants
-import android.system.StructPollfd
 import com.sameerasw.essentials.utils.ShellUtils
-import com.sameerasw.essentials.utils.ShizukuUtils
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
+import com.sameerasw.essentials.utils.ShizukuServiceDump
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
-import java.io.ByteArrayOutputStream
 
 /** Bounded, read-only service diagnostics. Never expose raw diagnostic output. */
 internal object AlarmPrivilegedReader {
@@ -25,10 +15,7 @@ internal object AlarmPrivilegedReader {
 
     enum class ProfileCheck { OwnerOnly, OtherProfiles, Unavailable }
 
-    fun hasAccess(context: Context): Boolean = runCatching {
-        ShellUtils.usesShizukuBinder(context) && ShizukuUtils.isShizukuAvailable() &&
-            ShizukuUtils.hasPermission()
-    }.getOrDefault(false)
+    fun hasAccess(context: Context): Boolean = ShizukuServiceDump.hasAccess(context)
 
     fun profiles(context: Context): ProfileCheck {
         if (!hasAccess(context)) return ProfileCheck.Unavailable
@@ -83,61 +70,6 @@ internal object AlarmPrivilegedReader {
 
     private suspend fun binderDump(
         context: Context, service: String, args: Array<String>, expectedHeader: String,
-    ): String? {
-        if (!hasAccess(context)) return null
-        return try {
-            val binder = SystemServiceHelper.getSystemService(service) ?: return null
-            val pipe = ParcelFileDescriptor.createPipe()
-            val read = pipe[0]
-            val write = pipe[1]
-            try {
-                val data = Parcel.obtain()
-                try {
-                    data.writeFileDescriptor(write.fileDescriptor)
-                    data.writeStringArray(args)
-                    if (!ShizukuBinderWrapper(binder).transact(
-                            IBinder.DUMP_TRANSACTION, data, null, IBinder.FLAG_ONEWAY,
-                        )
-                    ) return null
-                } finally {
-                    data.recycle()
-                    write.close()
-                }
-                val start = SystemClock.elapsedRealtime()
-                val output = ByteArrayOutputStream()
-                val buffer = ByteArray(8192)
-                val fd = StructPollfd().apply {
-                    this.fd = read.fileDescriptor
-                    events = (OsConstants.POLLIN or OsConstants.POLLHUP).toShort()
-                }
-                ParcelFileDescriptor.AutoCloseInputStream(read).use { input ->
-                    while (true) {
-                        currentCoroutineContext().ensureActive()
-                        val remaining = TIMEOUT_MS - (SystemClock.elapsedRealtime() - start)
-                        if (remaining <= 0L || !hasAccess(context)) return null
-                        // A short poll lets coroutine cancellation and authorization loss stop promptly.
-                        if (Os.poll(arrayOf(fd), remaining.coerceAtMost(100L).toInt()) <= 0) continue
-                        val bytes = input.read(buffer)
-                        if (bytes < 0) break
-                        if (output.size() + bytes > MAX_BYTES) return null
-                        output.write(buffer, 0, bytes)
-                    }
-                }
-                output.toString(Charsets.UTF_8.name()).takeIf {
-                    it.startsWith(expectedHeader) &&
-                        !it.contains("Exception occurred while dumping:") &&
-                        !it.contains("Permission Denial:")
-                }
-            } finally {
-                runCatching { write.close() }
-                runCatching { read.close() }
-            }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            null
-        } catch (_: LinkageError) {
-            null
-        }
-    }
+    ): String? = ShizukuServiceDump.read(context, service, args, MAX_BYTES, TIMEOUT_MS)
+        ?.takeIf { it.startsWith(expectedHeader) }
 }

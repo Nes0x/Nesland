@@ -84,4 +84,8 @@
     <string name="health_cleanup_body">Reports, diagnostics and possible solutions are in one place, without duplicating permission settings.</string>
     <string name="health_alarm_stable_note">Alarm without flicker</string>
     <string name="health_alarm_stable_body">Rechecking an unchanged alarm no longer hides and shows its indicator.</string>
+    <string name="health_flashlight_read_only_resolution">Try switching the flashlight in Android Quick Settings. If the device does not report its state, leave the Island source off.</string>
+    <string name="health_flashlight_fallback_note">Read-only flashlight detection</string>
+    <string name="health_flashlight_fallback_body">On supported devices, Shizuku or Porter can verify flashlight state without opening the camera. Controls remain unavailable when camera access is restricted.</string>
+    <string name="health_flashlight_privileged_resolution">Choose Shizuku or Porter and grant access to try read-only detection. Flashlight controls remain disabled on restricted devices.</string>
 </resources>

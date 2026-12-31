@@ -1016,6 +1016,10 @@ health_description|app/src/main/res/values/island_health.xml
 health_enable_island|app/src/main/res/values/island_health.xml
 health_errors|app/src/main/res/values/island_health.xml
 health_filtered|app/src/main/res/values/island_health.xml
+health_flashlight_fallback_body|app/src/main/res/values/island_health.xml
+health_flashlight_fallback_note|app/src/main/res/values/island_health.xml
+health_flashlight_privileged_resolution|app/src/main/res/values/island_health.xml
+health_flashlight_read_only_resolution|app/src/main/res/values/island_health.xml
 health_flashlight_resolution|app/src/main/res/values/island_health.xml
 health_fraction|app/src/main/res/values/island_health.xml
 health_grant_permissions|app/src/main/res/values/island_health.xml
@@ -1742,6 +1746,9 @@ island_expanded_width_title|app/src/main/res/values/strings.xml
 island_flashlight_device_blocked|app/src/main/res/values/strings.xml
 island_flashlight_no_flash|app/src/main/res/values/strings.xml
 island_flashlight_observation_failed|app/src/main/res/values/strings.xml
+island_flashlight_read_only|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_read_only_short|app/src/main/res/values/flashlight_observation.xml
+island_flashlight_read_only_unavailable|app/src/main/res/values/flashlight_observation.xml
 island_flashlight_source_desc|app/src/main/res/values/strings.xml
 island_flashlight_unavailable|app/src/main/res/values/strings.xml
 island_flashlight_waiting|app/src/main/res/values/strings.xml

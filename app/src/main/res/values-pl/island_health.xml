@@ -84,4 +84,8 @@
     <string name="health_cleanup_body">Raporty, diagnostyka i rozwiązania są w jednym miejscu, bez powielania ustawień uprawnień.</string>
     <string name="health_alarm_stable_note">Alarm bez migotania</string>
     <string name="health_alarm_stable_body">Sprawdzenie niezmienionego alarmu nie powoduje już znikania i ponownego pojawiania się wskaźnika.</string>
+    <string name="health_flashlight_read_only_resolution">Spróbuj przełączyć latarkę w szybkich ustawieniach Androida. Jeśli telefon nie udostępnia jej stanu, pozostaw źródło wyłączone.</string>
+    <string name="health_flashlight_fallback_note">Wykrywanie latarki bez sterowania</string>
+    <string name="health_flashlight_fallback_body">Na obsługiwanych telefonach Shizuku lub Porter może odczytać stan latarki bez otwierania aparatu. Przy blokadzie aparatu sterowanie pozostaje niedostępne.</string>
+    <string name="health_flashlight_privileged_resolution">Wybierz Shizuku lub Porter i zezwól na dostęp, aby spróbować odczytu stanu. Sterowanie latarką na tym telefonie pozostanie niedostępne.</string>
 </resources>

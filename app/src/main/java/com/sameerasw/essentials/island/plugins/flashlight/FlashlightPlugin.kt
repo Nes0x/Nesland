@@ -5,6 +5,9 @@ import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.utils.DeviceUtils
 import androidx.compose.material3.MaterialTheme
 import android.content.Context
+import android.database.ContentObserver
+import android.os.PowerManager
+import android.provider.Settings
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraManager
 import android.os.Build
@@ -57,12 +60,17 @@ import com.sameerasw.essentials.island.ui.components.CameraRow
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.utils.FlashlightUtil
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withTimeoutOrNull
+import rikka.shizuku.Shizuku
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 internal enum class IslandFlashlightStatus {
-    Idle, BlockedByDevice, NoFlash, CannotObserve, Unavailable, Off, On,
+    Idle, BlockedByDevice, NoFlash, CannotObserve, Unavailable, Off, On, ReadOnlyOff, ReadOnlyOn, ReadOnlyUnavailable,
 }
 
 class FlashlightPlugin : BaseIslandPlugin() {
@@ -70,12 +78,25 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT,
+        SettingsRepository.KEY_PRIVILEGED_MODE,
     )
 
     private val cameraManager by lazy { context.getSystemService(Context.CAMERA_SERVICE) as CameraManager }
     private var cameraId: String? = null
     private var observingTorch = false
     private var torchOn = false
+    private var nativeStatusKnown = false
+    private var readOnlyObservation = false
+    private var fallbackJob: Job? = null
+    private var fallbackObserver: ContentObserver? = null
+    private val fallbackRequests = Channel<Unit>(Channel.CONFLATED)
+    private fun requestRefresh() {
+        val owner = ctx ?: return
+        owner.mainHandler.post { if (ctx === owner) refresh() }
+    }
+    private val binderReceived = Shizuku.OnBinderReceivedListener { requestRefresh() }
+    private val binderDead = Shizuku.OnBinderDeadListener { requestRefresh() }
+    private val permissionResult = Shizuku.OnRequestPermissionResultListener { _, _ -> requestRefresh() }
     private var percent = 100
     private var fadeJob: Job? = null
     private var startJob: Job? = null
@@ -83,6 +104,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
     private val callback = object : CameraManager.TorchCallback() {
         override fun onTorchModeChanged(id: String, enabled: Boolean) {
             if (ctx == null || id != cameraId) return
+            stopFallback()
+            nativeStatusKnown = true
             torchOn = enabled
             status.value = if (enabled) IslandFlashlightStatus.On else IslandFlashlightStatus.Off
             refresh()
@@ -90,28 +113,39 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
         override fun onTorchModeUnavailable(id: String) {
             if (ctx == null || id != cameraId) return
+            nativeStatusKnown = false
             torchOn = false
             status.value = IslandFlashlightStatus.Unavailable
+            startFallback()
             render()
         }
 
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         override fun onTorchStrengthLevelChanged(id: String, level: Int) {
-            if (ctx == null || id != cameraId) return
+            if (ctx == null || id != cameraId || !nativeStatusKnown || readOnlyObservation) return
             percent = toPercent(level)
             render()
         }
     }
 
     override fun onStart() {
+        runCatching { Shizuku.addBinderReceivedListenerSticky(binderReceived) }
+        runCatching { Shizuku.addBinderDeadListener(binderDead) }
+        runCatching { Shizuku.addRequestPermissionResultListener(permissionResult) }
         startJob = ctx?.scope?.launch {
-            if (settings.isIslandShowFlashlightEnabled()) cameraId = FlashlightUtil.warmUp(context)
-            updateTorchObserver()
+            // The restricted hardware path must never initialize our CameraManager.
+            if (settings.isIslandShowFlashlightEnabled() && !DeviceUtils.isTorchRestrictedDevice()) {
+                FlashlightUtil.warmUp(context)
+            }
         }
     }
 
     override fun onStop() {
         startJob?.cancel()
+        runCatching { Shizuku.removeBinderReceivedListener(binderReceived) }
+        runCatching { Shizuku.removeBinderDeadListener(binderDead) }
+        runCatching { Shizuku.removeRequestPermissionResultListener(permissionResult) }
+        stopFallback()
         stopObservingTorch()
         status.value = IslandFlashlightStatus.Idle
     }
@@ -120,44 +154,182 @@ class FlashlightPlugin : BaseIslandPlugin() {
         fadeJob?.cancel()
         if (observingTorch) runCatching { cameraManager.unregisterTorchCallback(callback) }
         observingTorch = false
+        nativeStatusKnown = false
         cameraId = null
         torchOn = false
     }
 
+    private fun stopFallback() {
+        fallbackJob?.cancel()
+        fallbackJob = null
+        fallbackObserver?.let { runCatching { context.contentResolver.unregisterContentObserver(it) } }
+        fallbackObserver = null
+        if (readOnlyObservation) torchOn = false
+        readOnlyObservation = false
+    }
+
+    private fun startFallback() {
+        val owner = ctx ?: return
+        if (!PrivilegedTorchReader.hasAccess(context)) {
+            stopFallback()
+            return
+        }
+        if (fallbackJob?.isActive == true) {
+            fallbackRequests.trySend(Unit)
+            return
+        }
+        stopFallback()
+        // AOSP SystemUI writes these keys from torch callbacks. They are only
+        // invalidation signals; the values may be stale or missing on vendor OSes.
+        val observer = object : ContentObserver(owner.mainHandler) {
+            override fun onChange(selfChange: Boolean) { fallbackRequests.trySend(Unit) }
+        }
+        fallbackObserver = observer
+        for (key in listOf("flashlight_enabled", "flashlight_available")) {
+            runCatching { context.contentResolver.registerContentObserver(Settings.Secure.getUriFor(key), false, observer) }
+        }
+        fallbackJob = owner.scope.launch {
+            var failures = 0
+            try {
+                while (isActive && ctx === owner && settings.isIslandShowFlashlightRequested() && !nativeStatusKnown) {
+                    if (!PrivilegedTorchReader.hasAccess(context)) {
+                        readOnlyObservation = false
+                        torchOn = false
+                        status.value = if (DeviceUtils.isTorchRestrictedDevice()) IslandFlashlightStatus.BlockedByDevice
+                            else IslandFlashlightStatus.CannotObserve
+                        render()
+                        break
+                    }
+                    val interactive = context.getSystemService(PowerManager::class.java)?.isInteractive ?: false
+                    if (!interactive || owner.isContentSuppressed()) {
+                        readOnlyObservation = false
+                        torchOn = false
+                        status.value = IslandFlashlightStatus.Idle
+                        render()
+                        // Suspend without periodic work while the screen is off or
+                        // content is suppressed. A screen/visibility event wakes us.
+                        fallbackRequests.receive()
+                        continue
+                    }
+                    val state = PrivilegedTorchReader.read(context)
+                    if (ctx !== owner || nativeStatusKnown || !isActive) break
+                    if (owner.isContentSuppressed() ||
+                        context.getSystemService(PowerManager::class.java)?.isInteractive != true) continue
+                    if (!PrivilegedTorchReader.hasAccess(context)) {
+                        readOnlyObservation = false
+                        torchOn = false
+                        status.value = if (DeviceUtils.isTorchRestrictedDevice()) IslandFlashlightStatus.BlockedByDevice
+                            else IslandFlashlightStatus.CannotObserve
+                        render()
+                        break
+                    }
+                    val previous = status.value
+                    val wasOn = torchOn
+                    readOnlyObservation = state != null
+                    torchOn = state == true
+                    status.value = when (state) {
+                        true -> IslandFlashlightStatus.ReadOnlyOn
+                        false -> IslandFlashlightStatus.ReadOnlyOff
+                        null -> IslandFlashlightStatus.ReadOnlyUnavailable
+                    }
+                    if (status.value != previous || wasOn != torchOn) render()
+                    failures = if (state == null) (failures + 1).coerceAtMost(3) else 0
+                    // A vendor can omit both secure-setting callbacks: bounded
+                    // rechecks only while visible, with backoff when unsupported.
+                    val nextPoll = if (failures == 0) 5_000L else 10_000L * (1 shl (failures - 1))
+                    withTimeoutOrNull(nextPoll) { fallbackRequests.receive() }
+                    delay(150L)
+                    while (fallbackRequests.tryReceive().isSuccess) { /* coalesce callbacks */ }
+                }
+            } finally {
+                if (fallbackObserver === observer) {
+                    runCatching { owner.service.contentResolver.unregisterContentObserver(observer) }
+                    fallbackObserver = null
+                    fallbackJob = null
+                }
+            }
+        }
+    }
+
+    override fun onSuppressionChanged(suppressed: Boolean) {
+        if (fallbackJob?.isActive == true) {
+            if (suppressed) {
+                readOnlyObservation = false
+                torchOn = false
+                status.value = IslandFlashlightStatus.Idle
+                publish(null)
+            }
+            fallbackRequests.trySend(Unit)
+        } else if (!suppressed) {
+            refresh()
+        }
+    }
+
     private fun updateTorchObserver() {
         val c = ctx ?: return
-        val blocked = DeviceUtils.isTorchRestrictedDevice() &&
-            true
+        val restricted = DeviceUtils.isTorchRestrictedDevice()
+        val hasFlash = runCatching { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH) }.getOrDefault(true)
         when {
-            !settings.isIslandShowFlashlightEnabled() -> {
+            !settings.isIslandShowFlashlightRequested() -> {
+                stopFallback()
                 stopObservingTorch()
                 status.value = IslandFlashlightStatus.Idle
             }
-            blocked -> {
+            !hasFlash -> {
+                stopFallback()
+                stopObservingTorch()
+                status.value = IslandFlashlightStatus.NoFlash
+            }
+            restricted && !PrivilegedTorchReader.hasAccess(context) -> {
+                stopFallback()
                 stopObservingTorch()
                 status.value = IslandFlashlightStatus.BlockedByDevice
             }
-            !observingTorch -> {
+            restricted -> {
+                if (observingTorch) stopObservingTorch()
+                startFallback()
+            }
+            !observingTorch && fallbackJob?.isActive != true -> {
                 cameraId = FlashlightUtil.getCameraId(context)
                 if (cameraId == null) {
-                    status.value = if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
-                        IslandFlashlightStatus.CannotObserve
-                    } else IslandFlashlightStatus.NoFlash
+                    status.value = IslandFlashlightStatus.CannotObserve
+                    startFallback()
                     return
                 }
                 observingTorch = runCatching {
                     cameraManager.registerTorchCallback(callback, c.mainHandler)
                 }.isSuccess
-                status.value = if (observingTorch) IslandFlashlightStatus.Off else IslandFlashlightStatus.CannotObserve
-                if (!observingTorch) cameraId = null
+                if (!observingTorch) {
+                    cameraId = null
+                    status.value = IslandFlashlightStatus.CannotObserve
+                    startFallback()
+                }
+            }
+            !nativeStatusKnown -> {
+                if (!PrivilegedTorchReader.hasAccess(context)) {
+                    stopFallback()
+                    status.value = IslandFlashlightStatus.Unavailable
+                } else startFallback()
             }
         }
+    }
+
+    override fun onScreenStateChanged() {
+        if (fallbackJob?.isActive == true && context.getSystemService(PowerManager::class.java)?.isInteractive != true) {
+            readOnlyObservation = false
+            torchOn = false
+            status.value = IslandFlashlightStatus.Idle
+            publish(null)
+        }
+        refresh()
     }
 
     override fun refresh() {
         updateTorchObserver()
         val id = cameraId
-        if (ctx != null && id != null && torchOn) percent = toPercent(FlashlightUtil.getCurrentLevel(context, id))
+        if (ctx != null && id != null && torchOn && nativeStatusKnown && !readOnlyObservation)
+            percent = toPercent(FlashlightUtil.getCurrentLevel(context, id))
+        if (readOnlyObservation && status.value == IslandFlashlightStatus.ReadOnlyOn && torchOn) return
         render()
     }
 
@@ -166,7 +338,29 @@ class FlashlightPlugin : BaseIslandPlugin() {
     private fun toPercent(level: Int): Int = (level * 100f / maxLevel().coerceAtLeast(1)).toInt().coerceIn(1, 100)
 
     private fun render() {
-        if (ctx == null || !torchOn || cameraId == null || !settings.isIslandShowFlashlightEnabled()) {
+        if (ctx == null || !torchOn || !settings.isIslandShowFlashlightEnabled()) {
+            publish(null)
+            return
+        }
+        if (readOnlyObservation) {
+            if (!PrivilegedTorchReader.hasAccess(context)) {
+                publish(null)
+                return
+            }
+            // No strength value, camera actions, or dismiss/long-press controls.
+            publish(IslandItem(
+                key = ITEM_KEY,
+                priority = IslandPriority.FLASHLIGHT,
+                placement = CompactPlacement.Dynamic,
+                compact = listOf(CompactCell("flash.icon") {
+                    IslandIcon(R.drawable.rounded_flashlight_on_24, size = 18.dp, tint = islandAccent())
+                }),
+                line = LineContent(icon = { IslandIcon(R.drawable.rounded_flashlight_on_24, tint = islandAccent()) },
+                    start = context.getString(R.string.feat_flashlight_title), end = context.getString(R.string.island_flashlight_read_only_short)),
+            ))
+            return
+        }
+        if (cameraId == null || !nativeStatusKnown || DeviceUtils.isTorchRestrictedDevice()) {
             publish(null)
             return
         }
@@ -217,6 +411,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
     }
 
     private fun setFraction(fraction: Float) {
+        if (ctx == null || readOnlyObservation || !nativeStatusKnown || DeviceUtils.isTorchRestrictedDevice()) return
         val id = cameraId ?: return
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         fadeJob?.cancel()
@@ -228,6 +423,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
     }
 
     private fun turnOff() {
+        if (ctx == null || readOnlyObservation || !nativeStatusKnown || DeviceUtils.isTorchRestrictedDevice()) return
         val id = cameraId ?: return
         val fade = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE).getBoolean("flashlight_fade_enabled", false)
         if (fade && FlashlightUtil.isIntensitySupported(context, id)) {
