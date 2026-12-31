@@ -2871,6 +2871,16 @@ media_chip_resume|app/src/main/res/values/strings.xml
 media_chip_undo|app/src/main/res/values/strings.xml
 media_output_this_phone|app/src/main/res/values/strings.xml
 media_output_wired|app/src/main/res/values/strings.xml
+media_player_style_art_controls|app/src/main/res/values/media_player_styles.xml
+media_player_style_art_controls_desc|app/src/main/res/values/media_player_styles.xml
+media_player_style_default|app/src/main/res/values/media_player_styles.xml
+media_player_style_default_desc|app/src/main/res/values/media_player_styles.xml
+media_player_style_sheet_body|app/src/main/res/values/media_player_styles.xml
+media_player_style_sheet_note|app/src/main/res/values/media_player_styles.xml
+media_player_style_square|app/src/main/res/values/media_player_styles.xml
+media_player_style_square_desc|app/src/main/res/values/media_player_styles.xml
+media_player_style_tall|app/src/main/res/values/media_player_styles.xml
+media_player_style_tall_desc|app/src/main/res/values/media_player_styles.xml
 message_error_title|app/src/main/res/values/strings.xml
 message_information_title|app/src/main/res/values/strings.xml
 message_show_error|app/src/main/res/values/strings.xml

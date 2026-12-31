@@ -460,6 +460,16 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_source_icons_note, R.string.health_source_icons_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 84,
+            items = listOf(
+                WhatsNewItem("Island media"),
+                WhatsNewItem("Island media", com.sameerasw.essentials.data.repository.SettingsRepository.KEY_ISLAND_MEDIA_PLAYER_STYLE),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_music_note_24, R.string.media_player_style_sheet_note, R.string.media_player_style_sheet_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

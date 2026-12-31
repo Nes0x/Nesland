@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move the media player style chooser from an inline carousel to the shared swipe-dismissable bottom sheet with labeled previews. Preserve all four saved style keys and the default.
+
 - Add a local flashlight capsule/line tap preference: expand, turn off on devices with safe native control, or open Quick Settings. Restrict destructive actions to actual source taps, and retain read-only hardware safeguards.
 - Remove the redundant health-page introduction and use matching source icons in the detailed source status list.
 
