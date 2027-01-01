@@ -31,6 +31,8 @@ import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
+import com.sameerasw.essentials.ui.components.sliders.SliderPrecision
+import com.sameerasw.essentials.ui.core.cards.SettingsSectionDescription
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
@@ -42,7 +44,6 @@ import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.R
 import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels
 import kotlin.math.ceil
-import kotlin.math.roundToInt
 
 /** Preserve device configuration and automatic alignment at page scope, not each sheet opening. */
 @Composable
@@ -66,6 +67,11 @@ fun IslandPlacementSettingsUI(
 
     IslandSettingsPage(modifier = modifier) {
         IslandPreviewControls()
+        SettingsSectionDescription(
+            description = stringResource(R.string.island_alignment_precision_hint),
+            descriptionRes = R.string.island_alignment_precision_hint,
+            modifier = Modifier.padding(horizontal = 8.dp),
+        )
         NeslandSettingsCategoryPanels(
             categories = IslandPlacementCategory.entries,
             featureId = ISLAND_PLACEMENT_FEATURE_ID,
@@ -163,10 +169,8 @@ private fun PlacementPositionSettings(
                 viewModel.setIslandCameraOffsetX(it)
             },
             valueRange = 0f..100f,
-            increment = 1f,
+            precision = SliderPrecision.PERCENT,
             iconRes = R.drawable.rounded_border_left_24,
-            valueFormatter = { "%.1f%%".format(it) },
-            allowDecimals = true,
             modifier = Modifier.highlight("island_camera_offset_x_title", highlightSetting),
         )
         ConfigSliderItem(
@@ -177,10 +181,8 @@ private fun PlacementPositionSettings(
                 viewModel.setIslandCameraOffsetY(it)
             },
             valueRange = 0f..20f,
-            increment = 0.5f,
+            precision = SliderPrecision.PERCENT,
             iconRes = R.drawable.rounded_border_top_24,
-            valueFormatter = { "%.1f%%".format(it) },
-            allowDecimals = true,
             modifier = Modifier.highlight("island_camera_offset_y_title", highlightSetting),
         )
     }
@@ -203,10 +205,8 @@ private fun PlacementSizeSettings(
                 viewModel.setIslandMaxWidth(it)
             },
             valueRange = 150f..maxIslandWidth,
-            increment = 10f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_arrows_outward_24,
-            valueFormatter = { "%.1f dp".format(it) },
-            allowDecimals = true,
             modifier = Modifier.highlight("island_max_width", highlightSetting),
         )
 
@@ -227,12 +227,11 @@ private fun PlacementSizeSettings(
                     viewModel.setIslandPeekWidth(if (it >= widthLimit) 0f else it)
                 },
                 valueRange = 150f..widthLimit,
-                increment = 10f,
+                precision = SliderPrecision.DP,
                 iconRes = R.drawable.rounded_arrows_outward_24,
                 valueFormatter = {
-                    if (peekWidth <= 0f || it >= widthLimit) autoLabel else "%.1f dp".format(it)
+                    if (peekWidth <= 0f || it >= widthLimit) autoLabel else SliderPrecision.DP.format(it)
                 },
-                allowDecimals = true,
                 modifier = Modifier.highlight("island_peek_width", highlightSetting),
             )
         }
@@ -244,10 +243,8 @@ private fun PlacementSizeSettings(
                 viewModel.setIslandCameraSize(it)
             },
             valueRange = 0.05f..2.0f,
-            increment = 0.05f,
+            precision = SliderPrecision.SCALE_FACTOR,
             iconRes = R.drawable.rounded_arrows_outward_24,
-            valueFormatter = { "%.2fx".format(it) },
-            allowDecimals = true,
             modifier = Modifier.highlight("island_camera_size", highlightSetting),
         )
 
@@ -277,10 +274,8 @@ private fun PlacementSizeSettings(
                     viewModel.setIslandCutoutGap(it)
                 },
                 valueRange = 0f..16f,
-                increment = 1f,
+                precision = SliderPrecision.DP,
                 iconRes = R.drawable.rounded_arrows_outward_24,
-                valueFormatter = { "%.1f dp".format(it) },
-                allowDecimals = true,
                 modifier = Modifier.highlight("island_cutout_gap", highlightSetting),
             )
         }
@@ -292,10 +287,8 @@ private fun PlacementSizeSettings(
                 viewModel.setIslandPaddingAround(it)
             },
             valueRange = 0f..16f,
-            increment = 1f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_arrows_outward_24,
-            valueFormatter = { "%.1f dp".format(it) },
-            allowDecimals = true,
             modifier = Modifier.highlight("island_padding_around", highlightSetting),
         )
     }
@@ -319,9 +312,8 @@ private fun PlacementExpandedSettings(
                 viewModel.setIslandExpandedScale(it)
             },
             valueRange = 1f..1.3f,
-            increment = 0.02f,
+            precision = SliderPrecision.PERCENT_FACTOR,
             iconRes = R.drawable.rounded_magnify_fullscreen_24,
-            valueFormatter = { "${(it * 100).toInt()}%" },
             modifier = Modifier.highlight("island_expanded_scale", highlightSetting),
         )
 
@@ -334,9 +326,8 @@ private fun PlacementExpandedSettings(
                 viewModel.setIslandCarouselScale(it)
             },
             valueRange = 0.6f..1.6f,
-            increment = 0.05f,
+            precision = SliderPrecision.PERCENT_FACTOR,
             iconRes = R.drawable.rounded_magnify_fullscreen_24,
-            valueFormatter = { "${(it * 100).roundToInt()}%" },
             modifier = Modifier.highlight("island_carousel_scale", highlightSetting),
         )
 
@@ -348,10 +339,8 @@ private fun PlacementExpandedSettings(
                 viewModel.setIslandExpandedWidth(it)
             },
             valueRange = 200f..maxIslandWidth,
-            increment = 10f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_arrows_outward_24,
-            valueFormatter = { "%.1f dp".format(it) },
-            allowDecimals = true,
             modifier = Modifier.highlight("island_expanded_width", highlightSetting),
         )
 
@@ -363,9 +352,8 @@ private fun PlacementExpandedSettings(
                 viewModel.setIslandExpandedOffsetY(it)
             },
             valueRange = 0f..120f,
-            increment = 2f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_south_24,
-            valueFormatter = { "${it.toInt()} dp" },
             modifier = Modifier.highlight("island_expanded_offset_y", highlightSetting),
         )
     }
@@ -387,9 +375,8 @@ private fun PlacementShapeSettings(
                 viewModel.setIslandExpandedRoundness(it)
             },
             valueRange = 0f..80f,
-            increment = 2f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_rounded_corner_24,
-            valueFormatter = { "${it.toInt()} dp" },
             modifier = Modifier.highlight("island_expanded_roundness", highlightSetting),
         )
 
@@ -401,9 +388,8 @@ private fun PlacementShapeSettings(
                 viewModel.setIslandExpandedPadding(it)
             },
             valueRange = 8f..48f,
-            increment = 2f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_screenshot_region_24,
-            valueFormatter = { "${it.toInt()} dp" },
             modifier = Modifier.highlight("island_expanded_padding", highlightSetting),
         )
 
@@ -415,9 +401,8 @@ private fun PlacementShapeSettings(
                 viewModel.setIslandExpandedTopPadding(it)
             },
             valueRange = 0f..40f,
-            increment = 2f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_vertical_align_top_24,
-            valueFormatter = { "${it.toInt()} dp" },
             modifier = Modifier.highlight("island_expanded_top_padding", highlightSetting),
         )
 
@@ -429,9 +414,8 @@ private fun PlacementShapeSettings(
                 viewModel.setIslandExpandedBottomPadding(it)
             },
             valueRange = 0f..40f,
-            increment = 2f,
+            precision = SliderPrecision.DP,
             iconRes = R.drawable.rounded_vertical_align_bottom_24,
-            valueFormatter = { "${it.toInt()} dp" },
             modifier = Modifier.highlight("island_expanded_bottom_padding", highlightSetting),
         )
     }
@@ -459,9 +443,8 @@ private fun PlacementEdgeSettings(
                     viewModel.setIslandLandscapeTopSpacing(it)
                 },
                 valueRange = 0f..60f,
-                increment = 0.5f,
+                precision = SliderPrecision.DP,
                 iconRes = R.drawable.rounded_vertical_align_top_24,
-                valueFormatter = { "%.1f dp".format(it) },
                 modifier = Modifier.highlight("island_landscape_top_spacing", highlightSetting),
             )
         }
@@ -507,10 +490,8 @@ private fun PlacementEdgeSettings(
                     viewModel.setIslandBondScale(it)
                 },
                 valueRange = 0.1f..3f,
-                increment = 0.05f,
+                precision = SliderPrecision.SCALE_FACTOR,
                 iconRes = R.drawable.rounded_arrows_outward_24,
-                valueFormatter = { "%.2fx".format(it) },
-                allowDecimals = true,
                 modifier = Modifier.highlight("island_bond_scale", highlightSetting),
             )
         }

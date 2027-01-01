@@ -388,7 +388,6 @@ class MainViewModel : ViewModel() {
     val isIslandShowCalendar = mutableStateOf(false)
     val isIslandShowConsciousGate = mutableStateOf(true)
     val isIslandShowTimeBattery = mutableStateOf(false)
-    val isIslandBatteryPeekAlerts = mutableStateOf(true)
     val isIslandShowBattery = mutableStateOf(false)
     val isIslandShowFlashlight = mutableStateOf(true)
     val islandBatteryStyle = mutableStateOf(SettingsRepository.ISLAND_BATTERY_STYLE_RING)
@@ -397,8 +396,6 @@ class MainViewModel : ViewModel() {
     val isIslandBatteryPercentageConditional = mutableStateOf(false)
     val isIslandBatteryStatusIcon = mutableStateOf(false)
     val isIslandBatteryIconConditional = mutableStateOf(false)
-    val isIslandBatteryOnlyLow = mutableStateOf(false)
-    val isIslandDevicesBatteryOnlyLow = mutableStateOf(false)
     val islandLongPressAction = mutableStateOf<Action?>(null)
     val islandSlideMode = mutableStateOf("none")
     val isIslandSlideTrack = mutableStateOf(false)
@@ -2443,7 +2440,6 @@ class MainViewModel : ViewModel() {
         isIslandShowCalendar.value = settingsRepository.isIslandShowCalendarEnabled()
         isIslandShowConsciousGate.value = settingsRepository.isIslandShowConsciousGateEnabled()
         isIslandShowTimeBattery.value = settingsRepository.isIslandShowTimeBatteryEnabled()
-        isIslandBatteryPeekAlerts.value = settingsRepository.isIslandBatteryPeekAlertsEnabled()
         isIslandShowBattery.value = settingsRepository.isIslandShowBatteryEnabled()
         isIslandShowFlashlight.value = settingsRepository.isIslandShowFlashlightEnabled()
         islandBatteryStyle.value = settingsRepository.getIslandBatteryStyle()
@@ -2452,8 +2448,6 @@ class MainViewModel : ViewModel() {
         isIslandBatteryPercentageConditional.value = settingsRepository.isIslandBatteryPercentageConditional()
         isIslandBatteryStatusIcon.value = settingsRepository.isIslandBatteryStatusIconEnabled()
         isIslandBatteryIconConditional.value = settingsRepository.isIslandBatteryIconConditional()
-        isIslandBatteryOnlyLow.value = settingsRepository.isIslandBatteryOnlyLowEnabled()
-        isIslandDevicesBatteryOnlyLow.value = settingsRepository.isIslandDevicesBatteryOnlyLowEnabled()
         islandLongPressAction.value = settingsRepository.getIslandLongPressAction()
         islandSlideMode.value = settingsRepository.getIslandSlideMode()
         isIslandSlideTrack.value = settingsRepository.isIslandSlideTrackEnabled()
@@ -5961,24 +5955,9 @@ class MainViewModel : ViewModel() {
         settingsRepository.setIslandShowBatteryEnabled(enabled)
     }
 
-    fun setIslandBatteryPeekAlerts(enabled: Boolean) {
-        isIslandBatteryPeekAlerts.value = enabled
-        settingsRepository.setIslandBatteryPeekAlertsEnabled(enabled)
-    }
-
     fun setIslandBatteryPercentageEnabled(enabled: Boolean) {
         isIslandBatteryPercentageEnabled.value = enabled
         settingsRepository.setIslandBatteryPercentageEnabled(enabled)
-    }
-
-    fun setIslandDevicesBatteryOnlyLow(enabled: Boolean) {
-        isIslandDevicesBatteryOnlyLow.value = enabled
-        settingsRepository.setIslandDevicesBatteryOnlyLowEnabled(enabled)
-    }
-
-    fun setIslandBatteryOnlyLow(enabled: Boolean) {
-        isIslandBatteryOnlyLow.value = enabled
-        settingsRepository.setIslandBatteryOnlyLowEnabled(enabled)
     }
 
     fun setIslandBatteryIconConditional(enabled: Boolean) {

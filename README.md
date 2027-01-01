@@ -10,6 +10,8 @@ Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FO
 
 Customize the Island through focused settings pages and panels in Position and size, Visuals, Daily overview, Visibility, Timing, Touch and gestures, and Vibrations. Preview controls and master switches stay on the parent screen when applicable.
 
+Tap a geometry value to enter it precisely, or hold the step buttons for larger adjustments. Under Island → Sources → Battery or Devices, choose when the battery stays visible and when alerts appear.
+
 ## Screenshots
 
 <p align="center">

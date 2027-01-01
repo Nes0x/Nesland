@@ -13,29 +13,37 @@ import pl.nes0x.taskerislandintegration.design.contextMenuFocus
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -63,8 +71,7 @@ import com.sameerasw.essentials.ui.core.cards.settingSummary
 import com.sameerasw.essentials.ui.core.cards.settingDetails
 import com.sameerasw.essentials.ui.core.cards.settingsRowHelp
 import com.sameerasw.essentials.ui.core.cards.SettingsHelpIcon
-import java.math.BigDecimal
-import java.math.RoundingMode
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -76,7 +83,7 @@ fun ConfigSliderItem(
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
     steps: Int = 0,
     increment: Float = 0.1f,
-    valueFormatter: (Float) -> String = { "%.0f".format(it) },
+    valueFormatter: ((Float) -> String)? = null,
     onValueChangeFinished: (() -> Unit)? = null,
     enabled: Boolean = true,
     iconRes: Int = 0,
@@ -91,9 +98,9 @@ fun ConfigSliderItem(
     helpText: String? = null,
     helpTextRes: Int? = null,
     trailingContent: (@Composable () -> Unit)? = null,
+    precision: SliderPrecision? = null,
 ) {
     val view = LocalView.current
-    val context = LocalContext.current
     val finalIconRes = icon ?: iconRes
     val label = title ?: stringResource(requireNotNull(titleRes))
     val descriptionCandidate = settingSummary(subtitle ?: description, descriptionRes, titleRes)
@@ -109,7 +116,19 @@ fun ConfigSliderItem(
     val rowHelp = remember(descriptionPart, help) { settingsRowHelp(descriptionPart, help) }
     val finalDescription = rowHelp.summary
 
-    val decimals = allowDecimals
+    val decimals = precision != null || allowDecimals
+    val formatter: (Float) -> String = valueFormatter ?: precision?.let { it::format } ?: { "%.0f".format(it) }
+    val formattedValue = if (showValue) formatter(value) else ""
+    val directEntry = precision != null && formattedValue.isNotBlank()
+
+    fun step(direction: Int, coarse: Boolean = false) {
+        val next = stepSliderValue(value, increment, direction, valueRange, precision, coarse)
+        if (next != value) {
+            HapticUtil.performVirtualKeyHaptic(view)
+            onValueChange(next)
+            onValueChangeFinished?.invoke()
+        }
+    }
 
     Column(
         modifier =
@@ -142,8 +161,7 @@ fun ConfigSliderItem(
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
-                    val formattedValue = if (showValue) valueFormatter(value) else ""
-                    val titleText = if (formattedValue.isNotBlank()) "$label: $formattedValue" else label
+                    val titleText = if (!directEntry && formattedValue.isNotBlank()) "$label: $formattedValue" else label
                     Text(
                         text = titleText,
                         style = MaterialTheme.typography.bodyMedium,
@@ -164,6 +182,14 @@ fun ConfigSliderItem(
                         )
                     }
                 }
+                if (directEntry) {
+                    val editValue = stringResource(R.string.action_set_value)
+                    TextButton(
+                        onClick = { showValueEntry = true },
+                        enabled = enabled,
+                        modifier = Modifier.semantics { contentDescription = "$editValue: $formattedValue" },
+                    ) { Text(formattedValue) }
+                }
                 SettingsHelpIcon(label, rowHelp.message)
                 trailingContent?.invoke()
             }
@@ -177,11 +203,17 @@ fun ConfigSliderItem(
                         value = value,
                         valueRange = valueRange,
                         decimals = decimals,
+                        precision = precision,
                         onSubmit = { entered ->
                             showValueEntry = false
                             HapticUtil.performVirtualKeyHaptic(view)
-                            onValueChange(entered.coerceIn(valueRange))
-                            onValueChangeFinished?.invoke()
+                            if (enabled) {
+                                val next = precision?.normalize(entered, valueRange) ?: entered.coerceIn(valueRange)
+                                if (next != value) {
+                                    onValueChange(next)
+                                    onValueChangeFinished?.invoke()
+                                }
+                            }
                         },
                     )
                 }
@@ -222,36 +254,20 @@ fun ConfigSliderItem(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(
-                onClick = {
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    val newValue =
-                        (
-                            BigDecimal
-                                .valueOf(value.toDouble())
-                                .subtract(BigDecimal.valueOf(increment.toDouble()))
-                                .setScale(2, RoundingMode.HALF_UP)
-                        ).toFloat()
-                    onValueChange(newValue.coerceIn(valueRange))
-                    onValueChangeFinished?.invoke()
-                },
-                modifier = Modifier.padding(end = 4.dp),
+            SliderStepButton(
+                direction = -1,
                 enabled = enabled,
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.rounded_remove_24),
-                    contentDescription = stringResource(R.string.content_desc_decrease),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
+                repeat = precision != null,
+                modifier = Modifier.padding(end = 4.dp),
+                onStep = { coarse -> step(-1, coarse) },
+            )
 
             Slider(
                 value = value,
                 onValueChange = {
-                    if (it != value) {
-                        HapticUtil.performSliderHaptic(view)
-                    }
-                    onValueChange(it)
+                    val next = precision?.normalize(it, valueRange) ?: it
+                    if (next != value) HapticUtil.performSliderHaptic(view)
+                    if (precision == null || next != value) onValueChange(next)
                 },
                 valueRange = valueRange,
                 steps = steps,
@@ -260,31 +276,73 @@ fun ConfigSliderItem(
                 enabled = enabled,
             )
 
-            IconButton(
-                onClick = {
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    val newValue =
-                        (
-                            BigDecimal
-                                .valueOf(value.toDouble())
-                                .add(BigDecimal.valueOf(increment.toDouble()))
-                                .setScale(2, RoundingMode.HALF_UP)
-                        ).toFloat()
-                    onValueChange(newValue.coerceIn(valueRange))
-                    onValueChangeFinished?.invoke()
-                },
-                modifier = Modifier.padding(start = 4.dp),
+            SliderStepButton(
+                direction = 1,
                 enabled = enabled,
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.rounded_add_24),
-                    contentDescription = stringResource(R.string.content_desc_increase),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
+                repeat = precision != null,
+                modifier = Modifier.padding(start = 4.dp),
+                onStep = { coarse -> step(1, coarse) },
+            )
+        }
+    }
+
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SliderStepButton(
+    direction: Int,
+    enabled: Boolean,
+    repeat: Boolean,
+    modifier: Modifier,
+    onStep: (coarse: Boolean) -> Unit,
+) {
+    val iconRes = if (direction > 0) R.drawable.rounded_add_24 else R.drawable.rounded_remove_24
+    val description = stringResource(
+        if (direction > 0) R.string.content_desc_increase else R.string.content_desc_decrease,
+    )
+    val content: @Composable () -> Unit = {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = description,
+            tint = MaterialTheme.colorScheme.primary.copy(alpha = if (enabled) 1f else 0.38f),
+        )
+    }
+
+    if (!repeat) {
+        IconButton(onClick = { onStep(false) }, modifier = modifier, enabled = enabled, content = content)
+        return
+    }
+
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    var repeating by remember { mutableStateOf(false) }
+    val latestStep by rememberUpdatedState(onStep)
+    LaunchedEffect(pressed, repeating, enabled) {
+        if (!pressed || !enabled) {
+            repeating = false
+        } else if (repeating) {
+            while (true) {
+                delay(120)
+                latestStep(true)
             }
         }
     }
 
+    Box(
+        modifier = modifier.size(48.dp).clip(CircleShape).combinedClickable(
+            interactionSource = interaction,
+            indication = androidx.compose.material3.ripple(),
+            enabled = enabled,
+            role = Role.Button,
+            onClick = { onStep(false) },
+            onLongClick = {
+                onStep(true)
+                repeating = true
+            },
+        ),
+        contentAlignment = Alignment.Center,
+    ) { content() }
 }
 
 @Composable
@@ -292,16 +350,19 @@ private fun SliderValueEntry(
     value: Float,
     valueRange: ClosedFloatingPointRange<Float>,
     decimals: Boolean,
+    precision: SliderPrecision?,
     onSubmit: (Float) -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
     var text by remember {
-        val start = if (decimals) value.toString() else value.toInt().toString()
+        val start = precision?.entryText(value) ?: if (decimals) value.toString() else value.toInt().toString()
         mutableStateOf(TextFieldValue(start, TextRange(0, start.length)))
     }
 
     fun submit() {
-        text.text.trim().replace(',', '.').toFloatOrNull()?.let(onSubmit)
+        text.text.trim().replace(',', '.').toFloatOrNull()?.takeIf { it.isFinite() }?.let { entered ->
+            onSubmit(precision?.fromEntryValue(entered) ?: entered)
+        }
     }
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
@@ -324,7 +385,9 @@ private fun SliderValueEntry(
                 label = { TranslatableText(R.string.slider_value_label) },
                 supportingText = {
                     Text(
-                        if (decimals) {
+                        if (precision != null) {
+                            "${precision.format(valueRange.start)} - ${precision.format(valueRange.endInclusive)}"
+                        } else if (decimals) {
                             "${valueRange.start} - ${valueRange.endInclusive}"
                         } else {
                             "${valueRange.start.toInt()} - ${valueRange.endInclusive.toInt()}"
@@ -343,7 +406,7 @@ private fun SliderValueEntry(
             IconButton(onClick = { submit() }, modifier = Modifier.padding(start = 4.dp)) {
                 Icon(
                     painter = painterResource(id = R.drawable.rounded_check_24),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.action_save),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }

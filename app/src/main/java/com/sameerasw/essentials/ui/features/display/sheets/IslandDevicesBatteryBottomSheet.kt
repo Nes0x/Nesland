@@ -63,10 +63,9 @@ fun IslandDevicesBatteryBottomSheet(
                 modifier = Modifier.padding(start = 8.dp, bottom = 4.dp),
             )
 
+            BatteryVisibilityOptions(devices = true)
             IslandBatteryOptions(
                 viewModel = viewModel,
-                onlyLow = viewModel.isIslandDevicesBatteryOnlyLow.value,
-                onOnlyLowChange = viewModel::setIslandDevicesBatteryOnlyLow,
                 devices = true,
             )
 

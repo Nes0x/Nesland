@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.utils.ClockLauncher
+import com.sameerasw.essentials.island.model.BatteryAlert
 import com.sameerasw.essentials.island.model.CompactCell
 import com.sameerasw.essentials.island.model.CompactPlacement
 import com.sameerasw.essentials.island.model.InteractionOverrides
@@ -60,6 +61,9 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL,
         SettingsRepository.KEY_ISLAND_BATTERY_STATUS_ICON,
         SettingsRepository.KEY_ISLAND_BATTERY_ONLY_LOW,
+        SettingsRepository.KEY_ISLAND_BATTERY_DISPLAY_MODE,
+        SettingsRepository.KEY_ISLAND_BATTERY_ALERT_MODE,
+        SettingsRepository.KEY_ISLAND_BATTERY_VISIBILITY_LEVEL,
         SettingsRepository.KEY_ISLAND_BATTERY_ICON_CONDITIONAL,
         SettingsRepository.KEY_ISLAND_BATTERY_PEEK_ALERTS,
         SettingsRepository.KEY_DUO_BATTERY_LOW_LEVEL,
@@ -84,7 +88,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     private var powerSave = false
     private var registered = false
     private var peekUntil = 0L
-    private var peekReason: PeekReason? = null
+    private var peekReason: BatteryAlert? = null
     private val endPeek = Runnable {
         peekReason = null
         peekUntil = 0L
@@ -96,7 +100,6 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         render()
     }
 
-    private enum class PeekReason { Charging, Saver, Low, Critical }
     private val clockTick = object : Runnable {
         override fun run() {
             readTime()
@@ -109,34 +112,33 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         override fun onReceive(c: Context?, intent: Intent?) {
             when (intent?.action) {
                 Intent.ACTION_BATTERY_CHANGED -> {
+                    val wasKnown = level in 0..100
                     val wasPlugged = charging || shielded
                     val previousSeverity = severity()
                     readBattery(intent)
-                    if ((charging || shielded) && !wasPlugged && level >= 0) {
+                    if (wasKnown && (charging || shielded) && !wasPlugged && level in 0..100) {
                         if (settings.getBoolean(SettingsRepository.KEY_ISLAND_BATTERY_CHARGING_ANIM, false)) {
-                            playEffect(OutlineEffect(chargingOutlineColor(settings), OutlineEffect.Style.Trace, shadow = true))
+                            playEffect(OutlineEffect(chargingOutlineColor(settings), OutlineEffect.Style.Trace, shadow = true), BatteryAlert.Charging)
                         }
-                        render()
-                        peek(PeekReason.Charging)
+                        peek(BatteryAlert.Charging)
                         return
                     }
                     val plugged = charging || shielded
                     val severity = severity()
-                    if (!plugged && level >= 0 && severity > previousSeverity) {
+                    if (wasKnown && !plugged && level in 0..100 && severity > previousSeverity) {
                         if (severity == 2 && settings.getBoolean(SettingsRepository.KEY_ISLAND_BATTERY_CRITICAL_ANIM, false)) {
-                            playEffect(OutlineEffect(criticalOutlineColor(settings), OutlineEffect.Style.Pulse, shadow = true))
+                            playEffect(OutlineEffect(criticalOutlineColor(settings), OutlineEffect.Style.Pulse, shadow = true), BatteryAlert.Critical)
                         }
-                        render()
-                        peek(if (severity == 2) PeekReason.Critical else PeekReason.Low)
+                        peek(if (severity == 2) BatteryAlert.Critical else BatteryAlert.Low)
                         return
                     }
                 }
                 PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> {
+                    val wasKnown = level in 0..100
                     val wasSaving = powerSave
                     readBattery(null)
-                    if (powerSave && !wasSaving && level >= 0) {
-                        render()
-                        peek(PeekReason.Saver)
+                    if (wasKnown && powerSave && !wasSaving && level in 0..100) {
+                        peek(BatteryAlert.Saver)
                         return
                     }
                 }
@@ -155,6 +157,8 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     }
 
     override fun onStart() {
+        // Establish the initial state before the sticky broadcast: service startup is not a new charging event.
+        readBattery(null)
         context.registerReceiver(
             receiver,
             IntentFilter().apply {
@@ -176,6 +180,8 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         ctx?.mainHandler?.removeCallbacks(endPeek)
         ctx?.mainHandler?.removeCallbacks(endEffect)
         effect = null
+        peekReason = null
+        peekUntil = 0L
         ctx?.mainHandler?.removeCallbacks(clockTick)
         if (registered) {
             try {
@@ -224,15 +230,15 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
     private fun severity(): Int = when {
         level < 0 -> 0
         level <= settings.getDuoBatteryCriticalLevel() -> 2
-        level <= settings.getDuoBatteryLowLevel() -> 1
+        level <= settings.getIslandBatteryVisibilityLevel() -> 1
         else -> 0
     }
 
-    private fun playEffect(next: OutlineEffect) {
+    private fun playEffect(next: OutlineEffect, reason: BatteryAlert) {
         val handler = ctx?.mainHandler ?: return
         effect = next
         handler.removeCallbacks(endEffect)
-        val peeks = settings.isIslandShowBatteryEnabled() && settings.isIslandBatteryPeekAlertsEnabled()
+        val peeks = settings.isIslandShowBatteryEnabled() && settings.getIslandBatteryAlertMode().includes(reason)
         val duration = if (peeks) {
             settings.getIslandPeekDurationMs()
         } else {
@@ -241,9 +247,12 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         handler.postDelayed(endEffect, duration)
     }
 
-    private fun peek(reason: PeekReason) {
+    private fun peek(reason: BatteryAlert) {
         val c = ctx ?: return
-        if (!settings.isIslandShowBatteryEnabled() || !settings.isIslandBatteryPeekAlertsEnabled()) return
+        if (!settings.isIslandShowBatteryEnabled() || !settings.getIslandBatteryAlertMode().includes(reason)) {
+            render()
+            return
+        }
         val duration = settings.getIslandPeekDurationMs()
         peekReason = reason
         peekUntil = System.currentTimeMillis() + duration
@@ -253,11 +262,11 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         c.request(PluginRequest.Peek(BATTERY_KEY, duration))
     }
 
-    private fun peekLine(reason: PeekReason): Pair<String, Boolean> = when (reason) {
-        PeekReason.Charging -> context.getString(if (shielded) R.string.island_battery_charge_limited else R.string.island_battery_charging) to shielded
-        PeekReason.Saver -> context.getString(R.string.island_battery_state_saver) to false
-        PeekReason.Low -> context.getString(R.string.island_battery_state_low) to false
-        PeekReason.Critical -> context.getString(R.string.island_battery_state_critical) to false
+    private fun peekLine(reason: BatteryAlert): Pair<String, Boolean> = when (reason) {
+        BatteryAlert.Charging -> context.getString(if (shielded) R.string.island_battery_charge_limited else R.string.island_battery_charging) to shielded
+        BatteryAlert.Saver -> context.getString(R.string.island_battery_state_saver) to false
+        BatteryAlert.Low -> context.getString(R.string.island_battery_state_low) to false
+        BatteryAlert.Critical -> context.getString(R.string.island_battery_state_critical) to false
     }
 
     private fun render() {
@@ -281,11 +290,15 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
         val showLevel = settings.isIslandBatteryPercentageEnabled() &&
             (!settings.isIslandBatteryPercentageConditional() || stateColor != null)
 
-        val lineReason = when {
-            System.currentTimeMillis() < peekUntil -> peekReason
-            charging || shielded -> PeekReason.Charging
-            else -> null
+        val activeAlert = peekReason?.takeIf {
+            System.currentTimeMillis() < peekUntil && settings.getIslandBatteryAlertMode().includes(it) &&
+                when (it) {
+                    BatteryAlert.Charging -> isCharging || isLimited
+                    BatteryAlert.Saver -> isSaving
+                    BatteryAlert.Low, BatteryAlert.Critical -> !isCharging && !isLimited && severity() > 0
+                }
         }
+        val lineReason = activeAlert ?: BatteryAlert.Charging.takeIf { charging || shielded }
 
         val timeItem = IslandItem(
             key = "time",
@@ -322,7 +335,7 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
             placement = CompactPlacement.Pinned,
             outlineAccent = displayColor,
             outlineEffect = effect,
-            companionOnly = settings.isIslandBatteryIconConditional() && stateColor == null && System.currentTimeMillis() >= peekUntil,
+            companionOnly = settings.isIslandBatteryIconConditional() && stateColor == null && activeAlert == null,
             compact = listOf(
                 CompactCell("battery") {
                     when {
@@ -350,10 +363,10 @@ class TimeBatteryPlugin : BaseIslandPlugin() {
                 )
             },
         )
-        val showBattery = showBatteryItem && batteryLevel >= 0 && (
-            !settings.isIslandBatteryOnlyLowEnabled() ||
-                batteryLevel <= settings.getDuoBatteryLowLevel() ||
-                System.currentTimeMillis() < peekUntil
+        val mode = settings.getIslandBatteryDisplayMode()
+        val showBattery = showBatteryItem && batteryLevel in 0..100 && (
+            mode.shows(batteryLevel, settings.getIslandBatteryVisibilityLevel(), isCharging || isLimited, isSaving) ||
+                activeAlert != null
             )
         publish(listOfNotNull(timeItem.takeIf { showTime }, batteryItem.takeIf { showBattery }))
     }

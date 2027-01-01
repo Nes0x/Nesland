@@ -9,6 +9,8 @@
 
 package com.sameerasw.essentials.data.repository
 
+import com.sameerasw.essentials.island.model.BatteryDisplayMode
+import com.sameerasw.essentials.island.model.BatteryAlertMode
 import com.sameerasw.essentials.utils.TemperatureUnit
 import com.sameerasw.essentials.utils.ClockAppPreference
 import com.sameerasw.essentials.island.model.IslandAnimationStyle
@@ -764,6 +766,11 @@ class SettingsRepository private constructor(
         const val KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL = "island_battery_percentage_conditional"
         const val KEY_ISLAND_BATTERY_STATUS_ICON = "island_battery_status_icon"
         const val KEY_ISLAND_BATTERY_ICON_CONDITIONAL = "island_battery_icon_conditional"
+        const val KEY_ISLAND_BATTERY_DISPLAY_MODE = "island_battery_display_mode"
+        const val KEY_ISLAND_DEVICES_BATTERY_DISPLAY_MODE = "island_devices_battery_display_mode"
+        const val KEY_ISLAND_BATTERY_ALERT_MODE = "island_battery_alert_mode"
+        const val KEY_ISLAND_BATTERY_VISIBILITY_LEVEL = "island_battery_visibility_level"
+        const val KEY_ISLAND_DEVICES_BATTERY_VISIBILITY_LEVEL = "island_devices_battery_visibility_level"
         const val KEY_ISLAND_BATTERY_ONLY_LOW = "island_battery_only_low"
         const val KEY_ISLAND_BATTERY_PEEK_ALERTS = "island_battery_peek_alerts"
         const val KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW = "island_devices_battery_only_low"
@@ -4134,7 +4141,6 @@ class SettingsRepository private constructor(
     fun setIslandShowBatteryEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_BATTERY, enabled)
 
     fun isIslandBatteryPeekAlertsEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_PEEK_ALERTS, true)
-    fun setIslandBatteryPeekAlertsEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_PEEK_ALERTS, enabled)
 
     fun getIslandBatteryStyle(): String =
         getString(KEY_ISLAND_BATTERY_STYLE, ISLAND_BATTERY_STYLE_RING) ?: ISLAND_BATTERY_STYLE_RING
@@ -4168,11 +4174,35 @@ class SettingsRepository private constructor(
     fun setIslandBatteryStatusIconEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_STATUS_ICON, enabled)
     fun isIslandBatteryPercentageConditional(): Boolean = getBoolean(KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL, false)
 
+    fun getIslandBatteryDisplayMode(devices: Boolean = false): BatteryDisplayMode =
+        BatteryDisplayMode.resolve(
+            getString(if (devices) KEY_ISLAND_DEVICES_BATTERY_DISPLAY_MODE else KEY_ISLAND_BATTERY_DISPLAY_MODE),
+            if (devices) isIslandDevicesBatteryOnlyLowEnabled() else isIslandBatteryOnlyLowEnabled(),
+            devices,
+        )
+
+    fun setIslandBatteryDisplayMode(mode: BatteryDisplayMode, devices: Boolean = false) =
+        putString(if (devices) KEY_ISLAND_DEVICES_BATTERY_DISPLAY_MODE else KEY_ISLAND_BATTERY_DISPLAY_MODE, mode.wire)
+
+    fun getIslandBatteryAlertMode(): BatteryAlertMode =
+        BatteryAlertMode.resolve(
+            getString(KEY_ISLAND_BATTERY_ALERT_MODE), isIslandBatteryPeekAlertsEnabled(),
+        )
+
+    fun setIslandBatteryAlertMode(mode: BatteryAlertMode) =
+        putString(KEY_ISLAND_BATTERY_ALERT_MODE, mode.wire)
+
+    fun getIslandBatteryVisibilityLevel(devices: Boolean = false): Int =
+        getInt(if (devices) KEY_ISLAND_DEVICES_BATTERY_VISIBILITY_LEVEL else KEY_ISLAND_BATTERY_VISIBILITY_LEVEL,
+            getDuoBatteryLowLevel()).coerceIn(1, 99)
+
+    fun setIslandBatteryVisibilityLevel(level: Int, devices: Boolean = false) =
+        putInt(if (devices) KEY_ISLAND_DEVICES_BATTERY_VISIBILITY_LEVEL else KEY_ISLAND_BATTERY_VISIBILITY_LEVEL,
+            level.coerceIn(1, 99))
+
     fun isIslandBatteryOnlyLowEnabled(): Boolean = getBoolean(KEY_ISLAND_BATTERY_ONLY_LOW, false)
-    fun setIslandBatteryOnlyLowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_ONLY_LOW, enabled)
 
     fun isIslandDevicesBatteryOnlyLowEnabled(): Boolean = getBoolean(KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW, false)
-    fun setIslandDevicesBatteryOnlyLowEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW, enabled)
     fun setIslandBatteryPercentageConditional(enabled: Boolean) = putBoolean(KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL, enabled)
 
     fun getIslandCalendarHiddenEvents(): Set<String> =

@@ -76,7 +76,7 @@ internal fun tutorialIslandItems(
                     endTimeMillis = tutorialSampleNow() + 3 * 60 * 60 * 1000L,
                     location = null,
                 )) else emptyList()
-                addAll(tutorialElementItems(example.elements, settings, requireNotNull(media), batteryOnlyLow = false,
+                addAll(tutorialElementItems(example.elements, settings, requireNotNull(media), showBattery = true,
                     onExpand = onExpand, events = events, liveItems = listOfNotNull(navigation),
                     preset = example))
                 navigation?.let(::add)
@@ -126,7 +126,7 @@ private fun tutorialElementItems(
     example: TutorialIslandExample.Elements,
     settings: SettingsRepository,
     media: TutorialMediaSample,
-    batteryOnlyLow: Boolean = settings.isIslandBatteryOnlyLowEnabled(),
+    showBattery: Boolean = settings.getIslandBatteryDisplayMode().shows(72, settings.getIslandBatteryVisibilityLevel()),
     onExpand: (String) -> Unit = {},
     events: List<UpcomingCalendarEvent> = emptyList(),
     liveItems: List<IslandItem> = emptyList(),
@@ -139,7 +139,7 @@ private fun tutorialElementItems(
         compact = listOf(CompactCell("time", edgePadded = true) { RollingText(stringResource(R.string.tutorial_sample_time)) }),
         priorityGroup = "time", chip = settings.getBoolean(SettingsRepository.KEY_ISLAND_TIME_CHIP, false),
     ))
-    if (example.battery && !batteryOnlyLow) add(IslandItem(
+    if (example.battery && showBattery) add(IslandItem(
         key = "battery", priority = IslandPriority.BATTERY, placement = CompactPlacement.Pinned,
         priorityGroup = "battery",
         compact = listOf(CompactCell("battery") {

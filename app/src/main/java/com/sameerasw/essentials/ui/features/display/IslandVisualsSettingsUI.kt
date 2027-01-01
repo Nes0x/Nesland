@@ -42,6 +42,7 @@ import com.sameerasw.essentials.island.ui.readableOnDark
 import com.sameerasw.essentials.translation.TranslatableText
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import com.sameerasw.essentials.ui.components.sliders.ConfigSliderItem
+import com.sameerasw.essentials.ui.components.sliders.SliderPrecision
 import com.sameerasw.essentials.ui.core.cards.ConfigPickerItem
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
@@ -194,9 +195,8 @@ private fun VisualLayoutSettings(
                 viewModel.setIslandFontScale(it)
             },
             valueRange = 0.8f..1.3f,
-            increment = 0.05f,
+            precision = SliderPrecision.PERCENT_FACTOR,
             iconRes = R.drawable.rounded_format_size_24,
-            valueFormatter = { "${(it * 100).toInt()}%" },
             modifier = Modifier.highlight("island_font_scale", highlightSetting),
         )
     }

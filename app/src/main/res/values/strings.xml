@@ -1242,6 +1242,7 @@
     <string name="island_battery_style_title">Battery style</string>
     <string name="island_battery_style_ring">Ring</string>
     <string name="island_battery_style_icon">Icon</string>
+    <string name="island_alignment_precision_hint">Tap a value to enter it precisely, or hold + or - to adjust faster.</string>
     <string name="slider_value_label">Value</string>
     <string name="island_font_scale_title">Font size</string>
     <string name="island_animation_speed_title">Animation speed</string>

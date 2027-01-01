@@ -1,0 +1,24 @@
+<resources>
+    <string name="battery_display_when">Show battery</string>
+    <string name="battery_display_charging">While charging</string>
+    <string name="battery_charging_or_low">Charging or low</string>
+    <string name="battery_display_alerts_only">Only on alerts</string>
+    <string name="battery_alert_when">Brief alerts</string>
+    <string name="battery_alert_off">Off</string>
+    <string name="battery_alert_all">All battery events</string>
+    <string name="battery_alert_charging">Charger connected</string>
+    <string name="battery_alert_low">Low or critical battery</string>
+    <string name="battery_alert_charging_or_low">Charger or low battery</string>
+    <string name="battery_alert_saver">Battery saver enabled</string>
+    <string name="phone_battery_display_help">Choose when the battery stays on the Island. Only on alerts hides the regular icon and uses the brief alerts you select below. Other visibility rules still apply.</string>
+    <string name="device_battery_display_help">Choose when connected device batteries stay on the Island. Only on alerts shows connection and disconnection events for devices with alerts enabled.</string>
+    <string name="phone_battery_alert_help">Choose when the battery briefly appears, even if its regular icon is hidden. Duration is shared with the Island display timing. Turn on at least one event if the battery is set to only appear on alerts.</string>
+    <string name="battery_visibility_level_title">Low battery level</string>
+    <string name="battery_visibility_level_help">Show the phone battery at or below this percentage, and use it for low battery alerts. It does not change battery colors or other device thresholds.</string>
+    <string name="battery_visibility_note">Battery visibility</string>
+    <string name="battery_visibility_note_body">Keep the battery visible only during selected states, or show brief alerts for charging, low battery and battery saver. Connected devices can appear only on alerts too.</string>
+    <string name="device_battery_visibility_level_help">Show connected device batteries at or below this percentage. This does not change phone battery alerts or battery colors.</string>
+    <string name="alignment_precision_note">Precise Island alignment</string>
+    <string name="alignment_precision_note_body">Tap a geometry value to enter it, use fine steps or hold the buttons for faster adjustment.</string>
+    <string name="battery_alert_required">Choose an alert to show the battery.</string>
+</resources>

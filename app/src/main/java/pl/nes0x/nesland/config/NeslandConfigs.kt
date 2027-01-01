@@ -51,6 +51,7 @@ object NeslandConfigs {
             put("island_show_notifications", true)
             put("island_time_battery_launcher_only", false)
             put("island_battery_only_low", false)
+            put(SettingsRepository.KEY_ISLAND_BATTERY_DISPLAY_MODE, com.sameerasw.essentials.island.model.BatteryDisplayMode.Always.wire)
             put("island_hide_live_updates", preset == NeslandPreset.MINIMAL)
             put("island_brief_enabled", preset != NeslandPreset.MINIMAL)
             put("island_max_items", when (preset) {
