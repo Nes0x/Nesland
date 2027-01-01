@@ -99,7 +99,11 @@ class AppNavigationViewModel : ViewModel() {
         }
         // Opening an element's own controls must preserve the Sources tab on Back.
         val fromSources = backStack.lastOrNull() is AppRoute.IslandRuleSources && route is AppRoute.FeatureSettings
-        if (isTwoPane && route !is AppRoute.HostedDetailPage && !fromSources) {
+        val previousFeature = backStack.lastOrNull() as? AppRoute.FeatureSettings
+        val fromCategoryIndex = route is AppRoute.FeatureSettings &&
+            previousFeature?.featureId == route.featureId &&
+            islandSettingsCategoryPage(route.featureId, route.highlightSetting) != null
+        if (isTwoPane && route !is AppRoute.HostedDetailPage && !fromSources && !fromCategoryIndex) {
             val keepUntil =
                 if (route is AppRoute.FeatureSettings) {
                     val parentId = FeatureRegistry.ALL_FEATURES.find { it.id == route.featureId }?.parentFeatureId

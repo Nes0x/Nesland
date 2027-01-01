@@ -96,7 +96,9 @@ object Destinations {
 
     fun linkTarget(route: AppRoute): DeepLinkTarget? =
         when (route) {
-            is AppRoute.FeatureSettings -> DeepLinkTarget.Feature(route.featureId)
+            is AppRoute.FeatureSettings -> DeepLinkTarget.Feature(
+                route.featureId, islandSettingsCategoryPage(route.featureId, route.highlightSetting)?.key,
+            )
             is AppRoute.TabPage -> DeepLinkTarget.Tab(route.tab)
             is AppRoute.HomeTab -> route.shellTab?.let { DeepLinkTarget.Shell(it, route.highlightSetting) } ?: DeepLinkTarget.Tab(route.tab)
             AppRoute.BuilderDiagnostics -> DeepLinkTarget.Feature(ISLAND_ISSUES_FEATURE_ID)

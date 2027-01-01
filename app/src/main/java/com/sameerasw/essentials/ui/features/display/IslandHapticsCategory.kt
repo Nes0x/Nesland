@@ -3,6 +3,7 @@ package com.sameerasw.essentials.ui.features.display
 import com.sameerasw.essentials.domain.model.SearchSetting
 import pl.nes0x.nesland.R
 import pl.nes0x.nesland.haptics.IslandHapticTarget
+import pl.nes0x.nesland.ui.design.SettingsCategoryPresentation
 import pl.nes0x.nesland.ui.design.NeslandSettingsCategory
 import pl.nes0x.nesland.ui.design.categoryForSetting
 import pl.nes0x.nesland.ui.design.categorySearchSettings
@@ -37,6 +38,10 @@ internal enum class IslandHapticsCategory(
 
     override val settings: List<SearchSetting> =
         targets.map { target -> SearchSetting(targetTitle(target), targetDescription(target), targetHighlightKey(target)) }
+
+    override val presentation: SettingsCategoryPresentation
+        get() = if (this == Elements || this == Gestures) SettingsCategoryPresentation.Page
+            else SettingsCategoryPresentation.Sheet
 
     companion object {
         const val MASTER_SETTING = "island_haptics_enabled"

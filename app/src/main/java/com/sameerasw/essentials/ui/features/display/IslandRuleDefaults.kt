@@ -32,7 +32,15 @@ internal fun IslandRuleDefaultsScreen(
     initialCategory: IslandDefaultsCategory? = null,
 ) {
     val category = initialCategory ?: islandDefaultsCategoryForHighlight(highlightSetting) ?: IslandDefaultsCategory.VISIBILITY
-    RulePage(category.title, onBack) {
+    val featureId = if (category == IslandDefaultsCategory.BRIEF) ISLAND_BRIEF_FEATURE_ID else ISLAND_BEHAVIOR_FEATURE_ID
+    val categoryPage = com.sameerasw.essentials.ui.navigation.islandSettingsCategoryPage(featureId, highlightSetting)
+    RulePage(
+        category.title,
+        onBack,
+        displayTitleRes = categoryPage?.titleRes,
+        pageLink = categoryPage?.let { com.sameerasw.essentials.domain.deeplink.DeepLinkTarget.Feature(featureId, it.key) }
+            ?: rulePageLink(category.title),
+    ) {
         CompositionLocalProvider(
             LocalHighlightSetting provides highlightSetting,
             LocalWhatsNewScope provides ISLAND_BEHAVIOR_FEATURE_ID,

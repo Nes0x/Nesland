@@ -290,7 +290,9 @@ private fun FeatureSettingsContent(
             }
 
             var showWhatIsThis by remember { mutableStateOf(false) }
-            val pageTitle = if (featureObj != null) stringResource(featureObj.title) else featureId
+            val categoryPage = com.sameerasw.essentials.ui.navigation.islandSettingsCategoryPage(featureId, highlightSetting)
+            val pageTitleRes = categoryPage?.titleRes ?: featureObj?.title
+            val pageTitle = pageTitleRes?.let { stringResource(it) } ?: featureId
             val hasMenu = featureObj != null && featureObj.aboutDescription != null
             val statusBarHeight =
                 WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -576,7 +578,10 @@ private fun FeatureSettingsContent(
                         spec =
                             BottomBarSpec(
                                 title = pageTitle,
-                                titleRes = featureObj?.title,
+                                titleRes = pageTitleRes,
+                                onCopyLink = categoryPage?.let { category ->
+                                    { Destinations.copyLink(context, featureId, category.key) }
+                                },
                                 isBeta = featureObj?.isBeta ?: false,
                                 onBack = onBack,
                                 fabIconRes = if (isIslandPage) R.drawable.rounded_play_arrow_24 else null,

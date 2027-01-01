@@ -8,7 +8,7 @@ A customizable Island for Android. See notifications, music, device status and y
 
 Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FORK.md#in-place-island-playground-mode). Your changes last only until you exit.
 
-Customize the Island through focused settings panels in Position and size, Visuals, Daily overview, Visibility, Touch and gestures, and Vibrations. Preview controls and master switches stay on the parent screen when applicable.
+Customize the Island through focused settings pages and panels in Position and size, Visuals, Daily overview, Visibility, Touch and gestures, and Vibrations. Preview controls and master switches stay on the parent screen when applicable.
 
 ## Screenshots
 
@@ -46,7 +46,7 @@ Customize the Island through focused settings panels in Position and size, Visua
 - Open **Island → Sources → Notification tracking** to create a rule from a notification. Preview matching text, choose an icon and decide whether a tap opens the notification.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
-- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.
+- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation settings page. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.
 - See which settings changed after an update, or switch off the highlights in Settings.
 - See a daily overview, media controls, timers and device information, with smooth clock and timer digits.
 - Use timer controls from your clock notification and follow downloads and installations when apps share their progress with Android.

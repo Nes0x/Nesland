@@ -34,7 +34,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandIconColorMode
 import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport
@@ -48,14 +47,11 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
 import com.sameerasw.essentials.ui.core.pickers.ISLAND_ICON_PASTEL_COLORS
-import com.sameerasw.essentials.ui.core.sheets.PersistentOrderInfoBottomSheet
-import com.sameerasw.essentials.ui.features.display.sheets.IslandAnimationOptionsBottomSheet
+import com.sameerasw.essentials.ui.features.display.sheets.IslandAnimationStyleSettings
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBorderOutlineOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandGlowOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandPulseShadowOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandShadowOptionsBottomSheet
-import com.sameerasw.essentials.ui.features.display.sheets.animationStyleSettingKeys
-import com.sameerasw.essentials.ui.features.display.sheets.opensAnimationStyleSheet
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.ui.navigation.Destinations
@@ -102,8 +98,10 @@ fun IslandVisualsSettingsUI(
     highlightSetting: String? = null,
 ) {
     IslandSettingsPage(modifier = modifier) {
-        ExpandedDarkThemeNotice()
-        IslandPreviewControls()
+        if (IslandVisualCategory.forSetting(highlightSetting)?.presentation != pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page) {
+            ExpandedDarkThemeNotice()
+            IslandPreviewControls()
+        }
         NeslandSettingsCategoryPanels(
             categories = IslandVisualCategory.entries,
             featureId = ISLAND_VISUALS_FEATURE_ID,
@@ -128,10 +126,6 @@ private fun VisualLayoutSettings(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    var showPersistentOrderInfo by rememberSaveable { mutableStateOf(false) }
-    if (showPersistentOrderInfo) {
-        PersistentOrderInfoBottomSheet(onDismissRequest = { showPersistentOrderInfo = false })
-    }
     RoundedCardContainer(
         spacing = 2.dp,
         cornerRadius = 24.dp,
@@ -185,7 +179,8 @@ private fun VisualLayoutSettings(
                 HapticUtil.performVirtualKeyHaptic(view)
                 viewModel.setIslandPersistentOrder(checked)
             },
-            onInfoClick = { showPersistentOrderInfo = true },
+            helpTextRes = R.string.island_persistent_order_info,
+            helpText = stringResource(R.string.island_persistent_order_info),
             modifier = Modifier.highlight("island_persistent_order", highlightSetting),
         )
     }
@@ -660,32 +655,8 @@ private fun VisualMotionSettings(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
+    IslandAnimationStyleSettings(viewModel, highlightSetting)
     RoundedCardContainer {
-        val animationStyle = viewModel.islandAnimation.style
-        val family = if (animationStyle.isSmoothVariant) IslandAnimationStyle.Smooth else animationStyle
-        var animationOptions by rememberSaveable(highlightSetting) {
-            mutableStateOf(opensAnimationStyleSheet(highlightSetting))
-        }
-        IconToggleItem(
-            iconRes = R.drawable.rounded_motion_play_24,
-            title = stringResource(R.string.island_animation_styles_title),
-            titleRes = R.string.island_animation_styles_title,
-            description = stringResource(family.titleRes),
-            descriptionRes = family.titleRes,
-            showToggle = false,
-            onClick = { animationOptions = true },
-            trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
-            modifier = animationStyleSettingKeys.fold(Modifier.highlight("island_animation_styles", highlightSetting)) { row, key ->
-                row.whatsNewSetting(key, ISLAND_VISUALS_FEATURE_ID)
-            },
-        )
-        if (animationOptions) {
-            IslandAnimationOptionsBottomSheet(
-                viewModel = viewModel,
-                highlightSetting = highlightSetting,
-                onDismissRequest = { animationOptions = false },
-            )
-        }
         ConfigSliderItem(
             titleRes = R.string.island_animation_speed_title,
             value = viewModel.islandAnimation.speed,

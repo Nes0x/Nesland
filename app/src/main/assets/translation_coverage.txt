@@ -90110,6 +90110,8 @@ pl|island_settings_behavior_summary
 pl|island_settings_cancel_order
 pl|island_settings_card_stage
 pl|island_settings_categories
+pl|island_settings_category_page_body
+pl|island_settings_category_page_note
 pl|island_settings_category_update_body
 pl|island_settings_category_update_note
 pl|island_settings_daily_summary

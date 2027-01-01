@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Open complex settings categories as real detail pages and keep simpler groups as swipe-dismissable panels. Show animation controls directly on their page, so pickers no longer stack over category sheets. Preserve camera settings, master gates, search and Back navigation.
+
 - Organize Daily overview, Visibility, Touch and gestures, and Vibrations into the shared categorized settings panels. Keep master switches, permission recovery, controls and older links intact.
 
 - Organize Position and size into five category sheets and share the category panel component with Visuals. Keep preview controls and camera auto-alignment at page scope, and retain settings and deep links.

@@ -620,6 +620,29 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_widgets_24, R.string.island_settings_category_update_note, R.string.island_settings_category_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 97,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID),
+            ) + com.sameerasw.essentials.ui.features.display.IslandVisualCategory.entries
+                .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, it.key) } +
+                com.sameerasw.essentials.ui.features.display.IslandBriefCategory.entries
+                    .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                    .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID, it.key) } +
+                com.sameerasw.essentials.ui.features.display.IslandInteractionCategory.entries
+                    .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                    .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID, it.key) } +
+                com.sameerasw.essentials.ui.features.display.IslandHapticsCategory.entries
+                    .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                    .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID, it.key) },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.island_settings_category_page_note, R.string.island_settings_category_page_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

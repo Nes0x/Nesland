@@ -131,7 +131,7 @@ Turn off the switch, leave the Island settings or put the app in the background 
 
 ## Appearance categories
 
-Island → Visuals keeps preview controls on the parent screen. Layout and text, colors, background and blur, outline and light effects, and animations each open the shared swipe-dismissable settings sheet. Existing advanced sheets and configuration keys are unchanged. Search and copied setting links open the owning category and reveal the exact control, including legacy options sheets. No configuration is copied or migrated.
+Island → Visuals keeps preview controls on the parent screen. Layout and text opens the shared swipe-dismissable settings sheet. Colors, background and blur, outline and light effects, and animations open dedicated hosted detail pages. Advanced pickers open above those pages without stacking category sheets. Animation styles and per-phase controls live directly on the animation page. Configuration keys are unchanged. Search and copied setting links open the owning category and reveal the exact control, including legacy options sheets. No configuration is copied or migrated.
 
 ## Position and size categories
 
@@ -139,4 +139,4 @@ Five panels cover position (automatic camera alignment, foldable profiles and of
 
 ## Overview, visibility, gesture and vibration categories
 
-Daily overview groups header, sections, lists, visuals and behavior. Visibility groups screen and lock, screen modes, and elements and apps; status bar settings keep their direct shortcut. Touch and gestures groups tap/hold, dismissal, horizontal gestures and availability. Vibrations keeps the master switch and system recovery on the parent page, with default, element, control and gesture profiles in their own panels. All use the shared settings category index and existing settings. Source and rule pages retain their original routes and scope.
+Daily overview groups header, sections, lists, visuals and behavior. Visibility groups screen and lock, screen modes, and elements and apps; status bar settings keep their direct shortcut. Touch and gestures groups tap/hold, dismissal, horizontal gestures and availability. Vibrations keeps the master switch and system recovery on the parent page, with default, element, control and gesture profiles in their own panels. All use the shared settings category index and existing settings. Larger groups such as header/section customization, tap and hold, horizontal gestures and multi-element vibration profiles use hosted detail pages; simple groups remain swipe-dismissable panels. Source and rule pages retain their original routes and scope.

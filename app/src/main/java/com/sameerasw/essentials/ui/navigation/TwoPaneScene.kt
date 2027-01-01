@@ -170,6 +170,7 @@ val LocalListPaneWidth = compositionLocalOf<Dp?> { null }
 class PaneNavigation(
     val pop: () -> Unit,
     val lastNavWasPop: () -> Boolean,
+    val navigate: ((AppRoute) -> Unit)? = null,
 )
 
 val LocalPaneNavigation = staticCompositionLocalOf<PaneNavigation?> { null }

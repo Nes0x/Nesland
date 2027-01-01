@@ -7,5 +7,7 @@
     <string name="island_visibility_category_elements_title">Elementy i aplikacje</string>
     <string name="island_visibility_category_elements_desc">Limit elementów i ukrywanie w aplikacjach źródłowych</string>
     <string name="island_settings_category_update_note">Uporządkowane ustawienia wyspy</string>
-    <string name="island_settings_category_update_body">Podsumowanie dnia, Widoczność, Dotyk i gesty oraz Wibracje mają teraz osobne panele kategorii, zamykane przesunięciem w dół.</string>
+    <string name="island_settings_category_update_body">Podsumowanie dnia, Widoczność, Dotyk i gesty oraz Wibracje mają teraz osobne ekrany i panele kategorii zamykane przesunięciem w dół.</string>
+    <string name="island_settings_category_page_note">Mniej nakładających się okien</string>
+    <string name="island_settings_category_page_body">Rozbudowane kategorie otwierają się jako osobne ekrany, a proste pozostają panelami zamykanymi przesunięciem w dół.</string>
 </resources>

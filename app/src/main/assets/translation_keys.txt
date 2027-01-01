@@ -2385,6 +2385,8 @@ island_settings_behavior_summary|app/src/main/res/values/strings.xml
 island_settings_cancel_order|app/src/main/res/values/strings.xml
 island_settings_card_stage|app/src/main/res/values/strings.xml
 island_settings_categories|app/src/main/res/values/strings.xml
+island_settings_category_page_body|app/src/main/res/values/island_visibility_categories.xml
+island_settings_category_page_note|app/src/main/res/values/island_visibility_categories.xml
 island_settings_category_update_body|app/src/main/res/values/island_visibility_categories.xml
 island_settings_category_update_note|app/src/main/res/values/island_visibility_categories.xml
 island_settings_daily_summary|app/src/main/res/values/strings.xml

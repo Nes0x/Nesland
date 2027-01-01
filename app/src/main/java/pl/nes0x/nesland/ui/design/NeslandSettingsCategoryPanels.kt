@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.domain.model.SearchSetting
 import com.sameerasw.essentials.translation.TranslatableText
@@ -27,7 +28,12 @@ import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
 import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
+import com.sameerasw.essentials.ui.navigation.AppRoute
+import com.sameerasw.essentials.ui.navigation.Destinations
+import com.sameerasw.essentials.ui.navigation.LocalPaneNavigation
 import pl.nes0x.nesland.R
+
+internal enum class SettingsCategoryPresentation { Sheet, Page }
 
 /** One metadata contract for a category row, searchable controls and existing copied links. */
 internal interface NeslandSettingsCategory {
@@ -36,6 +42,7 @@ internal interface NeslandSettingsCategory {
     val descriptionRes: Int
     val iconRes: Int
     val settings: List<SearchSetting>
+    val presentation: SettingsCategoryPresentation get() = SettingsCategoryPresentation.Sheet
     val legacyKeys: Set<String> get() = emptySet()
     val legacyPrefixes: List<String> get() = emptyList()
 
@@ -55,7 +62,8 @@ internal fun List<NeslandSettingsCategory>.categorySearchSettings(): List<Search
 /**
  * Shared index for longer settings destinations. Keep any persistent preview or master
  * controls outside this index. Only the selected category is composed; each panel uses
- * the ordinary drag-to-dismiss sheet. Manual reopening never replays an old search pulse.
+ * the ordinary drag-to-dismiss sheet or an actual hosted detail page. Manual reopening
+ * never replays an old search pulse.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,8 +73,26 @@ internal fun <T : NeslandSettingsCategory> NeslandSettingsCategoryPanels(
     highlightSetting: String?,
     content: @Composable (T, String?) -> Unit,
 ) {
+    val target = categories.categoryForSetting(highlightSetting)
+    if (target?.presentation == SettingsCategoryPresentation.Page) {
+        CompositionLocalProvider(
+            LocalHighlightSetting provides highlightSetting,
+            LocalWhatsNewScope provides featureId,
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                content(target, highlightSetting)
+            }
+        }
+        return
+    }
+
+    val context = LocalContext.current
+    val navigation = LocalPaneNavigation.current
     var selectedKey by rememberSaveable(featureId, highlightSetting) {
-        mutableStateOf(categories.categoryForSetting(highlightSetting)?.key)
+        mutableStateOf(target?.key)
     }
     var sheetHighlight by rememberSaveable(featureId, highlightSetting) { mutableStateOf(highlightSetting) }
 
@@ -83,8 +109,15 @@ internal fun <T : NeslandSettingsCategory> NeslandSettingsCategoryPanels(
                 descriptionRes = category.descriptionRes,
                 showToggle = false,
                 onClick = {
-                    sheetHighlight = null
-                    selectedKey = category.key
+                    if (category.presentation == SettingsCategoryPresentation.Page) {
+                        val route = AppRoute.FeatureSettings(featureId, category.key)
+                        val navigate = navigation?.navigate
+                        if (navigate != null) navigate(route)
+                        else Destinations.openFeature(context, featureId, category.key)
+                    } else {
+                        sheetHighlight = null
+                        selectedKey = category.key
+                    }
                 },
                 trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
                 modifier = rowModifier,

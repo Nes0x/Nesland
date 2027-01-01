@@ -2,6 +2,7 @@ package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.domain.model.SearchSetting
 import pl.nes0x.nesland.R
+import pl.nes0x.nesland.ui.design.SettingsCategoryPresentation
 import pl.nes0x.nesland.ui.design.NeslandSettingsCategory
 import pl.nes0x.nesland.ui.design.categoryForSetting
 import pl.nes0x.nesland.ui.design.categorySearchSettings
@@ -79,6 +80,10 @@ internal enum class IslandVisualCategory(
             SearchSetting(R.string.island_still_hide_media_icon_title, R.string.island_prefer_still_title, "island_still_hide_media_icon_title"),
         ),
     );
+
+    override val presentation: SettingsCategoryPresentation
+        get() = if (this == Colors || this == Background || this == Effects || this == Motion) SettingsCategoryPresentation.Page
+            else SettingsCategoryPresentation.Sheet
 
     companion object {
         fun forSetting(setting: String?): IslandVisualCategory? = entries.categoryForSetting(setting)

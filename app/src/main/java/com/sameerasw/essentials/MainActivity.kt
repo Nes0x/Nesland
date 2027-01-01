@@ -320,6 +320,7 @@ class MainActivity : AppCompatActivity() {
                             PaneNavigation(
                                 pop = { navViewModel.pop() },
                                 lastNavWasPop = { navViewModel.lastNavWasPop },
+                                navigate = navViewModel::navigate,
                             )
                         },
                 ) {

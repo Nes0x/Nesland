@@ -2,6 +2,7 @@ package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.domain.model.SearchSetting
 import pl.nes0x.nesland.R
+import pl.nes0x.nesland.ui.design.SettingsCategoryPresentation
 import pl.nes0x.nesland.ui.design.NeslandSettingsCategory
 import pl.nes0x.nesland.ui.design.categoryForSetting
 import pl.nes0x.nesland.ui.design.categorySearchSettings
@@ -54,6 +55,10 @@ internal enum class IslandInteractionCategory(
             SearchSetting(R.string.island_always_gestures_portrait_only_title, R.string.island_always_gestures_desc, "island_always_gestures_portrait_only"),
         ),
     );
+
+    override val presentation: SettingsCategoryPresentation
+        get() = if (this == Touch || this == Horizontal) SettingsCategoryPresentation.Page
+            else SettingsCategoryPresentation.Sheet
 
     companion object {
         fun forSetting(setting: String?): IslandInteractionCategory? = entries.categoryForSetting(setting)
