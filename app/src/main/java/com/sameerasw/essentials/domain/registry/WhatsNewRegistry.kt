@@ -643,6 +643,16 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_widgets_24, R.string.island_settings_category_page_note, R.string.island_settings_category_page_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 98,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.settings_category_master_note, R.string.settings_category_master_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

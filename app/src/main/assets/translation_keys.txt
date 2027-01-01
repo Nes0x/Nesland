@@ -3469,6 +3469,12 @@ setting_use_system_font_title|app/src/main/res/values/strings.xml
 setting_use_usage_access_desc|app/src/main/res/values/strings.xml
 setting_use_usage_access_summary|app/src/main/res/values/ux_settings_explanations.xml
 setting_use_usage_access_title|app/src/main/res/values/strings.xml
+settings_category_enable_in_parent|app/src/main/res/values/settings_category_gate.xml
+settings_category_master_body|app/src/main/res/values/settings_category_gate.xml
+settings_category_master_note|app/src/main/res/values/settings_category_gate.xml
+settings_category_open_page|app/src/main/res/values/settings_category_gate.xml
+settings_category_open_parent|app/src/main/res/values/settings_category_gate.xml
+settings_category_open_sheet|app/src/main/res/values/settings_category_gate.xml
 settings_config_export_failed|app/src/main/res/values/strings.xml
 settings_config_exported|app/src/main/res/values/strings.xml
 settings_config_import_failed|app/src/main/res/values/strings.xml

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_open_parent">Przejdź do głównych ustawień</string>
+    <string name="settings_category_enable_in_parent">Włącz funkcję w jej głównych ustawieniach, aby zmienić te opcje.</string>
+    <string name="settings_category_master_note">Czytelniejsze podsekcje</string>
+    <string name="settings_category_master_body">Główne przełączniki Podsumowania i Wibracji są tylko na ich głównych ekranach. Strzałka w górę otwiera panel, a strzałka w prawo osobny ekran.</string>
+    <string name="settings_category_open_sheet">Otwórz panel od dołu</string>
+    <string name="settings_category_open_page">Otwórz osobny ekran</string>
+</resources>

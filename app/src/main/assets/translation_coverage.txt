@@ -91194,6 +91194,12 @@ pl|setting_use_system_font_title
 pl|setting_use_usage_access_desc
 pl|setting_use_usage_access_summary
 pl|setting_use_usage_access_title
+pl|settings_category_enable_in_parent
+pl|settings_category_master_body
+pl|settings_category_master_note
+pl|settings_category_open_page
+pl|settings_category_open_parent
+pl|settings_category_open_sheet
 pl|settings_config_export_failed
 pl|settings_config_exported
 pl|settings_config_import_failed

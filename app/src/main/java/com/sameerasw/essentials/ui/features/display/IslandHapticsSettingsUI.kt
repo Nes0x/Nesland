@@ -48,6 +48,7 @@ import pl.nes0x.nesland.haptics.IslandHapticSettingsStore
 import pl.nes0x.nesland.haptics.IslandHapticTarget
 import pl.nes0x.nesland.haptics.IslandHapticType
 import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels
+import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryGate
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -88,29 +89,36 @@ fun IslandHapticsSettingsUI(
         settings = IslandHapticSettingsStore.update(context, session != null, transform)
     }
 
-    // Keep the master and the preference observer in the host page. Child panels
+    // Keep the master on the index and the preference observer in the host page. Child panels
     // are removed immediately on hardware/system unavailability or master disable.
     // The existing session gate also rejects callbacks from retired Playground drafts.
     CopyLinkHost(modifier = modifier) {
         IslandSettingsPage {
-            RoundedCardContainer {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_mobile_vibrate_24,
-                    title = stringResource(R.string.island_haptics_enabled_title),
-                    titleRes = R.string.island_haptics_enabled_title,
-                    description = stringResource(R.string.island_haptics_enabled_desc),
-                    descriptionRes = R.string.island_haptics_enabled_desc,
-                    isChecked = playbackReady && settings.enabled,
-                    unavailableReason = unavailableReason?.let { stringResource(it) },
-                    onUnavailableOpenSettings = islandHapticRecoveryAction(context, capabilities),
-                    onCheckedChange = { enabled ->
-                        update { it.copy(enabled = enabled) }
-                    },
-                    modifier = Modifier.highlight(IslandHapticsCategory.MASTER_SETTING, highlightSetting),
-                )
-            }
-
-            if (settings.enabled && playbackReady) {
+            NeslandSettingsCategoryGate(
+                categories = IslandHapticsCategory.entries,
+                featureId = ISLAND_HAPTICS_FEATURE_ID,
+                highlightSetting = highlightSetting,
+                canConfigure = settings.enabled && playbackReady,
+                blockedReason = unavailableReason?.let { stringResource(it) },
+                master = {
+                    RoundedCardContainer {
+                        IconToggleItem(
+                            iconRes = R.drawable.rounded_mobile_vibrate_24,
+                            title = stringResource(R.string.island_haptics_enabled_title),
+                            titleRes = R.string.island_haptics_enabled_title,
+                            description = stringResource(R.string.island_haptics_enabled_desc),
+                            descriptionRes = R.string.island_haptics_enabled_desc,
+                            isChecked = playbackReady && settings.enabled,
+                            unavailableReason = unavailableReason?.let { stringResource(it) },
+                            onUnavailableOpenSettings = islandHapticRecoveryAction(context, capabilities),
+                            onCheckedChange = { enabled ->
+                                update { it.copy(enabled = enabled) }
+                            },
+                            modifier = Modifier.highlight(IslandHapticsCategory.MASTER_SETTING, highlightSetting),
+                        )
+                    }
+                },
+            ) {
                 NeslandSettingsCategoryPanels(
                     categories = IslandHapticsCategory.entries,
                     featureId = ISLAND_HAPTICS_FEATURE_ID,

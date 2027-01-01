@@ -140,3 +140,7 @@ Five panels cover position (automatic camera alignment, foldable profiles and of
 ## Overview, visibility, gesture and vibration categories
 
 Daily overview groups header, sections, lists, visuals and behavior. Visibility groups screen and lock, screen modes, and elements and apps; status bar settings keep their direct shortcut. Touch and gestures groups tap/hold, dismissal, horizontal gestures and availability. Vibrations keeps the master switch and system recovery on the parent page, with default, element, control and gesture profiles in their own panels. All use the shared settings category index and existing settings. Larger groups such as header/section customization, tap and hold, horizontal gestures and multi-element vibration profiles use hosted detail pages; simple groups remain swipe-dismissable panels. Source and rule pages retain their original routes and scope.
+
+Master controls appear only on the parent category index. A hosted child page reached through a saved link while its feature is disabled provides a shortcut to the parent rather than repeating the master switch. System vibration availability continues to gate all haptic controls and recovery is available on the parent.
+
+Category rows use an upward chevron for swipe-dismissable bottom sheets and a right chevron for separate hosted pages, with matching localized accessibility labels.

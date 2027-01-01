@@ -41,4 +41,24 @@ class BriefSettingsSectionTest {
         toggle.performClick()
         compose.onNodeWithText("Inline options").assertDoesNotExist()
     }
+
+    @Test
+    fun childPageNeverRepeatsMasterAndDisabledChildOffersParentRecovery() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val title = app.getString(R.string.island_brief_title)
+        var enabled by mutableStateOf(true)
+        compose.setContent {
+            MaterialTheme {
+                BriefSettingsSection(enabled, { enabled = it }, IslandBriefCategory.Header.key) {
+                    Text("Child options")
+                }
+            }
+        }
+        compose.onNodeWithText(title).assertDoesNotExist()
+        compose.onNodeWithText("Child options").assertExists()
+        compose.runOnIdle { enabled = false }
+        compose.onNodeWithText(title).assertDoesNotExist()
+        compose.onNodeWithText("Child options").assertDoesNotExist()
+        compose.onNodeWithText(app.getString(R.string.settings_category_open_parent)).assertExists()
+    }
 }

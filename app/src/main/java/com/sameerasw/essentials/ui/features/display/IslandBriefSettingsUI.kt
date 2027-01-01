@@ -14,6 +14,7 @@ import androidx.compose.animation.AnimatedVisibility
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
 import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
 import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels
+import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryGate
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -106,25 +107,31 @@ internal fun BriefSettingsSection(
     highlightSetting: String?,
     content: @Composable () -> Unit,
 ) {
-    // Keep the switch visible even when the daily overview is disabled. The
-    // existing settings are only composed once enabled; their saved values stay intact.
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        RoundedCardContainer {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_calendar_today_24,
-                title = stringResource(R.string.island_brief_title),
-                titleRes = R.string.island_brief_title,
-                description = stringResource(R.string.island_brief_desc),
-                descriptionRes = R.string.island_brief_desc,
-                isChecked = enabled,
-                onCheckedChange = onEnabledChange,
-                modifier = Modifier.highlight("island_brief_enabled", highlightSetting),
-            )
-        }
-        if (enabled) content()
+        NeslandSettingsCategoryGate(
+            categories = IslandBriefCategory.entries,
+            featureId = ISLAND_BRIEF_FEATURE_ID,
+            highlightSetting = highlightSetting,
+            canConfigure = enabled,
+            master = {
+                RoundedCardContainer {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_calendar_today_24,
+                        title = stringResource(R.string.island_brief_title),
+                        titleRes = R.string.island_brief_title,
+                        description = stringResource(R.string.island_brief_desc),
+                        descriptionRes = R.string.island_brief_desc,
+                        isChecked = enabled,
+                        onCheckedChange = onEnabledChange,
+                        modifier = Modifier.highlight("island_brief_enabled", highlightSetting),
+                    )
+                }
+            },
+            content = content,
+        )
     }
 }
 

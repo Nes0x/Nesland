@@ -33,7 +33,13 @@ import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.ui.navigation.LocalPaneNavigation
 import pl.nes0x.nesland.R
 
-internal enum class SettingsCategoryPresentation { Sheet, Page }
+internal enum class SettingsCategoryPresentation(
+    val indicatorIconRes: Int,
+    val indicatorDescriptionRes: Int,
+) {
+    Sheet(R.drawable.rounded_keyboard_arrow_up_24, R.string.settings_category_open_sheet),
+    Page(R.drawable.rounded_chevron_right_24, R.string.settings_category_open_page),
+}
 
 /** One metadata contract for a category row, searchable controls and existing copied links. */
 internal interface NeslandSettingsCategory {
@@ -58,6 +64,50 @@ internal fun List<NeslandSettingsCategory>.categorySearchSettings(): List<Search
     flatMap { category ->
         listOf(SearchSetting(category.titleRes, category.descriptionRes, category.key)) + category.settings
     }
+
+/**
+ * Master controls belong to the category index, not its hosted child pages.
+ * A deep link into a disabled child remains read-only and links back to the index.
+ */
+@Composable
+internal fun NeslandSettingsCategoryGate(
+    categories: List<NeslandSettingsCategory>,
+    featureId: String,
+    highlightSetting: String?,
+    canConfigure: Boolean,
+    blockedReason: String? = null,
+    master: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val isChildPage = categories.categoryForSetting(highlightSetting)?.presentation == SettingsCategoryPresentation.Page
+    if (!isChildPage) master()
+    if (canConfigure) {
+        content()
+    } else if (isChildPage) {
+        val context = LocalContext.current
+        val navigation = LocalPaneNavigation.current
+        RoundedCardContainer {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_settings_24,
+                title = stringResource(R.string.settings_category_open_parent),
+                titleRes = R.string.settings_category_open_parent,
+                description = blockedReason ?: stringResource(R.string.settings_category_enable_in_parent),
+                descriptionRes = R.string.settings_category_enable_in_parent.takeIf { blockedReason == null },
+                showToggle = false,
+                onClick = {
+                    val navigate = navigation?.navigate
+                    if (navigation != null && navigate != null) {
+                        navigation.pop()
+                        navigate(AppRoute.FeatureSettings(featureId))
+                    } else {
+                        Destinations.openFeature(context, featureId)
+                    }
+                },
+                trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
+            )
+        }
+    }
+}
 
 /**
  * Shared index for longer settings destinations. Keep any persistent preview or master
@@ -119,7 +169,12 @@ internal fun <T : NeslandSettingsCategory> NeslandSettingsCategoryPanels(
                         selectedKey = category.key
                     }
                 },
-                trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
+                trailingContent = {
+                    Icon(
+                        painterResource(category.presentation.indicatorIconRes),
+                        contentDescription = stringResource(category.presentation.indicatorDescriptionRes),
+                    )
+                },
                 modifier = rowModifier,
             )
         }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_open_parent">Open main settings</string>
+    <string name="settings_category_enable_in_parent">Enable this feature in its main settings to configure these options.</string>
+    <string name="settings_category_master_note">Cleaner subcategory screens</string>
+    <string name="settings_category_master_body">Daily overview and vibration master switches appear only on their main settings screens. An up arrow opens a bottom panel; a right arrow opens a separate screen.</string>
+    <string name="settings_category_open_sheet">Open bottom panel</string>
+    <string name="settings_category_open_page">Open separate screen</string>
+</resources>
