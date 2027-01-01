@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_visibility_category_screen_title">Screen and lock</string>
+    <string name="island_visibility_category_screen_desc">Lock screen, display state and notification shade</string>
+    <string name="island_visibility_category_modes_title">Screen modes</string>
+    <string name="island_visibility_category_modes_desc">Landscape, orientation and full screen</string>
+    <string name="island_visibility_category_elements_title">Elements and apps</string>
+    <string name="island_visibility_category_elements_desc">Element limit and hiding in source apps</string>
+    <string name="island_settings_category_update_note">Organized Island settings</string>
+    <string name="island_settings_category_update_body">Daily overview, visibility, touch and gestures, and vibrations now use focused panels that can be dismissed by swiping down.</string>
+</resources>

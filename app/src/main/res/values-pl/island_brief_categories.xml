@@ -1,0 +1,8 @@
+<resources>
+    <string name="island_brief_category_header_desc">Zegar, data, bateria, sieć i najbliższy alarm</string>
+    <string name="island_brief_category_sections_desc">Kolejność sekcji, urządzenia, kalendarz i bieżące aktywności</string>
+    <string name="island_brief_category_section_order_title">Kolejność i widoczność sekcji</string>
+    <string name="island_brief_category_lists_desc">Powiadomienia i ukryte elementy pod podsumowaniem</string>
+    <string name="island_brief_category_visuals_desc">Przezroczystość elementów, układ nagłówka i czcionka zegara</string>
+    <string name="island_brief_category_behavior_desc">Pozostawianie podsumowania otwartego i wyszukiwanie aplikacji</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_interaction_touch_title">Dotknięcie i przytrzymanie</string>
+    <string name="island_interaction_touch_desc">Otwieranie aplikacji, zwijanie i przytrzymanie wyspy</string>
+    <string name="island_interaction_dismiss_title">Ukrywanie i zmiana dymków</string>
+    <string name="island_interaction_dismiss_desc">Gest odrzucania i przełączanie dymków</string>
+    <string name="island_interaction_horizontal_title">Gesty poziome</string>
+    <string name="island_interaction_horizontal_desc">Głośność, jasność, tryb dźwięku i multimedia</string>
+    <string name="island_interaction_availability_title">Dostępność gestów</string>
+    <string name="island_interaction_availability_desc">Podpowiedzi, pełny ekran i ukryta wyspa</string>
+</resources>

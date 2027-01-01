@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_interaction_touch_title">Tap and hold</string>
+    <string name="island_interaction_touch_desc">Opening apps, collapsing and holding the Island</string>
+    <string name="island_interaction_dismiss_title">Dismiss and switch</string>
+    <string name="island_interaction_dismiss_desc">Dismissal gestures and switching between bubbles</string>
+    <string name="island_interaction_horizontal_title">Horizontal gestures</string>
+    <string name="island_interaction_horizontal_desc">Volume, brightness, sound mode and media controls</string>
+    <string name="island_interaction_availability_title">Gesture availability</string>
+    <string name="island_interaction_availability_desc">Hints, full screen and hidden Island</string>
+</resources>

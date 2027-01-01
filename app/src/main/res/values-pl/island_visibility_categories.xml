@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_visibility_category_screen_title">Ekran i blokada</string>
+    <string name="island_visibility_category_screen_desc">Ekran blokady, stan ekranu i panel powiadomień</string>
+    <string name="island_visibility_category_modes_title">Tryby ekranu</string>
+    <string name="island_visibility_category_modes_desc">Widok poziomy, orientacja i pełny ekran</string>
+    <string name="island_visibility_category_elements_title">Elementy i aplikacje</string>
+    <string name="island_visibility_category_elements_desc">Limit elementów i ukrywanie w aplikacjach źródłowych</string>
+    <string name="island_settings_category_update_note">Uporządkowane ustawienia wyspy</string>
+    <string name="island_settings_category_update_body">Podsumowanie dnia, Widoczność, Dotyk i gesty oraz Wibracje mają teraz osobne panele kategorii, zamykane przesunięciem w dół.</string>
+</resources>

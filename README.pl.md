@@ -12,7 +12,7 @@ W sekcji **Wyspa → Źródła → Śledzenie powiadomień** możesz nauczyć wy
 
 W [**Wyspa → Plac zabaw**](docs/ISLAND_FORK.md#in-place-island-playground-mode) sprawdzisz ustawienia i przykładowe aktywności bezpośrednio na wyspie, bez zapisywania testowanych zmian.
 
-W sekcjach Wyspa → Położenie i rozmiar oraz Wygląd ustawienia znajdziesz w osobnych panelach. Podgląd pozostaje dostępny na głównym ekranie.
+W sekcjach Położenie i rozmiar, Wygląd, Podsumowanie dnia, Widoczność, Dotyk i gesty oraz Wibracje ustawienia znajdziesz w osobnych panelach. Podgląd i główne przełączniki pozostają na głównym ekranie, jeśli są dostępne.
 
 ## Zrzuty ekranu
 

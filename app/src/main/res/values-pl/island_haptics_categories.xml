@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_haptics_category_elements_desc">Pigułki, linia, elementy i powiadomienia</string>
+    <string name="island_haptics_category_controls_title">Przyciski i przełączniki</string>
+    <string name="island_haptics_category_controls_desc">Wibracje podczas naciskania i przełączania</string>
+    <string name="island_haptics_category_gestures_desc">Gesty, przytrzymanie oraz ruch wyspy</string>
+</resources>

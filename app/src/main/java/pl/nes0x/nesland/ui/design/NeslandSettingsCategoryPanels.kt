@@ -24,6 +24,7 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
+import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
 import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import pl.nes0x.nesland.R
@@ -93,7 +94,10 @@ internal fun <T : NeslandSettingsCategory> NeslandSettingsCategoryPanels(
 
     val category = categories.firstOrNull { it.key == selectedKey }
     if (category != null) {
-        CompositionLocalProvider(LocalHighlightSetting provides sheetHighlight) {
+        CompositionLocalProvider(
+            LocalHighlightSetting provides sheetHighlight,
+            LocalWhatsNewScope provides featureId,
+        ) {
             EssentialsBottomSheet(
                 onDismissRequest = {
                     selectedKey = null

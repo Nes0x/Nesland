@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Organize Daily overview, Visibility, Touch and gestures, and Vibrations into the shared categorized settings panels. Keep master switches, permission recovery, controls and older links intact.
+
 - Organize Position and size into five category sheets and share the category panel component with Visuals. Keep preview controls and camera auto-alignment at page scope, and retain settings and deep links.
 
 - Organize Island appearance into swipe-dismissable layout, colors, background, outline/light effects and animation panels. Preserve preview controls, setting keys, search and deep links.
