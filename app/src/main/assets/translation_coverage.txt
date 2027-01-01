@@ -89810,6 +89810,16 @@ pl|island_panel_summary
 pl|island_peek_width_title
 pl|island_persistent_order_info
 pl|island_persistent_order_title
+pl|island_placement_categories_body
+pl|island_placement_categories_note
+pl|island_placement_edges_desc
+pl|island_placement_edges_title
+pl|island_placement_expanded_desc
+pl|island_placement_position_desc
+pl|island_placement_position_title
+pl|island_placement_shape_desc
+pl|island_placement_size_desc
+pl|island_placement_size_title
 pl|island_prefer_still_info
 pl|island_prefer_still_summary
 pl|island_prefer_still_title

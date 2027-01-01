@@ -132,3 +132,7 @@ Turn off the switch, leave the Island settings or put the app in the background 
 ## Appearance categories
 
 Island → Visuals keeps preview controls on the parent screen. Layout and text, colors, background and blur, outline and light effects, and animations each open the shared swipe-dismissable settings sheet. Existing advanced sheets and configuration keys are unchanged. Search and copied setting links open the owning category and reveal the exact control, including legacy options sheets. No configuration is copied or migrated.
+
+## Position and size categories
+
+Five panels cover position (automatic camera alignment, foldable profiles and offsets), size and spacing (width, camera size and gap), expanded view (scale, carousel, width and offset), expanded shape (roundness and padding), and landscape and edges. Visuals and Position and size use the shared `NeslandSettingsCategoryPanels` index. Keep previews and page-level automatic alignment outside the sheets, and keep shorter settings surfaces inline. The shared category metadata owns search and deep-link routing, including legacy keys.

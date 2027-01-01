@@ -455,34 +455,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_max_width_title,
-                            R.string.island_max_width_desc,
-                            "island_max_width",
-                        ),
-                        SearchSetting(
-                            R.string.island_peek_width_title,
-                            R.string.island_section_placement,
-                            "island_peek_width",
-                        ),
-                        SearchSetting(
-                            R.string.island_camera_position_title,
-                            R.string.island_camera_position_center,
-                            "island_camera_position",
-                        ),
-                        SearchSetting(
-                            R.string.island_expanded_scale_title,
-                            R.string.island_expanded_scale_desc,
-                            "island_expanded_scale",
-                        ),
-                        SearchSetting(
-                            R.string.island_carousel_scale_title,
-                            R.string.island_carousel_scale_title,
-                            "island_carousel_scale",
-                        ),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandPlacementCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 

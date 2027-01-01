@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_placement_position_title">Position</string>
+    <string name="island_placement_position_desc">Camera alignment and horizontal or vertical position</string>
+    <string name="island_placement_size_title">Size and spacing</string>
+    <string name="island_placement_size_desc">Width, camera cutout and surrounding space</string>
+    <string name="island_placement_expanded_desc">Scale, width and vertical position</string>
+    <string name="island_placement_shape_desc">Rounded corners and inner spacing</string>
+    <string name="island_placement_edges_title">Landscape and edges</string>
+    <string name="island_placement_edges_desc">Top spacing and attachment to the screen edge</string>
+    <string name="island_placement_categories_note">Organized position and size</string>
+    <string name="island_placement_categories_body">Find position, size, expanded layout and landscape settings in separate swipe-dismissable panels.</string>
+</resources>

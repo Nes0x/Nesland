@@ -2,16 +2,19 @@ package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.domain.model.SearchSetting
 import pl.nes0x.nesland.R
+import pl.nes0x.nesland.ui.design.NeslandSettingsCategory
+import pl.nes0x.nesland.ui.design.categoryForSetting
+import pl.nes0x.nesland.ui.design.categorySearchSettings
 
 /** Single registry for the visual index, search routes and inherited novelty marks. */
 internal enum class IslandVisualCategory(
-    val key: String,
-    val titleRes: Int,
-    val descriptionRes: Int,
-    val iconRes: Int,
-    val settings: List<SearchSetting>,
-    private val legacyPrefixes: List<String> = emptyList(),
-) {
+    override val key: String,
+    override val titleRes: Int,
+    override val descriptionRes: Int,
+    override val iconRes: Int,
+    override val settings: List<SearchSetting>,
+    override val legacyPrefixes: List<String> = emptyList(),
+) : NeslandSettingsCategory {
     Layout(
         "island_visual_category_layout", R.string.island_visual_layout_title,
         R.string.island_visual_layout_desc, R.drawable.rounded_format_align_center_24,
@@ -77,17 +80,9 @@ internal enum class IslandVisualCategory(
         ),
     );
 
-    private fun matches(setting: String): Boolean =
-        setting == key || settings.any { it.targetSettingHighlightKey == setting } ||
-            legacyPrefixes.any { setting.startsWith(it) }
-
     companion object {
-        fun forSetting(setting: String?): IslandVisualCategory? =
-            setting?.let { key -> entries.firstOrNull { it.matches(key) } }
+        fun forSetting(setting: String?): IslandVisualCategory? = entries.categoryForSetting(setting)
 
-        val searchableSettings: List<SearchSetting>
-            get() = entries.flatMap { category ->
-                listOf(SearchSetting(category.titleRes, category.descriptionRes, category.key)) + category.settings
-            }
+        val searchableSettings: List<SearchSetting> get() = entries.categorySearchSettings()
     }
 }

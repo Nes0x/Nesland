@@ -12,7 +12,7 @@ W sekcji **Wyspa → Źródła → Śledzenie powiadomień** możesz nauczyć wy
 
 W [**Wyspa → Plac zabaw**](docs/ISLAND_FORK.md#in-place-island-playground-mode) sprawdzisz ustawienia i przykładowe aktywności bezpośrednio na wyspie, bez zapisywania testowanych zmian.
 
-W sekcji Wyspa → Wygląd ustawisz układ, kolory, tło, obrys i efekty świetlne oraz animacje w osobnych panelach. Podgląd pozostaje dostępny na głównym ekranie wyglądu.
+W sekcjach Wyspa → Położenie i rozmiar oraz Wygląd ustawienia znajdziesz w osobnych panelach. Podgląd pozostaje dostępny na głównym ekranie.
 
 ## Zrzuty ekranu
 

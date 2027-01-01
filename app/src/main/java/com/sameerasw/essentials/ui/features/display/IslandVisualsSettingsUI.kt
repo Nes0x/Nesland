@@ -15,14 +15,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,7 +48,6 @@ import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.ColorSwatchPicker
 import com.sameerasw.essentials.ui.core.pickers.ISLAND_ICON_PASTEL_COLORS
-import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
 import com.sameerasw.essentials.ui.core.sheets.PersistentOrderInfoBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandAnimationOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.IslandBorderOutlineOptionsBottomSheet
@@ -59,9 +56,7 @@ import com.sameerasw.essentials.ui.features.display.sheets.IslandPulseShadowOpti
 import com.sameerasw.essentials.ui.features.display.sheets.IslandShadowOptionsBottomSheet
 import com.sameerasw.essentials.ui.features.display.sheets.animationStyleSettingKeys
 import com.sameerasw.essentials.ui.features.display.sheets.opensAnimationStyleSheet
-import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.highlight
-import com.sameerasw.essentials.ui.modifiers.linkKey
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
 import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.utils.HapticUtil
@@ -69,6 +64,7 @@ import com.sameerasw.essentials.viewmodels.MainViewModel
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import pl.nes0x.nesland.R
+import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels
 import pl.nes0x.nesland.ui.design.NeslandChoiceSheet
 import pl.nes0x.nesland.ui.design.SelectionStyle
 import pl.nes0x.nesland.ui.design.resourceSelectionOption
@@ -98,80 +94,27 @@ private val paletteKeys = setOf(
     SettingsRepository.KEY_ISLAND_THEMED_TEXT, SettingsRepository.KEY_ISLAND_THEMED_APP_ICONS,
 )
 
-/** Keep preview controls alive while browsing any visual category. */
+/** Preview controls stay active while a visual category sheet is open. */
 @Composable
 fun IslandVisualsSettingsUI(
     viewModel: MainViewModel,
     modifier: Modifier = Modifier,
     highlightSetting: String? = null,
 ) {
-    val target = IslandVisualCategory.forSetting(highlightSetting)
-    var selected by rememberSaveable(highlightSetting) { mutableStateOf(target?.name) }
-    var sheetHighlight by rememberSaveable(highlightSetting) { mutableStateOf(highlightSetting) }
-
     IslandSettingsPage(modifier = modifier) {
         ExpandedDarkThemeNotice()
         IslandPreviewControls()
-
-        RoundedCardContainer {
-            IslandVisualCategory.entries.forEach { category ->
-                val rowModifier = category.settings.fold(Modifier.linkKey(category.key)
-                    .whatsNewSetting(category.key, ISLAND_VISUALS_FEATURE_ID)) { row, setting ->
-                    row.whatsNewSetting(setting.targetSettingHighlightKey, ISLAND_VISUALS_FEATURE_ID)
-                }
-                IconToggleItem(
-                    iconRes = category.iconRes,
-                    title = stringResource(category.titleRes),
-                    titleRes = category.titleRes,
-                    description = stringResource(category.descriptionRes),
-                    descriptionRes = category.descriptionRes,
-                    showToggle = false,
-                    onClick = {
-                        sheetHighlight = null
-                        selected = category.name
-                    },
-                    trailingContent = { Icon(painterResource(R.drawable.rounded_chevron_right_24), null) },
-                    modifier = rowModifier,
-                )
-            }
-        }
-    }
-
-    val category = IslandVisualCategory.entries.firstOrNull { it.name == selected }
-    if (category != null) {
-        IslandVisualCategorySheet(category, viewModel, sheetHighlight) {
-            selected = null
-            sheetHighlight = null
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun IslandVisualCategorySheet(
-    category: IslandVisualCategory,
-    viewModel: MainViewModel,
-    highlightSetting: String?,
-    onDismissRequest: () -> Unit,
-) {
-    CompositionLocalProvider(LocalHighlightSetting provides highlightSetting) {
-        EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                TranslatableText(
-                    stringResId = category.titleRes,
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(start = 8.dp),
-                )
-                when (category) {
-                    IslandVisualCategory.Layout -> VisualLayoutSettings(viewModel, highlightSetting)
-                    IslandVisualCategory.Colors -> VisualColorSettings(highlightSetting)
-                    IslandVisualCategory.Background -> VisualBackgroundSettings(viewModel, highlightSetting)
-                    IslandVisualCategory.Effects -> VisualEffectsSettings(viewModel, highlightSetting)
-                    IslandVisualCategory.Motion -> VisualMotionSettings(viewModel, highlightSetting)
-                }
+        NeslandSettingsCategoryPanels(
+            categories = IslandVisualCategory.entries,
+            featureId = ISLAND_VISUALS_FEATURE_ID,
+            highlightSetting = highlightSetting,
+        ) { category, target ->
+            when (category) {
+                IslandVisualCategory.Layout -> VisualLayoutSettings(viewModel, target)
+                IslandVisualCategory.Colors -> VisualColorSettings(target)
+                IslandVisualCategory.Background -> VisualBackgroundSettings(viewModel, target)
+                IslandVisualCategory.Effects -> VisualEffectsSettings(viewModel, target)
+                IslandVisualCategory.Motion -> VisualMotionSettings(viewModel, target)
             }
         }
     }

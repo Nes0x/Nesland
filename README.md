@@ -8,7 +8,7 @@ A customizable Island for Android. See notifications, music, device status and y
 
 Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FORK.md#in-place-island-playground-mode). Your changes last only until you exit.
 
-Open Island → Visuals to customize layout, colors, background, outline and light effects, and animations in separate panels. Preview controls stay on the main appearance screen.
+Open Island → Position and size or Visuals to customize the Island through focused settings panels. Preview controls stay on the parent screen.
 
 ## Screenshots
 

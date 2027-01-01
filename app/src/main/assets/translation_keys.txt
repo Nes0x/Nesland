@@ -2085,6 +2085,16 @@ island_panel_summary|app/src/main/res/values/strings.xml
 island_peek_width_title|app/src/main/res/values/strings.xml
 island_persistent_order_info|app/src/main/res/values/strings.xml
 island_persistent_order_title|app/src/main/res/values/strings.xml
+island_placement_categories_body|app/src/main/res/values/island_placement_categories.xml
+island_placement_categories_note|app/src/main/res/values/island_placement_categories.xml
+island_placement_edges_desc|app/src/main/res/values/island_placement_categories.xml
+island_placement_edges_title|app/src/main/res/values/island_placement_categories.xml
+island_placement_expanded_desc|app/src/main/res/values/island_placement_categories.xml
+island_placement_position_desc|app/src/main/res/values/island_placement_categories.xml
+island_placement_position_title|app/src/main/res/values/island_placement_categories.xml
+island_placement_shape_desc|app/src/main/res/values/island_placement_categories.xml
+island_placement_size_desc|app/src/main/res/values/island_placement_categories.xml
+island_placement_size_title|app/src/main/res/values/island_placement_categories.xml
 island_prefer_still_info|app/src/main/res/values/strings.xml
 island_prefer_still_summary|app/src/main/res/values/ux_settings_explanations.xml
 island_prefer_still_title|app/src/main/res/values/strings.xml
