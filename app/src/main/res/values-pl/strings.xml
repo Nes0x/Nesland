@@ -2206,4 +2206,18 @@
     <string name="island_effects_update_note">Animacja łączenia dymka z wyspą zaczyna się przy ich zetknięciu. Poświata odtwarzacza i dodatku pulsuje w tym samym rytmie, niezależnie od podglądów.</string>
     <string name="whats_new_history_title">Wszystkie zmiany w jednym miejscu</string>
     <string name="whats_new_history_note">Co nowego? zachowuje wszystkie zmiany bieżącego wydania, w tym podświetlanie nowości.</string>
+    <string name="release_120_learn_title">Naucz wyspę</string>
+    <string name="release_120_learn_body">Śledź powiadomienia z aplikacji, wybieraj tekst i ikonę oraz wydzielaj wybrane informacje.</string>
+    <string name="release_120_playground_title">Plac zabaw</string>
+    <string name="release_120_playground_body">Testuj ustawienia wyspy na realistycznych przykładach i zapisuj wszystkie lub wybrane zmiany.</string>
+    <string name="release_120_diagnostics_title">Błędy i ostrzeżenia</string>
+    <string name="release_120_diagnostics_body">Sprawdź problemy, dostępność źródeł, diagnostykę i raporty awarii w jednym miejscu.</string>
+    <string name="release_120_settings_title">Czytelniejsze ustawienia</string>
+    <string name="release_120_settings_body">Uporządkowane kategorie, krótsze opisy i spójna pomoc przy opcjach.</string>
+    <string name="release_120_colors_title">Większy wybór kolorów</string>
+    <string name="release_120_colors_body">Wybierz akcent tapety dla elementów wyspy. Domyślny jest kolor główny.</string>
+    <string name="release_120_sources_title">Ulepszone źródła aktywności</string>
+    <string name="release_120_sources_body">Lepsze odświeżanie alarmów i minutników, rozpoznawanie Google Sports oraz sterowanie NFC i latarką na obsługiwanych urządzeniach.</string>
+    <string name="release_120_reliability_title">Stabilność i wydajność</string>
+    <string name="release_120_reliability_body">Lepsze przywracanie wyspy i ukrywanie paska stanu po odblokowaniu. Mniej zbędnych odświeżeń.</string>
 </resources>

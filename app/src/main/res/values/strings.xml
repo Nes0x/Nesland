@@ -2358,4 +2358,18 @@
     <string name="island_effects_update_note">Bubbles animate their connection when they touch the Island. The player and its attachment share the same glow rhythm, independent of previews.</string>
     <string name="whats_new_history_title">All changes in one place</string>
     <string name="whats_new_history_note">The update summary keeps all changes in the current release, including new feature highlights.</string>
+    <string name="release_120_learn_title">Teach the Island</string>
+    <string name="release_120_learn_body">Track notifications from apps, choose the text and icon, and extract the details you want.</string>
+    <string name="release_120_playground_title">Playground</string>
+    <string name="release_120_playground_body">Try Island settings with realistic samples and save all or selected changes.</string>
+    <string name="release_120_diagnostics_title">Errors and warnings</string>
+    <string name="release_120_diagnostics_body">Check problems, source availability, diagnostics and crash reports in one place.</string>
+    <string name="release_120_settings_title">Clearer settings</string>
+    <string name="release_120_settings_body">Organized categories, simpler descriptions and consistent contextual help.</string>
+    <string name="release_120_colors_title">More color choices</string>
+    <string name="release_120_colors_body">Choose a wallpaper accent for Island elements. The primary accent is the default.</string>
+    <string name="release_120_sources_title">Improved activity sources</string>
+    <string name="release_120_sources_body">Better alarm and timer refresh, Google Sports recognition, NFC and flashlight controls on supported devices.</string>
+    <string name="release_120_reliability_title">Stability and performance</string>
+    <string name="release_120_reliability_body">Improved Island recovery and status bar hiding after unlock; fewer unnecessary refreshes.</string>
 </resources>

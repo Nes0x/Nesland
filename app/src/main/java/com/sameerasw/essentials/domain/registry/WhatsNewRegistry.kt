@@ -676,6 +676,20 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_timing_category_update_note, R.string.island_timing_category_update_body),
             ),
         ),
+        // 1.2.0 user-facing release rollup. Preserve detailed historical highlight batches.
+        WhatsNewBatch(
+            revision = 101,
+            items = emptyList(),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.release_120_learn_title, R.string.release_120_learn_body),
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.release_120_playground_title, R.string.release_120_playground_body),
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.release_120_diagnostics_title, R.string.release_120_diagnostics_body),
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.release_120_settings_title, R.string.release_120_settings_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.release_120_colors_title, R.string.release_120_colors_body),
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.release_120_sources_title, R.string.release_120_sources_body),
+                WhatsNewNote(R.drawable.rounded_refresh_24, R.string.release_120_reliability_title, R.string.release_120_reliability_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
@@ -694,17 +708,17 @@ object WhatsNewRegistry {
         WhatsNewNote(R.drawable.rounded_download_24, R.string.welcome_feature_migration_title, R.string.welcome_feature_migration_body),
     )
 
-    // A public release can contain several append-only development batches.
-    // Move this boundary when starting the next public release cycle, never on a test rebuild.
-    private const val PREVIOUS_PUBLIC_REVISION = 56
+    // Version 1.1.0 ended at revision 73. The curated 1.2.0 rollup covers revisions
+    // 74 through 100. Start the next release with its own rollup; later unread development
+    // notes remain visible until the next rollup. Do not mix historical release notes
+    // or individual highlight registrations into the current-version sheet.
+    private const val CURRENT_RELEASE_SUMMARY_REVISION = 101
 
-    // Reopening the current update shows all its changes, not just the most recent batch.
     val latestSummary: List<WhatsNewNote> get() =
-        summaryForUpdate(PREVIOUS_PUBLIC_REVISION).ifEmpty { batches.first().notes }
+        summaryForUpdate(CURRENT_RELEASE_SUMMARY_REVISION - 1)
 
     internal fun releaseSummaryForUpdate(readThrough: Int): List<WhatsNewNote> =
-        if (readThrough >= latestRevision) emptyList()
-        else summaryForUpdate(minOf(readThrough, PREVIOUS_PUBLIC_REVISION))
+        if (readThrough >= latestRevision) emptyList() else latestSummary
 
     internal fun latestNotes(batches: List<WhatsNewBatch>): List<WhatsNewNote> =
         batches.filter { it.notes.isNotEmpty() }.maxByOrNull { it.revision }?.notes.orEmpty()

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Present a concise seven-topic 1.2.0 release summary, separate from individual feature highlights and previous releases.
+
 - Organize display timing into shared preview, expanded view and icon panels, with a separate page for app-specific durations. Preserve existing settings, copied links and search behavior.
 
 - Unify contextual help across settings and sources. Keep concise summaries visible, details in one contextual dialog, and real warnings prioritized.
