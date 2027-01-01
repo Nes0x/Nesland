@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="welcome_nesland_title">Welcome to Nesland</string>
-    <string name="welcome_nesland_subtitle">Make the Island your own. Choose how you want to get started.</string>
+    <string name="welcome_nesland_subtitle">Choose how to get started.</string>
     <string name="welcome_migration_title">Moving from Essentials?</string>
-    <string name="welcome_migration_description">Bring over your compatible Island settings.</string>
+    <string name="welcome_migration_description">Import the Island settings that Nesland supports.</string>
     <string name="welcome_migration_action">Import settings</string>
     <string name="welcome_fresh_title">Start from scratch</string>
     <string name="welcome_fresh_description">Discover the Island and set it up your way.</string>
-    <string name="welcome_start_tutorial">Tutorial</string>
+    <string name="welcome_start_tutorial">Start tutorial</string>
     <string name="welcome_skip_tutorial">Skip tutorial</string>
     <string name="migration_title">Import from Essentials</string>
     <string name="migration_conflict_title">Essentials is installed</string>
     <string name="migration_conflict_description">If both apps are active, their Islands, gestures and notification previews may overlap.</string>
-    <string name="migration_conflict_active">Essentials already has accessibility or notification access. Active Islands, gestures and previews may overlap.</string>
-    <string name="migration_conflict_manual">Choose which app handles these features yourself. Nesland changes nothing automatically.</string>
+    <string name="migration_conflict_active">Essentials already has accessibility or notification access. The two apps may show overlapping Islands or previews and respond to the same gestures.</string>
+    <string name="migration_conflict_manual">Choose which app should handle these features. Nesland won’t change them automatically.</string>
     <string name="migration_instructions">In Essentials, export your settings from Settings &gt; Backup. Choose that JSON file here.</string>
     <string name="migration_privacy">Only compatible settings will be imported. Permissions, accounts, keys and other app data stay untouched.</string>
     <string name="migration_select_title">Choose settings to import</string>
@@ -24,15 +24,15 @@
     <string name="migration_choose_another">Choose another file</string>
     <string name="migration_apply">Import selected settings</string>
     <string name="migration_confirm_title">Import these settings?</string>
-    <string name="migration_confirm_body">This replaces only selected compatible settings in Nesland. Other settings stay unchanged.</string>
+    <string name="migration_confirm_body">Only the selected settings that Nesland supports will be replaced.</string>
     <string name="migration_cancel">Cancel</string>
     <string name="migration_back">Back</string>
     <string name="migration_done">Done</string>
     <string name="migration_success">Settings imported: %1$d</string>
-    <string name="migration_success_note">Review the layout and permissions when you open the Island. Nothing has been disabled in Essentials.</string>
+    <string name="migration_success_note">Check the Island layout and permissions. All Essentials features remain as you left them.</string>
     <string name="migration_no_changes">No compatible settings were imported.</string>
     <string name="migration_apply_failed">Could not import the selected settings. Check the file and try again.</string>
     <string name="settings_tutorial_replay">Run tutorial again</string>
     <string name="settings_tutorial_replay_desc">Explore the Island, gestures and Builder.</string>
-    <string name="settings_essentials_import_desc">Import compatible settings from an Essentials backup.</string>
+    <string name="settings_essentials_import_desc">Import supported settings from an Essentials backup.</string>
 </resources>

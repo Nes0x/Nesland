@@ -20,6 +20,8 @@ The patch keeps the persisted settings schema, backup formats, provider identity
 
 Local verification used Java 21 and the pinned Island Kit composite at `e6279b8`. All 1,060 application tests passed in 175 suites with no skips, including the three failures reproduced from the previous PR run. `:app:assembleDebug` also passed. Static checks passed, including 53 tooling tests, validation of 41 locales and a reproducible translation catalog. English and Polish are complete. Other locales use English fallback for missing strings.
 
+The English and Polish wording update added search tests for both the current and previous labels. The follow-up debug build passed all 1,062 tests in 176 suites with no skips. The packaged resources contain the new labels in both languages.
+
 No emulator or physical device was available. The device checks in the table remain open, including frame timing, actual window recovery and end-to-end automation with the installed host apps.
 
 ## Integration review, 2026-12-27

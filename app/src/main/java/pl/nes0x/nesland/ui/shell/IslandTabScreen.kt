@@ -95,12 +95,20 @@ fun IslandTabScreen(
         }
 
         RoundedCardContainer(spacing = 2.dp, cornerRadius = NeslandTokens.CardCorner) {
+            val playgroundDescription = when {
+                playground -> R.string.playground_mode_active
+                !viewModel.isIslandEnabled.value -> R.string.playground_mode_disabled
+                !connected && viewModel.isAccessibilityEnabled.value -> R.string.health_service_disconnected
+                !connected -> R.string.island_status_accessibility_missing
+                else -> R.string.playground_mode_desc
+            }
             IconToggleItem(
                 iconRes = R.drawable.rounded_science_24,
                 pastelIcon = true,
                 title = stringResource(R.string.playground_mode_title),
                 titleRes = R.string.playground_mode_title,
-                description = stringResource(if (playground) R.string.playground_mode_active else R.string.playground_mode_desc),
+                description = stringResource(playgroundDescription),
+                descriptionRes = playgroundDescription,
                 isChecked = playground,
                 enabled = playground || (viewModel.isIslandEnabled.value && connected),
                 onCheckedChange = { enabled ->

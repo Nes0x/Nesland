@@ -7,13 +7,13 @@
     <string name="backup_all_title">Pełna kopia zapasowa</string>
     <string name="backup_all_desc">Zapisz wszystkie ustawienia obsługiwane przez aplikację.</string>
     <string name="backup_selected_title">Wybrane ustawienia</string>
-    <string name="backup_selected_desc">Wybierz sekcje i nazwij własną konfigurację.</string>
+    <string name="backup_selected_desc">Wybierz, co zapisać, i nazwij konfigurację.</string>
     <string name="backup_source_nesland">Z Nesland</string>
-    <string name="backup_source_nesland_desc">Wczytaj pełną kopię, własną konfigurację lub ustawienia funkcji.</string>
+    <string name="backup_source_nesland_desc">Wczytaj pełną kopię, własną konfigurację lub ustawienia jednej funkcji.</string>
     <string name="backup_choose_essentials_notice">Ten plik pochodzi z Essentials. Wybierz Import z Essentials.</string>
     <string name="backup_full_detected">To pełna kopia zapasowa. Jeśli pochodzi z Essentials, wróć i wybierz Import z Essentials.</string>
-    <string name="backup_restore_merge_desc">Wczytaj ustawienia z kopii. Pozostałe wartości zostaną bez zmian.</string>
+    <string name="backup_restore_merge_desc">Wczytaj ustawienia z kopii, a pozostałe zachowaj.</string>
     <string name="backup_restore_replace_desc">Przywróć ustawienia objęte kopią do stanu z chwili jej zapisania.</string>
-    <string name="backup_restore_replace_warning">Ustawienia, których brakuje w kopii, zostaną usunięte. Najpierw zapisz kopię bieżących ustawień.</string>
+    <string name="backup_restore_replace_warning">Ustawienia, których nie ma w kopii, zostaną usunięte. Najpierw zapisz kopię bieżących ustawień.</string>
     <string name="backup_apply_title">Zastosuj</string>
 </resources>

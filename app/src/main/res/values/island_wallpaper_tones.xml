@@ -1,11 +1,11 @@
 <resources>
     <string name="island_wallpaper_tone_title">Theme color</string>
-    <string name="island_wallpaper_tone_desc">Choose a shade from the system palette, shown as it will appear on the Island. On older Android versions, available wallpaper colors and default colors are used.</string>
+    <string name="island_wallpaper_tone_desc">The samples show how each color looks on the Island. Older Android versions use available wallpaper colors or the defaults.</string>
     <string name="island_wallpaper_tone_auto">Automatic</string>
     <string name="island_wallpaper_tone_primary">Primary</string>
     <string name="island_wallpaper_tone_secondary">Secondary</string>
     <string name="island_wallpaper_tone_tertiary">Accent</string>
     <string name="island_wallpaper_tone_neutral">Neutral</string>
-    <string name="island_wallpaper_tone_note">Choose an Island color from your theme</string>
-    <string name="island_wallpaper_tone_note_body">Choose a primary, secondary, accent or neutral shade, with a color sample. The selected role follows changes to the system palette.</string>
+    <string name="island_wallpaper_tone_note">Island theme color</string>
+    <string name="island_wallpaper_tone_note_body">Preview a shade for the Island. It follows your system colors.</string>
 </resources>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="playground_mode_title">Tryb placu zabaw</string>
-    <string name="playground_mode_desc">Włącz wyspę, aby wypróbować tymczasowe ustawienia i przykładowe aktywności.</string>
-    <string name="playground_mode_active">Zmiany znikną po wyłączeniu trybu lub wyjściu z aplikacji.</string>
-    <string name="playground_isolation_title">Bezpieczne testowanie wyspy</string>
-    <string name="playground_isolation_body">Przyciski w trybie placu zabaw sterują tylko przykładami, a wyspa nadal śledzi rzeczywiste aktywności.</string>
-    <string name="island_countdown_note">Dokładniejsze odliczanie</string>
-    <string name="island_countdown_body">Odliczanie pozostaje zgodne z zegarem także po wstrzymaniu i wznowieniu przykładowego minutnika.</string>
+    <string name="playground_mode_title">Plac zabaw</string>
+    <string name="playground_mode_desc">Wypróbuj ustawienia wyspy bez zapisywania zmian.</string>
+    <string name="playground_mode_active">Zmiany znikną po wyłączeniu trybu lub wyjściu z ustawień wyspy.</string>
+    <string name="playground_isolation_title">Testowanie przycisków wyspy</string>
+    <string name="playground_isolation_body">Na placu zabaw przyciski sterują tylko przykładami. Po wyjściu znów zobaczysz bieżące aktywności.</string>
+    <string name="island_countdown_note">Dokładniejsze minutniki</string>
+    <string name="island_countdown_body">Minutniki dokładnie odliczają czas także po wstrzymaniu i wznowieniu.</string>
     <string name="playground_demo_caller">Anna Kowalska</string>
-    <string name="playground_mode_note">Włącz tryb placu zabaw i używaj zwykłych ustawień wyspy, aby testować wygląd i przykładowe źródła bezpośrednio na wyspie. Wyłącz tryb, aby odrzucić zmiany.</string>
+    <string name="playground_mode_note">Włącz plac zabaw na karcie Wyspa i wypróbuj ustawienia. Zmiany znikną po wyjściu.</string>
     <string name="playground_sample_clock">Zegar</string>
     <string name="playground_sample_pause">Wstrzymaj</string>
     <string name="playground_sample_resume">Wznów</string>
@@ -23,8 +23,14 @@
     <string name="playground_sample_calendar">Kawa z Anną</string>
     <string name="playground_sample_location">Centrum miasta</string>
     <string name="playground_sample_calendar_name">Osobiste</string>
-    <string name="playground_sample_calendar_details">Spotkanie w kawiarni przy parku.</string>
+    <string name="playground_sample_calendar_details">Spotkajmy się w kawiarni przy parku.</string>
     <string name="playground_sample_travel">Dom</string>
     <string name="playground_sample_travel_time">Dotrzesz za 8 min</string>
     <string name="playground_sample_charging">Ładowanie</string>
+    <string name="playground_mode_disabled">Włącz wyspę, aby wypróbować ustawienia bez zapisywania zmian.</string>
+    <string-array name="keywords_playground">
+        <item>Tryb placu zabaw</item>
+        <item>Tryb testowy</item>
+        <item>Przykładowe aktywności</item>
+    </string-array>
 </resources>

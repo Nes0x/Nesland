@@ -129,7 +129,8 @@ internal fun settingsIndex(context: Context, permissions: List<PermissionItem>):
     add(R.string.island_enable_title, DeepLinkTarget.Shell(NeslandTab.ISLAND, "island_enabled"), NeslandTab.ISLAND)
     add(R.string.playground_mode_title,
         DeepLinkTarget.Shell(NeslandTab.ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
-        NeslandTab.ISLAND, R.string.playground_mode_desc)
+        NeslandTab.ISLAND, R.string.playground_mode_desc,
+        keywords = context.resources.getStringArray(R.array.keywords_playground).toList())
     add(R.string.island_source_custom_items, DeepLinkTarget.Feature(ISLAND_BEHAVIOR_FEATURE_ID, "island_source_page:nesland_cards"), NeslandTab.ISLAND,
         R.string.creator_visibility_description)
     add(R.string.ux_search_media_visibility, DeepLinkTarget.Feature(ISLAND_BEHAVIOR_FEATURE_ID, "island_source_page:media"), NeslandTab.ISLAND,

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Simplify English and Polish text for Island settings, notification rules, permissions, diagnostics, backups and compatibility mode. Search still recognizes the previous names for Playground and Notification tracking.
+
 - Keep manual compatibility pause responsive after reconnecting to the current settings store.
 - Recover registered overlay layers after wake or a configuration change. Recheck touch and gesture windows independently and keep retries bounded by the current visibility and compatibility rules.
 - Try Island settings and sample activities in Playground mode. Search opens the switch. Sample controls use local data, and leaving restores the latest live items and existing automation hides without saving the draft.

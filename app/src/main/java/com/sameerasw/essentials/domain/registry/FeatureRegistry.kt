@@ -426,6 +426,7 @@ object FeatureRegistry {
                         R.string.learn_sources_title,
                         R.string.learn_sources_desc,
                         pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK,
+                        R.array.keywords_learned_sources,
                     ),
                     SearchSetting(
                         R.string.island_source_bulk_title,

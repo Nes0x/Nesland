@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setting_app_navigation_swipe_title">Swipe navigation in app</string>
-    <string name="setting_app_navigation_swipe_desc">Swipe left or right anywhere on tab and step screens, including the tutorial and display rules. Controls keep their own gestures.</string>
-    <string name="setting_builder_step_swipe_title">Swipe between Creator tabs</string>
+    <string name="setting_app_navigation_swipe_title">Swipe between tabs and steps</string>
+    <string name="setting_app_navigation_swipe_desc">Swipe left or right to switch tabs or steps, including in the tutorial and display rules. Individual controls keep their own gestures.</string>
+    <string name="setting_builder_step_swipe_title">Swipe between Builder tabs</string>
     <string name="setting_builder_step_swipe_desc">Swipe left or right to switch between content, options and export while editing an element.</string>
 </resources>

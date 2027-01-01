@@ -3,7 +3,7 @@
     <string name="island_native_action_title">Island action</string>
     <string name="island_native_action_intro">Create and manage your own elements, or control what built-in elements show on the Island.</string>
     <string name="island_native_choose_action">Choose action</string>
-    <string name="island_native_custom_builder">Creator and commands</string>
+    <string name="island_native_custom_builder">Builder and commands</string>
     <string name="island_native_custom_hint">Create, edit or remove your own elements.</string>
     <string name="island_native_hide_all">Hide all elements</string>
     <string name="island_native_restore_all">Restore all elements</string>

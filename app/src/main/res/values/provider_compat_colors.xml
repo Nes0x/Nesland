@@ -1,11 +1,11 @@
 <resources>
-    <string name="island_icon_colors_from_content">From content</string>
-    <string name="island_icon_colors_from_content_desc">Use colors from the active element or app, with a fallback color.</string>
+    <string name="island_icon_colors_from_content">From the app or activity</string>
+    <string name="island_icon_colors_from_content_desc">Use colors from the current activity or app when available.</string>
     <string name="island_icon_colors_from_wallpaper">From wallpaper</string>
-    <string name="island_icon_colors_from_wallpaper_desc">Match the home wallpaper when Android provides its colors. App icons keep their own colors unless you enable app icon theming; photos stay unchanged.</string>
-    <string name="island_icon_colors_custom_desc">Choose your own fixed color.</string>
-    <string name="island_icon_colors_wallpaper_fallback">Use wallpaper colors as fallback</string>
-    <string name="island_icon_colors_themed_apps_desc">Tint app icons to match the selected Island colors on Android 13 or later.</string>
+    <string name="island_icon_colors_from_wallpaper_desc">Use home screen wallpaper colors when available. Photos keep their colors. App icons change only if you enable themed icons.</string>
+    <string name="island_icon_colors_custom_desc">Use a fixed color of your choice.</string>
+    <string name="island_icon_colors_wallpaper_fallback">Use wallpaper colors as a fallback</string>
+    <string name="island_icon_colors_themed_apps_desc">On Android 13 or later, match app icons to the Island colors.</string>
     <string name="island_provider_pair_refused_help">The other app refused the connection. It may need an update to support Nesland. Contact its developer if the problem persists.</string>
     <string name="island_provider_pair_retry_help">Check that the other app is installed and up to date, then try again.</string>
     <string name="island_provider_pair_copy_details">Copy compatibility details</string>

@@ -3,7 +3,7 @@
     <string name="island_clock_app_title">Clock app</string>
     <string name="island_clock_app_system">System default</string>
     <string name="island_clock_app_unavailable">Unavailable</string>
-    <string name="island_clock_app_missing">The selected app is unavailable. Android will choose a clock instead.</string>
-    <string name="island_clock_app_summary">Choose which clock opens when you tap the time.</string>
-    <string name="island_clock_app_note">Choose your preferred clock app instead of being limited to the Samsung clock.</string>
+    <string name="island_clock_app_missing">The selected clock app is unavailable. Android will choose another one.</string>
+    <string name="island_clock_app_summary">Choose which clock app opens when you tap the time.</string>
+    <string name="island_clock_app_note">You can now choose which clock app opens when you tap the time.</string>
 </resources>

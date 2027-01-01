@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="island_clock_app_title">Aplikacja zegara</string>
-    <string name="island_clock_app_system">Systemowa</string>
+    <string name="island_clock_app_system">Domyślna w systemie</string>
     <string name="island_clock_app_unavailable">Niedostępna</string>
-    <string name="island_clock_app_missing">Wybrana aplikacja jest niedostępna. Zegar wybierze Android.</string>
-    <string name="island_clock_app_summary">Wybierz zegar otwierany po dotknięciu godziny.</string>
-    <string name="island_clock_app_note">Wybierz swój ulubiony zegar, bez wymuszania aplikacji Samsunga.</string>
+    <string name="island_clock_app_missing">Wybrana aplikacja zegara jest niedostępna. Android wybierze inną.</string>
+    <string name="island_clock_app_summary">Wybierz aplikację, która otworzy się po dotknięciu godziny.</string>
+    <string name="island_clock_app_note">Teraz możesz wybrać aplikację zegara otwieraną po dotknięciu godziny.</string>
 </resources>

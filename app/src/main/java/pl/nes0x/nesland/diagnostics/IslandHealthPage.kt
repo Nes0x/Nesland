@@ -184,8 +184,9 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             DiagnosticAction(R.drawable.rounded_refresh_24, R.string.health_refresh, onClick = ::reload)
             DiagnosticAction(R.drawable.rounded_content_copy_24, R.string.health_copy,
                 description = stringResource(R.string.health_copy_desc), descriptionRes = R.string.health_copy_desc) { copyHealth(context, snapshot) }
+            val alarmDescription = if (checkingAlarm) R.string.health_alarm_checking else alarmStatusText(snapshot.facts.alarmStatus)
             DiagnosticAction(R.drawable.rounded_alarm_24, R.string.health_alarm_check,
-                description = stringResource(if (checkingAlarm) R.string.health_checking else alarmStatusText(snapshot.facts.alarmStatus)),
+                description = stringResource(alarmDescription), descriptionRes = alarmDescription,
                 enabled = !checkingAlarm) {
                 scope.launch {
                     checkingAlarm = true
@@ -201,7 +202,7 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
                 }
             }
             DiagnosticAction(R.drawable.rounded_monitor_heart_24, R.string.card_diag_title,
-                description = stringResource(R.string.ux_diagnostics_help), descriptionRes = R.string.ux_diagnostics_help) {
+                description = stringResource(R.string.ux_diagnostics_summary), descriptionRes = R.string.ux_diagnostics_summary) {
                 context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
             }
             DiagnosticAction(R.drawable.rounded_blur_on_24, R.string.island_backdrop_blur_title,
@@ -259,7 +260,7 @@ private fun IssueCard(issue: IslandIssue, onOpen: () -> Unit) {
             Text(stringResource(R.string.health_solution), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
             Text(stringResource(issue.resolution), style = MaterialTheme.typography.bodyMedium)
             if (issue.action != HealthAction.NONE) OutlinedButton(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.health_open_solution))
+                Text(stringResource(if (issue.action == HealthAction.CARDS) R.string.health_open_elements else R.string.health_open_solution))
             }
         }
     }

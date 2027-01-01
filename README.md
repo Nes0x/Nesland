@@ -6,7 +6,7 @@ A customizable Island for Android. See notifications, music, device status and y
 
 [Download](https://github.com/Nes0x/Nesland/releases) · [Changelog](CHANGELOG.md)
 
-Use [**Island > Playground mode**](docs/ISLAND_FORK.md#in-place-island-playground-mode) to try presentation settings and sample activities directly on the Island, without saving test changes.
+Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FORK.md#in-place-island-playground-mode). Your changes last only until you exit.
 
 ## Screenshots
 
@@ -39,9 +39,9 @@ Use [**Island > Playground mode**](docs/ISLAND_FORK.md#in-place-island-playgroun
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
-- In Island → Elements, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
+- In Island → Sources, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
 - Check **Island → Errors and warnings** for actual problems, recovery actions, diagnostic tools, crash reports and issue reporting.
-- Teach a missing source or track a notification through **Island → Sources → Learned sources and tracking**. Use the rule editor to filter notification text, preview it or extract a fragment with a regular expression. Custom tracking rules can also choose an icon and open the notification on tap.
+- Open **Island → Sources → Notification tracking** to create a rule from a notification. Preview matching text, choose an icon and decide whether a tap opens the notification.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
 - Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.

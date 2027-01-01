@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ux_integrations_guide_desc">Show elements, check their status and respond to Island events.</string>
-    <string name="ux_integrations_advanced_desc">Control which apps can open Nesland and find the Android broadcast name.</string>
+    <string name="ux_integrations_advanced_desc">Choose which apps can open Nesland and check the Android broadcast name.</string>
 </resources>

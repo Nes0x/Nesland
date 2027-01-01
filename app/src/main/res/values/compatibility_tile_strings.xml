@@ -1,7 +1,7 @@
 <resources>
-    <string name="compatibility_tile_label">Nesland pause</string>
+    <string name="compatibility_tile_label">Pause Nesland</string>
     <string name="compatibility_tile_paused">Paused manually</string>
-    <string name="compatibility_tile_running">Manual pause off</string>
+    <string name="compatibility_tile_running">Manual pause is off</string>
     <string name="compatibility_tile_resume">Resume Nesland</string>
     <string name="compatibility_tile_pause">Pause Nesland</string>
 </resources>

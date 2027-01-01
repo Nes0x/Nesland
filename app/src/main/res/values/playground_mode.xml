@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="playground_mode_title">Playground mode</string>
-    <string name="playground_mode_desc">Try temporary settings and sample activities while the Island is on.</string>
-    <string name="playground_mode_active">Changes disappear when you turn this off or leave the app.</string>
-    <string name="playground_isolation_title">Try the Island safely</string>
-    <string name="playground_isolation_body">Sample controls stay in Playground mode, and the Island keeps track of live activities while you experiment.</string>
-    <string name="island_countdown_note">More accurate countdowns</string>
-    <string name="island_countdown_body">Timers update when the displayed second changes, even after you pause and resume a sample.</string>
+    <string name="playground_mode_title">Playground</string>
+    <string name="playground_mode_desc">Try Island settings without saving changes.</string>
+    <string name="playground_mode_active">When you leave Island settings or turn off Playground, your changes are discarded.</string>
+    <string name="playground_isolation_title">Try Island controls</string>
+    <string name="playground_isolation_body">Playground buttons only affect the examples. Exit to see your current activities again.</string>
+    <string name="island_countdown_note">More accurate timers</string>
+    <string name="island_countdown_body">Timers stay accurate after you pause and resume them.</string>
     <string name="playground_demo_caller">Anna Kowalska</string>
-    <string name="playground_mode_note">Turn on Playground mode and use the normal Island settings to test appearance and sample sources directly on the overlay. Turn it off to discard changes.</string>
+    <string name="playground_mode_note">Open Playground in the Island tab to try settings. Changes last only until you exit.</string>
     <string name="playground_sample_clock">Clock</string>
     <string name="playground_sample_pause">Pause</string>
     <string name="playground_sample_resume">Resume</string>
     <string name="playground_sample_track">After the Rain</string>
     <string name="playground_sample_track_next">New Horizons</string>
     <string name="playground_sample_messages">Messages</string>
-    <string name="playground_sample_message">Hey! Are we still meeting at 6?</string>
+    <string name="playground_sample_message">Hi! Are we still meeting at 6 pm?</string>
     <string name="playground_sample_mark_read">Mark as read</string>
     <string name="playground_sample_download">Downloading update</string>
     <string name="playground_sample_navigation">Turn right onto Park Street</string>
@@ -23,8 +23,14 @@
     <string name="playground_sample_calendar">Coffee with Anna</string>
     <string name="playground_sample_location">City Center</string>
     <string name="playground_sample_calendar_name">Personal</string>
-    <string name="playground_sample_calendar_details">Meet at the cafe near the park.</string>
+    <string name="playground_sample_calendar_details">Meet at the café by the park.</string>
     <string name="playground_sample_travel">Home</string>
     <string name="playground_sample_travel_time">Arrival in 8 min</string>
     <string name="playground_sample_charging">Charging</string>
+    <string name="playground_mode_disabled">Turn on the Island to try settings without saving changes.</string>
+    <string-array name="keywords_playground">
+        <item>Playground mode</item>
+        <item>Test mode</item>
+        <item>Sample activities</item>
+    </string-array>
 </resources>

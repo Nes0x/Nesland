@@ -4,7 +4,7 @@
     <string name="app_tasker_label_state">Stan aplikacji</string>
     <string name="app_tasker_label_event">Event aplikacji</string>
     <string name="app_tasker_access_title">Dostęp do automatyzacji aplikacji</string>
-    <string name="app_tasker_access_summary">Zezwól zaufanym aplikacjom do automatyzacji na odczyt i zmianę ustawień oraz reagowanie na ich zmiany.</string>
+    <string name="app_tasker_access_summary">Zezwól zaufanym aplikacjom do automatyzacji na odczyt i zmianę ustawień Nesland oraz reagowanie na zmiany.</string>
     <string name="app_tasker_access_revoke_summary">Wyłączenie cofa dostęp. Po ponownym włączeniu zapisz jeszcze raz bloki aplikacji.</string>
     <string name="app_tasker_access_consent">Zezwolić zaufanym aplikacjom do automatyzacji na zmianę i odczyt obsługiwanych ustawień Nesland? Dostęp jest niezależny od akcji wyspy. Nie obejmuje zmiany uprawnień ani prywatnych danych logowania. Możesz go cofnąć w sekcji Integracje.</string>
     <string name="app_tasker_access_denied">Zezwól na automatyzację aplikacji i ponownie zapisz ten blok.</string>

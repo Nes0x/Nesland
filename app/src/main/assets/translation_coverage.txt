@@ -88704,6 +88704,7 @@ pl|haptic_subtle
 pl|haptic_tick
 pl|header_greeting_name
 pl|health_alarm_check
+pl|health_alarm_checking
 pl|health_alarm_found
 pl|health_alarm_missing_access
 pl|health_alarm_no_alarm
@@ -88768,6 +88769,7 @@ pl|health_no_configured_sources
 pl|health_no_issues
 pl|health_not_guarantee
 pl|health_notification_disconnected
+pl|health_open_elements
 pl|health_open_solution
 pl|health_paused
 pl|health_paused_short
@@ -89598,6 +89600,8 @@ pl|island_interaction_update_body
 pl|island_interaction_update_title
 pl|island_keep_on_landscape_title
 pl|island_landscape_top_spacing_title
+pl|island_language_body
+pl|island_language_note
 pl|island_launcher_mode_hide
 pl|island_launcher_mode_only
 pl|island_launcher_mode_title
@@ -90892,6 +90896,7 @@ pl|playground_isolation_body
 pl|playground_isolation_title
 pl|playground_mode_active
 pl|playground_mode_desc
+pl|playground_mode_disabled
 pl|playground_mode_note
 pl|playground_mode_title
 pl|playground_realistic_body
@@ -91523,6 +91528,7 @@ pl|usb_debugging_desc
 pl|usb_debugging_title
 pl|ux_clipboard_item
 pl|ux_diagnostics_help
+pl|ux_diagnostics_summary
 pl|ux_help_permissions_optional
 pl|ux_help_permissions_required
 pl|ux_integrations_advanced_desc

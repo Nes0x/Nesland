@@ -4,7 +4,7 @@
     <string name="app_tasker_label_state">App state</string>
     <string name="app_tasker_label_event">App event</string>
     <string name="app_tasker_access_title">App automation access</string>
-    <string name="app_tasker_access_summary">Let trusted automation apps read settings, change them and respond to updates.</string>
+    <string name="app_tasker_access_summary">Let trusted automation apps read and change Nesland settings and react to changes.</string>
     <string name="app_tasker_access_revoke_summary">Turning this off revokes access. If you turn it back on, save your app blocks again.</string>
     <string name="app_tasker_access_consent">Grant access to configure and read supported Nesland settings through trusted automation apps? App automation is separate from Island actions. No permissions or private credentials can be changed this way. You can revoke access in Integrations.</string>
     <string name="app_tasker_access_denied">Allow app automation and save this block again.</string>

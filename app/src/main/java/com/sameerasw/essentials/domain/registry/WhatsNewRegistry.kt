@@ -552,6 +552,34 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_countdown_note, R.string.island_countdown_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 93,
+            items = listOf(
+                WhatsNewItem(ISLAND),
+                WhatsNewItem(ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_wallpaper_tone"),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(INTEGRATIONS, "integrations_app_automation"),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.PERMISSIONS),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.COMPATIBILITY),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.BACKUP),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.TUTORIAL_REPLAY),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.SHOW_TOOLS),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.APP_NAVIGATION_SWIPE),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.BUILDER_STEP_SWIPE),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.ESSENTIALS_IMPORT),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_search_24, R.string.island_language_note, R.string.island_language_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

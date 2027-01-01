@@ -141,11 +141,11 @@
     <string name="island_rule_manage">Dodawaj i testuj wyjątki od ustawień wyświetlania</string>
     <string name="island_rule_result">Wynik</string>
     <string name="island_source_bulk_title">Edytuj wszystkie źródła</string>
-    <string name="island_source_bulk_description">Wybierz ustawienia, które chcesz zmienić we wszystkich zgodnych źródłach.</string>
+    <string name="island_source_bulk_description">Wybierz ustawienia dla wszystkich źródeł, które je obsługują.</string>
     <string name="island_source_bulk_no_change">Bez zmian</string>
     <string name="island_source_bulk_apply">Zastosuj zmiany</string>
     <string name="island_source_bulk_confirm">Zastosować do wszystkich pasujących źródeł?</string>
-    <string name="island_source_bulk_scope">Źródła objęte co najmniej jedną zmianą: %1$d z %2$d. Reguły wyświetlania pozostaną bez zmian.</string>
+    <string name="island_source_bulk_scope">Zmiany obejmą %1$d z %2$d źródeł. Reguły wyświetlania pozostaną bez zmian.</string>
     <string name="island_rule_delete_confirm">Usunąć tę regułę?</string>
     <string name="island_defaults_visibility_title">Widoczność</string>
     <string name="island_defaults_visibility_desc">Ekran, blokada, liczba elementów i pasek stanu.</string>

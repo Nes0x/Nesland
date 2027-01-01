@@ -1,8 +1,8 @@
-# Teach the Island and track notifications
+# Notification tracking
 
-Open Island > Sources > Learned sources and tracking or the settings of Google Sports, navigation, timers or live updates.
+Open **Island > Sources > Notification tracking** or start from the settings for Google Sports, navigation, timers or live updates. Search also recognizes the previous name, **Learned sources and tracking**.
 
-1. Choose New tracking rule to track a custom notification, or select a built-in source to teach it. Suggested active notifications appear first, with other readable notifications below. Search by app or text.
+1. Choose **New rule** to track a notification, or select a built-in source to help the Island recognize it. Suggested active notifications appear first, with other readable notifications below. Search by app or text.
 2. Select a notification. Its app, channel and category define the match. Add an optional case-insensitive text filter or require an ongoing activity. A notification from an incompatible package or a message/call in a specialized source is instead tracked as a custom notification.
 3. Choose displayed text, an optional rule name and advanced extraction. Preview actual matching content. RE2 expressions support {0} for the first full match and {1}, {2}, etc. for captures. For example, `([0-9]+) s` and `Remaining {1} s`. A preset applies both the expression and the template. An unmatched expression produces no item.
 4. Save, edit, pause or delete each rule in the same list. Existing rules can be edited without an active example. The preview prefers a matching example. Once you explicitly select a notification, saving requires that exact notification to remain available and match the rule.

@@ -7,13 +7,13 @@
     <string name="backup_all_title">Full backup</string>
     <string name="backup_all_desc">Save all supported app settings.</string>
     <string name="backup_selected_title">Selected settings</string>
-    <string name="backup_selected_desc">Choose sections and name your own configuration.</string>
+    <string name="backup_selected_desc">Choose what to save and name your configuration.</string>
     <string name="backup_source_nesland">From Nesland</string>
-    <string name="backup_source_nesland_desc">Load a full, personal or feature configuration.</string>
+    <string name="backup_source_nesland_desc">Load a full backup, a custom configuration or settings for one feature.</string>
     <string name="backup_choose_essentials_notice">This file is from Essentials. Choose Import from Essentials.</string>
     <string name="backup_full_detected">This is a full backup. If it came from Essentials, go back and choose Import from Essentials.</string>
-    <string name="backup_restore_merge_desc">Update settings found in the backup. Keep all other values.</string>
+    <string name="backup_restore_merge_desc">Update only the settings in the backup and keep the rest.</string>
     <string name="backup_restore_replace_desc">Replace the settings covered by this backup with the saved values.</string>
-    <string name="backup_restore_replace_warning">Settings missing from the backup will be removed. Back up your current settings first.</string>
+    <string name="backup_restore_replace_warning">Settings missing from the backup will be deleted. Back up your current settings first.</string>
     <string name="backup_apply_title">Apply</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="media_source_sheet_note">Ustawienia źródła multimediów</string>
-    <string name="media_source_sheet_body">Odtwarzanie multimediów otwiera wysuwaną konfigurację zamykaną gestem w dół, z dotychczasowymi podglądami stylów.</string>
+    <string name="media_source_sheet_note">Ustawienia odtwarzania multimediów</string>
+    <string name="media_source_sheet_body">W ustawieniach multimediów zobaczysz podgląd każdego stylu. Przesuń panel w dół, aby go zamknąć.</string>
 </resources>

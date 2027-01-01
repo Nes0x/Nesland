@@ -979,6 +979,7 @@ haptic_subtle|app/src/main/res/values/strings.xml
 haptic_tick|app/src/main/res/values/strings.xml
 header_greeting_name|app/src/main/res/values/strings.xml
 health_alarm_check|app/src/main/res/values/island_health.xml
+health_alarm_checking|app/src/main/res/values/island_health.xml
 health_alarm_found|app/src/main/res/values/island_health.xml
 health_alarm_missing_access|app/src/main/res/values/island_health.xml
 health_alarm_no_alarm|app/src/main/res/values/island_health.xml
@@ -1043,6 +1044,7 @@ health_no_configured_sources|app/src/main/res/values/island_health.xml
 health_no_issues|app/src/main/res/values/island_health.xml
 health_not_guarantee|app/src/main/res/values/island_health.xml
 health_notification_disconnected|app/src/main/res/values/island_health.xml
+health_open_elements|app/src/main/res/values/island_health.xml
 health_open_solution|app/src/main/res/values/island_health.xml
 health_paused|app/src/main/res/values/island_health.xml
 health_paused_short|app/src/main/res/values/island_health.xml
@@ -1873,6 +1875,8 @@ island_interaction_update_body|app/src/main/res/values/island_controls.xml
 island_interaction_update_title|app/src/main/res/values/island_controls.xml
 island_keep_on_landscape_title|app/src/main/res/values/strings.xml
 island_landscape_top_spacing_title|app/src/main/res/values/strings.xml
+island_language_body|app/src/main/res/values/whats_new_summary.xml
+island_language_note|app/src/main/res/values/whats_new_summary.xml
 island_launcher_mode_hide|app/src/main/res/values/strings.xml
 island_launcher_mode_only|app/src/main/res/values/strings.xml
 island_launcher_mode_title|app/src/main/res/values/strings.xml
@@ -3167,6 +3171,7 @@ playground_isolation_body|app/src/main/res/values/playground_mode.xml
 playground_isolation_title|app/src/main/res/values/playground_mode.xml
 playground_mode_active|app/src/main/res/values/playground_mode.xml
 playground_mode_desc|app/src/main/res/values/playground_mode.xml
+playground_mode_disabled|app/src/main/res/values/playground_mode.xml
 playground_mode_note|app/src/main/res/values/playground_mode.xml
 playground_mode_title|app/src/main/res/values/playground_mode.xml
 playground_realistic_body|app/src/main/res/values/island_playground_recovery_notes.xml
@@ -3798,6 +3803,7 @@ usb_debugging_desc|app/src/main/res/values/strings.xml
 usb_debugging_title|app/src/main/res/values/strings.xml
 ux_clipboard_item|app/src/main/res/values/ux_item_terms.xml
 ux_diagnostics_help|app/src/main/res/values/ux_diagnostics.xml
+ux_diagnostics_summary|app/src/main/res/values/ux_diagnostics.xml
 ux_help_permissions_optional|app/src/main/res/values/ux_help_permissions.xml
 ux_help_permissions_required|app/src/main/res/values/ux_help_permissions.xml
 ux_integrations_advanced_desc|app/src/main/res/values/ux_integrations.xml

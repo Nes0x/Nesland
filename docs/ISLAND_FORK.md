@@ -123,7 +123,7 @@ Island > Errors and warnings > Reports and support contains local crash reports 
 
 ### In-place Island Playground mode
 
-Enable the Island and connect its accessibility service. Open **Island > Playground mode** or follow `nesland://open/shell/island/island_playground_mode` to find the switch. Opening the link leaves the switch unchanged. Select a source to see a sample. Try pausing a timer, answering a call or changing the flashlight level. These actions change only the sample. Pairing add-ons and learning from real notifications are unavailable during a session.
+Enable the Island and connect its accessibility service. Open **Island > Playground** or follow `nesland://open/shell/island/island_playground_mode` to find the switch. Opening the link leaves the switch unchanged. Search also accepts **Playground mode**. Select a source to see a sample. Try pausing a timer, answering a call or changing the flashlight level. These actions change only the sample. Pairing add-ons and learning from real notifications are unavailable during a session.
 
 The regular editors use a temporary preference view. Only presentation settings reach the renderer. The controller applies visibility and lock rules to sample items and keeps live source updates separate. Backups and automation continue to use persistent settings. Test gestures cannot send Island events. The explicit vibration test in settings remains a device test.
 

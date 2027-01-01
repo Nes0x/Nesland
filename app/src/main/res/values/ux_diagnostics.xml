@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ux_diagnostics_help">Check which elements appear on the Island, whether required services are running, and why an element is hidden or blocked. Refresh to check again. Removing an element also deletes its saved configuration.</string>
+    <string name="ux_diagnostics_help">Check which elements are visible and which services are running. Refresh to see why an element is hidden or blocked. Deleting an element also deletes its settings.</string>
+    <string name="ux_diagnostics_summary">Check why an element is hidden or blocked.</string>
 </resources>
