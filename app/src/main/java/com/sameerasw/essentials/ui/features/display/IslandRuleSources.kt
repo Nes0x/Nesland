@@ -176,7 +176,7 @@ internal fun IslandRuleSourceList(
 @Composable
 internal fun IslandRuleSourceScreen(entryId: String, onBack: () -> Unit, highlightSetting: String? = null) {
     val context = LocalContext.current
-    val settings = remember(context) { SettingsRepository(context) }
+    val settings = remember(context) { SettingsRepository.islandEditor(context) }
     val provider = entryId.takeIf(IslandPriorityEntries::isProvider)?.let(IslandPriorityEntries::providerPackage)
     val label = if (provider == null) islandSourceLabels[entryId]?.let { stringResource(it.title) } ?: entryId
         else remember(context, provider) { ProviderDiscovery.find(context, provider)?.label ?: provider }

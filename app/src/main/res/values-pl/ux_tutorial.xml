@@ -13,14 +13,14 @@
     <string name="tutorial_preferences_note">Zmiany zapisują się automatycznie.</string>
     <string name="tutorial_presets_title">Wybierz układ na początek</string>
     <string name="tutorial_presets_desc">Wybierz gotowy zestaw lub pomiń ten krok, aby zachować obecne ustawienia.</string>
-    <string name="tutorial_dock_title">Poznaj zakładki</string>
-    <string name="tutorial_dock_desc">Dotknij ikony na pasku.</string>
+    <string name="tutorial_dock_title">Poznaj karty</string>
+    <string name="tutorial_dock_desc">Dotknij ikony na dolnym pasku.</string>
     <string name="tutorial_dock_island">Wygląd, elementy i gesty.</string>
     <string name="tutorial_dock_builder">Twórz własne elementy.</string>
     <string name="tutorial_dock_integrations">Połącz Nesland z aplikacjami do automatyzacji.</string>
     <string name="tutorial_dock_tools">Dodatkowe funkcje telefonu.</string>
     <string name="tutorial_dock_settings">Uprawnienia, motyw i kopie zapasowe.</string>
-    <string name="tutorial_dock_tools_toggle">Narzędzia działają też po ukryciu tej zakładki.</string>
+    <string name="tutorial_dock_tools_toggle">Narzędzia działają także po ukryciu tej karty.</string>
     <string name="tutorial_links_hint">Przytrzymaj ikonę lub ustawienie, aby skopiować link.</string>
     <string name="tutorial_access_title">Otwórz panel gestem</string>
     <string name="tutorial_access_desc">Przeciągnij palcem w dół od zaznaczonego miejsca.</string>
@@ -58,7 +58,7 @@
     <string name="tutorial_notifications_permission">W sekcji Ustawienia → Uprawnienia zezwól na dostęp do powiadomień.</string>
     <string name="tutorial_notifications_permission_granted">Dostęp do powiadomień jest włączony.</string>
     <string name="tutorial_creator_title">Stwórz własny element</string>
-    <string name="tutorial_creator_desc">Zobacz, jak pokazać na wyspie temperaturę w pokoju.</string>
+    <string name="tutorial_creator_desc">Wyświetl przykładową temperaturę na wyspie.</string>
     <string name="tutorial_sample_temperature">21°C · Pokój</string>
     <string name="tutorial_sample_temperature_title">Temperatura w pokoju</string>
     <string name="tutorial_sample_temperature_text">Zaktualizowano przed chwilą</string>
@@ -70,7 +70,7 @@
     <string name="tutorial_sample_show_line">Pokaż linię</string>
     <string name="tutorial_sample_show_overview">Pokaż podsumowanie</string>
     <string name="tutorial_example_local">Tylko przykład</string>
-    <string name="tutorial_try_sample">Wypróbuj przykład</string>
+    <string name="tutorial_try_sample">Wypróbuj</string>
     <string name="tutorial_use_my_settings">Użyj moich ustawień</string>
     <string name="tutorial_stage_compact">Widok zwinięty</string>
     <string name="tutorial_stage_line">Podgląd linii</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="island_source_custom_items">Własne elementy</string>
-    <string name="island_source_custom_items_desc">Elementy utworzone w kreatorze lub wysłane z aplikacji do automatyzacji</string>
+    <string name="island_source_custom_items_desc">Pokazuj elementy z kreatora lub aplikacji do automatyzacji.</string>
     <string name="island_source_notifications_bubble_hint">Reguły wyświetlania mogą zmienić ten wybór.</string>
 </resources>

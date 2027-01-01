@@ -141,11 +141,11 @@
     <string name="island_rule_manage">Add and test display exceptions</string>
     <string name="island_rule_result">Result</string>
     <string name="island_source_bulk_title">Edit all sources</string>
-    <string name="island_source_bulk_description">Choose which settings to apply to all compatible sources.</string>
+    <string name="island_source_bulk_description">Choose settings to apply to all sources that support them.</string>
     <string name="island_source_bulk_no_change">Leave unchanged</string>
     <string name="island_source_bulk_apply">Apply changes</string>
     <string name="island_source_bulk_confirm">Apply to all supported sources?</string>
-    <string name="island_source_bulk_scope">Sources affected by at least one change: %1$d of %2$d. Display rules stay the same.</string>
+    <string name="island_source_bulk_scope">These changes affect %1$d of %2$d sources. Your display rules will stay the same.</string>
     <string name="island_rule_delete_confirm">Delete this rule?</string>
     <string name="island_defaults_visibility_title">Visibility</string>
     <string name="island_defaults_visibility_desc">Screen, lock state, element limit and status bar.</string>

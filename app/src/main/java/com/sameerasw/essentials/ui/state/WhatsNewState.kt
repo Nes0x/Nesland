@@ -74,15 +74,10 @@ object WhatsNewState {
         }
     }
 
-    /** The Settings replay also retains older unread notes when skipping a release. */
-    fun replaySummary(context: Context): WhatsNewSummary {
-        val pending = pendingSummary(context)
-        val unreadUpdates = pending.notes.takeIf { pending.kind == WhatsNewSummaryKind.UPDATE }.orEmpty()
-        return WhatsNewSummary(
-            WhatsNewSummaryKind.UPDATE,
-            (unreadUpdates + WhatsNewRegistry.latestSummary).distinctBy { it.title },
-        )
-    }
+    /** Settings replay shows only the current release, independently of its read status. */
+    @Suppress("UNUSED_PARAMETER")
+    fun replaySummary(context: Context): WhatsNewSummary =
+        WhatsNewSummary(WhatsNewSummaryKind.UPDATE, WhatsNewRegistry.latestSummary)
 
     /** Reading release notes does not acknowledge the independent feature highlights. */
     fun markSummaryRead(context: Context) {

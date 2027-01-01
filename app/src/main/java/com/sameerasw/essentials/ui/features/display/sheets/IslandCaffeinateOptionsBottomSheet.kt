@@ -31,7 +31,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 fun IslandCaffeinateOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var showTime by remember { mutableStateOf(settings.isIslandCaffeinateShowTimeEnabled()) }
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {

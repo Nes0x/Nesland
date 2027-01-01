@@ -1,10 +1,6 @@
 package pl.nes0x.nesland.integration.preview
 
 import android.graphics.Color as AndroidColor
-import android.os.Build
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import kotlinx.coroutines.flow.conflate
@@ -16,9 +12,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandItem
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.island.ui.IslandLayoutSpec
 import com.sameerasw.essentials.island.ui.pastelOf
-import com.sameerasw.essentials.island.ui.readableOnDark
+import com.sameerasw.essentials.island.ui.rememberIslandWallpaperAccent
+import com.sameerasw.essentials.island.ui.resolveIslandIconColor
 import pl.nes0x.islandkit.cards.configuration.IslandConfiguration
 import pl.nes0x.islandkit.cards.configuration.canBeEnabled
 import pl.nes0x.islandkit.cards.configuration.cardContentFields
@@ -49,13 +47,14 @@ internal data class PreviewPreferences(
     val expandedCorner: Float,
     val iconCustomMode: Boolean,
     val iconMaterialYou: Boolean,
+    val wallpaperTone: IslandWallpaperTone,
     val iconCustom: Color?,
     val themedText: Boolean,
     val briefShape: String?,
 )
 
 private fun SettingsRepository.previewPreferences(): PreviewPreferences {
-    val customMode = getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, null) == SettingsRepository.ISLAND_ICON_COLOR_CUSTOM
+    val customMode = getIslandIconColorSelection() != com.sameerasw.essentials.island.model.IslandIconColorMode.Dynamic.wire
     val materialYou = getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)
     return PreviewPreferences(
         capsule = getIslandChipOverride(CARD_PLUGIN_ID) == true,
@@ -66,6 +65,7 @@ private fun SettingsRepository.previewPreferences(): PreviewPreferences {
         expandedCorner = getIslandExpandedRoundness(),
         iconCustomMode = customMode,
         iconMaterialYou = materialYou,
+        wallpaperTone = getIslandWallpaperTone(),
         iconCustom = if (customMode && !materialYou) runCatching {
             Color(AndroidColor.parseColor(getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_CUSTOM, null) ?: "#FFFFFF"))
         }.getOrDefault(Color.White) else null,
@@ -117,25 +117,23 @@ internal fun rememberNativePreviewAppearance(configuration: IslandConfiguration,
     val resolved = NativePresentation.fromConfiguration(configuration).resolve(
         preferences.capsule, preferences.bubble, preferences.chipsEnabled, preferences.bubbleEnabled,
     )
-    val context = LocalContext.current
-    val androidConfig = LocalConfiguration.current
-    val wallpaperColor = remember(context, androidConfig) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) dynamicDarkColorScheme(context).primary
-        else darkColorScheme().primary
-    }
-    val baseColor = if (preferences.iconMaterialYou) wallpaperColor else Color.White
-    val iconColor = readableOnDark(
-        if (preferences.iconCustomMode) preferences.iconCustom ?: baseColor else item?.accent ?: colorOf(configuration["accent"]) ?: baseColor,
+    val spec = IslandLayoutSpec(
+        cameraPresence = 0f,
+        chips = preferences.chipsEnabled,
+        expandedCorner = preferences.expandedCorner.dp,
+        fontScale = preferences.fontScale,
+        iconDynamic = !preferences.iconCustomMode,
+        iconColorCustom = preferences.iconCustom,
+        iconMaterialYou = preferences.iconMaterialYou,
+        wallpaperTone = preferences.wallpaperTone,
+        themedText = preferences.themedText,
     )
+    val wallpaperColor = rememberIslandWallpaperAccent(spec.iconMaterialYou, spec.wallpaperTone)
+    val iconColor = resolveIslandIconColor(spec, wallpaperColor, item?.accent ?: colorOf(configuration["accent"]))
     return NativePreviewAppearance(
         capsule = resolved.capsule,
         bubble = resolved.bubble && item?.compactVisible == true,
-        spec = IslandLayoutSpec(
-            cameraPresence = 0f,
-            chips = preferences.chipsEnabled,
-            expandedCorner = preferences.expandedCorner.dp,
-            fontScale = preferences.fontScale,
-        ),
+        spec = spec,
         iconColor = iconColor,
         textColor = if (preferences.themedText) pastelOf(iconColor) else Color.White,
     )

@@ -32,7 +32,7 @@ import com.sameerasw.essentials.utils.HapticUtil
 fun IslandLiveUpdatesOptionsBottomSheet(onDismissRequest: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var count by remember { mutableIntStateOf(settings.getIslandLiveUpdatesCount()) }
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {
@@ -50,6 +50,7 @@ fun IslandLiveUpdatesOptionsBottomSheet(onDismissRequest: () -> Unit) {
                 modifier = Modifier.padding(start = 8.dp, bottom = 4.dp),
             )
 
+            pl.nes0x.nesland.learning.LearnedSourcesEntry(pl.nes0x.nesland.learning.LearnedSource.PROGRESS)
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
                 Column(
                     modifier = Modifier

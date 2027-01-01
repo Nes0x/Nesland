@@ -38,7 +38,7 @@ fun IslandHideIconsToggle(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var enabled by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_HIDE_ICONS_ENABLED, false)) }
     var selected by remember { mutableStateOf(settings.getIslandHideIcons()) }
 

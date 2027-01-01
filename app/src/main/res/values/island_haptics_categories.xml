@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_haptics_category_elements_desc">Pills, line, elements and notifications</string>
+    <string name="island_haptics_category_controls_title">Controls</string>
+    <string name="island_haptics_category_controls_desc">Buttons and switches</string>
+    <string name="island_haptics_category_gestures_desc">Gestures, touch and hold, and Island movement</string>
+</resources>

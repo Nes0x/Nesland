@@ -1,11 +1,11 @@
 <resources>
-    <string name="island_icon_colors_from_content">Z zawartości</string>
-    <string name="island_icon_colors_from_content_desc">Używaj kolorów bieżącego elementu lub aplikacji, z kolorem zapasowym.</string>
+    <string name="island_icon_colors_from_content">Z aplikacji lub aktywności</string>
+    <string name="island_icon_colors_from_content_desc">Użyj kolorów bieżącej aktywności lub aplikacji, jeśli są dostępne.</string>
     <string name="island_icon_colors_from_wallpaper">Z tapety</string>
-    <string name="island_icon_colors_from_wallpaper_desc">Używaj kolorów systemu dopasowanych do tapety od Androida 12; na starszych urządzeniach używany jest domyślny motyw.</string>
-    <string name="island_icon_colors_custom_desc">Wybierz własny, stały kolor.</string>
-    <string name="island_icon_colors_wallpaper_fallback">Używaj kolorów tapety jako zapasowych</string>
-    <string name="island_icon_colors_themed_apps_desc">Dopasuj ikony aplikacji do wybranych kolorów wyspy od Androida 13.</string>
+    <string name="island_icon_colors_from_wallpaper_desc">Użyj dostępnych kolorów tapety ekranu głównego. Zdjęcia zachowają swoje kolory. Dopasowanie ikon aplikacji do motywu włączasz osobno.</string>
+    <string name="island_icon_colors_custom_desc">Użyj wybranego koloru niezależnie od tapety.</string>
+    <string name="island_icon_colors_wallpaper_fallback">W razie potrzeby użyj kolorów tapety</string>
+    <string name="island_icon_colors_themed_apps_desc">Od Androida 13 możesz dopasować ikony aplikacji do kolorów wyspy.</string>
     <string name="island_provider_pair_refused_help">Druga aplikacja odmówiła połączenia. Może wymagać aktualizacji z obsługą Nesland. Jeśli problem nie ustąpi, skontaktuj się z jej twórcą.</string>
     <string name="island_provider_pair_retry_help">Sprawdź, czy druga aplikacja jest zainstalowana i aktualna, a następnie spróbuj ponownie.</string>
     <string name="island_provider_pair_copy_details">Kopiuj informacje o zgodności</string>

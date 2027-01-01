@@ -10,6 +10,7 @@
 package com.sameerasw.essentials.domain.registry
 
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.SportsOptions
 import pl.nes0x.islandkit.cards.ui.R as KitR
 import pl.nes0x.nesland.R
@@ -352,6 +353,364 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_edit_note_24, R.string.island_audit_note, R.string.island_audit_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 74,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(ISLAND, "island_entry_navigation"),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, "island_entry_live_updates"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_sources_note, R.string.learn_sources_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 75,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_tracking_note, R.string.learn_tracking_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 76,
+            items = listOf(
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_whats_new_title, R.string.health_whats_new_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 77,
+            items = listOf(
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_alarm_24, R.string.health_alarm_profile_note, R.string.health_alarm_profile_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 78,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_touch_app_24, R.string.learn_custom_options_note, R.string.learn_custom_options_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 79,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_alarm_24, R.string.health_alarm_refresh_note, R.string.health_alarm_refresh_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 80,
+            items = listOf(WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID)),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_central_note, R.string.health_central_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 81,
+            items = listOf(
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID, AppSettingsRegistry.CRASH_REPORTS),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID, AppSettingsRegistry.BUG_REPORT),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_cleanup_note, R.string.health_cleanup_body),
+                WhatsNewNote(R.drawable.rounded_alarm_24, R.string.health_alarm_stable_note, R.string.health_alarm_stable_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 82,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.health_flashlight_fallback_note, R.string.health_flashlight_fallback_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 83,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.island_flashlight_tap_note, R.string.island_flashlight_tap_body),
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_source_icons_note, R.string.health_source_icons_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 85,
+            items = listOf(
+                WhatsNewItem("Island media"),
+                WhatsNewItem(ISLAND, "island_entry_media"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_music_note_24, R.string.media_source_sheet_note, R.string.media_source_sheet_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 86,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_flashlight_on_24, R.string.health_flashlight_privileged_off_note, R.string.health_flashlight_privileged_off_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 87,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_brief_show_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.learn_preview_note, R.string.learn_preview_body),
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.health_reliability_note, R.string.health_reliability_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 88,
+            items = listOf(
+                WhatsNewItem("Statusbar icons", "island_hide_icons_title"),
+                WhatsNewItem("Statusbar icons", "island_dynamic_hide_status_bar"),
+                WhatsNewItem("Statusbar icons", "island_hide_status_bar_insets"),
+                WhatsNewItem("Statusbar icons", "hide_system_icons"),
+                WhatsNewItem("Statusbar icons", "hide_clock"),
+                WhatsNewItem("Statusbar icons", "hide_notifications"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_color_mode"),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_visibility_off_24, R.string.status_bar_wake_note, R.string.status_bar_wake_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.wallpaper_accent_note, R.string.wallpaper_accent_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 90,
+            items = listOf(WhatsNewItem(ISLAND, "island_playground_mode")),
+            notes = listOf(WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_mode_title, R.string.playground_mode_note)),
+        ),
+        WhatsNewBatch(
+            revision = 91,
+            items = listOf(
+                WhatsNewItem(ISLAND, "island_playground_mode"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_wallpaper_tone"),
+                WhatsNewItem(ISLAND),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_realistic_note, R.string.playground_realistic_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.island_wallpaper_tone_note, R.string.island_wallpaper_tone_note_body),
+                WhatsNewNote(R.drawable.rounded_refresh_24, R.string.island_window_recovery_note, R.string.island_window_recovery_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 92,
+            items = listOf(
+                WhatsNewItem(ISLAND),
+                WhatsNewItem(ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+                WhatsNewItem(ISLAND, "island_entry_network"),
+                WhatsNewItem(ISLAND, "island_entry_devices"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_isolation_title, R.string.playground_isolation_body),
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_countdown_note, R.string.island_countdown_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 93,
+            items = listOf(
+                WhatsNewItem(ISLAND),
+                WhatsNewItem(ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_wallpaper_tone"),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_timer"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_google_sports"),
+                WhatsNewItem(INTEGRATIONS, "integrations_app_automation"),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.PERMISSIONS),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.COMPATIBILITY),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.BACKUP),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.TUTORIAL_REPLAY),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.SHOW_TOOLS),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.APP_NAVIGATION_SWIPE),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.BUILDER_STEP_SWIPE),
+                WhatsNewItem(SETTINGS, AppSettingsRegistry.ESSENTIALS_IMPORT),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_search_24, R.string.island_language_note, R.string.island_language_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 94,
+            items = listOf(WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID)) +
+                com.sameerasw.essentials.ui.features.display.IslandVisualCategory.entries.map {
+                    WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, it.key)
+                },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.island_visual_categories_note, R.string.island_visual_categories_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 95,
+            items = listOf(WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID)) +
+                com.sameerasw.essentials.ui.features.display.IslandPlacementCategory.entries.map {
+                    WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID, it.key)
+                },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_center_focus_strong_24, R.string.island_placement_categories_note, R.string.island_placement_categories_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 96,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID, "island_defaults_visibility"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID),
+            ) + com.sameerasw.essentials.ui.features.display.IslandBriefCategory.entries.map {
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID, it.key)
+            } + com.sameerasw.essentials.ui.features.display.IslandVisibilityCategory.entries.map {
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID, it.key)
+            } + com.sameerasw.essentials.ui.features.display.IslandInteractionCategory.entries.map {
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID, it.key)
+            } + com.sameerasw.essentials.ui.features.display.IslandHapticsCategory.entries.map {
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID, it.key)
+            },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.island_settings_category_update_note, R.string.island_settings_category_update_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 97,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID),
+            ) + com.sameerasw.essentials.ui.features.display.IslandVisualCategory.entries
+                .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, it.key) } +
+                com.sameerasw.essentials.ui.features.display.IslandBriefCategory.entries
+                    .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                    .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID, it.key) } +
+                com.sameerasw.essentials.ui.features.display.IslandInteractionCategory.entries
+                    .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                    .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID, it.key) } +
+                com.sameerasw.essentials.ui.features.display.IslandHapticsCategory.entries
+                    .filter { it.presentation == pl.nes0x.nesland.ui.design.SettingsCategoryPresentation.Page }
+                    .map { WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID, it.key) },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.island_settings_category_page_note, R.string.island_settings_category_page_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 98,
+            items = listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_HAPTICS_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.settings_category_master_note, R.string.settings_category_master_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 99,
+            items = listOf(WhatsNewItem(ISLAND, "island_playground_mode"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_color_mode"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_wallpaper_tone"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_INTERACTIONS_FEATURE_ID)),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.playground_apply_note, R.string.playground_apply_note_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.playground_color_note, R.string.playground_color_note_body),
+                WhatsNewNote(R.drawable.rounded_help_24, R.string.settings_help_update_note, R.string.settings_help_update_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 100,
+            items = listOf(WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID)) +
+                com.sameerasw.essentials.ui.features.display.IslandTimingCategory.entries.map {
+                    WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID, it.key)
+                },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_timing_category_update_note, R.string.island_timing_category_update_body),
+            ),
+        ),
+        // 1.2.0 user-facing release rollup. Preserve detailed historical highlight batches.
+        WhatsNewBatch(
+            revision = 101,
+            items = emptyList(),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_school_24, R.string.release_120_learn_title, R.string.release_120_learn_body),
+                WhatsNewNote(R.drawable.rounded_science_24, R.string.release_120_playground_title, R.string.release_120_playground_body),
+                WhatsNewNote(R.drawable.rounded_monitor_heart_24, R.string.release_120_diagnostics_title, R.string.release_120_diagnostics_body),
+                WhatsNewNote(R.drawable.rounded_widgets_24, R.string.release_120_settings_title, R.string.release_120_settings_body),
+                WhatsNewNote(R.drawable.rounded_palette_24, R.string.release_120_colors_title, R.string.release_120_colors_body),
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.release_120_sources_title, R.string.release_120_sources_body),
+                WhatsNewNote(R.drawable.rounded_refresh_24, R.string.release_120_reliability_title, R.string.release_120_reliability_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 102,
+            items = listOf(
+                WhatsNewItem(ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_brief_show_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_starlink"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID, "island_show_when"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_material_you_title"),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_refresh_24, R.string.release_120_reliability_title, R.string.release_120_refresh_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
@@ -370,17 +729,22 @@ object WhatsNewRegistry {
         WhatsNewNote(R.drawable.rounded_download_24, R.string.welcome_feature_migration_title, R.string.welcome_feature_migration_body),
     )
 
-    // A public release can contain several append-only development batches.
-    // Move this boundary when starting the next public release cycle, never on a test rebuild.
-    private const val PREVIOUS_PUBLIC_REVISION = 56
+    // Version 1.1.0 ended at revision 73. The curated 1.2.0 rollup covers revisions
+    // 74 through 100. Start the next release with its own rollup; later unread development
+    // notes remain visible until the next rollup. Do not mix historical release notes
+    // or individual highlight registrations into the current-version sheet.
+    private const val CURRENT_RELEASE_SUMMARY_REVISION = 101
 
-    // Reopening the current update shows all its changes, not just the most recent batch.
-    val latestSummary: List<WhatsNewNote> get() =
-        summaryForUpdate(PREVIOUS_PUBLIC_REVISION).ifEmpty { batches.first().notes }
+    // Keep the curated topic order when a later batch updates an existing topic.
+    val latestSummary: List<WhatsNewNote> by lazy {
+        val topics = linkedMapOf<Int, WhatsNewNote>()
+        batches.filter { it.revision >= CURRENT_RELEASE_SUMMARY_REVISION }
+            .forEach { batch -> batch.notes.forEach { topics[it.title] = it } }
+        topics.values.toList()
+    }
 
     internal fun releaseSummaryForUpdate(readThrough: Int): List<WhatsNewNote> =
-        if (readThrough >= latestRevision) emptyList()
-        else summaryForUpdate(minOf(readThrough, PREVIOUS_PUBLIC_REVISION))
+        if (readThrough >= CURRENT_RELEASE_SUMMARY_REVISION) summaryForUpdate(readThrough) else latestSummary
 
     internal fun latestNotes(batches: List<WhatsNewBatch>): List<WhatsNewNote> =
         batches.filter { it.notes.isNotEmpty() }.maxByOrNull { it.revision }?.notes.orEmpty()

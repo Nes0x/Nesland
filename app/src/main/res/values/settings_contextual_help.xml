@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_more_information">More information</string>
+    <string name="settings_help_chips">Give supported compact elements a colored capsule background.</string>
+    <string name="settings_help_balance">Keeps the compact Island visually centered around the camera.</string>
+    <string name="settings_help_bond">When the camera is absent, brings the compact Island closer to the screen edge.</string>
+    <string name="settings_help_always_bond">Brings the compact Island to the screen edge even when a camera cutout is present.</string>
+    <string name="settings_help_bond_gap">Keeps the camera opening visible when the Island joins the edge.</string>
+    <string name="settings_help_expanded_tap">Tap an expanded element to open its app when an open action is available.</string>
+    <string name="settings_help_dismiss_outside">Collapse the expanded Island when you interact outside it.</string>
+    <string name="settings_help_gesture_hints">Show visual feedback while you drag the Island to perform an action.</string>
+    <string name="settings_help_dismissible">Allow hiding the Island with a gesture.</string>
+    <string name="settings_help_switch_bubbles">Allow changing the focused element by swiping between bubbles.</string>
+    <string name="settings_help_portrait_gestures">Keep gestures available on a hidden Island only in portrait orientation.</string>
+    <string name="settings_help_hide_shade">Hide the Island while the Android notification panel is open.</string>
+    <string name="settings_help_balance_detail">With bubbles on both sides of the camera, balancing is always on.</string>
+    <string name="settings_help_expanded_tap_detail">Buttons inside the expanded view keep their own actions. Some elements have no app to open.</string>
+    <string name="settings_help_dismiss_outside_detail">Pinned expanded views remain open. Typing in a text field does not collapse the Island.</string>
+    <string name="settings_help_bond_detail">The edge layout takes effect after a short time in the compact view. On a screen without a cutout, the expanded shape can also change.</string>
+    <string name="settings_source_calls_help">Show incoming and active calls when Nesland can detect them.</string>
+    <string name="settings_source_notifications_help">Show notification previews and icons according to your Island display rules.</string>
+    <string name="settings_source_time_help">Show the current time on the Island.</string>
+    <string name="settings_source_battery_help">Show the battery level and charging status according to the source settings.</string>
+    <string name="settings_source_media_help">Show currently playing media, with controls when the player supports them.</string>
+    <string name="settings_source_conscious_gate_help">Show the countdown when the break-before-opening tool pauses an app launch.</string>
+    <string name="settings_source_caffeinate_help">Show an active keep-screen-on session.</string>
+    <string name="settings_source_travel_help">Show progress toward a destination selected in the destination alert tool.</string>
+    <string name="settings_source_calendar_help">Show calendar events when access to the calendar has been granted.</string>
+    <string name="settings_source_sound_mode_help">Show the phone\'s sound mode, such as silent or vibration.</string>
+    <string name="settings_source_network_help">Show network information, such as Wi-Fi or mobile signal, according to the source settings.</string>
+    <string name="settings_source_alarm_help">Show the next alarm if Android allows Nesland to determine it.</string>
+    <string name="settings_source_hotspot_help">Show information about the active hotspot when Android makes it available.</string>
+    <string name="settings_source_starlink_help">Show available Starlink connection status and speed information.</string>
+    <string name="settings_source_device_state_help">Show when the phone is locked or has just been unlocked.</string>
+    <string name="settings_source_devices_help">Show supported Bluetooth devices and their available battery levels.</string>
+    <string name="settings_help_update_note">Consistent settings help</string>
+    <string name="settings_help_update_body">Short explanations stay visible, details open from the same help icon, and warnings take priority.</string>
+</resources>

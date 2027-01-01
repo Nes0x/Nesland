@@ -11,11 +11,20 @@ import org.junit.Test
 import pl.nes0x.nesland.ui.shell.NeslandTab
 
 class WhatsNewRevisionTest {
+    @Test fun playgroundAndTimerHighlightsAreAvailableAfterRevision91() {
+        val fresh = WhatsNewRegistry.highlightsAfter(91)
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_playground_mode"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_entry_timer"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_entry_network"))
+        assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_entry_devices"))
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.release_120_playground_title })
+    }
+
     @Test fun indicatorOptionsAreAnAppendOnlyUpdateAfterImageSizing() {
         val fresh = WhatsNewRegistry.highlightsAfter(72)
         assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_nfc_options_tap"))
         assertTrue(WhatsNewRegistry.matchesSetting(fresh, "Island", "island_google_sports_options_filter"))
-        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.island_creator_image_size_update_title })
+        assertTrue(WhatsNewRegistry.summaryForUpdate(71).any { it.title == pl.nes0x.nesland.R.string.island_creator_image_size_update_title })
     }
 
     private val first = WhatsNewItem("leaf", "first")
@@ -61,7 +70,7 @@ class WhatsNewRevisionTest {
         assertTrue(WhatsNewRegistry.ISLAND in changes.features)
         assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island behavior", "island_secondary_bubble"))
         assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island behavior", "island_attachments"))
-        assertTrue(WhatsNewRegistry.releaseSummaryForUpdate(61).any {
+        assertTrue(WhatsNewRegistry.summaryForUpdate(61).any {
             it.title == pl.nes0x.nesland.R.string.island_effects_update_title
         })
     }
@@ -88,12 +97,41 @@ class WhatsNewRevisionTest {
         assertEquals(listOf(newNote), WhatsNewRegistry.summaryForUpdate(1, notes))
     }
 
-    @Test fun consecutiveTestUpdatesKeepAllCurrentReleaseChanges() {
-        val notes = WhatsNewRegistry.releaseSummaryForUpdate(59)
-        assertTrue(notes.any { it.title == pl.nes0x.nesland.R.string.whats_new_highlights_title })
-        assertTrue(notes.any { it.title == pl.nes0x.nesland.R.string.island_animation_phases_title })
-        assertEquals(WhatsNewRegistry.latestSummary, notes)
+    @Test fun currentReleaseShowsSevenGroupedChangesWithoutPreviousReleaseNotes() {
+        val notes = WhatsNewRegistry.latestSummary
+        assertEquals(
+            listOf(
+                pl.nes0x.nesland.R.string.release_120_learn_title,
+                pl.nes0x.nesland.R.string.release_120_playground_title,
+                pl.nes0x.nesland.R.string.release_120_diagnostics_title,
+                pl.nes0x.nesland.R.string.release_120_settings_title,
+                pl.nes0x.nesland.R.string.release_120_colors_title,
+                pl.nes0x.nesland.R.string.release_120_sources_title,
+                pl.nes0x.nesland.R.string.release_120_reliability_title,
+            ),
+            notes.map { it.title },
+        )
+        for (prior in listOf(52, 73, 92, 100)) {
+            assertEquals(notes, WhatsNewRegistry.releaseSummaryForUpdate(prior))
+        }
+        assertFalse(notes.any { it.title == pl.nes0x.nesland.R.string.island_creator_image_size_update_title })
         assertTrue(WhatsNewRegistry.releaseSummaryForUpdate(WhatsNewRegistry.latestRevision).isEmpty())
+        // The summary-only revision must not mark any individual fields as new.
+        assertFalse(WhatsNewRegistry.highlightsAfter(100, WhatsNewRegistry.batches.filter { it.revision <= 101 }).hasChanges)
+        assertTrue(WhatsNewRegistry.highlightsAfter(73).hasChanges)
+    }
+
+    @Test fun laterCorrectionsUpdateOneTopicWithoutReplayingTheWholeRelease() {
+        val revised = WhatsNewRegistry.releaseSummaryForUpdate(101)
+        assertEquals(listOf(pl.nes0x.nesland.R.string.release_120_refresh_body), revised.map { it.description })
+        assertEquals(revised.single(), WhatsNewRegistry.latestSummary.last())
+        val changes = WhatsNewRegistry.highlightsAfter(101)
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_playground_mode"))
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "learned_sources"))
+        for (key in listOf("island_entry_nfc", "island_nfc_options_tap", "island_show_when", "island_icon_material_you_title")) {
+            assertTrue(key, WhatsNewRegistry.matchesSetting(changes, "Island", key))
+        }
+        assertFalse(WhatsNewRegistry.highlightsAfter(WhatsNewRegistry.latestRevision).hasChanges)
     }
 
     @Test fun currentBatchesHaveIncreasingUniqueRevisionsAndNoDuplicateEntries() {
@@ -107,5 +145,14 @@ class WhatsNewRevisionTest {
         assertTrue(current.all { batch -> batch.notes.map { it.title }.distinct().size == batch.notes.size })
         val scopes = NeslandTab.entries.map(WhatsNewRegistry::scope)
         assertEquals(scopes.size, scopes.distinct().size)
+    }
+
+    @Test fun trackingAndHealthFixesRemainVisibleAfterEarlierNotesWereCleared() {
+        val changes = WhatsNewRegistry.highlightsAfter(86)
+        assertTrue("Island issues" in changes.features)
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_entry_alarm"))
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_flashlight_options_tap"))
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.release_120_learn_title })
+        assertTrue(WhatsNewRegistry.latestSummary.any { it.title == pl.nes0x.nesland.R.string.release_120_diagnostics_title })
     }
 }

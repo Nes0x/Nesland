@@ -62,19 +62,27 @@ fun ConfigPickerItem(
     onOpenPicker: (() -> Unit)? = null,
     titleRes: Int? = null,
     descriptionRes: Int? = null,
+    helpText: String? = null,
+    helpTextRes: Int? = null,
+    infoTextRes: Int? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val view = LocalView.current
-    val explanation = remember(description, infoText, statusMessage) {
-        settingsExplanation(featureSupportingText(description, infoText, statusMessage))
-    }
-    val supportingText = explanation.summary
-
+    val descriptionCandidate = settingSummary(description, descriptionRes, titleRes)
+    val help = settingDetails(helpText, helpTextRes, titleRes)
+    val information = settingDetails(infoText, infoTextRes)
     var isMenuExpanded by remember { mutableStateOf(false) }
     var isLongPressMenu by remember { mutableStateOf(false) }
     val linked = rememberLinkableModifier(modifier, titleRes ?: title)
     val copyLinkAction = rememberCopyLinkAction(linked)
-    val translationTargets = rowTranslationTargets(linked, titleRes ?: title, descriptionRes ?: description)
+    val translationTargets = rowTranslationTargets(linked, titleRes ?: title, descriptionCandidate?.resourceId ?: descriptionCandidate?.text)
+    val descriptionPart = descriptionCandidate?.let {
+        it.copy(resourceId = it.resourceId ?: translationTargets.firstOrNull { target -> target.description }?.id)
+    }
+    val rowHelp = remember(descriptionPart, information, statusMessage, help) {
+        settingsRowHelp(descriptionPart, help, information, status = statusMessage)
+    }
+    val supportingText = rowHelp.summary
 
     val openSelection = {
         HapticUtil.performVirtualKeyHaptic(view)
@@ -103,7 +111,7 @@ fun ConfigPickerItem(
             }
         },
         onLongClick = onLongClickAction,
-        enabled = isEnabled || copyLinkAction != null || translationTargets.isNotEmpty() || (onDisabledClick != null && (statusMessage != null || infoText != null)),
+        enabled = isEnabled || copyLinkAction != null || translationTargets.isNotEmpty() || rowHelp.message != null || onDisabledClick != null,
         modifier = linked.contextMenuFocus(isMenuExpanded && isLongPressMenu).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         leadingContent =
@@ -133,14 +141,7 @@ fun ConfigPickerItem(
             },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-            if (statusMessage != null) {
-                MessageIcon(message = statusMessage.text, severity = statusMessage.severity)
-            } else if (infoText != null) {
-                MessageIcon(message = infoText)
-            }
-            explanation.details?.takeUnless { it == statusMessage?.text || it == infoText }?.let {
-                MessageIcon(message = it, messageRes = descriptionRes ?: translationTargets.firstOrNull { target -> target.description }?.id)
-            }
+            SettingsHelpIcon(title, rowHelp.message)
             Box {
                 Surface(
                     onClick = {

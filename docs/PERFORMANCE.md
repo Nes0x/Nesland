@@ -18,6 +18,9 @@ Use the same signed APK, device, refresh rate, brightness, battery saver, temper
 11. Alternate two transfers and update one faster than four times per second. Repost it as a silent install, then as a normal alert. Check that the spinner disappears, the second transfer stays usable and stale buttons cannot fire.
 12. Compare a running countdown with its clock notification across 1:00, 0:01 and overtime. Pause every timer and check for idle wakeups. Rotate during a large Creator image load, replace its page and check for stale images and retained bitmaps.
 
+13. During a Playground slider drag, verify that opening the review is the first operation to validate the entire draft. Apply a bubble setting, leave the session and check the corresponding live source. Repeat with an independent Tasker edit.
+14. With status bar width detection enabled, check that screen off and suppression suspend accessibility tree reads. Repeated layout changes should leave one polling job. Confirm that disabling Starlink unregisters Wi-Fi observation and changing networks discards the previous response.
+
 ## Quick panel reference frames
 
 These Compose captures use synthetic notifications on an API 34 Robolectric window. During an upward swipe, the panel and its contents should shrink together. Reversing the gesture before release should restore the first frame. The figures show geometry and opacity only.
@@ -57,3 +60,7 @@ For the December 26 upstream adaptation, also compare idle and expanded memory w
 ### Clock and timer digits
 
 Clock-formatted counters share finite, synchronized per-digit transitions in compact, line, bubble and expanded views. Stable numeral columns prevent changing digit widths from resizing the Island every tick. Separators do not animate, the duration is bounded before the next normal tick, and the selected motion style still governs the easing and travel distance.
+
+Use the next displayed second as the wake deadline. Countdowns round up and elapsed time rounds down. Pausing captures the remaining milliseconds at the tap. During a Playground session, run a call and a timer with different start offsets, pause the timer between seconds, then end the call. Check that the paused counter no longer wakes the renderer and resumes on its original fractional boundary. Check an unrelated static icon for unexpected entrance animation or width changes.
+
+For overlay recovery, detach the input layer while the drawing layer stays attached, then unlock and rotate. Repeat with a rejected root reattachment and with compatibility mode paused. Only still-registered, eligible layers should return. Compare frame times on the same device before drawing conclusions about smoothness.

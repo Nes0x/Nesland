@@ -11,6 +11,7 @@ package com.sameerasw.essentials.domain.registry
 
 import com.sameerasw.essentials.domain.model.FinalWindow
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.SportsTap
@@ -298,6 +299,7 @@ object FeatureRegistry {
                             "island_show_google_sports",
                         ),
                         SearchSetting(R.string.nfc_tap, R.string.nfc_access_help, NfcTap.KEY),
+                        SearchSetting(R.string.island_flashlight_tap, R.string.island_flashlight_tap_help, FlashlightTap.KEY),
                         SearchSetting(R.string.sports_filter, R.string.sports_filter_help, SportsOptions.FILTER),
                         SearchSetting(R.string.sports_finished, R.string.sports_finished_help, SportsOptions.FINISHED),
                         SearchSetting(R.string.sports_duration, R.string.sports_finished_help, FinalWindow.KEY),
@@ -392,6 +394,23 @@ object FeatureRegistry {
                 ) = viewModel.setIslandEnabled(enabled)
             },
             object : Feature(
+                id = pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID,
+                title = R.string.health_title,
+                iconRes = R.drawable.rounded_monitor_heart_24,
+                category = R.string.cat_interface,
+                description = R.string.health_description,
+                searchableSettings = listOf(
+                    SearchSetting(R.string.crash_reports_title, R.string.health_crash_report_desc, AppSettingsRegistry.CRASH_REPORTS),
+                    SearchSetting(R.string.ns_settings_bug_report, R.string.health_report_bug_desc, AppSettingsRegistry.BUG_REPORT),
+                ),
+                showToggle = false,
+                parentFeatureId = "Island",
+                isVisibleInMain = false,
+            ) {
+                override fun isEnabled(viewModel: MainViewModel) = true
+                override fun onToggle(viewModel: MainViewModel, context: Context, enabled: Boolean) {}
+            },
+            object : Feature(
                 id = ISLAND_ELEMENTS_FEATURE_ID,
                 title = R.string.island_sources_title,
                 iconRes = R.drawable.rounded_widgets_24,
@@ -402,6 +421,12 @@ object FeatureRegistry {
                         R.string.island_rule_sources_title,
                         R.string.island_rule_sources_summary,
                         com.sameerasw.essentials.ui.navigation.ISLAND_SOURCE_SETTINGS_SEARCH,
+                    ),
+                    SearchSetting(
+                        R.string.learn_sources_title,
+                        R.string.learn_sources_desc,
+                        pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK,
+                        R.array.keywords_learned_sources,
                     ),
                     SearchSetting(
                         R.string.island_source_bulk_title,
@@ -430,34 +455,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_max_width_title,
-                            R.string.island_max_width_desc,
-                            "island_max_width",
-                        ),
-                        SearchSetting(
-                            R.string.island_peek_width_title,
-                            R.string.island_section_placement,
-                            "island_peek_width",
-                        ),
-                        SearchSetting(
-                            R.string.island_camera_position_title,
-                            R.string.island_camera_position_center,
-                            "island_camera_position",
-                        ),
-                        SearchSetting(
-                            R.string.island_expanded_scale_title,
-                            R.string.island_expanded_scale_desc,
-                            "island_expanded_scale",
-                        ),
-                        SearchSetting(
-                            R.string.island_carousel_scale_title,
-                            R.string.island_carousel_scale_title,
-                            "island_carousel_scale",
-                        ),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandPlacementCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -476,37 +474,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_balance_compact_title,
-                            R.string.island_section_visuals,
-                            "island_balance_compact",
-                        ),
-                        SearchSetting(
-                            R.string.island_persistent_order_title,
-                            R.string.island_section_visuals,
-                            "island_persistent_order",
-                        ),
-                        SearchSetting(
-                            R.string.island_other_pulse_title,
-                            R.string.island_other_pulse_description,
-                            "island_pulse_shadow_on_notification",
-                        ),
-                        SearchSetting(R.string.island_section_icon_color, R.string.island_icon_colors_from_wallpaper_desc, "island_icon_color_mode"),
-                        SearchSetting(R.string.island_themed_app_icons_title, R.string.island_icon_colors_themed_apps_desc, "island_themed_app_icons_title"),
-                        SearchSetting(R.string.island_animation_styles_title, R.string.island_animation_style_help, "island_animation_styles"),
-                        SearchSetting(R.string.island_animation_default_title, R.string.island_animation_style_help, "island_animation_style"),
-                        SearchSetting(R.string.island_animation_variant_title, R.string.island_animation_variant_help, "island_animation_smooth_variant"),
-                        SearchSetting(R.string.island_animation_expand_title, R.string.island_animation_phase_help, "island_animation_expand"),
-                        SearchSetting(R.string.island_animation_collapse_title, R.string.island_animation_phase_help, "island_animation_collapse"),
-                        SearchSetting(R.string.island_animation_appear_title, R.string.island_animation_phase_help, "island_animation_appear"),
-                        SearchSetting(R.string.island_animation_disappear_title, R.string.island_animation_phase_help, "island_animation_disappear"),
-                        SearchSetting(R.string.island_progressive_blur_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur"),
-                        SearchSetting(R.string.island_progressive_blur_exact_title, R.string.island_progressive_blur_exact_desc, "island_progressive_blur_exact"),
-                        SearchSetting(R.string.island_progressive_blur_strength_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur_strength"),
-                        SearchSetting(R.string.island_progressive_blur_reach_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur_reach"),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandVisualCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -525,16 +493,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings = listOf(
-                    SearchSetting(R.string.island_timeout_title, R.string.island_settings_preview_duration_desc, "island_timeout_ms"),
-                    SearchSetting(R.string.island_timeout_after_marquee_title, R.string.island_settings_preview_duration_desc, "island_timeout_after_marquee"),
-                    SearchSetting(R.string.island_expanded_timeout_title, R.string.island_expanded_timeout_desc, "island_expanded_timeout_ms"),
-                    SearchSetting(R.string.island_notif_keep_reading_title, R.string.island_notif_keep_reading_desc, "island_notif_keep_reading"),
-                    SearchSetting(R.string.island_touch_pause, R.string.island_touch_pause_desc, "island_notif_touch_pause"),
-                    SearchSetting(R.string.island_app_durations, R.string.island_app_durations_desc, "island_notif_durations"),
-                    SearchSetting(R.string.island_catch_up_title, R.string.island_catch_up_desc, "island_catch_up"),
-                    SearchSetting(R.string.island_catch_up_timeout_title, R.string.island_settings_icon_duration_desc, "island_catch_up_timeout"),
-                ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandTimingCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -555,24 +514,16 @@ object FeatureRegistry {
                 isVisibleInMain = false,
                 searchableSettings =
                     listOf(
-                        SearchSetting(R.string.island_navigation_hide_in_app_title, R.string.island_settings_navigation_owner_desc, "island_navigation_hide_in_app"),
-                        SearchSetting(R.string.island_hide_in_owner_app_title, R.string.island_owner_all_desc, "island_hide_in_owner_app"),
                         SearchSetting(R.string.island_rule_when_owner, R.string.island_rule_when_owner_help, "island_rule_owner_context"),
                         SearchSetting(R.string.island_rule_notification_category, R.string.island_rule_manage, "island_rule_notification_category"),
                         SearchSetting(R.string.island_rule_notification_channel, R.string.island_rule_manage, "island_rule_notification_channel"),
                         SearchSetting(R.string.island_rule_exception_owner, R.string.island_rule_owner_presentation_help, "island_rule_owner_presentation"),
-                        SearchSetting(R.string.island_keep_on_landscape_title, R.string.island_settings_landscape_desc, "island_keep_on_landscape"),
                         SearchSetting(
                             R.string.island_defaults_visibility_title,
                             R.string.island_defaults_visibility_desc,
                             "island_defaults_visibility",
                         ),
                         SearchSetting(R.string.island_defaults_bubbles_title, R.string.island_defaults_bubbles_desc, "island_defaults_bubbles"),
-                        SearchSetting(
-                            R.string.island_max_items_title,
-                            R.string.island_rule_defaults_summary,
-                            "island_max_items",
-                        ),
                         SearchSetting(
                             R.string.island_secondary_bubble_title,
                             R.string.island_bubbles_layout_section,
@@ -613,7 +564,7 @@ object FeatureRegistry {
                             R.string.island_brief_desc,
                             "island_brief_enabled",
                         ),
-                    ),
+                    ) + com.sameerasw.essentials.ui.features.display.IslandVisibilityCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -632,69 +583,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_haptics_enabled_title,
-                            R.string.island_haptics_summary,
-                            "island_haptics_enabled",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_section_default,
-                            R.string.island_haptics_default_desc,
-                            "island_haptics_base",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_pill_title,
-                            R.string.island_haptics_target_pill_desc,
-                            "island_haptics_target_pill",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_line_title,
-                            R.string.island_haptics_target_line_desc,
-                            "island_haptics_target_line",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_card_title,
-                            R.string.island_haptics_target_card_desc,
-                            "island_haptics_target_card",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_button_title,
-                            R.string.island_haptics_target_button_desc,
-                            "island_haptics_target_button",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_switch_title,
-                            R.string.island_haptics_target_switch_desc,
-                            "island_haptics_target_switch",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_notification_title,
-                            R.string.island_haptics_target_notification_desc,
-                            "island_haptics_target_notification",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_gesture_title,
-                            R.string.island_haptics_target_gesture_desc,
-                            "island_haptics_target_gesture",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_hold_title,
-                            R.string.island_haptics_target_hold_desc,
-                            "island_haptics_target_hold",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_threshold_title,
-                            R.string.island_haptics_target_threshold_desc,
-                            "island_haptics_target_threshold",
-                        ),
-                        SearchSetting(
-                            R.string.island_haptics_target_island_title,
-                            R.string.island_haptics_target_island_desc,
-                            "island_haptics_target_island",
-                        ),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandHapticsCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -713,39 +602,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_swipe_switch_bubbles_title,
-                            R.string.island_secondary_bubble_title,
-                            "island_swipe_switch_bubbles",
-                        ),
-                        SearchSetting(
-                            R.string.island_dismissible_title,
-                            R.string.island_section_interactions,
-                            "island_dismissible",
-                        ),
-                        SearchSetting(
-                            R.string.island_dismiss_direction_title,
-                            R.string.island_section_interactions,
-                            "island_dismiss_direction",
-                        ),
-                        SearchSetting(
-                            R.string.island_tap_to_open_expanded_title,
-                            R.string.island_section_interactions,
-                            "island_tap_to_open_expanded",
-                        ),
-                        SearchSetting(
-                            R.string.island_dismiss_on_outside_title,
-                            R.string.island_section_interactions,
-                            "island_dismiss_on_outside",
-                        ),
-                        SearchSetting(
-                            R.string.island_gesture_hints_title,
-                            R.string.island_section_interactions,
-                            "island_gesture_hints",
-                        ),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandInteractionCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
@@ -764,27 +621,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_brief_app_search_title,
-                            R.string.island_brief_options_title,
-                            "island_brief_app_search",
-                        ),
-                        SearchSetting(
-                            R.string.island_brief_sections_title,
-                            R.string.island_brief_options_title,
-                            "island_brief_section_order",
-                        ),
-                        SearchSetting(R.string.island_brief_header_clock, R.string.island_brief_header_section_title, "island_brief_part_clock"),
-                        SearchSetting(R.string.island_brief_header_date, R.string.island_brief_header_section_title, "island_brief_part_date"),
-                        SearchSetting(R.string.island_brief_header_battery, R.string.island_brief_header_section_title, "island_brief_part_header_battery"),
-                        SearchSetting(R.string.island_brief_header_signal, R.string.island_brief_header_section_title, "island_brief_part_signal"),
-                        SearchSetting(R.string.island_brief_header_sound, R.string.island_brief_header_section_title, "island_brief_part_sound"),
-                        SearchSetting(R.string.island_brief_live_sources_title, R.string.island_brief_options_title, "island_brief_live_sources"),
-                        SearchSetting(R.string.island_section_notifications, R.string.island_brief_below_section_title, "island_brief_part_notifications"),
-                        SearchSetting(R.string.island_brief_show_below_hidden, R.string.island_brief_below_section_title, "island_brief_part_hidden_items"),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandBriefCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 

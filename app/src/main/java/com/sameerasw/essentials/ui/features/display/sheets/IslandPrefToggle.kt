@@ -1,6 +1,8 @@
 package com.sameerasw.essentials.ui.features.display.sheets
 
+import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,7 +30,7 @@ fun IslandPrefToggle(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var checked by remember { mutableStateOf(settings.getBoolean(settingKey, defaultValue)) }
     IconToggleItem(
         iconRes = iconRes,
@@ -50,5 +52,22 @@ fun IslandPrefToggle(
 @Composable
 fun rememberIslandShowsWhileLocked(): Boolean {
     val context = LocalContext.current
-    return remember { SettingsRepository(context).getIslandShowWhen() != SettingsRepository.ISLAND_SHOW_WHEN_UNLOCKED }
+    val settings = remember(context) { SettingsRepository.islandEditor(context) }
+    return rememberIslandShowWhen(settings) != SettingsRepository.ISLAND_SHOW_WHEN_UNLOCKED
+}
+
+@Composable
+internal fun rememberIslandShowWhen(settings: SettingsRepository): String {
+    var visibility by remember(settings) { mutableStateOf(settings.getIslandShowWhen()) }
+    DisposableEffect(settings) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == null || key == SettingsRepository.KEY_ISLAND_SHOW_WHEN ||
+                key == SettingsRepository.KEY_ISLAND_HIDE_WHEN_SCREEN_OFF
+            ) visibility = settings.getIslandShowWhen()
+        }
+        settings.registerOnSharedPreferenceChangeListener(listener)
+        visibility = settings.getIslandShowWhen()
+        onDispose { settings.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return visibility
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_visual_layout_title">Layout and text</string>
+    <string name="island_visual_layout_desc">Capsules, element order and text size</string>
+    <string name="island_visual_colors_title">Colors</string>
+    <string name="island_visual_colors_desc">Icon colors, theme and text</string>
+    <string name="island_visual_background_title">Background and blur</string>
+    <string name="island_visual_background_desc">Transparency, blur and expansion effects</string>
+    <string name="island_visual_effects_title">Outline and light effects</string>
+    <string name="island_visual_effects_desc">Outline, glow, shadow and notification pulse</string>
+    <string name="island_visual_motion_desc">Animation styles, speed and idle behavior</string>
+    <string name="island_visual_categories_note">Organized Island appearance</string>
+    <string name="island_visual_categories_body">Find visual settings in five focused panels that can be dismissed by swiping down.</string>
+</resources>

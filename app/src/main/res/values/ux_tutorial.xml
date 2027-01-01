@@ -14,7 +14,7 @@
     <string name="tutorial_presets_title">Choose a starting layout</string>
     <string name="tutorial_presets_desc">Choose a preset or skip this step to keep your current settings.</string>
     <string name="tutorial_dock_title">Explore the tabs</string>
-    <string name="tutorial_dock_desc">Tap an icon on the bar.</string>
+    <string name="tutorial_dock_desc">Tap an icon on the bottom bar.</string>
     <string name="tutorial_dock_island">Appearance, elements and gestures.</string>
     <string name="tutorial_dock_builder">Create your own elements.</string>
     <string name="tutorial_dock_integrations">Connect your automation apps.</string>
@@ -70,7 +70,7 @@
     <string name="tutorial_sample_show_line">Show line</string>
     <string name="tutorial_sample_show_overview">Show daily overview</string>
     <string name="tutorial_example_local">Example only</string>
-    <string name="tutorial_try_sample">Try an example</string>
+    <string name="tutorial_try_sample">Try it</string>
     <string name="tutorial_use_my_settings">Use my settings</string>
     <string name="tutorial_stage_compact">Compact view</string>
     <string name="tutorial_stage_line">Line preview</string>

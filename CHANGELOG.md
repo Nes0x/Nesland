@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### 1.2.0 candidate
+
+- Teach the Island to recognize notifications from timers, navigation, live updates and Google Sports. Create custom rules with text filters, ongoing-only matching, RE2 extraction, previews, icons and an optional direct tap to open the current notification. Check for conflicting edits before replacing a rule.
+- Try Island settings with simulated activities in Playground. Review changes by category and keep all or selected settings. Preserve independent edits, live automation state and device-only permissions.
+- Find source availability, permission recovery, local diagnostics, crash reports and issue reporting under Island > Errors and warnings. Older links still work.
+- Group placement, appearance, daily overview, visibility, timing, gestures and vibration settings by task. Use dedicated pages for complex options, a sheet for media settings and shared contextual help in English and Polish.
+- Choose a wallpaper palette role for Island icons and previews, including through Tasker. The primary theme accent is the default. Preserve existing color modes, app logos and photos.
+- Share verified next-alarm readings between the Island and daily overview. Refresh after clock changes, reject ambiguous profiles and offer a manual read-only recovery check. Improve timer countdowns and Google Sports score recognition.
+- Verify NFC and flashlight switch-off requests on supported devices. Keep privileged controls local and optional, including explicit confirmation for the experimental flashlight fallback.
+- Recover detached overlays and selected status bar settings after unlock. Reduce unnecessary source refreshes, background network listeners and screen-off work.
+
 ## 1.1.0
 
 - Choose standard, large or extra large images independently for native expanded views and overview cards, with matching Creator and Tasker configuration and previews.

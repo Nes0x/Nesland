@@ -39,6 +39,7 @@ data class IslandUiState(
     val sideBubbleKey: String? = null,
     val splitBubble: SideBubble? = null,
     val splitBubbleKey: String? = null,
+    val playgroundSession: Long? = null,
 ) {
     val focused: IslandItem? get() = focusedKey?.let { items[it] }
 }
@@ -83,6 +84,48 @@ class IslandController(
     private var liveSortedByPriority = false
     private var rotation: QueueRotation? = null
     private var pairedInputs: PairedInputs? = null
+
+    private var playgroundSession: Long? = null
+    private var samples = emptyMap<String, List<IslandItem>>()
+    private val renderedSources get() = if (playgroundSession == null) itemsBySource else samples
+    private var liveDismissed = false
+    private var savedOrder = emptyList<String>()
+
+    /** Keep the live owners and their automation hide stamps intact behind the samples. */
+    internal fun setPlayground(session: Long?) {
+        if (playgroundSession == session) return
+        clearFocus()
+        userHold = false
+        feedbackActive = false
+        holdFocus = false
+        pairedInputs = null
+        rotation = null
+        samples = emptyMap()
+        if (playgroundSession == null) {
+            liveDismissed = isDismissed
+            savedOrder = liveOrder.toList()
+        }
+        liveOrder.clear()
+        liveUrgent.clear()
+        liveSortedByPriority = false
+        if (session == null) {
+            liveOrder.addAll(savedOrder)
+            savedOrder = emptyList()
+        }
+        isDismissed = session == null && liveDismissed
+        playgroundSession = session
+        if (session != null && publishGlobalItems) {
+            IslandItemsState.publish(emptyMap(), emptySet(), emptySet())
+            IslandItemsState.publishPresence(emptyMap(), emptySet())
+        }
+        recompute()
+    }
+
+    internal fun setPlaygroundItems(session: Long, items: List<IslandItem>) {
+        if (playgroundSession != session || samples["playground"] == items) return
+        samples = mapOf("playground" to items)
+        recompute()
+    }
 
     fun setBubbledSources(sources: Set<String>) {
         if (bubbledSources == sources) return
@@ -183,6 +226,7 @@ class IslandController(
             }
         }
         val updated = trackUpdates(sourceId, previous, items)
+        if (playgroundSession != null) return
         reconcileAutomaticReplacement(sourceId, previous, items)
         recompute()
         updated.firstOrNull()?.let { handle(PluginRequest.Peek(it, updateRevealMs)) }
@@ -223,6 +267,7 @@ class IslandController(
         sourceId in updateOnlySources || item.key.substringBefore(':') in updateOnlyProviders
 
     private fun trackUpdates(sourceId: String, previous: List<IslandItem>, items: List<IslandItem>): List<String> {
+        if (seenUpdates.isEmpty() && updateOnlySources.isEmpty() && updateOnlyProviders.isEmpty()) return emptyList()
         val currentKeys = items.mapTo(mutableSetOf()) { it.key }
         previous.filter { it.key !in currentKeys }.forEach {
             seenUpdates.remove(it.key)
@@ -233,6 +278,7 @@ class IslandController(
             if (item.key in seenUpdates && seenUpdates[item.key] == signature) return@mapNotNull null
             seenUpdates[item.key] = signature
             revealTimers.remove(item.key)?.cancel()
+            if (playgroundSession != null) return@mapNotNull null
             revealTimers[item.key] = scheduler.schedule(updateRevealMs) {
                 revealTimers.remove(item.key)
                 recompute()
@@ -321,6 +367,7 @@ class IslandController(
     internal fun refreshPresentation() = recompute()
 
     fun handle(request: PluginRequest) {
+        if (playgroundSession != null) return
         if (request is PluginRequest.Collapse) {
             if (expandedKey == request.itemKey || peekKey == request.itemKey) {
                 collapseThen {
@@ -347,7 +394,6 @@ class IslandController(
         val sticky = when (request) {
             is PluginRequest.Peek -> request.sticky
             is PluginRequest.Expand -> request.sticky
-            else -> false
         }
         when (style) {
             Presentation.HIDDEN, Presentation.COMPACT, Presentation.COMPACT_INLINE -> return
@@ -417,7 +463,9 @@ class IslandController(
                 val target = tapped?.takeIf { it.expanded != null }
                     ?: fallbackTapKey?.invoke()?.let { current.items[it] }?.takeIf { it.expanded != null }
                     ?: return IslandTapOutcome.Rejected
-                if (target.interactions.onTap?.invoke() == true) return IslandTapOutcome.Handled
+                if ((!target.interactions.directTapOnly || tapped?.key == target.key) &&
+                    target.interactions.onTap?.invoke() == true
+                ) return IslandTapOutcome.Handled
                 expand(target.key, manual = true)
                 if (_state.value.stage == IslandStage.Expanded) IslandTapOutcome.Expanded else IslandTapOutcome.Handled
             }
@@ -608,6 +656,7 @@ class IslandController(
 
     /** Called on the coordinator main thread, after the live/screen/preview authorization checks. */
     internal fun applyPresentationCommand(command: IslandPresentationCommand): IslandPresentationResult {
+        if (playgroundSession != null) return IslandPresentationResult.BLOCKED
         if (suppressed || !IslandPresentationSources.supports(command.target, command.action))
             return IslandPresentationResult.BLOCKED
         val available = allItems(includeBriefOnly = true)
@@ -658,23 +707,29 @@ class IslandController(
         return IslandPresentationResult.APPLIED
     }
 
-    private fun allItems(includeBriefOnly: Boolean = false): Map<String, IslandItem> =
-        itemsBySource
-            .flatMap { (source, items) ->
-                items
-                    .filterNot { isAutomationHidden(source, it) }
-                    .filter { presentation(source, it) != Presentation.HIDDEN }
-                    .filter { allowedByVisibilityRules(it.priorityGroup ?: source, it) }
-                    .map { item ->
-                        val group = item.priorityGroup ?: source
-                        val chip = item.chipOverride ?: chipOverrides[group] ?: (item.chip || group in IslandChips.items)
-                        if (chip != item.chip) item.withChip(chip) else item
-                    }
-                    .filter { !isUpdateOnly(source, it) || it.key in revealTimers || it.key == expandedKey }
-                    .filter { includeBriefOnly || it.key == expandedKey || (it.priorityGroup ?: source) !in briefOnlySources }
+    private fun eligible(source: String, item: IslandItem): Boolean =
+        !isAutomationHidden(source, item) && presentation(source, item) != Presentation.HIDDEN &&
+            allowedByVisibilityRules(item.priorityGroup ?: source, item) &&
+            (!isUpdateOnly(source, item) || item.key in revealTimers || item.key == expandedKey)
+
+    internal fun allowedInSampleBrief(item: IslandItem) = playgroundSession != null && eligible("playground", item)
+
+    private fun allItems(
+        includeBriefOnly: Boolean = false,
+        briefOnly: MutableMap<String, IslandItem>? = null,
+    ): Map<String, IslandItem> = buildMap {
+        for ((source, items) in renderedSources) {
+            for (item in items) {
+                val group = item.priorityGroup ?: source
+                val inBrief = !includeBriefOnly && item.key != expandedKey && group in briefOnlySources
+                if ((inBrief && briefOnly == null) || !eligible(source, item)) continue
+                val chip = if (playgroundSession != null) item.chip else
+                    item.chipOverride ?: chipOverrides[group] ?: (item.chip || group in IslandChips.items)
+                val display = inlineBubbleIfDisabled(if (chip == item.chip) item else item.withChip(chip))
+                if (inBrief) briefOnly?.put(item.key, display) else put(item.key, display)
             }
-            .map(::inlineBubbleIfDisabled)
-            .associateBy { it.key }
+        }
+    }
 
     private fun inlineBubbleIfDisabled(item: IslandItem): IslandItem {
         val bubble = item.sideBubble
@@ -683,7 +738,10 @@ class IslandController(
     }
 
     private fun recompute() {
-        val items = if (suppressed) emptyMap() else allItems()
+        val publishLive = publishGlobalItems && playgroundSession == null
+        val briefOnly = if (publishLive && !suppressed && briefOnlySources.isNotEmpty())
+            linkedMapOf<String, IslandItem>() else null
+        val items = if (suppressed) emptyMap() else allItems(briefOnly = briefOnly)
         if (expandedKey != null && items[expandedKey]?.expanded == null) {
             cancelPendingCollapse()
             expandedTimer?.cancel()
@@ -708,7 +766,7 @@ class IslandController(
         val center = anchor == CameraAnchor.Center
         val mediaItem = items.values.firstOrNull { it.sideBubble?.let { bubble -> bubble.priority == SideBubblePriority.MEDIA && bubble.icons.isNotEmpty() } == true }
         val chips = if (secondaryBubbleEnabled) {
-            itemsBySource.flatMap { (source, candidates) ->
+            renderedSources.flatMap { (source, candidates) ->
                 candidates.filter { item -> item.bubbleOverride ?: ((item.priorityGroup ?: source) in bubbledSources) }
             }
                 .mapNotNull { items[it.key] }
@@ -763,7 +821,10 @@ class IslandController(
         fun CompactArrangement.flipped() = if (mirrored) CompactArrangement(after, before, visibleItems) else this
         val bubbleCount = listOfNotNull(hub, activities).size
         val pool = inline?.let(::listOf) ?: items.values.filter {
-            it.hasCompactContent && !(usesBubbleOnly && it.key == bubbleOwner?.key) && !(mediaBubble != null && it.key == mediaItem?.key) && it.key !in chipKeys
+            it.hasCompactContent &&
+                !(usesBubbleOnly && it.key == bubbleOwner.key) &&
+                !(mediaBubble != null && it.key == mediaItem.key) &&
+                it.key !in chipKeys
         }
         val entries = pool.map { item ->
             CompactEntry(
@@ -834,16 +895,17 @@ class IslandController(
         val splitBubble = activities.takeUnless { isDismissed }
         _state.value = IslandUiState(
             stage, shownItems, shownArrangement, focusedKey, bubble, bubbleKey,
-            splitBubble, ACTIVITY_BUBBLE_KEY.takeIf { splitBubble != null },
+            splitBubble, ACTIVITY_BUBBLE_KEY.takeIf { splitBubble != null }, playgroundSession,
         )
-        val shownKeys = if (isDismissed) {
-            listOfNotNull(focusedKey).toSet()
-        } else {
-            arrangement.visibleItems + listOfNotNull(bubbleOwner?.key, mediaItem?.key.takeIf { mediaBubble != null }, focusedKey) + chipKeys
-        }
-        val briefOnly = if (suppressed || briefOnlySources.isEmpty()) emptyMap() else allItems(includeBriefOnly = true) - items.keys
-        if (publishGlobalItems) {
-            IslandItemsState.publish(items + briefOnly, shownKeys, briefOnly.keys)
+        if (publishLive) {
+            val shownKeys = if (isDismissed) {
+                listOfNotNull(focusedKey).toSet()
+            } else {
+                arrangement.visibleItems + listOfNotNull(bubbleOwner?.key, mediaItem?.key.takeIf { mediaBubble != null }, focusedKey) + chipKeys
+            }
+            briefOnly?.keys?.removeAll(items.keys)
+            if (briefOnly.isNullOrEmpty()) IslandItemsState.publish(items, shownKeys)
+            else IslandItemsState.publish(items + briefOnly, shownKeys, briefOnly.keys)
             IslandItemsState.publishPresence(itemsBySource, shownKeys)
         }
         if (previous != stage) onStageChanged?.invoke(stage)

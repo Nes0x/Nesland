@@ -83,7 +83,6 @@ import pl.nes0x.nesland.R
 import pl.nes0x.nesland.integration.cards.CardExport
 import pl.nes0x.nesland.integration.cards.CardLibrary
 import pl.nes0x.nesland.integration.cards.CardProject
-import pl.nes0x.nesland.integration.diagnostics.CardDiagnosticsActivity
 import pl.nes0x.nesland.integration.host.IslandDelivery
 import pl.nes0x.nesland.integration.host.NeslandInProcessHostAdapter
 import pl.nes0x.nesland.integration.preview.LocalNativePreviewPreferences
@@ -453,16 +452,6 @@ fun CardStudioScreen(
                             contentDescription = stringResource(KitR.string.builder_back),
                         )
                     }
-                }
-            },
-            headerActions = {
-                IconButton(modifier = Modifier.whatsNewSetting(WhatsNewRegistry.BUILDER_DIAGNOSTICS, WhatsNewRegistry.BUILDER), onClick = {
-                    context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
-                }) {
-                    Icon(
-                        painter = painterResource(R.drawable.rounded_monitor_heart_24),
-                        contentDescription = stringResource(R.string.card_diag_title),
-                    )
                 }
             },
             optionsModifier = Modifier.whatsNewSetting(WhatsNewRegistry.BUILDER_OPTIONS, WhatsNewRegistry.BUILDER),

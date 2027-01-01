@@ -41,7 +41,7 @@ fun IslandAppOptionsBottomSheet(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val store = remember { ProviderTrustStore(SettingsRepository(context)) }
+    val store = remember { ProviderTrustStore(SettingsRepository.islandEditor(context)) }
     var showOnUpdate by remember { mutableStateOf(packageName in store.showOnUpdate()) }
     var attachments by remember { mutableStateOf(packageName !in store.attachmentsBlocked()) }
     val providerOptions by RemoteProviderOptions.options.collectAsState()

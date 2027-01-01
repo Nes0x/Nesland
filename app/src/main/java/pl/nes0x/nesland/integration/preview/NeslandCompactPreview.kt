@@ -45,6 +45,7 @@ import com.sameerasw.essentials.island.ui.IslandLayoutSpec
 import com.sameerasw.essentials.island.ui.LineTemplate
 import com.sameerasw.essentials.island.ui.LocalIslandTextColor
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
+import com.sameerasw.essentials.island.ui.components.LocalIslandContentColors
 import kotlin.math.roundToInt
 import pl.nes0x.islandkit.cards.configuration.CardKind
 import pl.nes0x.islandkit.cards.configuration.Gesture
@@ -150,6 +151,7 @@ private fun CompactItemPreview(
                     ) else Modifier),
                     appearance.iconColor,
                     appearance.textColor,
+                    contentColors = appearance.spec.iconDynamic,
                 ) {
                     BoxWithConstraints(Modifier.fillMaxSize()) {
                         val lineSpec = appearance.spec.copy(peekWidth = maxWidth, lineWidth = maxWidth)
@@ -222,6 +224,7 @@ internal fun NativeCompactSurface(
             modifier.width(spec.compactHeight),
             appearance.iconColor,
             appearance.textColor,
+            contentColors = spec.iconDynamic,
         ) {
             Box(
                 Modifier.size(spec.cellSize).then(if (interactive) Modifier.combinedClickable(onClick = onTap, onLongClick = onLongPress) else Modifier),
@@ -237,7 +240,7 @@ internal fun NativeCompactSurface(
                 arrangement = CompactArrangement(emptyList(), rendered.compact.map { it.key }, setOf(rendered.key)),
             )
         }
-        CompactIslandFrame(spec.compactHeight, modifier, appearance.iconColor, appearance.textColor) {
+        CompactIslandFrame(spec.compactHeight, modifier, appearance.iconColor, appearance.textColor, contentColors = spec.iconDynamic) {
             CompactTemplate(
                 state = state,
                 spec = spec,
@@ -313,10 +316,12 @@ private fun CompactIslandFrame(
     modifier: Modifier = Modifier,
     iconColor: Color = Color.White,
     textColor: Color = Color.White,
+    contentColors: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
         LocalIslandIconColor provides iconColor,
+        LocalIslandContentColors provides contentColors,
         LocalIslandTextColor provides textColor,
     ) {
         Box(

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="welcome_nesland_title">Witaj w Nesland</string>
-    <string name="welcome_nesland_subtitle">Dopasuj wyspę do siebie. Wybierz, jak chcesz zacząć.</string>
+    <string name="welcome_nesland_subtitle">Wybierz, jak chcesz zacząć.</string>
     <string name="welcome_migration_title">Korzystasz z Essentials?</string>
-    <string name="welcome_migration_description">Przenieś ustawienia wyspy, które obsługuje Nesland.</string>
+    <string name="welcome_migration_description">Przenieś ustawienia wyspy obsługiwane przez Nesland.</string>
     <string name="welcome_migration_action">Wczytaj ustawienia</string>
     <string name="welcome_fresh_title">Zacznij od zera</string>
     <string name="welcome_fresh_description">Poznaj wyspę i ustaw ją po swojemu.</string>
-    <string name="welcome_start_tutorial">Samouczek</string>
+    <string name="welcome_start_tutorial">Rozpocznij samouczek</string>
     <string name="welcome_skip_tutorial">Pomiń samouczek</string>
     <string name="migration_title">Import z Essentials</string>
     <string name="migration_conflict_title">Essentials jest zainstalowany</string>
     <string name="migration_conflict_description">Jeśli obie aplikacje działają, ich wyspy, gesty i podglądy powiadomień mogą się nakładać.</string>
-    <string name="migration_conflict_active">Essentials ma dostęp do ułatwień dostępu lub powiadomień. Aktywne wyspy, gesty i podglądy mogą się nakładać.</string>
-    <string name="migration_conflict_manual">Samodzielnie wybierz, która aplikacja ma obsługiwać te funkcje. Nesland niczego nie zmieni automatycznie.</string>
+    <string name="migration_conflict_active">Essentials ma już dostęp do ułatwień dostępu lub powiadomień. Wyspy i podglądy mogą się nakładać, a obie aplikacje mogą reagować na te same gesty.</string>
+    <string name="migration_conflict_manual">Wybierz, która aplikacja ma obsługiwać te funkcje. Nesland nie zmieni ustawień automatycznie.</string>
     <string name="migration_instructions">W Essentials wyeksportuj ustawienia w sekcji Ustawienia &gt; Kopia zapasowa. Wskaż tutaj plik JSON.</string>
     <string name="migration_privacy">Import obejmuje tylko kompatybilne ustawienia. Uprawnienia, konta, klucze i pozostałe dane aplikacji nie zostaną zmienione.</string>
     <string name="migration_select_title">Wybierz ustawienia do importu</string>
@@ -24,15 +24,15 @@
     <string name="migration_choose_another">Wybierz inny plik</string>
     <string name="migration_apply">Importuj wybrane</string>
     <string name="migration_confirm_title">Zaimportować te ustawienia?</string>
-    <string name="migration_confirm_body">Zastąpione zostaną tylko wybrane kompatybilne ustawienia Nesland. Pozostałe pozostaną bez zmian.</string>
+    <string name="migration_confirm_body">Nesland zastąpi tylko wybrane ustawienia, które obsługuje.</string>
     <string name="migration_cancel">Anuluj</string>
     <string name="migration_back">Wstecz</string>
     <string name="migration_done">Gotowe</string>
     <string name="migration_success">Zaimportowane ustawienia: %1$d</string>
-    <string name="migration_success_note">Po otwarciu wyspy sprawdź układ i uprawnienia. Żadna funkcja Essentials nie została wyłączona.</string>
+    <string name="migration_success_note">Sprawdź układ wyspy i uprawnienia. Funkcje Essentials pozostają bez zmian.</string>
     <string name="migration_no_changes">Nie zaimportowano kompatybilnych ustawień.</string>
     <string name="migration_apply_failed">Nie udało się zaimportować wybranych ustawień. Sprawdź plik i spróbuj ponownie.</string>
     <string name="settings_tutorial_replay">Uruchom samouczek ponownie</string>
     <string name="settings_tutorial_replay_desc">Poznaj wyspę, gesty i kreator.</string>
-    <string name="settings_essentials_import_desc">Wczytaj kompatybilne ustawienia z kopii Essentials.</string>
+    <string name="settings_essentials_import_desc">Wczytaj obsługiwane ustawienia z kopii Essentials.</string>
 </resources>

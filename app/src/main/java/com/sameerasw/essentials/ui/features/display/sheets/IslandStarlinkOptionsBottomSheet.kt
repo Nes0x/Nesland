@@ -48,7 +48,7 @@ fun IslandStarlinkOptionsBottomSheet(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var showInCompact by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_COMPACT, true)) }
     var statusColor by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_STATUS_COLOR, false)) }
     var showSpeeds by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_STARLINK_SPEEDS, false)) }

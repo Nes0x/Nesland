@@ -154,7 +154,9 @@ class CaffeinatePlugin : BaseIslandPlugin() {
                     end = value,
                 ),
                 expanded = ExpandedContent { scope ->
-                    CaffeinateExpanded(title, value, subtitle, progress, starting, scope)
+                    CaffeinateExpanded(title, value, subtitle, progress, starting, scope,
+                        onCycle = { CaffeinateController.cycleTimeout(context) },
+                        onStop = { CaffeinateController.cancelAll(context) }, onOpen = ::open)
                 },
                 chipLabel = value.takeIf { showTime },
                 chipProgress = progress,
@@ -174,73 +176,76 @@ class CaffeinatePlugin : BaseIslandPlugin() {
         }
     }
 
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-    @Composable
-    private fun CaffeinateExpanded(
-        title: String,
-        value: String,
-        subtitle: String,
-        progress: Float?,
-        starting: Boolean,
-        scope: IslandExpandedScope,
-    ) {
-        val spec = scope.spec
-        val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
-        val accent = islandAccent()
-        Box(propagateMinConstraints = true) {
-            Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
-                Spacer(Modifier.height(spec.expandedTopPadding))
-                scope.CameraRow(
-                    title = title,
-                    start = {
-                        IslandIcon(R.drawable.rounded_coffee_24, size = 20.dp, tint = accent)
-                    },
-                    end = { if (value.isNotEmpty()) RollingText(value) },
-                )
-                Spacer(Modifier.height(4.dp))
-                MarqueeText(
-                    text = subtitle,
-                    style = IslandTextStyles.body,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
-                )
-                if (progress != null) {
-                    Spacer(Modifier.height(16.dp))
-                    LinearWavyProgressIndicator(
-                        progress = { progress },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
-                        color = accent,
-                        trackColor = Color.White.copy(alpha = 0.2f),
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
-                val items = buildList {
-                    if (starting) {
-                        add(ConnectedItem({ CaffeinateController.cycleTimeout(context) }) { ConnectedTextLabel(stringResource(R.string.caffeinate_timeout_presets_title)) })
-                    }
-                    add(
-                        ConnectedItem({
-                            CaffeinateController.cancelAll(context)
-                            scope.collapse()
-                        }) { ConnectedTextLabel(stringResource(R.string.action_stop)) },
-                    )
-                    add(
-                        ConnectedItem({
-                            open()
-                            scope.collapse()
-                        }) { ConnectedTextLabel(stringResource(R.string.island_progress_open)) },
-                    )
-                }
-                ConnectedButtonRow(
-                    height = 44.dp,
-                    modifier = Modifier.padding(horizontal = sidePadding).padding(bottom = spec.expandedBottomPadding),
-                    container = Color.White.copy(alpha = 0.2f),
-                    items = items,
-                )
-            }
-        }
-    }
-
     companion object {
         const val ITEM_KEY = "caffeinate"
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun CaffeinateExpanded(
+    title: String,
+    value: String,
+    subtitle: String,
+    progress: Float?,
+    starting: Boolean,
+    scope: IslandExpandedScope,
+    onCycle: () -> Unit,
+    onStop: () -> Unit,
+    onOpen: () -> Unit,
+) {
+    val spec = scope.spec
+    val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
+    val accent = islandAccent()
+    Box(propagateMinConstraints = true) {
+        Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
+            Spacer(Modifier.height(spec.expandedTopPadding))
+            scope.CameraRow(
+                title = title,
+                start = {
+                    IslandIcon(R.drawable.rounded_coffee_24, size = 20.dp, tint = accent)
+                },
+                end = { if (value.isNotEmpty()) RollingText(value) },
+            )
+            Spacer(Modifier.height(4.dp))
+            MarqueeText(
+                text = subtitle,
+                style = IslandTextStyles.body,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
+            )
+            if (progress != null) {
+                Spacer(Modifier.height(16.dp))
+                LinearWavyProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
+                    color = accent,
+                    trackColor = Color.White.copy(alpha = 0.2f),
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            val items = buildList {
+                if (starting) {
+                    add(ConnectedItem({ onCycle() }) { ConnectedTextLabel(stringResource(R.string.caffeinate_timeout_presets_title)) })
+                }
+                add(
+                    ConnectedItem({
+                        onStop()
+                        scope.collapse()
+                    }) { ConnectedTextLabel(stringResource(R.string.action_stop)) },
+                )
+                add(
+                    ConnectedItem({
+                        onOpen()
+                        scope.collapse()
+                    }) { ConnectedTextLabel(stringResource(R.string.island_progress_open)) },
+                )
+            }
+            ConnectedButtonRow(
+                height = 44.dp,
+                modifier = Modifier.padding(horizontal = sidePadding).padding(bottom = spec.expandedBottomPadding),
+                container = Color.White.copy(alpha = 0.2f),
+                items = items,
+            )
+        }
     }
 }

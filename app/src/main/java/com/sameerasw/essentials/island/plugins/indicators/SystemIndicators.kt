@@ -28,27 +28,43 @@ import com.sameerasw.essentials.island.model.PluginRequest
 import com.sameerasw.essentials.island.plugins.BaseIslandPlugin
 import com.sameerasw.essentials.island.ui.components.IslandIcon
 import com.sameerasw.essentials.island.ui.components.islandAccent
-import com.sameerasw.essentials.shizuku.ShizukuProcessHelper
-import com.sameerasw.essentials.utils.ShellUtils
-import com.sameerasw.essentials.utils.ShizukuUtils
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import pl.nes0x.nesland.R
+
+internal enum class SystemIndicatorSpec(val id: String, val priority: Int, val icon: Int, val label: Int) {
+    NFC("nfc", IslandPriority.NFC, R.drawable.rounded_nfc_24, R.string.island_nfc_active),
+    OTHER_PROFILE("other_profile", IslandPriority.OTHER_PROFILE, R.drawable.rounded_business_center_24, R.string.island_show_other_profile_title);
+
+    fun item(context: Context, interactions: InteractionOverrides = InteractionOverrides.Default, onOpen: (() -> Unit)? = null) =
+        IslandItem(
+            key = id,
+            priorityGroup = id,
+            priority = priority,
+            placement = CompactPlacement.Dynamic,
+            compact = listOf(CompactCell("$id.icon") { IslandIcon(icon, tint = islandAccent()) }),
+            line = LineContent(
+                icon = { IslandIcon(icon, tint = islandAccent()) },
+                start = context.islandTextContext().getString(label),
+                end = "",
+                condensed = true,
+            ),
+            interactions = interactions,
+            onOpen = onOpen,
+        )
+}
 
 /** Register only while opted in. Broadcasts invalidate state, their payload never controls the icon. */
 internal abstract class SystemIndicator(
-    final override val id: String,
+    private val spec: SystemIndicatorSpec,
     preference: String,
-    private val priority: Int,
-    private val icon: Int,
-    private val label: Int,
     private val filter: IntentFilter,
 ) : BaseIslandPlugin() {
+    final override val id = spec.id
     override val settingKeys = setOf(preference)
     private var registered = false
     private val receiver = object : BroadcastReceiver() {
@@ -87,35 +103,25 @@ internal abstract class SystemIndicator(
         interactions: InteractionOverrides = InteractionOverrides.Default,
         onOpen: (() -> Unit)? = null,
     ) {
-        publish(
-            IslandItem(
-                key = id,
-                priority = priority,
-                placement = CompactPlacement.Dynamic,
-                compact = listOf(CompactCell("$id.icon") { IslandIcon(icon, tint = islandAccent()) }),
-                line = LineContent(
-                    icon = { IslandIcon(icon, tint = islandAccent()) },
-                    start = context.islandTextContext().getString(label),
-                    end = "",
-                    condensed = true,
-                ),
-                interactions = interactions,
-                onOpen = onOpen,
-            ),
-        )
+        publish(spec.item(context, interactions, onOpen))
     }
 }
 
 internal class NfcPlugin : SystemIndicator(
-    "nfc", SettingsRepository.KEY_ISLAND_SHOW_NFC, IslandPriority.NFC,
-    R.drawable.rounded_nfc_24, R.string.island_nfc_active, IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED),
+    SystemIndicatorSpec.NFC, SettingsRepository.KEY_ISLAND_SHOW_NFC, IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED),
 ) {
     override val settingKeys = super.settingKeys + NfcTap.KEY
     private var action: Job? = null
 
+    companion object {
+        private val disableFailure = MutableStateFlow(false)
+        val lastDisableFailed = disableFailure.asStateFlow()
+    }
+
     override fun enabled() = settings.isIslandShowNfcEnabled()
 
     override fun cancel() {
+        disableFailure.value = false
         action?.cancel()
         action = null
     }
@@ -125,11 +131,16 @@ internal class NfcPlugin : SystemIndicator(
     }.getOrNull()
 
     override fun update() {
-        if (active() != true) return publish(null)
+        if (active() != true) {
+            disableFailure.value = false
+            return publish(null)
+        }
+        if (settings.nfcTap() != NfcTap.DISABLE) cancel()
         val owner = ctx ?: return
         val interactions = when (settings.nfcTap()) {
             NfcTap.SETTINGS -> InteractionOverrides(openOnTap = true)
             NfcTap.DISABLE -> InteractionOverrides(
+                directTapOnly = true,
                 onTap = {
                     if (ctx === owner) disable()
                     true
@@ -149,36 +160,38 @@ internal class NfcPlugin : SystemIndicator(
         }
     }
 
-    private fun unlocked() = context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false &&
-        context.getSystemService(PowerManager::class.java)?.isInteractive == true
+    override fun onSuppressionChanged(suppressed: Boolean) {
+        if (suppressed) action?.cancel()
+    }
+
+    private fun unlocked() = context.getSystemService(KeyguardManager::class.java)?.let {
+        !it.isKeyguardLocked && !it.isDeviceLocked
+    } == true && context.getSystemService(PowerManager::class.java)?.isInteractive == true
 
     private fun disable() {
         val owner = ctx ?: return
         if (action?.isActive == true || !enabled() || owner.isContentSuppressed()) return
+        if (settings.nfcTap() != NfcTap.DISABLE) return
         if (!unlocked()) return explain(R.string.nfc_unlock)
-        if (settings.nfcTap() != NfcTap.DISABLE) return openSettings()
+        disableFailure.value = false
         action = owner.scope.launch {
             val result = withContext(Dispatchers.IO) {
-                val access = runCatching {
-                    ShellUtils.usesShizukuBinder(context) && ShizukuUtils.isShizukuAvailable() && ShizukuUtils.hasPermission()
-                }.getOrDefault(false)
-                if (!access) return@withContext R.string.nfc_access_missing
-                ensureActive()
-                if (ctx !== owner || owner.isContentSuppressed() || !unlocked() || !enabled() ||
-                    settings.nfcTap() != NfcTap.DISABLE || active() != true
-                ) return@withContext null
-                // Keep this request on the authorized binder even if the preferred backend changes.
-                val process = ShizukuProcessHelper.newProcess(arrayOf("svc", "nfc", "disable"))
-                    ?: return@withContext R.string.nfc_disable_failed
-                runCatching { process.waitFor(5, TimeUnit.SECONDS) }
-                runCatching { process.destroy() }
-                // A successful shell exit does not confirm the asynchronous adapter transition.
-                delay(1_500)
-                if (active() == false) null else R.string.nfc_disable_failed
+                if (!NfcDisableController.hasAccess(owner.service)) return@withContext R.string.nfc_access_missing
+                val result = NfcDisableController.disable(owner.service) {
+                    withContext(Dispatchers.Main.immediate) {
+                        ctx === owner && !owner.isContentSuppressed() && unlocked() && enabled() &&
+                            settings.nfcTap() == NfcTap.DISABLE
+                    }
+                }
+                when (result) {
+                    NfcDisableResult.Disabled, NfcDisableResult.Cancelled -> null
+                    NfcDisableResult.Failed -> R.string.nfc_disable_failed
+                }
             }
             if (ctx !== owner || !enabled() || owner.isContentSuppressed() || !unlocked()) return@launch
             update()
             if (result != null && settings.nfcTap() == NfcTap.DISABLE) {
+                disableFailure.value = result == R.string.nfc_disable_failed
                 explain(result)
                 openSettings()
             }
@@ -219,8 +232,7 @@ internal object OtherProfileLookup {
 }
 
 internal class OtherProfilePlugin(private val foreground: () -> String?) : SystemIndicator(
-    "other_profile", SettingsRepository.KEY_ISLAND_SHOW_OTHER_PROFILE, IslandPriority.OTHER_PROFILE,
-    R.drawable.rounded_business_center_24, R.string.island_show_other_profile_title, IntentFilter().apply {
+    SystemIndicatorSpec.OTHER_PROFILE, SettingsRepository.KEY_ISLAND_SHOW_OTHER_PROFILE, IntentFilter().apply {
         addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE)
         addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE)
         addAction(Intent.ACTION_MANAGED_PROFILE_ADDED)

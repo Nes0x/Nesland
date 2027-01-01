@@ -68,15 +68,6 @@ class TravelPlugin : BaseIslandPlugin() {
         KEY_ARRIVED,
     )
 
-    private class Trip(
-        val name: String,
-        val progress: Float,
-        val time: String,
-        val distance: String,
-        val iconRes: Int,
-        val paused: Boolean,
-    )
-
     override fun refresh() {
         ctx ?: return
         val trip = readTrip()
@@ -107,6 +98,7 @@ class TravelPlugin : BaseIslandPlugin() {
                         trip = trip,
                         onTogglePause = { sendAction(if (trip.paused) LocationReachedService.ACTION_RESUME else LocationReachedService.ACTION_PAUSE) },
                         onStop = { sendAction(LocationReachedService.ACTION_STOP) },
+                        onOpen = ::open,
                         scope = scope,
                     )
                 },
@@ -115,7 +107,7 @@ class TravelPlugin : BaseIslandPlugin() {
         )
     }
 
-    private fun readTrip(): Trip? {
+    private fun readTrip(): TravelPresentation? {
         val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
         if (!shouldPublishTravel(
                 toolEnabled = settings.isLocationReachedToolEnabled(),
@@ -128,7 +120,7 @@ class TravelPlugin : BaseIslandPlugin() {
         val iconName = prefs.getString(KEY_ICON, null) ?: DEFAULT_ICON
         val iconRes = context.resources.getIdentifier(iconName, "drawable", context.packageName)
             .takeIf { it != 0 } ?: R.drawable.round_navigation_24
-        return Trip(
+        return TravelPresentation(
             name = prefs.getString(KEY_NAME, null).orEmpty(),
             progress = prefs.getFloat(KEY_PROGRESS, 0f).coerceIn(0f, 1f),
             time = prefs.getString(KEY_TIME, null).orEmpty(),
@@ -152,61 +144,6 @@ class TravelPlugin : BaseIslandPlugin() {
         }
     }
 
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-    @Composable
-    private fun TravelExpanded(trip: Trip, onTogglePause: () -> Unit, onStop: () -> Unit, scope: IslandExpandedScope) {
-        val spec = scope.spec
-        val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
-        val accent = islandAccent()
-        Box(propagateMinConstraints = true) {
-            Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
-                Spacer(Modifier.height(spec.expandedTopPadding))
-                scope.CameraRow(
-                    title = trip.name,
-                    start = {
-                        IslandIcon(trip.iconRes, size = 20.dp, tint = accent)
-                    },
-                    end = { RollingText(trip.distance) },
-                )
-                if (trip.time.isNotBlank()) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = trip.time,
-                        style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 15.sp, lineHeight = 20.sp),
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
-                LinearWavyProgressIndicator(
-                    progress = { trip.progress },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
-                    color = accent,
-                    trackColor = Color.White.copy(alpha = 0.2f),
-                    amplitude = { if (trip.paused) 0f else 1f },
-                )
-                Spacer(Modifier.height(16.dp))
-                ConnectedButtonRow(
-                    height = 44.dp,
-                    modifier = Modifier.padding(horizontal = sidePadding).padding(bottom = spec.expandedBottomPadding),
-                    container = Color.White.copy(alpha = 0.2f),
-                    items = listOf(
-                        ConnectedItem({ onTogglePause() }) {
-                            ConnectedTextLabel(stringResource(if (trip.paused) R.string.island_travel_resume else R.string.island_travel_pause))
-                        },
-                        ConnectedItem({
-                            onStop()
-                            scope.collapse()
-                        }) { ConnectedTextLabel(stringResource(R.string.action_stop)) },
-                        ConnectedItem({
-                            open()
-                            scope.collapse()
-                        }) { ConnectedTextLabel(stringResource(R.string.island_progress_open)) },
-                    ),
-                )
-            }
-        }
-    }
-
     companion object {
         const val ITEM_KEY = "travel"
         private const val DEFAULT_ICON = "round_navigation_24"
@@ -218,5 +155,69 @@ class TravelPlugin : BaseIslandPlugin() {
         private const val KEY_ICON = "travel_icon_name"
         private const val KEY_PAUSED = "travel_is_paused"
         private const val KEY_ARRIVED = LocationReachedRepository.KEY_TRAVEL_ARRIVED
+    }
+}
+
+internal data class TravelPresentation(
+    val name: String,
+    val progress: Float,
+    val time: String,
+    val distance: String,
+    val iconRes: Int,
+    val paused: Boolean,
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun TravelExpanded(trip: TravelPresentation, onTogglePause: () -> Unit, onStop: () -> Unit, onOpen: () -> Unit, scope: IslandExpandedScope) {
+    val spec = scope.spec
+    val sidePadding = spec.expandedPadding + spec.expandedCorner * 0.35f
+    val accent = islandAccent()
+    Box(propagateMinConstraints = true) {
+        Column(Modifier.fillMaxWidth().padding(spec.expandedOutset)) {
+            Spacer(Modifier.height(spec.expandedTopPadding))
+            scope.CameraRow(
+                title = trip.name,
+                start = {
+                    IslandIcon(trip.iconRes, size = 20.dp, tint = accent)
+                },
+                end = { RollingText(trip.distance) },
+            )
+            if (trip.time.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = trip.time,
+                    style = IslandTextStyles.body.copy(color = islandTextColor(), fontSize = 15.sp, lineHeight = 20.sp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            LinearWavyProgressIndicator(
+                progress = { trip.progress },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = sidePadding),
+                color = accent,
+                trackColor = Color.White.copy(alpha = 0.2f),
+                amplitude = { if (trip.paused) 0f else 1f },
+            )
+            Spacer(Modifier.height(16.dp))
+            ConnectedButtonRow(
+                height = 44.dp,
+                modifier = Modifier.padding(horizontal = sidePadding).padding(bottom = spec.expandedBottomPadding),
+                container = Color.White.copy(alpha = 0.2f),
+                items = listOf(
+                    ConnectedItem({ onTogglePause() }) {
+                        ConnectedTextLabel(stringResource(if (trip.paused) R.string.island_travel_resume else R.string.island_travel_pause))
+                    },
+                    ConnectedItem({
+                        onStop()
+                        scope.collapse()
+                    }) { ConnectedTextLabel(stringResource(R.string.action_stop)) },
+                    ConnectedItem({
+                        onOpen()
+                        scope.collapse()
+                    }) { ConnectedTextLabel(stringResource(R.string.island_progress_open)) },
+                ),
+            )
+        }
     }
 }

@@ -23,14 +23,27 @@ import android.telephony.TelephonyManager
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.domain.StatusBarIconRegistry
 import com.sameerasw.essentials.ui.core.pickers.NetworkType
+import com.sameerasw.essentials.utils.statusBarIntSettingMatches
 import com.sameerasw.essentials.utils.updateIconBlacklistSetting
 import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+
+/** Cache successful desired blacklists for ordinary network events, but never skip explicit recovery. */
+internal class StatusBarBlacklistRefresh {
+    private var applied: Set<String>? = null
+
+    fun reconcile(desired: Set<String>, force: Boolean, apply: () -> Boolean) {
+        if (!force && desired == applied) return
+        applied = if (apply()) desired.toSet() else null
+    }
+}
 
 /**
  * Handler for dynamic status bar icon management in the background.
@@ -38,8 +51,14 @@ import kotlinx.coroutines.launch
 class StatusBarIconHandler(
     private val context: Context,
 ) {
-    private val scope = CoroutineScope(Dispatchers.Main + Job())
+    private val scope = CoroutineScope(Dispatchers.IO.limitedParallelism(1) + Job())
     private var smartDataJob: Job? = null
+    private var networkCallbackRegistered = false
+    private val networkChanges = Channel<Unit>(Channel.CONFLATED)
+    private val preferenceChanges = Channel<Unit>(Channel.CONFLATED)
+    private val batteryChanges = Channel<Unit>(Channel.CONFLATED)
+    private val blacklistRefresh = StatusBarBlacklistRefresh()
+    private val prefs = context.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
 
     private val connectivityManager =
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
@@ -47,18 +66,18 @@ class StatusBarIconHandler(
     private val networkCallback =
         object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
-                updateAll()
+                networkChanges.trySend(Unit)
             }
 
             override fun onLost(network: Network) {
-                updateAll()
+                networkChanges.trySend(Unit)
             }
 
             override fun onCapabilitiesChanged(
                 network: Network,
                 networkCapabilities: NetworkCapabilities,
             ) {
-                updateAll()
+                networkChanges.trySend(Unit)
             }
         }
 
@@ -68,17 +87,14 @@ class StatusBarIconHandler(
                 context: Context,
                 intent: Intent,
             ) {
-                updateBatteryPercentage()
+                batteryChanges.trySend(Unit)
             }
         }
 
     fun register() {
-        try {
-            connectivityManager.registerDefaultNetworkCallback(networkCallback)
-        } catch (e: Exception) {
-            // Fallback for older versions or issues
-            startPollingFallback()
-        }
+        scope.launch { for (event in networkChanges) updateForNetworkChange() }
+        scope.launch { for (event in preferenceChanges) reconcileAll { true } }
+        scope.launch { for (event in batteryChanges) updateBatteryPercentage() }
 
         val filter =
             IntentFilter().apply {
@@ -92,42 +108,66 @@ class StatusBarIconHandler(
     }
 
     fun unregister() {
-        try {
-            connectivityManager.unregisterNetworkCallback(networkCallback)
-        } catch (e: Exception) {
-        }
-
+        scope.cancel()
+        observeNetwork(false)
         try {
             context.unregisterReceiver(batteryReceiver)
         } catch (e: Exception) {
         }
 
-        scope.cancel()
+        networkChanges.close()
+        preferenceChanges.close()
+        batteryChanges.close()
     }
 
     fun updateAll() {
-        scope.launch {
-            val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
-            if (!prefs.getBoolean(SettingsRepository.KEY_STATUS_BAR_ICON_CONTROL_ENABLED, false)) return@launch
-            val isSmartWiFiEnabled =
-                prefs.getBoolean(StatusBarIconViewModel.PREF_SMART_WIFI_ENABLED, false)
-            val isSmartDataEnabled =
-                prefs.getBoolean(StatusBarIconViewModel.PREF_SMART_DATA_ENABLED, false)
+        preferenceChanges.trySend(Unit)
+    }
 
-            updateNetworkIcons(isSmartWiFiEnabled, isSmartDataEnabled)
-            updateBatteryPercentage()
-        }
+    fun updateAll(stillEligible: () -> Boolean) {
+        scope.launch { reconcileAll(stillEligible) }
+    }
+
+    private fun reconcileAll(stillEligible: () -> Boolean) {
+        if (!stillEligible()) return
+        val enabled = iconControlEnabled()
+        val smartWifi = enabled && smartWifiEnabled()
+        val smartData = enabled && smartDataEnabled()
+        observeNetwork(smartWifi || smartData)
+        if (!enabled) return
+
+        if (!stillEligible()) return
+        updateNetworkIcons(smartWifi, smartData, force = true, stillEligible = stillEligible)
+        if (stillEligible()) updateBatteryPercentage()
+    }
+
+    private fun iconControlEnabled() =
+        prefs.getBoolean(SettingsRepository.KEY_STATUS_BAR_ICON_CONTROL_ENABLED, false)
+
+    private fun smartWifiEnabled() =
+        prefs.getBoolean(StatusBarIconViewModel.PREF_SMART_WIFI_ENABLED, false)
+
+    private fun smartDataEnabled() =
+        prefs.getBoolean(StatusBarIconViewModel.PREF_SMART_DATA_ENABLED, false)
+
+    private fun updateForNetworkChange() {
+        if (!iconControlEnabled()) return
+        val smartWifi = smartWifiEnabled()
+        val smartData = smartDataEnabled()
+        if (!smartWifi && !smartData) return
+        updateNetworkIcons(smartWifi, smartData, force = false) { iconControlEnabled() }
     }
 
     private fun updateNetworkIcons(
         isSmartWiFiEnabled: Boolean,
         isSmartDataEnabled: Boolean,
+        force: Boolean,
+        stillEligible: () -> Boolean,
     ) {
-        val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
-
-        // 1. Get current states
-        val isWifiConnected = isWifiConnected()
-        val networkType = getCurrentNetworkType()
+        // Avoid connectivity and telephony queries when their corresponding rules are inactive.
+        val isWifiConnected = isSmartWiFiEnabled && isWifiConnected()
+        val networkType = if (isSmartDataEnabled && !isWifiConnected) getCurrentNetworkType()
+            else NetworkType.NETWORK_OTHER
 
         // 2. Load user preferences for all icons
         val visibilities =
@@ -149,7 +189,7 @@ class StatusBarIconHandler(
                     .getStringSet(
                         StatusBarIconViewModel.PREF_SELECTED_NETWORK_TYPES,
                         setOf(NetworkType.NETWORK_4G.name, NetworkType.NETWORK_5G.name),
-                    )?.map { NetworkType.valueOf(it) }
+                    )?.mapNotNull { name -> NetworkType.entries.firstOrNull { it.name == name } }
                     ?.toSet() ?: emptySet()
 
             val shouldHideMobileData =
@@ -170,11 +210,15 @@ class StatusBarIconHandler(
 
         // 5. Update system settings
         val blacklistNames = StatusBarIconRegistry.getBlacklistNames(visibilities)
-        updateIconBlacklistSetting(context, blacklistNames)
+        if (stillEligible()) {
+            blacklistRefresh.reconcile(blacklistNames, force) {
+                stillEligible() && updateIconBlacklistSetting(context, blacklistNames, verifyWrite = true)
+            }
+        }
     }
 
     private fun updateBatteryPercentage() {
-        val prefs = context.getSharedPreferences("essentials_prefs", Context.MODE_PRIVATE)
+        if (!iconControlEnabled()) return
         val mode = prefs.getInt(StatusBarIconViewModel.PREF_BATTERY_PERCENT_MODE, 0)
 
         if (mode != 2) return // Only handle "Charging Only" mode here
@@ -188,18 +232,23 @@ class StatusBarIconHandler(
             status == BatteryManager.BATTERY_STATUS_CHARGING ||
                 status == BatteryManager.BATTERY_STATUS_FULL
 
-        updateSettingsValue("status_bar_show_battery_percent", if (isCharging) 1 else 0)
+        if (iconControlEnabled() && prefs.getInt(StatusBarIconViewModel.PREF_BATTERY_PERCENT_MODE, 0) == 2) {
+            updateSettingsValue("status_bar_show_battery_percent", if (isCharging) 1 else 0)
+        }
     }
 
     private fun updateSettingsValue(
         key: String,
         value: Int,
     ) {
+        if (statusBarIntSettingMatches(context, key, value)) return
         try {
             Settings.System.putInt(context.contentResolver, key, value)
         } catch (e: Exception) {
             try {
-                Settings.Secure.putInt(context.contentResolver, key, value)
+                if (Settings.Secure.getInt(context.contentResolver, key, -1) != value) {
+                    Settings.Secure.putInt(context.contentResolver, key, value)
+                }
             } catch (e2: Exception) {
                 // Fallback to Shizuku/Root if available (omitted for brevity in service, assuming permissions handled)
             }
@@ -255,14 +304,29 @@ class StatusBarIconHandler(
         }
     }
 
-    private fun startPollingFallback() {
-        smartDataJob?.cancel()
-        smartDataJob =
-            scope.launch {
-                while (true) {
-                    updateAll()
-                    delay(10000)
-                }
+    // Reconciliation runs on the serial IO dispatcher. Unregister can race it on main.
+    @Synchronized
+    private fun observeNetwork(smartEnabled: Boolean) {
+        if (smartEnabled && !scope.isActive) return
+        if (smartEnabled && !networkCallbackRegistered) {
+            networkCallbackRegistered = runCatching {
+                connectivityManager.registerDefaultNetworkCallback(networkCallback)
+            }.isSuccess
+        } else if (!smartEnabled && networkCallbackRegistered) {
+            runCatching { connectivityManager.unregisterNetworkCallback(networkCallback) }
+            networkCallbackRegistered = false
+        }
+        if (networkCallbackRegistered || !smartEnabled) {
+            smartDataJob?.cancel()
+            smartDataJob = null
+            return
+        }
+        if (smartDataJob?.isActive == true) return
+        smartDataJob = scope.launch {
+            while (true) {
+                delay(10_000)
+                updateForNetworkChange()
             }
+        }
     }
 }

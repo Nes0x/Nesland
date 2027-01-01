@@ -57,6 +57,7 @@ object AppSettingsRegistry {
     const val SHOW_WHATS_NEW_HIGHLIGHTS = "show_whats_new_highlights"
     const val WHATS_NEW_SUMMARY = "whats_new_summary"
     const val ESSENTIALS_IMPORT = "essentials_import"
+    // Retain these keys for links copied before diagnostics moved to Island health.
     const val BUG_REPORT = "bug_report"
     const val CRASH_REPORTS = "crash_reports"
     const val PRIVILEGED_MODE = "privileged_mode"
@@ -72,8 +73,6 @@ object AppSettingsRegistry {
         listOf(
             AppSetting(HELP_GUIDE, R.string.label_help_guide, R.drawable.rounded_help_24),
             AppSetting(TUTORIAL_REPLAY, R.string.settings_tutorial_replay, R.drawable.rounded_school_24, R.string.settings_tutorial_replay_desc),
-            AppSetting(BUG_REPORT, R.string.ns_settings_bug_report, R.drawable.rounded_bug_report_24),
-            AppSetting(CRASH_REPORTS, R.string.crash_reports_title, R.drawable.rounded_description_24),
             AppSetting(APP_COLOR, R.string.setting_app_color_title, R.drawable.rounded_palette_24),
             AppSetting(LANGUAGE, R.string.label_app_language, KitR.drawable.rounded_language_24),
             AppSetting(TEMPERATURE_UNIT, R.string.temperature_unit_title, R.drawable.rounded_device_thermostat_24, R.string.temperature_unit_note),

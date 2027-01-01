@@ -26,6 +26,10 @@ internal object GoogleSports {
     private val finished = Regex(
         """(?i)\b(?:full[ -]?time|FT|final score|game over|match ended|koniec meczu|zakończony|wynik końcowy)\b|(?:^|[•·|,(]\s*)(?:final|koniec)(?:$|\s*[•·|,)/])""",
     )
+    fun hasFinishedMarker(text: String): Boolean = finished.containsMatchIn(text)
+    fun hasLiveMarker(text: String): Boolean = live.containsMatchIn(text)
+    fun hasSportsMarker(text: String): Boolean = sports.containsMatchIn(text)
+
     private val rangeUnit = Regex("""(?i)^\s*(?:[ap]\.?m\.?\b|hours?\b|mins?\b|minut\w*\b|godz\b|[%°])""")
     private val pair = Regex("""(?<![\p{L}\d./+:\-])(\d{1,3})\s*([:\-\u2010-\u2014\u2212])\s*(\d{1,3})(?![\p{L}\d./:%\-])""")
     private val row = Regex("""^([\p{L}][\p{L}\p{M} .&'’()-]{0,62})\s+(\d{1,3})$""")
@@ -97,41 +101,45 @@ internal object GoogleSports {
     private fun parseScore(
         lines: List<String>, sportHint: Boolean, liveHint: Boolean, ongoing: Boolean, finalStatus: String?,
     ): Score? {
-        val match = lines.firstNotNullOfOrNull { line ->
-            pair.findAll(line).firstOrNull { candidate ->
-                // Keep fixture times and ranges such as 19:45 and 7-9 PM out of the pill.
-                val time = candidate.groupValues[2] == ":" && candidate.groupValues[3].length == 2 &&
-                    candidate.groupValues[1].toInt() <= 23 && candidate.groupValues[3].toInt() < 60
-                !time && !rangeUnit.containsMatchIn(line.substring(candidate.range.last + 1))
-            }?.let { line to it }
-        }
-        val score: String
-        val teams: String
-        if (match != null) {
-            val (line, result) = match
-            val left = teamText(line.substring(0, result.range.first).split('•', '·', '|').last())
-            val right = teamText(line.substring(result.range.last + 1).split('•', '·', '|', limit = 2).first())
-            val paired = left.any(Char::isLetter) && right.any(Char::isLetter)
-            val named = (sequenceOf(left, right) + lines.asSequence().filter { it != line }
-                .flatMap { it.splitToSequence('•', '·', '|') }.map(::teamText))
-                .firstOrNull(versus::containsMatchIn)
-            // On generic Google channels require a named fixture or two teams plus a live marker.
-            val liveMatch = (liveHint && paired) || (named != null && (liveHint || ongoing))
-            if (!sportHint && !liveMatch) return null
-            score = result.groupValues[1] + "-" + result.groupValues[3]
-            teams = when {
-                named != null -> named
-                paired -> "$left · $right"
-                else -> return null
+        // A notification can contain a clock, elapsed time or another number pair before
+        // the actual score. Evaluate each candidate with its team context, not just the first.
+        val fixture = lines.asSequence().flatMap { it.splitToSequence('•', '·', '|') }
+            .filterNot(pair::containsMatchIn).map(::teamText).firstOrNull(versus::containsMatchIn)
+        for (line in lines) {
+            for (result in pair.findAll(line)) {
+                if (rangeUnit.containsMatchIn(line.substring(result.range.last + 1))) continue
+                val left = teamText(line.substring(0, result.range.first).split('•', '·', '|').last())
+                val right = teamText(line.substring(result.range.last + 1).split('•', '·', '|', limit = 2).first())
+                val paired = left.any(Char::isLetter) && right.any(Char::isLetter)
+                // Only a standalone score can borrow a fixture from another field.
+                val named = when {
+                    versus.containsMatchIn(left) -> left
+                    versus.containsMatchIn(right) -> right
+                    left.isEmpty() && right.isEmpty() -> fixture
+                    else -> null
+                }
+                val looksLikeTime = result.groupValues[2] == ":" && result.groupValues[3].length == 2 &&
+                    result.groupValues[1].toInt() <= 23 && result.groupValues[3].toInt() < 60
+                // A colon between two explicit team names can be a basketball/handball score.
+                // A lone clock in a fixture announcement is still never considered a score.
+                if (looksLikeTime && !(paired && (sportHint || liveHint) && (liveHint || ongoing))) continue
+                val liveMatch = (liveHint && paired) || (named != null && (liveHint || ongoing))
+                if (!sportHint && !liveMatch) continue
+                val teams = when {
+                    named != null -> named
+                    paired -> "$left · $right"
+                    else -> continue
+                }
+                val status = finalStatus ?: lines.firstNotNullOfOrNull { live.find(it)?.value }
+                return Score(result.groupValues[1] + "-" + result.groupValues[3], teams, status)
             }
-        } else {
-            // InboxStyle can put one team and its points on each row.
-            if (!sportHint || (!ongoing && !liveHint)) return null
-            val rows = lines.mapNotNull { row.matchEntire(it)?.groupValues }
-            if (rows.size != 2) return null
-            score = rows[0][2] + "-" + rows[1][2]
-            teams = rows[0][1] + " · " + rows[1][1]
         }
+        // InboxStyle can put one team and its points on each row.
+        if (!sportHint || (!ongoing && !liveHint)) return null
+        val rows = lines.mapNotNull { row.matchEntire(it)?.groupValues }
+        if (rows.size != 2) return null
+        val score = rows[0][2] + "-" + rows[1][2]
+        val teams = rows[0][1] + " · " + rows[1][1]
         // Never expose team names or the score again through a status-only presentation.
         val status = finalStatus ?: lines.firstNotNullOfOrNull { live.find(it)?.value }
         return Score(score, teams, status)

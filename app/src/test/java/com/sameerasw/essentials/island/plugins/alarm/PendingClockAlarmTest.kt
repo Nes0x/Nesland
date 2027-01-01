@@ -75,4 +75,57 @@ class PendingClockAlarmTest {
             record(1, clock, time(23, 10, 0))
         assertNull(PendingClockAlarm.earliest(data, setOf(clock), now, zone))
     }
+
+    @Test fun resultCarriesVerifiedClockSourceAndDistinguishesCompleteEmptyStore() {
+        val tomorrow = time(23, 10, 0)
+        val data = dump(record(1, tasker, time(22, 13, 26)), record(2, clock, tomorrow))
+        val recovered = requireNotNull(PendingClockAlarm.scan(data, setOf(clock, tasker), now, zone))
+        assertEquals(PendingClockAlarm.ClockAlarm(tomorrow, clock), recovered.alarm)
+        val noClock = requireNotNull(PendingClockAlarm.scan(dump(), setOf(clock), now, zone))
+        assertNull(noClock.alarm)
+        assertNull(PendingClockAlarm.scan(data.replace("2 pending alarms:", "3 pending alarms:"), setOf(clock), now, zone))
+    }
+
+    @Test fun doesNotChooseLaterClockIfEarlierClockRecordCannotBeVerified() {
+        val tomorrow = time(23, 10, 0)
+        val data = dump(
+            record(1, clock, tomorrow, showPackage = "unknown.clock"),
+            record(2, clock, time(24, 10, 0)),
+        )
+        assertNull(PendingClockAlarm.scan(data, setOf(clock), now, zone))
+    }
+
+    @Test fun capturesBothPendingIntentRecordIdentitiesForProfileVerification() {
+        val tomorrow = time(23, 10, 0)
+        val data = dump(record(1, clock, tomorrow))
+        val candidate = requireNotNull(PendingClockAlarm.candidates(data, setOf(clock), now, zone)).single()
+        assertEquals("PendingIntentRecord{def $clock startActivity}", candidate.showRecord)
+        assertEquals("PendingIntentRecord{456 $clock broadcastIntent}", candidate.operationRecord)
+        val noOperation = data.replace("operation=PendingIntent", "unverified=PendingIntent")
+        assertNull(requireNotNull(PendingClockAlarm.candidates(noOperation, setOf(clock), now, zone)).single().operationRecord)
+    }
+
+    @Test fun acceptsLocalizedDigitsForTheVerifiedWallTime() {
+        val tomorrow = time(23, 10, 0)
+        val local = "2026-12-23 10:00:00.000"
+        val arabicDigits = local.map { if (it in '0'..'9') ('٠'.code + it.digitToInt()).toChar() else it }
+            .joinToString("")
+        val data = dump(record(1, clock, tomorrow)).replace("triggerTime=$local", "triggerTime=$arabicDigits")
+        assertEquals(tomorrow, PendingClockAlarm.earliest(data, setOf(clock), now, zone))
+    }
+
+    @Test fun contradictoryTriggerTimesNeverConfirmAnAlarm() {
+        val data = dump(record(1, clock, time(23, 10, 0)))
+        val malformed = data.replace("   operation=", "    triggerTime=2026-12-23 11:00:00.000\n   operation=")
+        assertNull(PendingClockAlarm.scan(malformed, setOf(clock), now, zone))
+    }
+
+    @Test fun ambiguousOrForeignOperationsNeverConfirmAnAlarm() {
+        val data = dump(record(1, clock, time(23, 10, 0)))
+        val operation = data.lines().single { it.contains("operation=") }
+        val show = data.lines().single { it.contains("showIntent=") }
+        for (replacement in listOf("$operation\n$operation", "$operation\n$show", operation.replace(clock, "other.clock"))) {
+            assertNull(PendingClockAlarm.scan(data.replace(operation, replacement), setOf(clock), now, zone))
+        }
+    }
 }

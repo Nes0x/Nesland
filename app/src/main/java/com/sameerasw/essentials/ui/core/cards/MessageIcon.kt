@@ -6,13 +6,14 @@
 package com.sameerasw.essentials.ui.core.cards
 
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import com.sameerasw.essentials.translation.TranslatableText
 import pl.nes0x.taskerislandintegration.translation.translationEditTarget
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,6 +68,8 @@ fun MessageIcon(
     buttonSize: Dp = 48.dp,
     iconSize: Dp = 20.dp,
     messageRes: Int? = null,
+    subject: String? = null,
+    additionalParagraphs: List<MessageParagraph> = emptyList(),
 ) {
     val view = LocalView.current
     var showDialog by remember { mutableStateOf(false) }
@@ -79,10 +82,12 @@ fun MessageIcon(
         modifier = modifier.size(buttonSize),
         enabled = onClick != null || message != null,
     ) {
-        MessageGlyph(presentation, iconSize, stringResource(presentation.label))
+        MessageGlyph(presentation, iconSize, stringResource(presentation.label).let { label ->
+            subject?.let { "$label: $it" } ?: label
+        })
     }
     if (showDialog && message != null) {
-        MessageDialog(message, severity, messageRes = messageRes) { showDialog = false }
+        MessageDialog(message, severity, messageRes = messageRes, subject = subject, additionalParagraphs = additionalParagraphs) { showDialog = false }
     }
 }
 
@@ -93,6 +98,8 @@ fun MessageDialog(
     severity: MessageSeverity = MessageSeverity.Information,
     onOpenSettings: (() -> Unit)? = null,
     messageRes: Int? = null,
+    subject: String? = null,
+    additionalParagraphs: List<MessageParagraph> = emptyList(),
     onDismiss: () -> Unit,
 ) {
     val view = LocalView.current
@@ -101,8 +108,13 @@ fun MessageDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(presentation.title), Modifier.translationEditTarget(presentation.title, onDismiss)) },
         text = {
-            if (messageRes != null) Text(message, Modifier.translationEditTarget(messageRes, onDismiss))
-            else Text(message)
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                subject?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface) }
+                (listOf(MessageParagraph(message, messageRes)) + additionalParagraphs).forEach { paragraph ->
+                    val textModifier = paragraph.resourceId?.let { Modifier.translationEditTarget(it, onDismiss) } ?: Modifier
+                    Text(paragraph.text, textModifier)
+                }
+            }
         },
         severity = severity,
         dismissButton = if (onOpenSettings == null) null else ({
@@ -121,6 +133,20 @@ fun MessageDialog(
     )
 }
 
+/** All ordinary in-row explanations use the same accessible contextual dialog. */
+@Composable
+internal fun SettingsHelpIcon(title: String?, message: SettingsRowMessage?) {
+    if (message == null) return
+    val first = message.paragraphs.firstOrNull() ?: return
+    MessageIcon(
+        message = first.text,
+        severity = message.severity,
+        messageRes = first.resourceId,
+        subject = title,
+        additionalParagraphs = message.paragraphs.drop(1),
+    )
+}
+
 /** One feedback channel for a genuinely unavailable action. Keep its saved state intact. */
 internal const val UnavailableFeatureContentAlpha = 0.38f
 
@@ -128,10 +154,18 @@ internal const val UnavailableFeatureContentAlpha = 0.38f
 internal fun rememberUnavailableFeatureFeedback(
     reason: String?,
     onOpenSettings: (() -> Unit)? = null,
+    subject: String? = null,
+    explanatoryParagraphs: List<MessageParagraph> = emptyList(),
 ): (() -> Unit)? {
     var show by remember(reason) { mutableStateOf(false) }
     if (reason != null && show) {
-        MessageDialog(reason, MessageSeverity.Warning, onOpenSettings) { show = false }
+        MessageDialog(
+            reason,
+            MessageSeverity.Warning,
+            onOpenSettings,
+            subject = subject,
+            additionalParagraphs = explanatoryParagraphs.filterNot { it.text.trim() == reason.trim() }.distinctBy { it.text },
+        ) { show = false }
     }
     return if (reason == null) null else ({ show = true })
 }

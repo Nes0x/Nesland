@@ -3,7 +3,6 @@ package com.sameerasw.essentials.island.plugins.brief
 import com.sameerasw.essentials.island.model.IslandLiveCard
 import com.sameerasw.essentials.island.remote.LiveWideCards
 import com.sameerasw.essentials.island.state.IslandStillness
-import com.sameerasw.essentials.island.ui.components.RollingText
 import com.sameerasw.essentials.island.plugins.brief.search.BRIEF_SEARCH_KEY
 import com.sameerasw.essentials.island.plugins.brief.search.BriefAppSearch
 import com.sameerasw.essentials.island.plugins.brief.search.PullToSearch
@@ -32,7 +31,6 @@ import com.sameerasw.essentials.island.remote.LocalRemotePaused
 import com.sameerasw.essentials.island.remote.RemoteExpanded
 import com.sameerasw.essentials.island.ui.SurfaceBackdrop
 import android.Manifest
-import android.app.AlarmManager
 import android.content.SharedPreferences
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -720,28 +718,23 @@ private fun BriefOverview(
         batteryState = readBatteryStatus(context, sticky)
         onDispose { context.unregisterReceiver(receiver) }
     }
-    var alarmRevision by remember { mutableLongStateOf(0L) }
-    if (preview == null) DisposableEffect(context, showAlarm) {
-        if (!showAlarm) {
-            onDispose { }
-        } else {
-            val receiver = object : BroadcastReceiver() {
-                override fun onReceive(c: Context?, intent: Intent?) { alarmRevision++ }
+    // A disabled or preview header never starts an alarm read or holds a previous value.
+    val alarmTime = if (preview != null) preview.alarmTime else if (!showAlarm) null else {
+        val revision by NextAlarm.refreshRevision.collectAsState()
+        produceState<Long?>(null, context, revision) {
+            while (true) {
+                val reading = NextAlarm.read(context)
+                val trigger = reading.alarm?.triggerTime
+                val remaining = trigger?.minus(System.currentTimeMillis())?.takeIf { it > 0L }
+                value = trigger?.takeIf { remaining != null }
+                // The shared receiver invalidates public readings. Only expiry and recovery
+                // backoff require a timer while the brief stays open.
+                val wake = reading.retryMs?.let { minOf(it, remaining ?: it) } ?: remaining ?: break
+                delay(wake)
+                if (wake == remaining) value = null
             }
-            val registered = runCatching {
-                context.registerReceiver(receiver, IntentFilter().apply {
-                    addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
-                    addAction(Intent.ACTION_TIME_CHANGED)
-                    addAction(Intent.ACTION_TIMEZONE_CHANGED)
-                })
-            }.isSuccess
-            onDispose { if (registered) runCatching { context.unregisterReceiver(receiver) } }
-        }
+        }.value
     }
-    // Brief shows the next clock alarm, not the standalone alarm plugin's advance window.
-    val alarmTime = if (preview != null) preview.alarmTime else produceState<Long?>(null, now, showAlarm, alarmRevision) {
-        value = if (showAlarm) NextAlarm.resolveTime(context) else null
-    }.value
     val devices = if (preview != null) emptyList() else produceState(BriefDevicesCache.devices, now) {
         if (BriefDevicesCache.isFresh()) return@produceState
         delay(1000L)
@@ -767,7 +760,7 @@ private fun BriefOverview(
     val timeSettings = preview?.settings ?: remember { BriefDevicesCache.settings(context) }
     val still = if (preview != null) false else IslandStillness.still.collectAsState().value
     val tickSeconds = preview == null && visibility.shows(BriefPart.CLOCK) && showSeconds && !still
-    // Separate from now so the alarm and device lookups stay on the minute
+    // Separate the seconds tick from device and alarm lookups.
     var clock by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(tickSeconds) {
         while (tickSeconds) {
@@ -838,7 +831,7 @@ private fun BriefOverview(
     val shownBattery = battery?.takeIf { visibility.shows(BriefPart.HEADER_BATTERY) && !phoneInSection }
     val shownSignal = signal?.takeIf { visibility.shows(BriefPart.SIGNAL) }
     val shownSound = sound?.takeIf { visibility.shows(BriefPart.SOUND) }
-    val alarmLabel = alarmTime?.takeIf { showAlarm && it > now }?.let { NextAlarm.formatBrief(context, it, now) }
+    val alarmLabel = alarmTime?.takeIf { showAlarm && it > now }?.let { NextAlarm.formatBrief(context, timeSettings, it, now) }
     val hasHeader = time != null || date != null || shownBattery != null ||
         shownSignal != null || shownSound != null || alarmLabel != null
     val hasBody = batteryShown || liveCards.isNotEmpty() || calendarShown || media != null ||

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_more_information">Więcej informacji</string>
+    <string name="settings_help_chips">Dodaje kolorowe tło kapsułek obsługiwanych elementów.</string>
+    <string name="settings_help_balance">Utrzymuje zwiniętą wyspę pośrodku aparatu.</string>
+    <string name="settings_help_bond">Gdy nie ma aparatu, zbliża zwiniętą wyspę do krawędzi ekranu.</string>
+    <string name="settings_help_always_bond">Zbliża zwiniętą wyspę do krawędzi nawet przy wycięciu aparatu.</string>
+    <string name="settings_help_bond_gap">Zachowuje miejsce na aparat po połączeniu wyspy z krawędzią.</string>
+    <string name="settings_help_expanded_tap">Dotknij rozwiniętego elementu, aby otworzyć aplikację, jeśli jest to możliwe.</string>
+    <string name="settings_help_dismiss_outside">Zwija rozwiniętą wyspę po dotknięciu poza nią.</string>
+    <string name="settings_help_gesture_hints">Pokazuje wskazówki wizualne podczas przeciągania wyspy.</string>
+    <string name="settings_help_dismissible">Pozwala ukryć wyspę gestem.</string>
+    <string name="settings_help_switch_bubbles">Pozwala przełączać aktywne elementy dymków przeciągnięciem.</string>
+    <string name="settings_help_portrait_gestures">Zachowuje gesty ukrytej wyspy tylko w pionie.</string>
+    <string name="settings_help_hide_shade">Ukrywa wyspę, gdy panel powiadomień Androida jest otwarty.</string>
+    <string name="settings_help_balance_detail">Gdy dymki są po obu stronach aparatu, wyśrodkowanie jest zawsze włączone.</string>
+    <string name="settings_help_expanded_tap_detail">Przyciski w rozwiniętym widoku zachowują własne działania. Nie każdy element może otworzyć aplikację.</string>
+    <string name="settings_help_dismiss_outside_detail">Przypięte widoki pozostają rozwinięte. Pisanie w polu tekstowym nie zwija wyspy.</string>
+    <string name="settings_help_bond_detail">Układ przy krawędzi włącza się po chwili w zwiniętym widoku. Bez wycięcia może też zmienić się kształt rozwiniętej wyspy.</string>
+    <string name="settings_source_calls_help">Pokazuje połączenia przychodzące i trwające, jeśli Nesland może je wykryć.</string>
+    <string name="settings_source_notifications_help">Pokazuje podglądy i ikony powiadomień zgodnie z regułami wyświetlania wyspy.</string>
+    <string name="settings_source_time_help">Pokazuje aktualną godzinę na wyspie.</string>
+    <string name="settings_source_battery_help">Pokazuje poziom baterii i stan ładowania zgodnie z ustawieniami źródła.</string>
+    <string name="settings_source_media_help">Pokazuje aktualnie odtwarzane multimedia oraz przyciski sterowania, jeśli odtwarzacz je obsługuje.</string>
+    <string name="settings_source_conscious_gate_help">Pokazuje odliczanie, gdy narzędzie przerwy przed otwarciem wstrzymuje uruchomienie aplikacji.</string>
+    <string name="settings_source_caffeinate_help">Pokazuje aktywną sesję zapobiegania wygaszaniu ekranu.</string>
+    <string name="settings_source_travel_help">Pokazuje informacje o drodze do celu wybranego w narzędziu Alarm u celu.</string>
+    <string name="settings_source_calendar_help">Pokazuje wydarzenia z kalendarza po zezwoleniu na dostęp.</string>
+    <string name="settings_source_sound_mode_help">Pokazuje tryb dźwięku telefonu, na przykład ciszę lub wibracje.</string>
+    <string name="settings_source_network_help">Pokazuje informacje o sieci, na przykład Wi-Fi lub zasięg, zgodnie z ustawieniami źródła.</string>
+    <string name="settings_source_alarm_help">Pokazuje najbliższy alarm, jeśli Android pozwala Neslandowi go odczytać.</string>
+    <string name="settings_source_hotspot_help">Pokazuje informacje o aktywnym hotspocie, jeśli Android je udostępnia.</string>
+    <string name="settings_source_starlink_help">Pokazuje dostępne informacje o stanie połączenia i prędkości Starlink.</string>
+    <string name="settings_source_device_state_help">Pokazuje, że telefon jest zablokowany lub właśnie został odblokowany.</string>
+    <string name="settings_source_devices_help">Pokazuje obsługiwane urządzenia Bluetooth i dostępne informacje o poziomie ich baterii.</string>
+    <string name="settings_help_update_note">Spójna pomoc w ustawieniach</string>
+    <string name="settings_help_update_body">Krótkie opisy są widoczne od razu, szczegóły otworzysz znakiem zapytania, a ostrzeżenia mają pierwszeństwo.</string>
+</resources>

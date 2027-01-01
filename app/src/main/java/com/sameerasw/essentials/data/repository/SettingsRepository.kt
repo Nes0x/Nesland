@@ -15,11 +15,13 @@ import com.sameerasw.essentials.island.model.IslandAnimationStyle
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.IslandAnimationConfig
 import com.sameerasw.essentials.island.model.IslandIconColorMode
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.island.model.INHERIT_ANIMATION_STYLE
 import com.sameerasw.essentials.island.model.settingKey
 
 import com.sameerasw.essentials.domain.model.FinalWindow
 import com.sameerasw.essentials.domain.model.NfcTap
+import com.sameerasw.essentials.domain.model.FlashlightTap
 import com.sameerasw.essentials.domain.model.ScoreField
 import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.SportsTap
@@ -56,11 +58,17 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-class SettingsRepository(
+class SettingsRepository private constructor(
     private val context: Context,
+    private val prefs: SharedPreferences,
+    private val playgroundEditor: Boolean,
 ) {
-    private val prefs: SharedPreferences =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    constructor(context: Context) : this(
+        context, context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE), false,
+    )
+
+    private val testing: Boolean
+        get() = playgroundEditor && pl.nes0x.nesland.playground.IslandPlayground.isDraft(prefs)
     private val gson = sharedGson
     private val islandHardwareSupport by lazy { com.sameerasw.essentials.island.model.IslandHardwareSupport.detect(context) }
 
@@ -241,6 +249,14 @@ class SettingsRepository(
         private val migrationsDone = java.util.concurrent.atomic.AtomicBoolean(false)
 
         const val PREFS_NAME = "essentials_prefs"
+
+        internal fun islandEditor(context: Context) = SettingsRepository(
+            context, pl.nes0x.nesland.playground.IslandPlayground.editor(context), true,
+        )
+
+        internal fun islandRenderer(context: Context, accepts: (String) -> Boolean) = SettingsRepository(
+            context, pl.nes0x.nesland.playground.IslandPlayground.renderer(context, accepts), false,
+        )
 
         // Keys
         const val KEY_DEBUGGING_TILE_TAP_ACTION = "debugging_tile_tap_action"
@@ -719,6 +735,7 @@ class SettingsRepository(
         const val KEY_ISLAND_ICON_COLOR_CUSTOM = "island_icon_color_custom"
         const val KEY_ISLAND_ICON_MATERIAL_YOU = "island_icon_material_you"
         const val KEY_ISLAND_ICON_COLOR_FALLBACK = "island_icon_color_fallback"
+        const val KEY_ISLAND_WALLPAPER_TONE = "island_wallpaper_tone"
         const val ISLAND_ICON_COLOR_DYNAMIC = "dynamic"
         const val ISLAND_ICON_COLOR_CUSTOM = "custom"
         const val KEY_ISLAND_TIME_FORMAT = "island_time_format"
@@ -1253,7 +1270,7 @@ class SettingsRepository(
             "whats_new_defaulted_release", "whats_new_last_shown_counter",
         )
         private val LOCAL_ONLY_KEYS = setOf(
-            NfcTap.KEY,
+            pl.nes0x.nesland.learning.LearnedSources.KEY, NfcTap.KEY, FlashlightTap.KEY,
             KEY_GITHUB_ACCESS_TOKEN, KEY_GITHUB_WORKFLOW_TOKEN, KEY_SHIZUKU_AUTH_TOKEN,
             KEY_EXTERNAL_CONTROL_TOKEN, KEY_UNSPLASH_ACCESS_KEY, KEY_SNOOZE_DISCOVERED_CHANNELS,
             KEY_MAPS_DISCOVERED_CHANNELS, KEY_SHUT_UP_ORIGINAL_SETTINGS, "airsync_mac_connected", "battery_history_points",
@@ -3759,7 +3776,7 @@ class SettingsRepository(
     fun isIslandEnabled(): Boolean = getBoolean(KEY_ISLAND_ENABLED, false)
     fun setIslandEnabled(enabled: Boolean) {
         putBoolean(KEY_ISLAND_ENABLED, enabled)
-        if (isIslandSuppressSystemHeadsUpEnabled()) applyHeadsUpSuppression(enabled)
+        if (!testing && isIslandSuppressSystemHeadsUpEnabled()) applyHeadsUpSuppression(enabled)
     }
 
     fun isIslandAutoDetectEnabled(): Boolean = getDisplayBoolean(KEY_ISLAND_USE_AUTO_DETECT, true)
@@ -3791,7 +3808,7 @@ class SettingsRepository(
     fun isIslandSuppressSystemHeadsUpEnabled(): Boolean = getBoolean(KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP, false)
     fun setIslandSuppressSystemHeadsUpEnabled(enabled: Boolean) {
         putBoolean(KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP, enabled)
-        applyHeadsUpSuppression(enabled && isIslandEnabled())
+        if (!testing) applyHeadsUpSuppression(enabled && isIslandEnabled())
     }
 
     fun isIslandHideWhenScreenOffEnabled(): Boolean = getBoolean(KEY_ISLAND_HIDE_WHEN_SCREEN_OFF, true)
@@ -4092,10 +4109,22 @@ class SettingsRepository(
     fun isIslandShowConsciousGateEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_CONSCIOUS_GATE, true)
     fun setIslandShowConsciousGateEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_CONSCIOUS_GATE, enabled)
 
-    fun isIslandShowFlashlightEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("flashlight", getBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, true))
-    fun setIslandShowFlashlightEnabled(enabled: Boolean) {
-        if (!enabled || islandHardwareSupport.block("flashlight") == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
+    fun isIslandShowFlashlightRequested(): Boolean = getBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, true)
+    private fun currentFlashlightHardwareSupport() = islandHardwareSupport.let { hardware ->
+        if (!hardware.flashlightRestricted || hardware.flashAvailable == false) hardware
+        else hardware.copy(flashlightReadOnlyAvailable =
+            com.sameerasw.essentials.utils.ShizukuServiceDump.hasAccess(context))
     }
+    internal fun islandFlashlightBlock() = currentFlashlightHardwareSupport().block("flashlight")
+    fun isIslandShowFlashlightEnabled(): Boolean =
+        isIslandShowFlashlightRequested() && (testing || islandFlashlightBlock() == null)
+    fun setIslandShowFlashlightEnabled(enabled: Boolean) {
+        if (testing || !enabled || islandFlashlightBlock() == null) putBoolean(KEY_ISLAND_SHOW_FLASHLIGHT, enabled)
+    }
+
+    internal fun flashlightTap(): FlashlightTap = FlashlightTap.fromWire(getString(FlashlightTap.KEY))
+
+    internal fun setFlashlightTap(tap: FlashlightTap) = putString(FlashlightTap.KEY, tap.wire)
 
     fun isIslandShowTimeBatteryEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, false)
     fun setIslandShowTimeBatteryEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_SHOW_TIME_BATTERY, enabled)
@@ -4269,9 +4298,9 @@ class SettingsRepository(
     fun isIslandCaffeinateShowTimeEnabled(): Boolean = getBoolean(KEY_ISLAND_CAFFEINATE_SHOW_TIME, false)
     fun setIslandCaffeinateShowTimeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_CAFFEINATE_SHOW_TIME, enabled)
 
-    fun isIslandShowDevicesEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("devices", getBoolean(KEY_ISLAND_SHOW_DEVICES, true))
+    fun isIslandShowDevicesEnabled(): Boolean = if (testing) getBoolean(KEY_ISLAND_SHOW_DEVICES, true) else islandHardwareSupport.effectiveEnabled("devices", getBoolean(KEY_ISLAND_SHOW_DEVICES, true))
     fun setIslandShowDevicesEnabled(enabled: Boolean) {
-        if (!enabled || islandHardwareSupport.block("devices") == null) putBoolean(KEY_ISLAND_SHOW_DEVICES, enabled)
+        if (testing || !enabled || islandHardwareSupport.block("devices") == null) putBoolean(KEY_ISLAND_SHOW_DEVICES, enabled)
     }
 
     fun isIslandShowNavigationEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_NAVIGATION, true)
@@ -4327,9 +4356,9 @@ class SettingsRepository(
     internal fun setSportsWindow(window: FinalWindow) = putString(FinalWindow.KEY, window.wire)
     internal fun setSportsTap(tap: SportsTap) = putString(SportsTap.KEY, tap.wire)
 
-    fun isIslandShowNfcEnabled(): Boolean = islandHardwareSupport.effectiveEnabled("nfc", getBoolean(KEY_ISLAND_SHOW_NFC, false))
+    fun isIslandShowNfcEnabled(): Boolean = if (testing) getBoolean(KEY_ISLAND_SHOW_NFC, false) else islandHardwareSupport.effectiveEnabled("nfc", getBoolean(KEY_ISLAND_SHOW_NFC, false))
     fun setIslandShowNfcEnabled(enabled: Boolean) {
-        if (!enabled || islandHardwareSupport.block("nfc") == null) putBoolean(KEY_ISLAND_SHOW_NFC, enabled)
+        if (testing || !enabled || islandHardwareSupport.block("nfc") == null) putBoolean(KEY_ISLAND_SHOW_NFC, enabled)
     }
 
     fun isIslandShowOtherProfileEnabled(): Boolean = getBoolean(KEY_ISLAND_SHOW_OTHER_PROFILE, false)
@@ -4610,8 +4639,15 @@ class SettingsRepository(
 
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
 
+    fun getIslandWallpaperTone(): IslandWallpaperTone =
+        IslandWallpaperTone.fromStored(getString(KEY_ISLAND_WALLPAPER_TONE) ?: IslandWallpaperTone.Primary.wire)
+
+    fun setIslandWallpaperTone(value: String) =
+        putString(KEY_ISLAND_WALLPAPER_TONE, IslandWallpaperTone.fromStored(value).wire)
+
     fun getIslandIconColorSelection(): String =
-        IslandIconColorMode.fromStored(
+        if (!contains(KEY_ISLAND_ICON_COLOR_MODE) && !contains(KEY_ISLAND_ICON_MATERIAL_YOU)) IslandIconColorMode.Wallpaper.wire
+        else IslandIconColorMode.fromStored(
             getString(KEY_ISLAND_ICON_COLOR_MODE), getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true),
         ).wire
 
@@ -4962,6 +4998,7 @@ class SettingsRepository(
     fun setIslandLiveUpdatesExpandedEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_LIVE_UPDATES_EXPANDED, enabled)
 
     fun applyHeadsUpSuppression(suppress: Boolean = isIslandEnabled() && isIslandSuppressSystemHeadsUpEnabled()) {
+        if (testing) return
         val targetValue = if (suppress) 0 else 1
         try {
             android.provider.Settings.Global.putInt(

@@ -8,12 +8,14 @@ import com.sameerasw.essentials.ui.features.display.ISLAND_BRIEF_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.IslandDefaultsCategory
 import com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID
+import com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
 import com.sameerasw.essentials.ui.features.display.STARLINK_CHIP_HIGHLIGHT
 import com.sameerasw.essentials.ui.features.display.TIME_CHIP_HIGHLIGHT
 
 internal const val ISLAND_DEFAULTS_SETTINGS_SEARCH = "island_display_defaults"
 internal const val ISLAND_SOURCE_SETTINGS_SEARCH = "island_source_display_settings"
 internal const val ISLAND_SOURCE_BULK_SEARCH = "island_source_bulk_settings"
+internal const val ISLAND_MEDIA_OPTIONS_LINK = "island_media_options_main"
 private const val VISIBILITY_PREFIX = "island_visibility_"
 private val visibilityOptions = listOf(
     "_lock",
@@ -56,6 +58,10 @@ internal fun islandDefaultsCategoryForHighlight(highlight: String?): IslandDefau
     else -> IslandDefaultsCategory.VISIBILITY
 }
 
+internal fun isIslandTabSetting(key: String?) = key == null ||
+    key == com.sameerasw.essentials.data.repository.SettingsRepository.KEY_ISLAND_ENABLED ||
+    key == pl.nes0x.nesland.playground.IslandPlayground.SETTING
+
 internal fun islandDisplaySettingsRoute(featureId: String, highlight: String?): AppRoute? {
     islandSourceSettingsRoute(highlight)?.let { return it }
     if (featureId in setOf("Island", ISLAND_ELEMENTS_FEATURE_ID) && highlight?.startsWith("island_brief_") == true) {
@@ -72,6 +78,11 @@ internal fun islandDisplaySettingsRoute(featureId: String, highlight: String?): 
         return AppRoute.IslandRuleDefaults("island_navigation_hide_in_app")
     }
     val owner = IslandDisplaySettingLinks.ownerFor(featureId, highlight) ?: featureId
+    // Native media styling and behavior are source options, while the three
+    // media bubble links are still handled by islandSourceSettingsRoute above.
+    if (owner == ISLAND_MEDIA_FEATURE_ID) {
+        return AppRoute.IslandRuleSources(showElements = true, highlightSetting = highlight ?: ISLAND_MEDIA_OPTIONS_LINK)
+    }
     if (owner == ISLAND_DURATION_FEATURE_ID) return AppRoute.IslandRuleTiming(highlight)
     if (owner == ISLAND_BEHAVIOR_FEATURE_ID) {
         return when (highlight) {
@@ -91,7 +102,7 @@ internal fun islandDisplaySettingsRoute(featureId: String, highlight: String?): 
         return AppRoute.IslandRuleSources(showElements = true, highlightSetting = target)
     }
     if (featureId == "Island") {
-        return if (highlight == null || highlight == "island_enabled") {
+        return if (isIslandTabSetting(highlight)) {
             AppRoute.HomeTab(com.sameerasw.essentials.domain.DIYTabs.ESSENTIALS, highlightSetting = highlight, shellTab = pl.nes0x.nesland.ui.shell.NeslandTab.ISLAND)
         } else {
             AppRoute.FeatureSettings(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, highlight)

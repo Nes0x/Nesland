@@ -2,20 +2,15 @@ package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.island.model.IslandAnimationPhase
 import com.sameerasw.essentials.island.model.settingKey
-import com.sameerasw.essentials.ui.features.display.sheets.animationStyleSettingKeys
-import com.sameerasw.essentials.ui.features.display.sheets.opensAnimationStyleSheet
+import com.sameerasw.essentials.ui.navigation.islandSettingsCategoryPage
 import org.junit.Assert.*
 import org.junit.Test
 
 class IslandAnimationOptionsRouteTest {
-    @Test fun allExistingStyleDeepLinksOpenTheSamePanel() {
-        assertEquals(
-            setOf("island_animation_style", "island_animation_smooth_variant") + IslandAnimationPhase.entries.map { it.settingKey },
-            animationStyleSettingKeys,
-        )
-        animationStyleSettingKeys.forEach { assertTrue(opensAnimationStyleSheet(it)) }
-        assertFalse(opensAnimationStyleSheet("island_animation_styles"))
-        assertFalse(opensAnimationStyleSheet("island_animation_speed"))
-        assertFalse(opensAnimationStyleSheet(null))
+    @Test fun allExistingStyleDeepLinksOpenTheSameMotionPage() {
+        val keys = setOf("island_animation_styles", "island_animation_style", "island_animation_smooth_variant", "island_animation_speed") +
+            IslandAnimationPhase.entries.map { it.settingKey }
+        keys.forEach { assertEquals(IslandVisualCategory.Motion, islandSettingsCategoryPage(ISLAND_VISUALS_FEATURE_ID, it)) }
+        assertNull(islandSettingsCategoryPage(ISLAND_VISUALS_FEATURE_ID, null))
     }
 }

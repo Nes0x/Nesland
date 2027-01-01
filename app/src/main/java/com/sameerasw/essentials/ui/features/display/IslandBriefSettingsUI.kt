@@ -9,15 +9,12 @@
 
 package com.sameerasw.essentials.ui.features.display
 
-import android.app.AlarmManager
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.content.SharedPreferences
 import androidx.compose.animation.AnimatedVisibility
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
 import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
+import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels
+import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryGate
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -27,7 +24,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -38,12 +34,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -66,7 +59,6 @@ import com.sameerasw.essentials.island.model.IslandPriorityEntries
 import com.sameerasw.essentials.island.plugins.brief.BriefSections
 import com.sameerasw.essentials.island.plugins.brief.BriefContentVisibility
 import com.sameerasw.essentials.island.plugins.brief.BriefPart
-import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import com.sameerasw.essentials.island.remote.ProviderDiscovery
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.translation.TranslatableText
@@ -115,25 +107,31 @@ internal fun BriefSettingsSection(
     highlightSetting: String?,
     content: @Composable () -> Unit,
 ) {
-    // Keep the switch visible even when the daily overview is disabled. The
-    // existing settings are only composed once enabled; their saved values stay intact.
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        RoundedCardContainer {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_calendar_today_24,
-                title = stringResource(R.string.island_brief_title),
-                titleRes = R.string.island_brief_title,
-                description = stringResource(R.string.island_brief_desc),
-                descriptionRes = R.string.island_brief_desc,
-                isChecked = enabled,
-                onCheckedChange = onEnabledChange,
-                modifier = Modifier.highlight("island_brief_enabled", highlightSetting),
-            )
-        }
-        if (enabled) content()
+        NeslandSettingsCategoryGate(
+            categories = IslandBriefCategory.entries,
+            featureId = ISLAND_BRIEF_FEATURE_ID,
+            highlightSetting = highlightSetting,
+            canConfigure = enabled,
+            master = {
+                RoundedCardContainer {
+                    IconToggleItem(
+                        iconRes = R.drawable.rounded_calendar_today_24,
+                        title = stringResource(R.string.island_brief_title),
+                        titleRes = R.string.island_brief_title,
+                        description = stringResource(R.string.island_brief_desc),
+                        descriptionRes = R.string.island_brief_desc,
+                        isChecked = enabled,
+                        onCheckedChange = onEnabledChange,
+                        modifier = Modifier.highlight("island_brief_enabled", highlightSetting),
+                    )
+                }
+            },
+            content = content,
+        )
     }
 }
 
@@ -146,30 +144,12 @@ fun IslandBriefSettingsUI(
 ) {
     val view = LocalView.current
     val context = LocalContext.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var wifiName by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, false)) }
     var carouselPrefers by remember { mutableStateOf(settings.getIslandBriefCarouselPrefers()) }
-    var requestingLocation by remember { mutableStateOf(false) }
     var contentVisibility by remember(settings) { mutableStateOf(BriefContentVisibility(settings.getIslandBriefHiddenParts())) }
     var hiddenSections by remember(settings) { mutableStateOf(settings.getIslandBriefHiddenSections()) }
-    var alarmMasked by remember(context) { mutableStateOf(NextAlarm.isMaskedByAutomation(context)) }
-    var alarmRevision by remember { mutableLongStateOf(0L) }
     val showAlarm = viewModel.isIslandBriefShowAlarm.value
-    val alarmUnavailable by produceState(false, alarmMasked, showAlarm, alarmRevision) {
-        value = alarmMasked && showAlarm && NextAlarm.resolveTime(context) == null
-    }
-    DisposableEffect(context) {
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(c: Context?, intent: Intent?) {
-                alarmMasked = NextAlarm.isMaskedByAutomation(context)
-                alarmRevision++
-            }
-        }
-        val registered = runCatching {
-            context.registerReceiver(receiver, IntentFilter(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED))
-        }.isSuccess
-        onDispose { if (registered) runCatching { context.unregisterReceiver(receiver) } }
-    }
 
     DisposableEffect(settings) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -190,219 +170,234 @@ fun IslandBriefSettingsUI(
         settings.setIslandBriefHiddenParts(contentVisibility.hidden)
     }
 
-    if (requestingLocation) {
-        PermissionsBottomSheet(
-            onDismissRequest = {
-                requestingLocation = false
-                viewModel.check(context)
-            },
-            featureTitle = stringResource(R.string.island_brief_title),
-            permissions = PermissionUIHelper.getPermissionItems(listOf("LOCATION", "BACKGROUND_LOCATION"), context, viewModel),
-        )
-    }
-
     IslandSettingsPage(
         modifier = modifier,
         contentPadding = contentPadding,
     ) {
-        IslandSettingsSection(R.string.island_brief_header_section_title) {
-            BriefPartToggle(BriefPart.CLOCK, R.string.island_brief_header_clock, R.drawable.rounded_schedule_24, contentVisibility, ::setPart)
-            if (contentVisibility.shows(BriefPart.CLOCK)) {
-                IslandPrefToggle(
-                    settingKey = SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
-                    iconRes = R.drawable.rounded_timer_24,
-                    title = stringResource(R.string.island_time_show_seconds_title),
-                )
-            }
-            BriefPartToggle(BriefPart.DATE, R.string.island_brief_header_date, R.drawable.rounded_calendar_today_24, contentVisibility, ::setPart)
-            BriefPartToggle(
-                BriefPart.HEADER_BATTERY, R.string.island_brief_header_battery, R.drawable.rounded_battery_android_frame_alert_24,
-                contentVisibility, ::setPart, description = R.string.island_brief_header_battery_help,
-            )
-            BriefPartToggle(BriefPart.SIGNAL, R.string.island_brief_header_signal, R.drawable.rounded_android_wifi_3_bar_24, contentVisibility, ::setPart)
-            if (contentVisibility.shows(BriefPart.SIGNAL) || highlightSetting == "island_brief_wifi_name") {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_label_24,
-                    title = stringResource(R.string.island_brief_wifi_name_title),
-                    titleRes = R.string.island_brief_wifi_name_title,
-                    isChecked = wifiName,
-                    onCheckedChange = { checked ->
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        val granted = PermissionUtils.hasLocationPermission(context) && PermissionUtils.hasBackgroundLocationPermission(context)
-                        if (checked && !granted) requestingLocation = true
-                        else {
-                            wifiName = checked
-                            settings.putBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, checked)
+        NeslandSettingsCategoryPanels(
+            categories = IslandBriefCategory.entries,
+            featureId = ISLAND_BRIEF_FEATURE_ID,
+            highlightSetting = highlightSetting,
+        ) { category, highlightSetting ->
+            when (category) {
+                IslandBriefCategory.Header -> {
+                    var requestingLocation by remember { mutableStateOf(false) }
+                    RoundedCardContainer {
+                        BriefPartToggle(BriefPart.CLOCK, R.string.island_brief_header_clock, R.drawable.rounded_schedule_24, contentVisibility, ::setPart)
+                        if (contentVisibility.shows(BriefPart.CLOCK) || highlightSetting == "island_brief_show_seconds") {
+                            IslandPrefToggle(
+                                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_SHOW_SECONDS,
+                                iconRes = R.drawable.rounded_timer_24,
+                                title = stringResource(R.string.island_time_show_seconds_title),
+                                enabled = contentVisibility.shows(BriefPart.CLOCK),
+                                modifier = Modifier.highlight("island_brief_show_seconds", highlightSetting),
+                            )
                         }
-                    },
-                    modifier = Modifier.highlight("island_brief_wifi_name", highlightSetting),
-                )
-            }
-            BriefPartToggle(BriefPart.SOUND, R.string.island_brief_header_sound, R.drawable.rounded_volume_up_24, contentVisibility, ::setPart)
-            IconToggleItem(
-                iconRes = R.drawable.rounded_alarm_24,
-                title = stringResource(R.string.island_brief_show_alarm_title),
-                titleRes = R.string.island_brief_show_alarm_title,
-                description = stringResource(R.string.island_brief_alarm_help),
-                descriptionRes = R.string.island_brief_alarm_help,
-                infoText = if (alarmUnavailable) stringResource(R.string.island_brief_alarm_masked) else null,
-                infoWarning = alarmUnavailable,
-                isChecked = showAlarm,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandBriefShowAlarm(checked)
-                },
-                modifier = Modifier.highlight("island_brief_show_alarm", highlightSetting),
-            )
-        }
-
-        IslandSettingsHeading(R.string.island_brief_sections_title)
-        com.sameerasw.essentials.ui.core.cards.SettingsSectionDescription(
-            description = stringResource(R.string.island_brief_sections_summary),
-            descriptionRes = R.string.island_brief_sections_summary,
-            details = stringResource(R.string.island_brief_sections_personalization_help),
-            modifier = Modifier.padding(horizontal = 8.dp),
-        )
-        val activeSources = rememberActiveIslandSources(settings)
-        val availableLiveParts = BriefPart.availableLiveParts(activeSources.mapTo(mutableSetOf(), ::islandSourceGroup))
-        val calendarSourceEnabled = "calendar" in activeSources
-        BriefSectionEditor(
-            hasLiveSources = availableLiveParts.isNotEmpty(),
-            calendarSourceEnabled = calendarSourceEnabled,
-            modifier = Modifier.whatsNewSetting("island_brief_section_order").highlight("island_brief_section_order", highlightSetting),
-        )
-
-        val phoneOption = BriefSections.BATTERY !in hiddenSections
-        val liveSearch = highlightSetting == "island_brief_live_sources" || highlightSetting?.startsWith("island_brief_part_live_") == true
-        val liveOption = availableLiveParts.isNotEmpty() && (BriefSections.LIVE !in hiddenSections || liveSearch)
-        var liveOptionsExpanded by rememberSaveable(highlightSetting) { mutableStateOf(liveSearch) }
-        val calendarOption = calendarSourceEnabled &&
-            (BriefSections.CALENDAR !in hiddenSections || highlightSetting == "island_brief_event_count_title")
-        if (phoneOption || calendarOption || liveOption) {
-            IslandSettingsSection(R.string.island_brief_section_options_title) {
-                if (phoneOption) IslandPrefToggle(
-                    settingKey = SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY,
-                    iconRes = R.drawable.rounded_mobile_24,
-                    title = stringResource(R.string.island_brief_phone_battery_title),
-                )
-                if (calendarOption) ConfigSliderItem(
-                    modifier = Modifier.whatsNewSetting("island_brief_event_count").highlight("island_brief_event_count_title", highlightSetting),
-                    titleRes = R.string.island_brief_event_count_title,
-                    value = viewModel.islandBriefEventCount.intValue.toFloat(),
-                    onValueChange = {
-                        val count = it.roundToInt()
-                        if (count != viewModel.islandBriefEventCount.intValue) {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.setIslandBriefEventCount(count)
-                        }
-                    },
-                    valueRange = 1f..5f, steps = 3, increment = 1f,
-                    iconRes = R.drawable.rounded_calendar_today_24,
-                )
-                if (liveOption) {
-                    Column {
-                        IconToggleItem(
-                            iconRes = R.drawable.rounded_timer_24,
-                            title = stringResource(R.string.island_brief_live_sources_title),
-                            titleRes = R.string.island_brief_live_sources_title,
-                            description = stringResource(R.string.island_brief_live_sources_help),
-                            descriptionRes = R.string.island_brief_live_sources_help,
-                            showToggle = false,
-                            modifier = Modifier.highlight("island_brief_live_sources", highlightSetting),
-                            onClick = {
-                                HapticUtil.performVirtualKeyHaptic(view)
-                                liveOptionsExpanded = !liveOptionsExpanded
-                            },
-                            trailingContent = {
-                                NeslandDisclosureChevron(expanded = liveOptionsExpanded)
-                            },
+                        BriefPartToggle(BriefPart.DATE, R.string.island_brief_header_date, R.drawable.rounded_calendar_today_24, contentVisibility, ::setPart)
+                        BriefPartToggle(
+                            BriefPart.HEADER_BATTERY, R.string.island_brief_header_battery, R.drawable.rounded_battery_android_frame_alert_24,
+                            contentVisibility, ::setPart, description = R.string.island_brief_header_battery_help,
                         )
-                        NeslandDisclosure(expanded = liveOptionsExpanded, topGap = 2.dp) {
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                BriefLiveSourceOptions(availableLiveParts, contentVisibility, ::setPart)
+                        BriefPartToggle(BriefPart.SIGNAL, R.string.island_brief_header_signal, R.drawable.rounded_android_wifi_3_bar_24, contentVisibility, ::setPart)
+                        if (contentVisibility.shows(BriefPart.SIGNAL) || highlightSetting == "island_brief_wifi_name") {
+                            IconToggleItem(
+                                iconRes = R.drawable.rounded_label_24,
+                                title = stringResource(R.string.island_brief_wifi_name_title),
+                                titleRes = R.string.island_brief_wifi_name_title,
+                                isChecked = wifiName,
+                                onCheckedChange = { checked ->
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    val granted = PermissionUtils.hasLocationPermission(context) && PermissionUtils.hasBackgroundLocationPermission(context)
+                                    if (checked && !granted) requestingLocation = true
+                                    else {
+                                        wifiName = checked
+                                        settings.putBoolean(SettingsRepository.KEY_ISLAND_BRIEF_WIFI_NAME, checked)
+                                    }
+                                },
+                                modifier = Modifier.highlight("island_brief_wifi_name", highlightSetting),
+                            )
+                        }
+                        BriefPartToggle(BriefPart.SOUND, R.string.island_brief_header_sound, R.drawable.rounded_volume_up_24, contentVisibility, ::setPart)
+                        IconToggleItem(
+                            iconRes = R.drawable.rounded_alarm_24,
+                            title = stringResource(R.string.island_brief_show_alarm_title),
+                            titleRes = R.string.island_brief_show_alarm_title,
+                            description = stringResource(R.string.island_brief_alarm_help),
+                            descriptionRes = R.string.island_brief_alarm_help,
+                            isChecked = showAlarm,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setIslandBriefShowAlarm(checked)
+                            },
+                            modifier = Modifier.highlight("island_brief_show_alarm", highlightSetting),
+                        )
+                    }
+                    if (requestingLocation) {
+                        PermissionsBottomSheet(
+                            onDismissRequest = {
+                                requestingLocation = false
+                                viewModel.check(context)
+                            },
+                            featureTitle = stringResource(R.string.island_brief_title),
+                            permissions = PermissionUIHelper.getPermissionItems(listOf("LOCATION", "BACKGROUND_LOCATION"), context, viewModel),
+                        )
+                    }
+                }
+                IslandBriefCategory.Sections -> {
+                    com.sameerasw.essentials.ui.core.cards.SettingsSectionDescription(
+                        description = stringResource(R.string.island_brief_sections_summary),
+                        descriptionRes = R.string.island_brief_sections_summary,
+                        details = stringResource(R.string.island_brief_sections_personalization_help),
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                    )
+                    val activeSources = rememberActiveIslandSources(settings)
+                    val availableLiveParts = BriefPart.availableLiveParts(activeSources.mapTo(mutableSetOf(), ::islandSourceGroup))
+                    val calendarSourceEnabled = "calendar" in activeSources
+                    BriefSectionEditor(
+                        hasLiveSources = availableLiveParts.isNotEmpty(),
+                        calendarSourceEnabled = calendarSourceEnabled,
+                        modifier = Modifier.whatsNewSetting("island_brief_section_order").highlight("island_brief_section_order", highlightSetting),
+                    )
+
+                    val phoneOption = BriefSections.BATTERY !in hiddenSections
+                    val liveSearch = highlightSetting == "island_brief_live_sources" || highlightSetting?.startsWith("island_brief_part_live_") == true
+                    val liveOption = availableLiveParts.isNotEmpty() && (BriefSections.LIVE !in hiddenSections || liveSearch)
+                    var liveOptionsExpanded by rememberSaveable(highlightSetting) { mutableStateOf(liveSearch) }
+                    val calendarOption = calendarSourceEnabled &&
+                        (BriefSections.CALENDAR !in hiddenSections || highlightSetting in setOf("island_brief_event_count_title", "island_brief_event_count"))
+                    val phoneSearch = highlightSetting == "island_brief_phone_battery"
+                    if (phoneOption || phoneSearch || calendarOption || liveOption) {
+                        IslandSettingsSection(R.string.island_brief_section_options_title) {
+                            if (phoneOption || phoneSearch) IslandPrefToggle(
+                                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_PHONE_BATTERY,
+                                iconRes = R.drawable.rounded_mobile_24,
+                                title = stringResource(R.string.island_brief_phone_battery_title),
+                                enabled = phoneOption,
+                                modifier = Modifier.highlight("island_brief_phone_battery", highlightSetting),
+                            )
+                            if (calendarOption) ConfigSliderItem(
+                                modifier = Modifier.whatsNewSetting("island_brief_event_count").highlight("island_brief_event_count_title", highlightSetting, aliases = setOf("island_brief_event_count")),
+                                titleRes = R.string.island_brief_event_count_title,
+                                value = viewModel.islandBriefEventCount.intValue.toFloat(),
+                                onValueChange = {
+                                    val count = it.roundToInt()
+                                    if (count != viewModel.islandBriefEventCount.intValue) {
+                                        HapticUtil.performUIHaptic(view)
+                                        viewModel.setIslandBriefEventCount(count)
+                                    }
+                                },
+                                valueRange = 1f..5f, steps = 3, increment = 1f,
+                                iconRes = R.drawable.rounded_calendar_today_24,
+                            )
+                            if (liveOption) {
+                                Column {
+                                    IconToggleItem(
+                                        iconRes = R.drawable.rounded_timer_24,
+                                        title = stringResource(R.string.island_brief_live_sources_title),
+                                        titleRes = R.string.island_brief_live_sources_title,
+                                        description = stringResource(R.string.island_brief_live_sources_help),
+                                        descriptionRes = R.string.island_brief_live_sources_help,
+                                        showToggle = false,
+                                        modifier = Modifier.highlight("island_brief_live_sources", highlightSetting),
+                                        onClick = {
+                                            HapticUtil.performVirtualKeyHaptic(view)
+                                            liveOptionsExpanded = !liveOptionsExpanded
+                                        },
+                                        trailingContent = {
+                                            NeslandDisclosureChevron(expanded = liveOptionsExpanded)
+                                        },
+                                    )
+                                    NeslandDisclosure(expanded = liveOptionsExpanded, topGap = 2.dp) {
+                                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            BriefLiveSourceOptions(availableLiveParts, contentVisibility, ::setPart)
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
                 }
+                IslandBriefCategory.Lists -> {
+                    RoundedCardContainer {
+                        BriefPartToggle(BriefPart.NOTIFICATIONS, R.string.island_section_notifications, R.drawable.rounded_notifications_unread_24, contentVisibility, ::setPart)
+                        BriefPartToggle(BriefPart.HIDDEN_ITEMS, R.string.island_brief_show_below_hidden, R.drawable.rounded_visibility_off_24, contentVisibility, ::setPart)
+                        if (contentVisibility.bothListsEnabled() || highlightSetting == "island_brief_carousel_prefers") {
+                            IslandModeDropdownItem(
+                                iconRes = R.drawable.rounded_view_headline_24,
+                                titleRes = R.string.island_brief_show_below_title,
+                                descriptionRes = R.string.island_brief_carousel_prefers_help,
+                                selected = carouselPrefers,
+                                options = listOf(
+                                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_LAST to R.string.island_brief_show_below_last,
+                                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS to R.string.island_section_notifications,
+                                    SettingsRepository.ISLAND_BRIEF_CAROUSEL_HIDDEN to R.string.island_brief_show_below_hidden,
+                                ),
+                                onSelected = {
+                                    carouselPrefers = it
+                                    settings.setIslandBriefCarouselPrefers(it)
+                                },
+                                modifier = Modifier.highlight("island_brief_carousel_prefers", highlightSetting),
+                            )
+                        }
+                    }
+                }
+                IslandBriefCategory.Visuals -> {
+                    RoundedCardContainer {
+                        IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS,
+                            iconRes = R.drawable.rounded_palette_24,
+                            title = stringResource(R.string.island_brief_translucent_cards_title),
+                            modifier = Modifier.highlight("island_brief_translucent_cards", highlightSetting),
+                        )
+                        if ((contentVisibility.shows(BriefPart.CLOCK) && contentVisibility.shows(BriefPart.DATE)) ||
+                            highlightSetting == "island_brief_two_line_header"
+                        ) IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER,
+                            iconRes = R.drawable.rounded_calendar_today_24,
+                            title = stringResource(R.string.island_brief_two_line_header_title),
+                            modifier = Modifier.highlight("island_brief_two_line_header", highlightSetting),
+                        )
+                        if (contentVisibility.shows(BriefPart.CLOCK) || highlightSetting == "island_brief_wide_font") IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
+                            iconRes = R.drawable.rounded_format_size_24,
+                            title = stringResource(R.string.island_brief_wide_font_title),
+                            modifier = Modifier.highlight("island_brief_wide_font", highlightSetting),
+                        )
+                    }
+                }
+                IslandBriefCategory.Behavior -> {
+                    RoundedCardContainer {
+                        IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED,
+                            iconRes = R.drawable.rounded_timer_24,
+                            title = stringResource(R.string.island_media_keep_expanded_title),
+                            description = stringResource(R.string.island_brief_keep_expanded_help),
+                            modifier = Modifier.highlight("island_brief_keep_expanded", highlightSetting),
+                        )
+                        IconToggleItem(
+                            iconRes = R.drawable.rounded_search_24,
+                            title = stringResource(R.string.island_brief_app_search_title),
+                            titleRes = R.string.island_brief_app_search_title,
+                            description = stringResource(R.string.island_brief_app_search_help),
+                            descriptionRes = R.string.island_brief_app_search_help,
+                            isChecked = viewModel.isIslandBriefAppSearch.value,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setIslandBriefAppSearch(checked)
+                            },
+                            modifier = Modifier.highlight("island_brief_app_search", highlightSetting),
+                        )
+                        if (viewModel.isIslandBriefAppSearch.value || highlightSetting == "island_brief_app_search_bubbles") IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH_BUBBLES,
+                            iconRes = R.drawable.rounded_bubble_24,
+                            title = stringResource(R.string.island_brief_app_search_bubbles_title),
+                            enabled = viewModel.isIslandBriefAppSearch.value,
+                            modifier = Modifier.highlight("island_brief_app_search_bubbles", highlightSetting),
+                        )
+                    }
+                }
             }
         }
-
-        IslandSettingsSection(R.string.island_brief_below_section_title) {
-            BriefPartToggle(BriefPart.NOTIFICATIONS, R.string.island_section_notifications, R.drawable.rounded_notifications_unread_24, contentVisibility, ::setPart)
-            BriefPartToggle(BriefPart.HIDDEN_ITEMS, R.string.island_brief_show_below_hidden, R.drawable.rounded_visibility_off_24, contentVisibility, ::setPart)
-            if (contentVisibility.bothListsEnabled() || highlightSetting == "island_brief_carousel_prefers") {
-                IslandModeDropdownItem(
-                    iconRes = R.drawable.rounded_view_headline_24,
-                    titleRes = R.string.island_brief_show_below_title,
-                    descriptionRes = R.string.island_brief_carousel_prefers_help,
-                    selected = carouselPrefers,
-                    options = listOf(
-                        SettingsRepository.ISLAND_BRIEF_CAROUSEL_LAST to R.string.island_brief_show_below_last,
-                        SettingsRepository.ISLAND_BRIEF_CAROUSEL_NOTIFICATIONS to R.string.island_section_notifications,
-                        SettingsRepository.ISLAND_BRIEF_CAROUSEL_HIDDEN to R.string.island_brief_show_below_hidden,
-                    ),
-                    onSelected = {
-                        carouselPrefers = it
-                        settings.setIslandBriefCarouselPrefers(it)
-                    },
-                    modifier = Modifier.highlight("island_brief_carousel_prefers", highlightSetting),
-                )
-            }
-        }
-
-        IslandSettingsSection(R.string.island_section_visuals) {
-            IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TRANSLUCENT_CARDS,
-                iconRes = R.drawable.rounded_palette_24,
-                title = stringResource(R.string.island_brief_translucent_cards_title),
-                modifier = Modifier.highlight("island_brief_translucent_cards", highlightSetting),
-            )
-            if ((contentVisibility.shows(BriefPart.CLOCK) && contentVisibility.shows(BriefPart.DATE)) ||
-                highlightSetting == "island_brief_two_line_header"
-            ) IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_TWO_LINE_HEADER,
-                iconRes = R.drawable.rounded_calendar_today_24,
-                title = stringResource(R.string.island_brief_two_line_header_title),
-                modifier = Modifier.highlight("island_brief_two_line_header", highlightSetting),
-            )
-            if (contentVisibility.shows(BriefPart.CLOCK) || highlightSetting == "island_brief_wide_font") IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_WIDE_FONT,
-                iconRes = R.drawable.rounded_format_size_24,
-                title = stringResource(R.string.island_brief_wide_font_title),
-                modifier = Modifier.highlight("island_brief_wide_font", highlightSetting),
-            )
-        }
-
-        IslandSettingsSection(R.string.duo_section_behavior) {
-            IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_KEEP_EXPANDED,
-                iconRes = R.drawable.rounded_timer_24,
-                title = stringResource(R.string.island_media_keep_expanded_title),
-                description = stringResource(R.string.island_brief_keep_expanded_help),
-                modifier = Modifier.highlight("island_brief_keep_expanded", highlightSetting),
-            )
-            IconToggleItem(
-                iconRes = R.drawable.rounded_search_24,
-                title = stringResource(R.string.island_brief_app_search_title),
-                titleRes = R.string.island_brief_app_search_title,
-                description = stringResource(R.string.island_brief_app_search_help),
-                descriptionRes = R.string.island_brief_app_search_help,
-                isChecked = viewModel.isIslandBriefAppSearch.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandBriefAppSearch(checked)
-                },
-                modifier = Modifier.highlight("island_brief_app_search", highlightSetting),
-            )
-            if (viewModel.isIslandBriefAppSearch.value) IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_BRIEF_APP_SEARCH_BUBBLES,
-                iconRes = R.drawable.rounded_bubble_24,
-                title = stringResource(R.string.island_brief_app_search_bubbles_title),
-                modifier = Modifier.highlight("island_brief_app_search_bubbles", highlightSetting),
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -445,7 +440,7 @@ private fun BriefLiveSourceOptions(available: Set<BriefPart>, visibility: BriefC
 private fun BriefSectionEditor(hasLiveSources: Boolean, calendarSourceEnabled: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     val providers = remember {
         val trust = ProviderTrustStore(settings)
         ProviderDiscovery.query(context)

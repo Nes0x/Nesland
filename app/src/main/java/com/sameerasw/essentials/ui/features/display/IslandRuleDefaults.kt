@@ -15,6 +15,7 @@ import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
 import com.sameerasw.essentials.ui.modifiers.LocalCopyLinkPage
 import com.sameerasw.essentials.ui.navigation.islandDefaultsCategoryForHighlight
+import com.sameerasw.essentials.ui.navigation.islandSettingsCategoryPage
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
 enum class IslandDefaultsCategory(val title: Int, val description: Int, val icon: Int) {
@@ -32,7 +33,15 @@ internal fun IslandRuleDefaultsScreen(
     initialCategory: IslandDefaultsCategory? = null,
 ) {
     val category = initialCategory ?: islandDefaultsCategoryForHighlight(highlightSetting) ?: IslandDefaultsCategory.VISIBILITY
-    RulePage(category.title, onBack) {
+    val featureId = if (category == IslandDefaultsCategory.BRIEF) ISLAND_BRIEF_FEATURE_ID else ISLAND_BEHAVIOR_FEATURE_ID
+    val categoryPage = com.sameerasw.essentials.ui.navigation.islandSettingsCategoryPage(featureId, highlightSetting)
+    RulePage(
+        category.title,
+        onBack,
+        displayTitleRes = categoryPage?.titleRes,
+        pageLink = categoryPage?.let { com.sameerasw.essentials.domain.deeplink.DeepLinkTarget.Feature(featureId, it.key) }
+            ?: rulePageLink(category.title),
+    ) {
         CompositionLocalProvider(
             LocalHighlightSetting provides highlightSetting,
             LocalWhatsNewScope provides ISLAND_BEHAVIOR_FEATURE_ID,
@@ -52,10 +61,18 @@ internal fun IslandRuleDefaultsScreen(
 
 @Composable
 internal fun IslandRuleTimingScreen(viewModel: MainViewModel, onBack: () -> Unit, highlightSetting: String?) {
-    RulePage(R.string.island_section_duration, onBack) {
+    val categoryPage = islandSettingsCategoryPage(ISLAND_DURATION_FEATURE_ID, highlightSetting)
+    RulePage(
+        R.string.island_section_duration,
+        onBack,
+        displayTitleRes = categoryPage?.titleRes,
+        pageLink = categoryPage?.let { com.sameerasw.essentials.domain.deeplink.DeepLinkTarget.Feature(ISLAND_DURATION_FEATURE_ID, it.key) }
+            ?: rulePageLink(R.string.island_section_duration),
+    ) {
         CompositionLocalProvider(
             LocalHighlightSetting provides highlightSetting,
             LocalWhatsNewScope provides ISLAND_DURATION_FEATURE_ID,
+            LocalCopyLinkPage provides rulePageLink(R.string.island_section_duration),
         ) {
             IslandDurationSettingsUI(
                 viewModel = viewModel,

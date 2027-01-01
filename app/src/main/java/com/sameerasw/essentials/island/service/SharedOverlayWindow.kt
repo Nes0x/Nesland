@@ -27,21 +27,33 @@ object SharedOverlayWindow {
     private var context: Context? = null
     private var root: FrameLayout? = null
     private var owner: OverlayLifecycleOwner? = null
-    private var windowContext: Context? = null
     private var params: WindowManager.LayoutParams? = null
     private var focusable = false
     private var windowRect: Rect? = null
+    private var softInputMode = WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED
     private val entries = LinkedHashMap<Layer, Entry>()
     private val handler = Handler(Looper.getMainLooper())
     private var rootAddedAt = 0L
     private var verifyAttempts = 0
 
-    fun revalidate() {
-        val host = root ?: return
-        if (host.isAttachedToWindow) return
-        val ctx = windowContext ?: return
-        val manager = wm ?: return
-        rebuild(ctx, manager)
+    private var verifyPending = false
+    private val verify = Runnable {
+        verifyPending = false
+        verifyWindow()
+    }
+
+    /**
+     * Recover only an already requested layer. Wake and configuration changes renew
+     * the bounded recovery budget. Ordinary refreshes leave it untouched.
+     */
+    fun revalidate(resetAttempts: Boolean = false) {
+        if (entries.isEmpty()) return
+        val ctx = context ?: return
+        if (CompatibilityRuntime.isPaused(ctx)) return
+        if (root?.isAttachedToWindow == true) return
+        if (resetAttempts) verifyAttempts = 0
+        if (rootAlive()) return
+        if (verifyAttempts < MAX_VERIFY_ATTEMPTS && !verifyPending) scheduleVerify(0L)
     }
 
     private fun rootAlive(): Boolean {
@@ -50,41 +62,50 @@ object SharedOverlayWindow {
     }
 
     private fun rebuild(context: Context, wm: WindowManager): Boolean {
-        val saved = entries.toList()
-        dropWindow()
+        // Keep desired children, layout and focus across a transient failed WindowManager.addView.
+        // Destroying the physical root is not the same as unregistering the logical layer.
+        dropRoot()
         if (!createWindow(context, wm)) return false
         val host = root ?: return false
-        saved.forEach { (layer, entry) ->
-            entries[layer] = entry
+        entries.forEach { (layer, entry) ->
             val index = if (layer == Layer.Island) 0 else host.childCount
             host.addView(entry.view, index, childParams(entry))
         }
         return true
     }
 
-    private fun scheduleVerify(frame: FrameLayout) {
-        handler.postDelayed({
-            if (root !== frame) return@postDelayed
-            if (frame.isAttachedToWindow) {
-                verifyAttempts = 0
-                return@postDelayed
-            }
-            if (verifyAttempts++ >= MAX_VERIFY_ATTEMPTS) return@postDelayed
-            val ctx = windowContext ?: return@postDelayed
-            val manager = wm ?: return@postDelayed
-            rebuild(ctx, manager)
-        }, VERIFY_DELAY_MS)
+    private fun scheduleVerify(delay: Long = VERIFY_DELAY_MS) {
+        handler.removeCallbacks(verify)
+        verifyPending = handler.postDelayed(verify, delay)
+    }
+
+    private fun verifyWindow() {
+        val ctx = context ?: return
+        val manager = wm ?: return
+        if (entries.isEmpty() || CompatibilityRuntime.isPaused(ctx)) return
+        if (root?.isAttachedToWindow == true) {
+            verifyAttempts = 0
+            return
+        }
+        if (verifyAttempts >= MAX_VERIFY_ATTEMPTS) return
+        verifyAttempts++
+        if (!rebuild(ctx, manager) && verifyAttempts < MAX_VERIFY_ATTEMPTS) scheduleVerify()
     }
 
     fun attach(context: Context, wm: WindowManager, layer: Layer, view: View, rect: Rect? = null): Boolean {
         if (CompatibilityRuntime.isPaused(context)) return false
-        this.context = context
-        if (root == null) this.wm = wm
+        // Never revive children belonging to a former accessibility-service connection.
+        if (this.context !== context) dropWindow()
         detach(layer)
-        if (!ensureWindow(context, wm)) return false
+        this.context = context
+        this.wm = wm
+        if (!ensureWindow(context, wm)) {
+            if (entries.isNotEmpty()) scheduleVerify() else dropWindow()
+            return false
+        }
+        val host = root ?: return false
         val entry = Entry(view, rect)
         entries[layer] = entry
-        val host = root ?: return false
         val index = if (layer == Layer.Island) 0 else host.childCount
         host.addView(view, index, childParams(entry))
         return true
@@ -95,20 +116,19 @@ object SharedOverlayWindow {
         if (current == null) return
         if (view != null && current.view !== view) return
         val entry = entries.remove(layer) ?: return
-        val host = root
-        if (host != null) {
-            try {
-                host.removeView(entry.view)
-            } catch (_: Exception) {
-            }
+        try {
+            root?.removeView(entry.view)
+        } catch (_: Exception) {
         }
         if (entries.isEmpty()) dropWindow()
     }
 
+    /** Logical registration may outlive a temporarily detached physical overlay. */
     fun isAttached(layer: Layer): Boolean = entries.containsKey(layer)
 
     fun setRect(layer: Layer, rect: Rect?) {
         val entry = entries[layer] ?: return
+        if (entry.rect == rect) return
         entry.rect = rect
         applyChild(entry)
     }
@@ -116,14 +136,15 @@ object SharedOverlayWindow {
     fun setWindowRect(rect: Rect?, focusable: Boolean, softInputMode: Int = WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED) {
         windowRect = rect
         this.focusable = focusable
+        this.softInputMode = softInputMode
         val lp = params ?: return
         val view = root ?: return
         applyWindowParams(lp)
-        lp.softInputMode = softInputMode
         try {
             wm?.updateViewLayout(view, lp)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to update shared overlay window", e)
+            revalidate()
         }
         entries.values.forEach(::applyChild)
     }
@@ -163,18 +184,8 @@ object SharedOverlayWindow {
         entry.view.layoutParams = childParams(entry)
     }
 
-    private fun ensureWindow(context: Context, wm: WindowManager): Boolean {
-        if (root != null) {
-            if (windowContext !== context) {
-                dropWindow()
-            } else if (rootAlive()) {
-                return true
-            } else {
-                return rebuild(context, wm)
-            }
-        }
-        return createWindow(context, wm)
-    }
+    private fun ensureWindow(context: Context, wm: WindowManager): Boolean =
+        if (rootAlive()) true else rebuild(context, wm)
 
     private fun createWindow(context: Context, wm: WindowManager): Boolean {
         if (CompatibilityRuntime.isPaused(context)) return false
@@ -185,6 +196,19 @@ object SharedOverlayWindow {
             setViewTreeViewModelStoreOwner(lifecycle)
             clipChildren = true
             com.sameerasw.essentials.utils.ForceInvertUtils.optOut(this)
+            addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) {
+                    if (root === v) {
+                        verifyAttempts = 0
+                        cancelVerify()
+                    }
+                }
+
+                override fun onViewDetachedFromWindow(v: View) {
+                    // Ignore deliberate removal and callbacks from replaced windows.
+                    if (root === v && entries.isNotEmpty()) scheduleVerify()
+                }
+            })
         }
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -204,13 +228,13 @@ object SharedOverlayWindow {
             root = frame
             owner = lifecycle
             params = lp
-            windowContext = context
             if (this.wm !== wm) this.wm = wm
             rootAddedAt = SystemClock.uptimeMillis()
-            scheduleVerify(frame)
+            scheduleVerify()
             true
         } catch (e: Exception) {
             Log.e(TAG, "Failed to add shared overlay window", e)
+            runCatching { wm.removeViewImmediate(frame) }
             lifecycle.onDestroy()
             false
         }
@@ -224,6 +248,7 @@ object SharedOverlayWindow {
             WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
         if (!focusable) flags = flags or inert
         lp.flags = flags
+        lp.softInputMode = softInputMode
         val shifted = windowRect
         if (shifted != null) {
             lp.width = shifted.width()
@@ -238,25 +263,33 @@ object SharedOverlayWindow {
         }
     }
 
-    private fun dropWindow() {
+    private fun dropRoot() {
         val host = root
+        // Retire this identity before removing it to prevent its detach callback from re-adding it.
+        root = null
+        params = null
         if (host != null) {
-            try {
-                host.removeAllViews()
-            } catch (_: Exception) {
-            }
-            try {
-                wm?.removeViewImmediate(host)
-            } catch (_: Exception) {
-            }
+            runCatching { host.removeAllViews() }
+            runCatching { wm?.removeViewImmediate(host) }
         }
         owner?.onDestroy()
-        windowContext = null
-        root = null
         owner = null
-        params = null
+    }
+
+    private fun cancelVerify() {
+        handler.removeCallbacks(verify)
+        verifyPending = false
+    }
+
+    private fun dropWindow() {
+        cancelVerify()
+        dropRoot()
+        context = null
+        wm = null
         focusable = false
         windowRect = null
+        softInputMode = WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED
+        verifyAttempts = 0
         entries.clear()
     }
 

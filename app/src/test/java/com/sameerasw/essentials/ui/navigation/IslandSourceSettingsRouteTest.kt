@@ -12,6 +12,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class IslandSourceSettingsRouteTest {
+    @Test fun playgroundLinkOpensTheIslandSwitchWithoutStartingASession() {
+        val key = pl.nes0x.nesland.playground.IslandPlayground.SETTING
+        val route = islandDisplaySettingsRoute("Island", key) as AppRoute.HomeTab
+        assertEquals(pl.nes0x.nesland.ui.shell.NeslandTab.ISLAND, route.shellTab)
+        assertEquals(key, route.highlightSetting)
+    }
+
     @Test fun sourcesOpenTheRequestedTabAndPreserveTheBackStack() {
         for (twoPane in listOf(false, true)) {
             val nav = AppNavigationViewModel().apply { isTwoPane = twoPane }
@@ -28,6 +35,26 @@ class IslandSourceSettingsRouteTest {
         }
     }
 
+    @Test fun mediaSettingsOpenTheWholeSourceSheetAndPreserveDisplayRoutes() {
+        val feature = com.sameerasw.essentials.ui.features.display.ISLAND_MEDIA_FEATURE_ID
+        assertEquals(
+            AppRoute.IslandRuleSources(showElements = true, highlightSetting = ISLAND_MEDIA_OPTIONS_LINK),
+            islandDisplaySettingsRoute(feature, null),
+        )
+        for (highlight in listOf("island_media_player_style", "island_media_keep_expanded",
+            "island_media_button_shuffle", "duo_media_skip_apps_title", "media_chip_enabled")) {
+            assertEquals(
+                AppRoute.IslandRuleSources(showElements = true, highlightSetting = highlight),
+                islandDisplaySettingsRoute(feature, highlight),
+            )
+            assertEquals("media", sourceOptionsForHighlight(highlight))
+        }
+        assertEquals("media", sourceOptionsForHighlight(ISLAND_MEDIA_OPTIONS_LINK))
+        assertEquals(AppRoute.IslandRuleSource("media", "island_media_bubble"),
+            islandDisplaySettingsRoute(feature, "island_media_bubble"))
+        assertNull(sourceOptionsForHighlight("island_media_bubble"))
+    }
+
     @Test fun exactElementLinksOpenOneOptionsSheetAndCapsulesStayInDisplay() {
         for ((key, id) in mapOf(
             "island_time_options_island_time_tap_opens_clock_title" to "time",
@@ -38,6 +65,7 @@ class IslandSourceSettingsRouteTest {
             "island_device_state_options_keep_until_dismiss" to "device_state",
             "island_live_updates_options_count" to "live_updates",
             com.sameerasw.essentials.domain.model.NfcTap.KEY to "nfc",
+            com.sameerasw.essentials.domain.model.FlashlightTap.KEY to "flashlight",
             com.sameerasw.essentials.domain.model.FinalWindow.KEY to "google_sports",
         )) {
             val nav = AppNavigationViewModel()

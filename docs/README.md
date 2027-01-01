@@ -9,6 +9,7 @@
 
 - [First run and Essentials migration](ONBOARDING.md)
 - [Island user guide](ISLAND_FORK.md) and [usability review](USABILITY.md)
+- [Notification tracking](learned-sources.md) and [Island diagnostics](island-health.md)
 - [Island interactions](CARD_INTERACTIONS.md), [Island automation API](ISLAND_API.md) and [App automation](APP_AUTOMATION.md)
 - [Development guide](DEVELOPMENT_GUIDE.md)
 - [Maintenance and regression checks](FORK.md)

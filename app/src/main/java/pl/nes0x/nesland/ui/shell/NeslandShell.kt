@@ -1,6 +1,5 @@
 package pl.nes0x.nesland.ui.shell
 
-import android.content.Intent
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -54,7 +53,8 @@ import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.R
 import pl.nes0x.nesland.integration.builder.CardStudioScreen
 import pl.nes0x.taskerislandintegration.builder.BuilderLink
-import pl.nes0x.nesland.integration.diagnostics.CardDiagnosticsActivity
+import com.sameerasw.essentials.ui.navigation.Destinations
+import pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
 import pl.nes0x.nesland.ui.design.NeslandTokens
 import pl.nes0x.nesland.ui.design.LocalRootNavigationSwipe
 import pl.nes0x.nesland.ui.design.NavigationSwipeActions
@@ -139,16 +139,22 @@ fun NeslandShell(
         )
     } else null
 
+    LaunchedEffect(selected) {
+        if (selected != NeslandTab.ISLAND && pl.nes0x.nesland.playground.IslandPlayground.active.value) {
+            pl.nes0x.nesland.playground.IslandPlayground.stop()
+        }
+    }
+
     LaunchedEffect(linkRequest) {
         linkRequest?.let { request ->
             temporaryTools = request.tab == NeslandTab.TOOLS && !showTools
-            select(request.tab)
             val diagnostics = request.tab == NeslandTab.BUILDER && request.key == BUILDER_DIAGNOSTICS_LINK
+            select(if (diagnostics) NeslandTab.ISLAND else request.tab)
             builderLinkKey = request.key.takeIf { request.tab == NeslandTab.BUILDER && !diagnostics }
             linkHighlight = request.key.takeUnless { request.tab == NeslandTab.BUILDER }
             linkPermissionExpanded = request.expandPermissions
             onLinkHandled()
-            if (diagnostics) context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
+            if (diagnostics) Destinations.openFeature(context, ISLAND_ISSUES_FEATURE_ID)
         }
     }
     LaunchedEffect(showTools, selected, temporaryTools) {

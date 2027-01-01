@@ -133,6 +133,10 @@ class TaskerCatalogPickerTest {
             assertFalse("Unexpected fallback for " + setting.id, R.string.tasker_picker_other in path)
             assertEquals(path.map { it.toString() }, leaves.single { it.item.id == setting.id }.path.map { it.key })
         }
+        assertEquals(
+            listOf(R.string.island_section_visuals, R.string.tasker_picker_layout_text),
+            appTaskerCategoryPath(requireNotNull(AppAutomationCatalog.find("island_wallpaper_tone"))),
+        )
         val broadGroups = listOf(
             R.string.island_section_placement, R.string.island_section_visuals,
             R.string.island_tab_section_elements, R.string.island_section_notifications,

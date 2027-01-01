@@ -6,7 +6,13 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 [Pobierz](https://github.com/Nes0x/Nesland/releases) · [Historia zmian](CHANGELOG.md)
 
-Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje → Style animacji. W tym samym panelu ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone na wyspie. Źródła wyłączonych narzędzi pojawią się dopiero po ich włączeniu. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
+Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje. Na tym samym ekranie ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone na wyspie. Źródła wyłączonych narzędzi pojawią się dopiero po ich włączeniu. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
+
+W sekcji **Wyspa → Źródła → Śledzenie powiadomień** możesz nauczyć wyspę brakującego źródła lub śledzić własne powiadomienia. Kreator reguł pozwala dopasować tekst, obejrzeć podgląd i wydzielić fragment wyrażeniem regularnym. We własnych regułach możesz też wybrać ikonę i otwieranie powiadomienia po dotknięciu.
+
+W [**Wyspa → Plac zabaw**](docs/ISLAND_FORK.md#in-place-island-playground-mode) przetestujesz ustawienia na przykładowych aktywnościach. Zapisz wszystkie lub wybrane zmiany przed opuszczeniem zakładki Wyspa lub przejściem do innej aplikacji. Pozostałe zmiany zostaną odrzucone.
+
+W sekcjach Położenie i rozmiar, Wygląd, Podsumowanie dnia, Widoczność, Czas wyświetlania, Dotyk i gesty oraz Wibracje ustawienia znajdziesz w osobnych ekranach i panelach. Podgląd i główne przełączniki pozostają na głównym ekranie, jeśli są dostępne.
 
 ## Zrzuty ekranu
 
@@ -39,7 +45,8 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
-- W sekcji Wyspa → Elementy użyj zębatki obok NFC, aby wybrać otwieranie ustawień lub wyłączanie NFC po uzyskaniu dostępu. Przy Google Sports wybierz drużyny, informacje o meczu i czas wyświetlania wyników końcowych. Osobna ikona oznacza aplikacje dostępne tylko w innym profilu.
+- W sekcji **Wyspa → Błędy i ostrzeżenia** sprawdź problemy i ich rozwiązania, diagnostykę, raporty awarii i zgłaszanie błędów.
+- W sekcji Wyspa → Źródła użyj zębatki obok NFC, aby wybrać otwieranie ustawień lub wyłączanie NFC po uzyskaniu dostępu. Przy Google Sports wybierz drużyny, informacje o meczu i czas wyświetlania wyników końcowych. Osobna ikona oznacza aplikacje dostępne tylko w innym profilu.
 - Gdy wyspa zacznie się zwijać, możesz przejąć kontrolę nad animacją, przeciągając ją palcem.
 - Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.
 - Dostosuj, co się wyświetla, kiedy i jak wygląda.
@@ -51,9 +58,11 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 - W ustawieniach źródła zegara wybierz aplikację otwieraną przez godzinę na wyspie i podsumowaniu.
 - Wybierz jeden z 41 języków. W trybie tłumaczenia przytrzymaj element, aby zmienić jego nazwę na telefonie. Zmiany możesz zgłosić w [jednym PR](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Przenieś zgodne ustawienia z Essentials.
+- Jeśli Android pomija alarm, wybierz **Wyspa → Błędy i ostrzeżenia → Sprawdź najbliższy alarm**. Po uzyskaniu dostępu przez Shizuku lub Porter Nesland może odczytać potwierdzone alarmy z Twojego profilu.
+- Na zgodnych telefonach odczytuj stan latarki przez Shizuku, gdy zwykła obserwacja aparatu jest niedostępna. Wybierz akcję dotknięcia, w tym bezpieczne wyłączenie latarki, osobno potwierdzaną eksperymentalną próbę przez Shizuku lub otwarcie szybkich ustawień.
 - Korzystaj z alarmów dojazdu i kompasu także na telefonach bez usług Google Play.
 
-- Wybierz kolory ikon z zawartości, tapety Androida lub własny kolor.
+- Wybierz kolory ikon z zawartości, tapety i palety motywu lub własny kolor. Dopasowanie ikon aplikacji jest opcjonalne.
 
 ## Jak zacząć?
 

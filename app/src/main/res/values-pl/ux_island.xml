@@ -2,9 +2,9 @@
 <resources>
     <string name="ux_island_look_title">Wygląd i położenie</string>
     <string name="ux_island_rules_section">Wyjątki</string>
-    <string name="ux_island_bulk_hint">Ustaw wspólne opcje wyświetlania dla wielu elementów naraz.</string>
+    <string name="ux_island_bulk_hint">Zmień ustawienia kilku elementów naraz.</string>
     <string name="ux_island_source_settings">Elementy</string>
-    <string name="ux_island_source_settings_hint">Dostosuj ten element i jego działanie.</string>
+    <string name="ux_island_source_settings_hint">Wybierz, jak ma działać ten element.</string>
     <string name="ux_island_source_visibility">Wyświetlanie</string>
     <string name="ux_island_source_visibility_hint">Wybierz, kiedy i gdzie pojawia się ten element.</string>
     <string name="island_battery_percentage_shared_help">Dotyczy telefonu i połączonych urządzeń.</string>

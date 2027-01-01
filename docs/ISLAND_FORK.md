@@ -91,7 +91,9 @@ In **Island → Brief → Sections → Edit**, choose the square layout for the 
 
 ### Finding Island settings
 
-All status bar options (status bar icons, clock, privacy indicator information, battery percentage, Smart Wi-Fi and Data, hide status bar, and island status bar visibility) live in one **Status bar** screen. Open it from the **Status bar** section in Island notifications. The old placement and notification status bar controls are merged there and old links redirect. Camera and microphone access indicators belong to Android SystemUI; Nesland does not write an undocumented visibility flag or promise to hide them.
+All status bar options (status bar icons, clock, privacy indicator information, battery percentage, Smart Wi-Fi and Data, hide status bar, and island status bar visibility) live in one **Status bar** screen. Open it from the **Status bar** section in Island notifications. The old placement and notification status bar controls are merged there and old links redirect. Camera and microphone access indicators belong to Android SystemUI; Nesland does not write an undocumented visibility flag or promise to hide them. After wake or unlock, Nesland reconciles the current requested status bar masks and the explicitly selected static inset once, while preserving the locked-only option and compatibility pause. If the unchanged shell mask is still visibly ignored, the wake path replays only the positively observed and requested icon flags once while preserving other flags. Android and OEM implementations still determine which controls work. The wake path never repeats the density workaround. Ordinary connectivity events are conflated and skip an already verified blacklist if unchanged; preference changes and wake recovery read current state instead of trusting this cache. Charging-only percentage writes compare the current Android setting first. Fallback network polling runs only while a smart network rule is enabled.
+
+Choose **From wallpaper** in the Island visual settings to use the home wallpaper color supplied by Android, with the system palette as fallback. Fixed palettes override activity and notification bubble accents; original app icons and photos remain recognizable. Enable the separate app icon theming setting to recolor supported app icons. This uses the wallpaper color metadata, not wallpaper images.
 
 **Tools** contains Maps power saving mode, Live updates, Caffeinate, Button remap, Conscious gate, Location reached. Location reached has its own tool switch; turning a tool off hides its related island element from **Sources > Elements** without deleting its saved order or hidden state. Hide **Tools** on the dock with **Settings → Show tools** only changes navigation and never turns active tools off.
 
@@ -117,4 +119,36 @@ Enable the sections you want and change their order. Available live activity typ
 
 ## Local diagnostics
 
-Settings > Help > Crash reports saves recent uncaught application exceptions locally. Read, copy, share or clear the reports yourself. No automatic upload is performed. Android ANRs and native crashes may not be captured. The Diagnostics screen provides current Island, permission, element and overview state separately.
+Island > Errors and warnings > Reports and support contains local crash reports and issue reporting. Read, copy, share or clear recent uncaught application exceptions yourself. No automatic upload is performed. Android ANRs and native crashes may not be captured. Actual permission issues link to existing Settings permissions; the health panel does not duplicate that checklist.
+
+### In-place Island Playground mode
+
+Enable the Island and connect its accessibility service. Open **Island > Playground** or follow `nesland://open/shell/island/island_playground_mode` to find the switch. Opening the link leaves the switch unchanged. Search also accepts **Playground mode**. Select a source to see a sample. Try pausing a timer, answering a call or changing the flashlight level. These actions change only the sample. Pairing add-ons and learning from real notifications are unavailable during a session.
+
+The regular editors use a temporary preference view. Only presentation settings reach the renderer. The controller applies visibility and lock rules to sample items and keeps live source updates separate. Backups and automation continue to use persistent settings. Test gestures cannot send Island events. The explicit vibration test in settings remains a device test.
+
+Use Apply changes on the Island tab to review grouped eligible preference differences. Select entire categories or individual changes; applying retains the remaining draft. Turning off the switch offers apply all available changes, choose changes, or discard. Unavailable settings and conflicting edits made outside the session are not saved. Leaving Island settings or backgrounding the app still discards uncommitted changes. Only explicitly selected settings are persisted; simulated activity state, system privileges and trust settings are never transferred. A configuration change that recreates the activity keeps the session. Stopping the overlay also ends it. The controller returns to current live items, preserving a dismissal or an automation hide for unchanged content and any independent edits made during the session. Delayed actions from the old session cannot write into the next one.
+
+## Contextual settings help
+
+Ordinary settings share a concise inline summary and one contextual help or warning entry. Additional explanations and real status messages appear together, with the highest severity first. Source help is centralized in the source label catalog. Specialized actions remain available. Full section help is scrollable and never truncated.
+
+## Appearance categories
+
+Island → Visuals keeps preview controls on the parent screen. Layout and text opens the shared swipe-dismissable settings sheet. Colors, background and blur, outline and light effects, and animations open dedicated hosted detail pages. Advanced pickers open above those pages without stacking category sheets. Animation styles and per-phase controls live directly on the animation page. Configuration keys are unchanged. Search and copied setting links open the owning category and reveal the exact control, including legacy options sheets. No configuration is copied or migrated.
+
+## Position and size categories
+
+Five panels cover position (automatic camera alignment, foldable profiles and offsets), size and spacing (width, camera size and gap), expanded view (scale, carousel, width and offset), expanded shape (roundness and padding), and landscape and edges. Visuals and Position and size use the shared `NeslandSettingsCategoryPanels` index. Keep previews and page-level automatic alignment outside the sheets, and keep shorter settings surfaces inline. The shared category metadata owns search and deep-link routing, including legacy keys.
+
+## Display timing categories
+
+Short preview, expanded view and icon timing use the shared bottom panels; app-specific durations open a hosted detail page so the app picker does not stack on a category sheet. Icon timing follows the existing notification-hub mode and availability. Existing timing preference keys, search and copied links route to their owning categories.
+
+## Overview, visibility, gesture and vibration categories
+
+Daily overview groups header, sections, lists, visuals and behavior. Visibility groups screen and lock, screen modes, and elements and apps; status bar settings keep their direct shortcut. Touch and gestures groups tap/hold, dismissal, horizontal gestures and availability. Vibrations keeps the master switch and system recovery on the parent page, with default, element, control and gesture profiles in their own panels. All use the shared settings category index and existing settings. Larger groups such as header/section customization, tap and hold, horizontal gestures and multi-element vibration profiles use hosted detail pages; simple groups remain swipe-dismissable panels. Source and rule pages retain their original routes and scope.
+
+Master controls appear only on the parent category index. A hosted child page reached through a saved link while its feature is disabled provides a shortcut to the parent rather than repeating the master switch. System vibration availability continues to gate all haptic controls and recovery is available on the parent.
+
+Category rows use an upward chevron for swipe-dismissable bottom sheets and a right chevron for separate hosted pages, with matching localized accessibility labels.

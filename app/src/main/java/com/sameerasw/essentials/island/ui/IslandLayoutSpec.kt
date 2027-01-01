@@ -1,6 +1,7 @@
 package com.sameerasw.essentials.island.ui
 
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.island.state.CameraAnchor
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -72,10 +73,11 @@ data class IslandLayoutSpec(
     val bubbleOnRight: Boolean = false,
     val splitBubbles: Boolean = false,
     val iconColorCustom: Color? = null,
-    val iconDynamic: Boolean = true,
+    val iconDynamic: Boolean = false,
     val themedText: Boolean = false,
     val chips: Boolean = false,
     val iconMaterialYou: Boolean = true,
+    val wallpaperTone: IslandWallpaperTone = IslandWallpaperTone.Primary,
     val exactProgressiveBlur: Boolean = false,
     val reducedVisualCost: Boolean = false,
     val progressiveBlurStrength: Float = 0.85f,

@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun rememberRuleSettings(): SettingsRepository {
     val context = LocalContext.current
-    return remember(context) { SettingsRepository(context) }
+    return remember(context) { SettingsRepository.islandEditor(context) }
 }
 
 internal class RuleStore(private val settings: SettingsRepository) {

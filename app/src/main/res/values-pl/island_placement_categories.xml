@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_placement_position_title">Położenie</string>
+    <string name="island_placement_position_desc">Dopasowanie do aparatu i pozycja w pionie lub poziomie</string>
+    <string name="island_placement_size_title">Rozmiar i odstępy</string>
+    <string name="island_placement_size_desc">Szerokość, otwór na aparat i odstęp wokół wyspy</string>
+    <string name="island_placement_expanded_desc">Skala, szerokość i położenie w pionie</string>
+    <string name="island_placement_shape_desc">Zaokrąglenie rogów i odstępy wewnętrzne</string>
+    <string name="island_placement_edges_title">Widok poziomy i krawędzie</string>
+    <string name="island_placement_edges_desc">Odstęp od góry i przyleganie do krawędzi ekranu</string>
+    <string name="island_placement_categories_note">Uporządkowane położenie i rozmiar</string>
+    <string name="island_placement_categories_body">Ustawienia położenia, rozmiaru, widoku rozwiniętego i poziomego są teraz w osobnych panelach zamykanych przesunięciem w dół.</string>
+</resources>

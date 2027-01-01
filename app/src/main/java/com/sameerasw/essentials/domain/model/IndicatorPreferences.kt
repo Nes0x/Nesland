@@ -11,6 +11,25 @@ internal enum class NfcTap(val wire: String, val label: Int) {
     }
 }
 
+/** Local, explicit opt-in for a flashlight capsule tap. */
+internal enum class FlashlightTap(val wire: String, val label: Int) {
+    EXPAND("expand", R.string.island_flashlight_tap_expand),
+    TURN_OFF("turn_off", R.string.island_flashlight_tap_off),
+    PRIVILEGED_TURN_OFF("privileged_turn_off", R.string.island_flashlight_tap_privileged_off),
+    QUICK_SETTINGS("quick_settings", R.string.island_flashlight_tap_quick_settings);
+
+    fun effective(canControl: Boolean, canPrivileged: Boolean = false): FlashlightTap = when (this) {
+        TURN_OFF -> if (canControl) TURN_OFF else EXPAND
+        PRIVILEGED_TURN_OFF -> if (canControl) TURN_OFF else if (canPrivileged) PRIVILEGED_TURN_OFF else EXPAND
+        else -> this
+    }
+
+    companion object {
+        const val KEY = "island_flashlight_options_tap"
+        fun fromWire(value: String?): FlashlightTap = entries.firstOrNull { it.wire == value } ?: EXPAND
+    }
+}
+
 internal enum class SportsTap(val wire: String, val label: Int) {
     EXPAND("expand", R.string.sports_expand),
     OPEN("open", R.string.sports_open);

@@ -77,7 +77,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -106,6 +105,7 @@ import com.sameerasw.essentials.island.plugins.brief.BriefMoreRow
 import com.sameerasw.essentials.island.plugins.brief.BriefPlugin
 import com.sameerasw.essentials.island.plugins.media.MediaPlugin
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
+import com.sameerasw.essentials.island.ui.components.LocalIslandContentColors
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -183,6 +183,7 @@ import kotlin.math.roundToInt
 
 interface IslandActions {
     val isolatedPreview: Boolean get() = false
+    val centerIsolatedPreview: Boolean get() = true
     val rejections: Flow<Unit> get() = emptyFlow()
     fun onTap(itemKey: String?): IslandTapOutcome
     fun onLongPress(itemKey: String?)
@@ -681,10 +682,8 @@ fun IslandRoot(
     showCameraRing: Boolean = false,
     cameraGeometry: CameraGeometry? = null,
 ) {
-    val primary = MaterialTheme.colorScheme.primary
-    val iconBase = if (targetSpec.iconMaterialYou) primary else Color.White
-    fun iconFor(accent: Color?): Color =
-        readableOnDark(if (targetSpec.iconDynamic) accent ?: iconBase else targetSpec.iconColorCustom ?: iconBase)
+    val wallpaperAccent = rememberIslandWallpaperAccent(targetSpec.iconMaterialYou, targetSpec.wallpaperTone)
+    fun iconFor(accent: Color?): Color = resolveIslandIconColor(targetSpec, wallpaperAccent, accent)
     val compactAccent = state.items[MediaPlugin.ITEM_KEY]?.accent
         ?: state.arrangement.visibleItems.firstNotNullOfOrNull { key -> state.items[key]?.accent }
     val activeAccent = iconFor(state.items[state.focusedKey]?.accent ?: compactAccent)
@@ -1554,8 +1553,10 @@ private fun IslandRootContent(
     val queueMostlyBelow by queueMostlyBelowState
     
     val pillReveal = remember { Animatable(0f) }
-    LaunchedEffect(IslandExpandedQueue.hidden) {
-        IslandExpandedQueue.lift.animateTo(if (IslandExpandedQueue.hidden) 1f else 0f, IslandMotion.float())
+    if (!actions.isolatedPreview) {
+        LaunchedEffect(IslandExpandedQueue.hidden) {
+            IslandExpandedQueue.lift.animateTo(if (IslandExpandedQueue.hidden) 1f else 0f, IslandMotion.float())
+        }
     }
     LaunchedEffect(queueShown) {
         when {
@@ -1936,12 +1937,13 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
         LocalIslandCellSize provides spec.cellSize,
         LocalBubbleIconFraction provides (0.72f + ((6.dp - spec.contentGap) * 2) / spec.compactHeight).coerceIn(0.5f, 0.82f),
         LocalIslandIconColor provides iconColor,
+        LocalIslandContentColors provides targetSpec.iconDynamic,
         LocalIslandTextColor provides if (targetSpec.themedText) pastelOf(iconColor) else null,
     ) {
     Box(
         Modifier
             .fillMaxSize()
-            .then(if (actions.isolatedPreview) Modifier.graphicsLayer { translationX = previewCenterTranslation() } else Modifier)
+            .then(if (actions.isolatedPreview && actions.centerIsolatedPreview) Modifier.graphicsLayer { translationX = previewCenterTranslation() } else Modifier)
             .onSizeChanged { windowWidth = it.width }
             .onGloballyPositioned { visualRootCoordinates = it }
             .pointerInput(stage) {
@@ -1999,7 +2001,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                                 1f
                             }
                             val hiddenY = surfaceTopPx - edgeShift.floatValue + liveSurfaceHeight.intValue / 2f
-                            val lift = if (slides) IslandExpandedQueue.lift.value else 0f
+                            val lift = if (slides && !actions.isolatedPreview) IslandExpandedQueue.lift.value else 0f
                             val y = (if (slides) hiddenY + (cy - hiddenY) * reveal else cy) - lift * (p.height / 2f + pillGapPx)
                             val fit = if (slides && p.width > 0 && p.height > 0) {
                                 minOf(1f, w * 0.9f / p.width, liveSurfaceHeight.intValue * 0.9f / p.height)
@@ -2047,7 +2049,7 @@ private fun IslandRootBody(renderer: IslandRootRenderer) {
                         IslandStackPill(
                             icons = if (queueShown) fullStack else lastFullStack,
                             iconSize = 30.dp,
-                            interactive = stage == IslandStage.Expanded && !IslandExpandedQueue.hidden,
+                            interactive = stage == IslandStage.Expanded && (actions.isolatedPreview || !IslandExpandedQueue.hidden),
                             outlineColor = outlineFor(1f),
                             outlineThickness = spec.outlineThickness,
                             accent = focusedItem?.queueAccent,

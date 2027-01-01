@@ -33,7 +33,7 @@ private class AlertDevice(val address: String, val name: String)
 internal fun IslandDeviceAlertOptions() {
     val context = LocalContext.current
     val view = LocalView.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     val devices = remember { alertDevices(context) }
     val listed = remember(devices) { devices.map { it.address } }
     var version by remember { mutableStateOf(0) }

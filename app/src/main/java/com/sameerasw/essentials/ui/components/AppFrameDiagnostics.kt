@@ -116,7 +116,6 @@ internal fun VisualDiagnosticsCard(modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall)
             .padding(12.dp),
     ) {
-        TranslatableText(stringResId = R.string.label_visual_diagnostics, style = MaterialTheme.typography.titleMedium)
         TranslatableText(stringResId = R.string.desc_visual_diagnostics, style = MaterialTheme.typography.bodySmall)
         if (state.error) TranslatableText(stringResId = R.string.visual_diagnostics_error)
         if (state.running) TranslatableText(stringResId = R.string.visual_diagnostics_running)

@@ -19,7 +19,6 @@ import android.telephony.SignalStrength
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyDisplayInfo
 import android.telephony.TelephonyManager
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.dp
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
@@ -46,6 +45,7 @@ class SignalPlugin : BaseIslandPlugin() {
 
     override val settingKeys = setOf(
         SettingsRepository.KEY_ISLAND_SHOW_NETWORK,
+        SettingsRepository.KEY_ISLAND_BRIEF_ENABLED,
         SettingsRepository.KEY_ISLAND_SHOW_SIGNAL,
         SettingsRepository.KEY_ISLAND_SIGNAL_NETWORK_TYPES,
         SettingsRepository.KEY_ISLAND_SIGNAL_SHOW_MODE,
@@ -61,6 +61,8 @@ class SignalPlugin : BaseIslandPlugin() {
     private var overrideType = 0
     private var displayType = TelephonyManager.NETWORK_TYPE_UNKNOWN
     private var airplane = false
+    private var observing = false
+    private var lastSignal: SignalStatus? = null
 
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) = render()
@@ -79,7 +81,7 @@ class SignalPlugin : BaseIslandPlugin() {
         }
     }
 
-    override fun onStart() {
+    private fun startObserving() {
         val c = ctx ?: return
         airplane = readAirplane()
         try {
@@ -94,6 +96,9 @@ class SignalPlugin : BaseIslandPlugin() {
     }
 
     override fun onStop() {
+        if (!observing) return
+        observing = false
+        lastSignal = null
         try {
             connectivity.unregisterNetworkCallback(networkCallback)
         } catch (_: Exception) {
@@ -106,7 +111,20 @@ class SignalPlugin : BaseIslandPlugin() {
         IslandSignalState.current.value = null
     }
 
-    override fun refresh() = render()
+    override fun refresh() {
+        val needed = settings.isIslandShowNetworkEnabled() &&
+            (settings.isIslandShowSignalEnabled() || settings.isIslandSignalWifiEnabled() || settings.isIslandBriefEnabled())
+        if (!needed) {
+            onStop()
+            publish(null)
+            return
+        }
+        if (!observing) {
+            observing = true
+            startObserving()
+        }
+        render()
+    }
 
     private fun registerTelephony() {
         val manager = telephony ?: return
@@ -263,70 +281,49 @@ class SignalPlugin : BaseIslandPlugin() {
         return level
     }
 
-    private fun activeStatus(): SignalStatus? {
-        if (ctx == null || !settings.isIslandShowNetworkEnabled()) return null
-        val active = connectivity.activeNetwork ?: return null
-        NetworkUtil.underlyingWifi(connectivity)?.let { return SignalStatus(readWifiLevel(it), 0, null) }
-        if (connectivity.getNetworkCapabilities(active)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) != true) return null
-        val label = if (settings.isIslandSignalShowModeEnabled()) modeLabel(rawDataType()) else null
-        return SignalStatus(null, readLevel(), label)
+    private fun render() {
+        if (!observing || ctx == null) return
+        val active = connectivity.activeNetwork
+        val wifi = active?.let { NetworkUtil.underlyingWifi(connectivity) }?.let(::readWifiLevel)
+        val mobile = wifi == null && active != null &&
+            connectivity.getNetworkCapabilities(active)?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
+        val showMode = settings.isIslandSignalShowModeEnabled()
+        val showMobile = settings.isIslandShowSignalEnabled()
+        val compactWifi = wifi.takeIf { settings.isIslandSignalWifiEnabled() }
+        val needMobile = active != null && !airplane && compactWifi == null && showMobile
+        val label = if (needMobile || (mobile && showMode)) modeLabel(rawDataType()) else null
+        val bars = if (mobile || needMobile) readLevel() else 0
+        val visibleLabel = label.takeIf { showMode }
+        IslandSignalState.current.value = when {
+            wifi != null -> SignalStatus(wifi, 0, null)
+            mobile -> SignalStatus(null, bars, visibleLabel)
+            else -> null
+        }
+
+        val signal = when {
+            airplane || (!showMobile && !settings.isIslandSignalWifiEnabled()) -> null
+            active == null -> {
+                lastSignal = null
+                publish(offline)
+                return
+            }
+            compactWifi == null && (!showMobile || category(label) !in settings.getIslandSignalNetworkTypes()) -> null
+            settings.isIslandSignalLowOnlyEnabled() && (compactWifi ?: bars) > LOW_LEVEL -> null
+            else -> SignalStatus(compactWifi, bars, visibleLabel)
+        }
+        if (signal == lastSignal && items.value.firstOrNull() !== offline) return
+        lastSignal = signal
+        publish(signal?.let(::signalIslandItem))
     }
 
-    private fun render() {
-        IslandSignalState.current.value = activeStatus()
-        if (ctx == null || !settings.isIslandShowNetworkEnabled() || !(settings.isIslandShowSignalEnabled() || settings.isIslandSignalWifiEnabled())) {
-            publish(null)
-            return
-        }
-        if (airplane) {
-            publish(null)
-            return
-        }
-        if (connectivity.activeNetwork == null) {
-            publish(
-                IslandItem(
-                    key = KEY,
-                    priority = IslandPriority.SIGNAL,
-                    placement = CompactPlacement.Dynamic,
-                    compact = listOf(
-                        CompactCell("signal.offline") {
-                            IslandIcon(R.drawable.rounded_android_cell_dual_5_bar_alert_24, size = 18.dp, tint = islandAccent())
-                        },
-                    ),
-                ),
-            )
-            return
-        }
-        val caps = NetworkUtil.underlyingWifi(connectivity)
-        val wifiLevel = if (settings.isIslandSignalWifiEnabled() && caps != null) {
-            readWifiLevel(caps)
-        } else {
-            null
-        }
-        val label = modeLabel(rawDataType())
-        if (wifiLevel == null && (!settings.isIslandShowSignalEnabled() || category(label) !in settings.getIslandSignalNetworkTypes())) {
-            publish(null)
-            return
-        }
-        val bars = readLevel()
-        if (settings.isIslandSignalLowOnlyEnabled() && (wifiLevel ?: bars) > LOW_LEVEL) {
-            publish(null)
-            return
-        }
-        val shownLabel = if (settings.isIslandSignalShowModeEnabled()) label else null
-        publish(
-            IslandItem(
-                key = KEY,
-                priority = IslandPriority.SIGNAL,
-                placement = CompactPlacement.Dynamic,
-                compact = listOf(
-                    CompactCell("signal.bars") {
-                        SignalIndicator(wifiLevel, bars, islandAccent(), shownLabel)
-                    },
-                ),
-            ),
-        )
-    }
+    private val offline = IslandItem(
+        key = KEY,
+        priority = IslandPriority.SIGNAL,
+        placement = CompactPlacement.Dynamic,
+        compact = listOf(CompactCell("signal.offline") {
+            IslandIcon(R.drawable.rounded_android_cell_dual_5_bar_alert_24, size = 18.dp, tint = islandAccent())
+        }),
+    )
 
     private fun readWifiLevel(caps: NetworkCapabilities): Int {
         val wifi = context.getSystemService(Context.WIFI_SERVICE) as? WifiManager
@@ -354,3 +351,13 @@ class SignalPlugin : BaseIslandPlugin() {
         private const val LOW_LEVEL = 1
     }
 }
+
+internal fun signalIslandItem(signal: SignalStatus) = IslandItem(
+    key = SignalPlugin.KEY,
+    priorityGroup = SignalPlugin.KEY,
+    priority = IslandPriority.SIGNAL,
+    placement = CompactPlacement.Dynamic,
+    compact = listOf(CompactCell("signal.bars") {
+        SignalIndicator(signal.wifiLevel, signal.mobileLevel, islandAccent(), signal.label)
+    }),
+)

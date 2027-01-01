@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <string name="learn_sources_title">Notification tracking</string>
+    <string name="learn_missing">Missing a notification on the Island?</string>
+    <string name="learn_sources_desc">Choose which notifications to show on the Island.</string>
+    <string name="learn_summary">Track a notification or add a rule for a built-in source. The built-in view takes priority when available.</string>
+    <string name="learn_choose">Source rules</string>
+    <string name="learn_choose_desc">Choose a notification from the list. Suggested matches appear first.</string>
+    <string name="learn_add">Choose a notification</string>
+    <string name="learn_no_samples">No readable notifications. Check notification access and try again.</string>
+    <string name="learn_notification_access">Allow notification access</string>
+    <string name="learn_refresh">Refresh</string>
+    <string name="learn_preview_title">Preview</string>
+    <string name="learn_title">Title</string>
+    <string name="learn_body">Message</string>
+    <string name="learn_both">Title and message</string>
+    <string name="learn_scope">Rules match the app, channel and category. The sample notification isn’t saved.</string>
+    <string name="learn_replaces">This will replace the rule “%1$s”.</string>
+    <string name="learn_source_disabled">Turn on this source to see matching notifications.</string>
+    <string name="learn_sample_gone">This notification is no longer available. Choose another.</string>
+    <string name="learn_limit">Shorten this rule or delete another one to make room. You can save up to 32 rules.</string>
+    <string name="learn_sources_note">Help the Island recognize notifications</string>
+    <string name="learn_sources_body">If the Island misses an activity, select its notification in Sources. The Island can show the notification text instead.</string>
+    <string name="learn_edit">Edit rule</string>
+    <string name="learn_advanced">Extract part of the text</string>
+    <string name="learn_advanced_desc">Select text with a regular expression.</string>
+    <string name="learn_regex">Regular expression</string>
+    <string name="learn_regex_example">Example: ([0-9]+) s</string>
+    <string name="learn_template">Text template</string>
+    <string name="learn_template_example">{0} is the full match. Use {1}, {2} for groups, as in “{1} s left”.</string>
+    <string name="learn_regex_invalid">Check the expression and the group numbers in the template.</string>
+    <string name="learn_no_match">This notification doesn’t match the rule.</string>
+    <string name="learn_sports_restriction">Team filters or hidden scores disable the plain text view. The built-in view still applies your settings.</string>
+    <string name="learn_presets">Examples</string>
+    <string name="learn_preset_seconds">Timer seconds (MM:SS)</string>
+    <string name="learn_preset_time">Time of day or ETA</string>
+    <string name="learn_preset_percent">Download or upload percentage</string>
+    <string name="learn_preset_distance">Distance</string>
+    <string name="learn_preset_heart">Heart rate (bpm)</string>
+    <string name="learn_preset_temp">Temperature (°C or °F)</string>
+    <string name="learn_preset_duration">Duration with units</string>
+    <string name="learn_short_text">Short live update</string>
+    <string name="learn_new_rule">New rule</string>
+    <string name="learn_custom_title">Custom rule</string>
+    <string name="learn_empty_rules">No rules yet. Select a notification to create your first rule.</string>
+    <string name="learn_saved_rules">Your rules</string>
+    <string name="learn_source_suggestions">Built-in sources</string>
+    <string name="learn_suggested">Suggestions</string>
+    <string name="learn_other_notifications">Other notifications</string>
+    <string name="learn_no_search_results">No matching notifications.</string>
+    <string name="learn_match_title">Which notifications to track</string>
+    <string name="learn_app_label">App</string>
+    <string name="learn_channel_label">Notification channel</string>
+    <string name="learn_category_label">Category</string>
+    <string name="learn_rule_type">Source</string>
+    <string name="learn_match_text">Contains text (optional)</string>
+    <string name="learn_match_text_hint">The filter checks the title and message, ignoring case.</string>
+    <string name="learn_ongoing_only">Only ongoing activities</string>
+    <string name="learn_field_title">What to show</string>
+    <string name="learn_no_preview">A preview will appear when a notification matches.</string>
+    <string name="learn_tracking_note">Track notifications with rules</string>
+    <string name="learn_tracking_body">Choose a notification, filter it by text and preview how it will look on the Island.</string>
+    <string name="learn_choose_icon">Island icon</string>
+    <string name="learn_open_notification">Open notification on tap</string>
+    <string name="learn_open_notification_desc">Only works if the app allows you to open the notification.</string>
+    <string name="learn_icon_notification">Notification icon (default)</string>
+    <string name="learn_icon_timer">Timer</string>
+    <string name="learn_icon_time">Time</string>
+    <string name="learn_icon_sports">Sports</string>
+    <string name="learn_icon_location">Location</string>
+    <string name="learn_icon_download">Download</string>
+    <string name="learn_icon_music">Music</string>
+    <string name="learn_icon_mail">Mail</string>
+    <string name="learn_icon_shopping">Shopping</string>
+    <string name="learn_icon_calendar">Calendar</string>
+    <string name="learn_icon_health">Health</string>
+    <string name="learn_icon_travel">Travel</string>
+    <string name="learn_icon_favorite">Heart</string>
+    <string name="learn_icon_star">Star</string>
+    <string name="learn_icon_done">Done</string>
+    <string name="learn_icon_warning">Warning</string>
+    <string name="learn_custom_options_note">Icon and tap action</string>
+    <string name="learn_custom_options_body">Choose an icon for your rule and decide whether a tap opens the notification.</string>
+    <string name="learn_preview_note">Rule preview</string>
+    <string name="learn_preview_body">Examples fill in the expression and template. Edit a rule to preview a matching notification.</string>
+    <string-array name="keywords_learned_sources">
+        <item>Learned sources and tracking</item>
+        <item>Teach the Island</item>
+        <item>Tracking rules</item>
+        <item>New tracking rule</item>
+    </string-array>
+    <string name="learn_changed">This rule changed elsewhere. Reopen it to review the latest settings.</string>
+</resources>

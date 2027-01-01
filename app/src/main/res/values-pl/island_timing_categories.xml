@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_timing_category_preview_desc">Czas podglądu, przewijanie tekstu i pauza po dotknięciu</string>
+    <string name="island_timing_category_expanded_desc">Czas rozwinięcia i pozostawianie powiadomień otwartych</string>
+    <string name="island_timing_category_icons_desc">Wyświetlanie ikon i pierwszeństwo najnowszej ikony</string>
+    <string name="island_timing_category_update_note">Uporządkowany czas wyświetlania</string>
+    <string name="island_timing_category_update_body">Ustawienia czasu podglądu, rozwinięcia i ikon znajdziesz w osobnych panelach. Czas dla poszczególnych aplikacji ma własny ekran.</string>
+</resources>

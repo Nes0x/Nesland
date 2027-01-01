@@ -70,6 +70,13 @@ class GoogleSportsTest {
         assertEquals("Boston · Chicago", active(rows).single().teams)
     }
 
+    @Test fun unrelatedNumberRangeCannotBorrowTheFixtureFromAnotherField() {
+        val post = post("City vs United", "Round 2-3 • Live")
+        assertTrue(active(post).isEmpty())
+        post.notification.extras.putCharSequence(Notification.EXTRA_BIG_TEXT, "1-0 • 52'")
+        assertEquals("1-0", active(post).single().score)
+    }
+
     @Test fun aScoreInTheFixtureTitleDoesNotRepeatInTheTeamLabel() {
         val inline = post("City vs United 3-2 • 72'", "Premier League") { setProgress(90, 72, false) }
         val match = requireNotNull(GoogleSports.match(inline, locked = false))
@@ -83,6 +90,14 @@ class GoogleSportsTest {
         assertTrue(GoogleSports.active(listOf(named), false, SportsOptions("Premier League")).isEmpty())
         val inline = post("Live • City 3-1 United (72')", "Premier League")
         assertEquals("City · United", active(inline).single().teams)
+    }
+
+    @Test fun skipsEarlierUnrelatedPairsAndAllowsExplicitColonScores() {
+        val score = post("Boston 10:12 Chicago", "NBA • Q1") { setOngoing(true) }
+        assertEquals("10-12", active(score).single().score)
+        val later = post("Round 2-3", "Paris 2-1 London • 68'")
+        assertEquals("2-1", active(later).single().score)
+        assertTrue(active(post("City vs United", "Tomorrow 18:30")).isEmpty())
     }
 
     @Test fun scoreWithGameTimeUsesOnlyTheDedicatedElementWhenEnabled() {

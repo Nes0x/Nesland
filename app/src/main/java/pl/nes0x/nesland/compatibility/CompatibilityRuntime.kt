@@ -29,7 +29,7 @@ internal class AccessibilityEntryTrigger {
 object CompatibilityRuntime {
     private val listeners = CopyOnWriteArraySet<(Boolean) -> Unit>()
     private val main = Handler(Looper.getMainLooper())
-    @Volatile private var initialized = false
+    @Volatile private var application: Context? = null
     @Volatile private var config: CompatibilityConfig? = null
     private data class Snapshot(val paused: Boolean = false, val epoch: Long = 0, val resumedAt: Long = Long.MIN_VALUE)
     @Volatile private var snapshot = Snapshot()
@@ -41,34 +41,40 @@ object CompatibilityRuntime {
     private val entry = AccessibilityEntryTrigger()
     private var owner: Any? = null
     private var onManualPause: ((Boolean) -> Unit)? = null
-    private lateinit var application: Context
-    private lateinit var preferencesListener: SharedPreferences.OnSharedPreferenceChangeListener
+    private var observedPreferences: SharedPreferences? = null
+    private val preferencesListener = SharedPreferences.OnSharedPreferenceChangeListener { source, _ ->
+        fun update() {
+            val app = application ?: return
+            if (source !== observedPreferences) return
+            val latest = CompatibilitySettings.read(app)
+            if (latest == config) return
+            if (latest.apps != config?.apps) entry.reset()
+            config = latest
+            updateManualPause(latest.manualPaused)
+        }
+        if (Looper.myLooper() == main.looper) update() else main.post { update() }
+    }
 
     @Synchronized
     private fun initialize(context: Context) {
-        if (initialized) return
         val app = context.applicationContext
-        application = app
+        val preferences = app.getSharedPreferences(CompatibilitySettings.preferencesName, Context.MODE_PRIVATE)
+        if (application === app && observedPreferences === preferences) return
+
+        // Reconnecting must observe the current store, even if a previous owner initialized the runtime.
+        observedPreferences?.unregisterOnSharedPreferenceChangeListener(preferencesListener)
+        observedPreferences = preferences
+        entry.reset()
+        owner = null
+        onManualPause = null
+        preferences.registerOnSharedPreferenceChangeListener(preferencesListener)
         config = CompatibilitySettings.read(app)
         snapshot = Snapshot(paused = config?.manualPaused == true)
-        preferencesListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-            val update = {
-                val latest = CompatibilitySettings.read(app)
-                if (latest != config) {
-                    if (latest.apps != config?.apps) entry.reset()
-                    config = latest
-                    updateManualPause(latest.manualPaused)
-                }
-            }
-            if (Looper.myLooper() == main.looper) update() else main.post { update() }
-        }
-        app.getSharedPreferences(CompatibilitySettings.preferencesName, Context.MODE_PRIVATE)
-            .registerOnSharedPreferenceChangeListener(preferencesListener)
-        initialized = true
+        application = app
     }
 
     fun isPaused(context: Context): Boolean {
-        if (!initialized) initialize(context)
+        if (application !== context.applicationContext) initialize(context)
         return isPaused
     }
 
@@ -76,7 +82,7 @@ object CompatibilityRuntime {
     fun removeListener(listener: (Boolean) -> Unit) { listeners.remove(listener) }
 
     internal fun isProtectedPackage(context: Context, packageName: String?): Boolean {
-        if (!initialized) initialize(context)
+        if (application !== context.applicationContext) initialize(context)
         return packageName != null && config?.apps?.get(packageName)?.let { it.enabled && it.suspendAccessibility } == true
     }
 
@@ -108,12 +114,13 @@ object CompatibilityRuntime {
         if (entry.onApp(pkg, current) && !CompatibilityRecoveryService.active) {
             // Return from the accessibility callback before starting the foreground service.
             main.post {
+                val app = application ?: return@post
                 val latest = config ?: return@post
                 if (this.owner === owner && entry.isCurrent(pkg) &&
                     !latest.manualPaused && !latest.ownAccessibilityDisabled &&
                     latest.apps[pkg]?.let { it.enabled && it.suspendAccessibility } == true &&
                     !CompatibilityRecoveryService.active
-                ) CompatibilityRecoveryService.start(application)
+                ) CompatibilityRecoveryService.start(app)
             }
         }
     }

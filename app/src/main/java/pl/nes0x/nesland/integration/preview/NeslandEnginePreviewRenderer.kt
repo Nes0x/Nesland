@@ -44,6 +44,7 @@ import com.sameerasw.essentials.island.remote.withSourceShape
 import com.sameerasw.essentials.island.ui.LineTemplate
 import com.sameerasw.essentials.island.ui.LocalIslandTextColor
 import com.sameerasw.essentials.island.ui.components.LocalIslandIconColor
+import com.sameerasw.essentials.island.ui.components.LocalIslandContentColors
 import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.island.sdk.IslandCardShape
 import kotlin.math.abs
@@ -170,6 +171,7 @@ internal fun ExpandedPreview(
     PreviewSection(R.string.card_studio_preview_expanded) {
         CompositionLocalProvider(
             LocalIslandIconColor provides appearance.iconColor,
+            LocalIslandContentColors provides appearance.spec.iconDynamic,
             LocalIslandTextColor provides appearance.textColor,
         ) {
             Box(
@@ -259,7 +261,7 @@ internal fun ItemPreview(
                                 onClick = { item.interactions.onLineTap?.invoke() },
                                 onLongClick = { item.interactions.onLongPress?.invoke() },
                             )
-                            PreviewIslandFrame(spec.compactHeight, Modifier.width(lineWidth).then(gestures), appearance.iconColor, appearance.textColor) {
+                            PreviewIslandFrame(spec.compactHeight, Modifier.width(lineWidth).then(gestures), appearance.iconColor, appearance.textColor, contentColors = spec.iconDynamic) {
                                 LineTemplate(line, spec.copy(peekWidth = lineWidth, lineWidth = lineWidth), preview = true)
                             }
                         }
@@ -276,10 +278,12 @@ internal fun PreviewIslandFrame(
     modifier: Modifier = Modifier,
     iconColor: Color = Color.White,
     textColor: Color = Color.White,
+    contentColors: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
         LocalIslandIconColor provides iconColor,
+        LocalIslandContentColors provides contentColors,
         LocalIslandTextColor provides textColor,
     ) {
         Box(
@@ -309,6 +313,7 @@ internal fun BriefPreview(
     val square = card.payload.shape == IslandCardShape.SQUARE
     CompositionLocalProvider(
         LocalIslandIconColor provides appearance.iconColor,
+        LocalIslandContentColors provides appearance.spec.iconDynamic,
         LocalIslandTextColor provides appearance.textColor,
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {

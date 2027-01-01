@@ -222,7 +222,7 @@ class DeviceStatePlugin : BaseIslandPlugin() {
 }
 
 @Composable
-private fun LockIcon(locked: Boolean) {
+internal fun LockIcon(locked: Boolean) {
     val open = remember { Animatable(1f) }
     val pop = remember { Animatable(1f) }
     LaunchedEffect(locked) {

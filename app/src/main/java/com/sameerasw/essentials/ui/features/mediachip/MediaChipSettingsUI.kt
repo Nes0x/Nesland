@@ -41,7 +41,7 @@ fun MediaChipSettingsUI(
     embedded: Boolean = false,
 ) {
     val context = LocalContext.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember(context) { SettingsRepository.islandEditor(context) }
     var duration by remember {
         mutableIntStateOf(settings.getInt(SettingsRepository.KEY_MEDIA_CHIP_DURATION, SettingsRepository.MEDIA_CHIP_DEFAULT_DURATION))
     }
@@ -86,13 +86,15 @@ fun MediaChipSettingsUI(
             defaultValue = false,
             modifier = Modifier.highlight(SettingsRepository.KEY_MEDIA_CHIP_UNDO, highlightSetting),
         )
-        IconToggleItem(
-            iconRes = R.drawable.rounded_app_registration_24,
-            title = stringResource(R.string.duo_media_skip_apps_title),
-            titleRes = R.string.duo_media_skip_apps_title,
-            showToggle = false,
-            onClick = { showSkipAppsSheet = true },
-        )
+        if (!embedded) {
+            IconToggleItem(
+                iconRes = R.drawable.rounded_app_registration_24,
+                title = stringResource(R.string.duo_media_skip_apps_title),
+                titleRes = R.string.duo_media_skip_apps_title,
+                showToggle = false,
+                onClick = { showSkipAppsSheet = true },
+            )
+        }
     }
 
     if (embedded) {

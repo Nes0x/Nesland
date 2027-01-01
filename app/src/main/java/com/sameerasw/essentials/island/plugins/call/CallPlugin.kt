@@ -8,6 +8,7 @@ import com.sameerasw.essentials.island.plugins.launchPackage
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import android.graphics.Bitmap
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Build
@@ -157,43 +158,11 @@ class CallPlugin : BaseIslandPlugin() {
         val photo = snap.photo ?: appIcon
         val badge = appIcon ?: photo
         val buttons = buttonsFor(snap, ringing)
-        publish(
-            IslandItem(
-                key = ITEM_KEY,
-                chipLabel = status.takeUnless { ringing },
-                priority = IslandPriority.CALL,
-                placement = CompactPlacement.Dynamic,
-                shake = IslandShake.Ringing.takeIf { ringing && settings.getBoolean(SettingsRepository.KEY_ISLAND_CALL_RING_SHAKE, false) },
-                compact = listOf(
-                    CompactCell("call.avatar") { IslandBitmap(badge, 22.dp, circle = appIcon == null, fallbackRes = R.drawable.rounded_call_24) },
-                    if (ringing) {
-                        CompactCell("call.ringing") { RingingIcon() }
-                    } else {
-                        CompactCell("call.timer", edgePadded = true) { RollingText(status) }
-                    },
-                ),
-                line = LineContent(
-                    icon = { IslandBitmap(badge, 24.dp, circle = appIcon == null, fallbackRes = R.drawable.rounded_call_24) },
-                    start = caller,
-                    end = status,
-                    endSlot = ringingSlot(ringing),
-                ),
-                expanded = ExpandedContent { scope ->
-                    CallExpanded(
-                        caller = caller,
-                        number = subtitle,
-                        photo = photo,
-                        ringing = ringing,
-                        status = status,
-                        buttons = buttons,
-                        scope = scope,
-                    )
-                },
-                accent = null,
-                onOpen = { openCall(snap) },
-                sourcePackage = snap.packageName,
-            ),
-        )
+        publish(callIslandItem(
+            CallPresentation(caller, subtitle, photo, badge, appIcon != null, ringing, status, buttons,
+                settings.getBoolean(SettingsRepository.KEY_ISLAND_CALL_RING_SHAKE, false), snap.packageName),
+            onOpen = { openCall(snap) },
+        ))
     }
 
     private fun buttonsFor(snap: CallSnapshot, ringing: Boolean): List<CallButtonSpec> =
@@ -328,12 +297,7 @@ class CallPlugin : BaseIslandPlugin() {
 
     private fun elapsed(startedAt: Long): String {
         if (IslandStillness.isStill) return IslandStillness.coarse(context, System.currentTimeMillis() - startedAt, false)
-        val total = ((System.currentTimeMillis() - startedAt) / 1000L).coerceAtLeast(0L)
-        val h = total / 3600
-        val m = (total % 3600) / 60
-        val s = total % 60
-        return if (h > 0) String.format(Locale.getDefault(), "%d:%02d:%02d", h, m, s)
-        else String.format(Locale.getDefault(), "%02d:%02d", m, s)
+        return formatCallElapsed(System.currentTimeMillis() - startedAt, Locale.getDefault())
     }
 
     companion object {
@@ -341,6 +305,68 @@ class CallPlugin : BaseIslandPlugin() {
         private const val MAX_NOTIFICATION_BUTTONS = 3
         private val TOGGLE_ROLES = setOf(CallActionRole.Mute, CallActionRole.Speaker)
     }
+}
+
+internal fun formatCallElapsed(millis: Long, locale: Locale): String {
+    val total = (millis / 1000L).coerceAtLeast(0L)
+    val h = total / 3600
+    val m = (total % 3600) / 60
+    val s = total % 60
+    return if (h > 0) String.format(locale, "%d:%02d:%02d", h, m, s)
+    else String.format(locale, "%02d:%02d", m, s)
+}
+
+internal data class CallPresentation(
+    val caller: String,
+    val subtitle: String?,
+    val photo: Bitmap?,
+    val badge: Bitmap?,
+    val appIcon: Boolean,
+    val ringing: Boolean,
+    val status: String,
+    val buttons: List<CallButtonSpec>,
+    val shake: Boolean,
+    val sourcePackage: String? = null,
+)
+
+/** Native call presentation, also usable with local sample actions and no telecom state. */
+internal fun callIslandItem(presentation: CallPresentation, onOpen: (() -> Unit)? = null): IslandItem = with(presentation) {
+    IslandItem(
+        key = CallPlugin.ITEM_KEY,
+        chipLabel = status.takeUnless { ringing },
+        priority = IslandPriority.CALL,
+        placement = CompactPlacement.Dynamic,
+        shake = IslandShake.Ringing.takeIf { ringing && presentation.shake },
+        compact = listOf(
+            CompactCell("call.avatar") { IslandBitmap(badge, 22.dp, circle = !appIcon, fallbackRes = R.drawable.rounded_call_24) },
+            if (ringing) {
+                CompactCell("call.ringing") { RingingIcon() }
+            } else {
+                CompactCell("call.timer", edgePadded = true) { RollingText(status) }
+            },
+        ),
+        line = LineContent(
+            icon = { IslandBitmap(badge, 24.dp, circle = !appIcon, fallbackRes = R.drawable.rounded_call_24) },
+            start = caller,
+            end = status,
+            endSlot = ringingSlot(ringing),
+        ),
+        expanded = ExpandedContent { scope ->
+            CallExpanded(
+                caller = caller,
+                number = subtitle,
+                photo = photo,
+                ringing = ringing,
+                status = status,
+                buttons = buttons,
+                scope = scope,
+            )
+        },
+        accent = null,
+        onOpen = onOpen,
+        sourcePackage = presentation.sourcePackage,
+        priorityGroup = "call",
+    )
 }
 
 private fun ringingSlot(ringing: Boolean): (@Composable () -> Unit)? = if (ringing) ({ RingingIcon() }) else null

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_flashlight_read_only">Nesland reads the status through Shizuku or Porter. You can’t adjust brightness here. Trying to turn the flashlight off requires separate consent.</string>
+    <string name="island_flashlight_read_only_short">Read-only</string>
+    <string name="island_flashlight_read_only_unavailable">Nesland couldn’t check the flashlight through Shizuku or Porter.</string>
+    <string name="island_flashlight_tap">Tap the flashlight icon</string>
+    <string name="island_flashlight_tap_expand">Expand Island</string>
+    <string name="island_flashlight_tap_off">Turn off flashlight</string>
+    <string name="island_flashlight_tap_quick_settings">Open Quick Settings</string>
+    <string name="island_flashlight_tap_unavailable">To protect the camera, direct flashlight control is disabled on this device. Use Quick Settings.</string>
+    <string name="island_flashlight_tap_help">Choose what happens when you tap the flashlight icon.</string>
+    <string name="island_flashlight_tap_failed">Could not turn off the flashlight.</string>
+    <string name="island_flashlight_tap_note">Flashlight shortcuts</string>
+    <string name="island_flashlight_tap_body">Tap the flashlight icon to expand the Island, open Quick Settings or turn off the flashlight on supported devices.</string>
+    <string name="island_flashlight_quick_settings_failed">Couldn’t open Quick Settings.</string>
+    <string name="island_flashlight_tap_privileged_off">Turn off with Shizuku or Porter if needed</string>
+    <string name="island_flashlight_privileged_off_help">If direct control is unavailable, Nesland can try turning off the flashlight through Shizuku or Porter.</string>
+    <string name="island_flashlight_privileged_off_access">First grant Nesland access through Shizuku or Porter.</string>
+    <string name="island_flashlight_privileged_off_warning_title">Experimental flashlight control</string>
+    <string name="island_flashlight_privileged_off_warning">Some devices restrict direct control to protect the camera. If direct control is unavailable, each tap allows one attempt to turn off the flashlight through Shizuku or Porter. This may fail or cause problems with the camera or flashlight. It can’t turn the flashlight on or change its brightness. You can change the tap action at any time.</string>
+    <string name="island_flashlight_privileged_off_confirm">Allow attempts to turn it off</string>
+    <string name="island_flashlight_privileged_off_failed">Nesland couldn’t confirm that the flashlight is off. Check Quick Settings.</string>
+</resources>

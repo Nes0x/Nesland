@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.key
+import pl.nes0x.nesland.playground.IslandPlayground
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
@@ -102,6 +105,12 @@ fun UnderlayTransition(
                     if (dim > 0.005f) drawRect(Color.Black.copy(alpha = dim))
                 },
     ) {
-        content()
+        // A stopped draft must not leave remembered editors or dialogs on a live page.
+        if (route is AppRoute.IslandRulePage || route is AppRoute.FeatureSettings &&
+            route.featureId in com.sameerasw.essentials.ui.features.display.ISLAND_SUB_PAGE_IDS
+        ) {
+            val playground by IslandPlayground.active.collectAsState()
+            key(playground) { content() }
+        } else content()
     }
 }

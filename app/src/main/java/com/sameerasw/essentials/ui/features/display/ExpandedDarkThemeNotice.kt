@@ -36,7 +36,7 @@ import com.sameerasw.essentials.utils.ForceInvertUtils
 @Composable
 fun ExpandedDarkThemeNotice(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val settings = remember { SettingsRepository(context) }
+    val settings = remember { SettingsRepository.islandEditor(context) }
     var dismissed by remember { mutableStateOf(settings.isIslandExpandedDarkNoticeDismissed()) }
     var enabled by remember { mutableStateOf(ForceInvertUtils.isEnabled(context)) }
     DisposableEffect(context) {

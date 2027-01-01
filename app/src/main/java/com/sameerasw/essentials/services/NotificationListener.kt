@@ -15,8 +15,6 @@ import pl.nes0x.nesland.R
 import com.sameerasw.essentials.utils.AppIconUtil
 import android.graphics.drawable.Icon
 import android.content.pm.LauncherApps
-import com.sameerasw.essentials.utils.PriorityModeUtil
-import com.sameerasw.essentials.utils.DeviceUtils
 import com.sameerasw.essentials.utils.notification.NotificationRepostFilter
 import com.sameerasw.essentials.utils.chronometer.ChronometerRepository
 import com.sameerasw.essentials.utils.chronometer.isScreenRecordingSession
@@ -25,6 +23,9 @@ import com.sameerasw.essentials.island.islandTextContext
 import com.sameerasw.essentials.utils.call.CallNotificationParser
 import com.sameerasw.essentials.utils.call.CallStateRepository
 import android.app.Notification
+import pl.nes0x.nesland.learning.LearnedPattern
+import pl.nes0x.nesland.learning.LearnedRule
+import pl.nes0x.nesland.learning.LearnedSample
 import android.app.NotificationManager
 import android.app.Person
 import android.content.Context
@@ -33,13 +34,11 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
-import android.os.SystemClock
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
@@ -66,13 +65,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import com.sameerasw.essentials.island.plugins.notifications.OtpExtractor
 import com.sameerasw.essentials.services.receivers.FlashlightActionReceiver
-import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
-import com.sameerasw.essentials.utils.AppColorUtil
 import com.sameerasw.essentials.utils.AppUtil
 import com.sameerasw.essentials.utils.HapticUtil
-import com.sameerasw.essentials.utils.PermissionUtils
-import kotlinx.coroutines.launch
-import java.util.concurrent.ConcurrentHashMap
 import java.io.File
 import java.io.FileOutputStream
 
@@ -127,10 +121,13 @@ class NotificationListener : NotificationListenerService() {
         private var latestArtHash: Long = -1L
 
         @Volatile var instance: NotificationListener? = null
+        private val connected = MutableStateFlow(false)
+        internal val connectionState = connected.asStateFlow()
 
         // The plugin reads a new snapshot only while enabled. No notification text is cached here.
         private val scoreChanges = MutableStateFlow(0L)
         internal val googleScoreChanges = scoreChanges.asStateFlow()
+        internal val learnedChanges = pl.nes0x.nesland.learning.LearnedNotificationChanges()
 
         private val progressListeners = mutableListOf<ProgressNotificationListener>()
         private val alertListeners = mutableListOf<NotificationAlertListener>()
@@ -308,6 +305,7 @@ class NotificationListener : NotificationListenerService() {
 
     private val compatibilityListener: (Boolean) -> Unit = { paused ->
         scoreChanges.update { it + 1 }
+        learnedChanges.invalidate()
         alertDeliveries.clear()
         dismissedGroupSummaries.clear()
         alertHandler.removeCallbacks(dndRerankRunnable)
@@ -492,7 +490,9 @@ class NotificationListener : NotificationListenerService() {
         instance?.takeIf { it !== this }?.releaseConnection()
         connection++
         instance = this
+        connected.value = true
         scoreChanges.update { it + 1 }
+        learnedChanges.invalidate()
         CompatibilityRuntime.removeListener(compatibilityListener)
         CompatibilityRuntime.addListener(compatibilityListener)
         alertDeliveries.clear()
@@ -659,7 +659,9 @@ class NotificationListener : NotificationListenerService() {
         // A late onDestroy from a replaced service must not detach the new owner.
         if (instance !== this) return
         instance = null
+        connected.value = false
         scoreChanges.update { it + 1 }
+        learnedChanges.invalidate()
         NotificationRepostFilter.clear()
         latestArtBitmap = null
         latestArtHash = -1L
@@ -1132,7 +1134,7 @@ class NotificationListener : NotificationListenerService() {
             return
         }
         if (!hasReadableExtras(sbn)) {
-            invalidateScores(sbn)
+            invalidateNotificationSources(sbn)
             ChronometerRepository.onRemoved(sbn.key)
             if (latestProgress.any { it.key == sbn.key }) scheduleProgressRefresh()
             alertDeliveries.invalidate(sbn.key)
@@ -1142,7 +1144,7 @@ class NotificationListener : NotificationListenerService() {
         }
 
         LiveUpdateSnoozer.onPosted(this, sbn)
-        invalidateScores(sbn)
+        invalidateNotificationSources(sbn)
         val update = NotificationRepostFilter.classify(sbn)
         sbn.nativeGroup()?.let { group ->
             if (!group.summary && update == NotificationRepostFilter.Update.NEW) {
@@ -1338,7 +1340,7 @@ class NotificationListener : NotificationListenerService() {
 
     fun feedSnoozedPosted(sbn: StatusBarNotification) {
         if (compatibilityPaused()) return
-        invalidateScores(sbn)
+        invalidateNotificationSources(sbn)
         if (sbn.packageName == packageName) return
         if (CallNotificationParser.isCall(sbn)) CallStateRepository.onCallNotificationPosted(applicationContext, sbn)
         if (ChronometerRepository.isCandidate(sbn)) ChronometerRepository.onPosted(applicationContext, sbn)
@@ -1347,7 +1349,7 @@ class NotificationListener : NotificationListenerService() {
 
     fun feedSnoozedRemoved(sbn: StatusBarNotification) {
         if (compatibilityPaused()) return
-        invalidateScores(sbn)
+        invalidateNotificationSources(sbn)
         if (sbn.packageName == packageName) return
         CallStateRepository.onCallNotificationRemoved(sbn.key)
         ChronometerRepository.onRemoved(sbn.key)
@@ -1357,7 +1359,7 @@ class NotificationListener : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         notificationRevision++
         if (compatibilityPaused()) { NotificationRepostFilter.forget(sbn.key); return }
-        invalidateScores(sbn)
+        invalidateNotificationSources(sbn)
         if (LiveUpdateSnoozer.isSnoozedByUs(sbn.key)) return
         alertDeliveries.invalidate(sbn.key)
         if (isFakeLiveUpdate(sbn)) scheduleProgressRefresh()
@@ -1842,7 +1844,8 @@ class NotificationListener : NotificationListenerService() {
     /** Local editor choices: channel metadata only, for the explicitly selected source app. */
     internal fun activeRuleChannels(sourcePackage: String): Map<String, String?> =
         safeActiveNotifications().orEmpty().asSequence()
-            .filter { it.packageName == sourcePackage && it.notification.visibility != Notification.VISIBILITY_SECRET }
+            .filter { it.packageName == sourcePackage && it.user == android.os.Process.myUserHandle() &&
+                it.notification.visibility != Notification.VISIBILITY_SECRET }
             .map { notificationRuleChannel(it) }
             .mapNotNull { (id, label) -> id?.let { it to label } }
             .toMap()
@@ -1850,20 +1853,73 @@ class NotificationListener : NotificationListenerService() {
     private fun safeActiveNotifications(): Array<StatusBarNotification>? =
         if (compatibilityPaused()) null else try {
             activeNotifications
-        } catch (_: SecurityException) {
+        } catch (_: RuntimeException) {
             null
         }
 
-    internal fun clockNotificationsDiagnostic(): String? =
-        safeActiveNotifications()?.let(ChronometerRepository::describeClockNotifications)
+    private fun canReadLocally(epoch: ListenerEpoch) =
+        acceptsCompatibilityEpoch(epoch) &&
+            getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked == false &&
+            getSystemService(android.os.PowerManager::class.java)?.isInteractive == true
+
+    internal fun clockNotificationsDiagnostic(): String? {
+        val epoch = listenerEpoch()
+        if (!canReadLocally(epoch)) return null
+        val active = safeActiveNotifications() ?: return null
+        val eligible = active.filter {
+            it.user == android.os.Process.myUserHandle() && it.notification.visibility != Notification.VISIBILITY_SECRET
+        }
+        return ChronometerRepository.describeClockNotifications(eligible.toTypedArray()).takeIf { canReadLocally(epoch) }
+    }
 
     fun refreshProgressNow() = scheduleProgressRefresh()
 
     private fun isFakeLiveUpdate(sbn: StatusBarNotification): Boolean =
         pl.nes0x.nesland.BuildConfig.DEV_BUILD && sbn.packageName == packageName && sbn.tag == FAKE_LIVE_UPDATE_TAG
 
-    private fun invalidateScores(sbn: StatusBarNotification) {
+    private fun invalidateNotificationSources(sbn: StatusBarNotification) {
         if (sbn.packageName == GoogleSports.PACKAGE) scoreChanges.update { it + 1 }
+        learnedChanges.invalidate(sbn.packageName)
+    }
+
+    /** Local learning reads active notifications, and never saves their content. */
+    internal fun learnedSamples(
+        patterns: Set<LearnedPattern>? = null,
+    ): List<LearnedSample> {
+        val epoch = listenerEpoch()
+        if (!canReadLocally(epoch)) return emptyList()
+        val active = safeActiveNotifications() ?: return emptyList()
+        val candidates = (active.asSequence() + LiveUpdateSnoozer.snoozedNotifications().asSequence())
+            .distinctBy { it.key }
+            .filter { patterns == null || LearnedPattern(it.packageName, it.notification.channelId.orEmpty(), it.notification.category) in patterns }
+            .mapNotNull(::learnedSample)
+            .toList()
+        val ordered = if (patterns == null) candidates.sortedByDescending { it.postTime } else candidates
+        return if (canReadLocally(epoch)) ordered else emptyList()
+    }
+
+    private fun learnedSample(sbn: StatusBarNotification): LearnedSample? {
+        val sample = LearnedSample.read(sbn, packageName) ?: return null
+        // Preserve the saved channel identity but use the same parent channel as display rules.
+        val channel = notificationRuleChannel(sbn).first ?: return sample
+        return if (channel == sample.displayChannel) sample else sample.copy(displayChannel = channel)
+    }
+
+    /** Explicit custom-pill tap only. Revalidate the live notification and use its actual click action. */
+    internal fun openLearnedNotification(
+        rule: LearnedRule,
+        previous: LearnedSample,
+    ): Boolean {
+        val epoch = listenerEpoch()
+        if (!canReadLocally(epoch)) return false
+        val active = runCatching { getActiveNotifications(arrayOf(previous.key)) }.getOrNull() ?: return false
+        val sbn = active.firstOrNull { it.key == previous.key }
+            ?: LiveUpdateSnoozer.snoozedNotifications().firstOrNull { it.key == previous.key } ?: return false
+        val sample = learnedSample(sbn) ?: return false
+        if (sample != previous || !rule.canOpen(sample) || !canReadLocally(epoch)) return false
+        val intent = sbn.notification.contentIntent ?: return false
+        if (intent.creatorUserHandle != android.os.Process.myUserHandle() || !canReadLocally(epoch)) return false
+        return com.sameerasw.essentials.island.plugins.sendPendingIntent(this, intent)
     }
 
     internal fun googleMatches(locked: Boolean, options: SportsOptions): List<GoogleMatch> {

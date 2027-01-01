@@ -34,7 +34,7 @@ class EssentialsApp : Application() {
         com.sameerasw.essentials.utils.OwnAppForeground.register(this)
         val settings = com.sameerasw.essentials.data.repository.SettingsRepository(this)
         settings.syncTorchRestriction()
-        com.sameerasw.essentials.island.ui.IslandMotion.bind(settings)
+        com.sameerasw.essentials.island.ui.IslandMotion.bind(com.sameerasw.essentials.data.repository.SettingsRepository.islandRenderer(this, pl.nes0x.nesland.playground.IslandRenderSettings::accepts))
         UiDesignState.applyFirstRunDefaults(this)
         com.sameerasw.essentials.ui.theme.SystemFontState.init(this)
         MarqueeSpeed.init(this)

@@ -98,6 +98,27 @@ class IslandWindowHost(
         }
         val compose = ComposeView(context).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+            addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) {
+                    v.post {
+                        if (composeView === v && v.isAttachedToWindow) {
+                            v.requestApplyInsets()
+                            layoutTouchWindow()
+                        }
+                    }
+                }
+
+                override fun onViewDetachedFromWindow(v: View) {
+                    if (composeView === v) {
+                        statusBarInsetsVisible = null
+                        targetBounds = null
+                        v.removeCallbacks(settleTouchWindow)
+                        removeTouchWindow()
+                        removeGestureWindow()
+                        gestureTouching = false
+                    }
+                }
+            })
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 setOnApplyWindowInsetsListener { view, insets ->
                     val visible = insets.isVisible(WindowInsets.Type.statusBars())
@@ -127,6 +148,14 @@ class IslandWindowHost(
         compose.requestApplyInsets()
         drawRect = rect
         return true
+    }
+
+    /** Reconcile an existing window; a missing host is started only by the coordinator. */
+    fun revalidate(resetAttempts: Boolean = false) {
+        if (composeView == null || CompatibilityRuntime.isPaused(context)) return
+        SharedOverlayWindow.revalidate(resetAttempts)
+        // The input windows can be lost independently of the shared drawing root.
+        layoutTouchWindow()
     }
 
     fun updateGeometry(geometry: CameraGeometry) {
@@ -192,7 +221,7 @@ class IslandWindowHost(
         removeTouchWindow()
         removeGestureWindow()
         alwaysGestures = false
-        SharedOverlayWindow.detach(SharedOverlayWindow.Layer.Island, composeView)
+        composeView?.let { SharedOverlayWindow.detach(SharedOverlayWindow.Layer.Island, it) }
         composeView = null
         statusBarInsetsVisible = null
         drawRect = null
@@ -242,7 +271,10 @@ class IslandWindowHost(
 
     @SuppressLint("ClickableViewAccessibility")
     private fun layoutGestureWindow() {
-        if (CompatibilityRuntime.isPaused(context)) { removeGestureWindow(); return }
+        if (CompatibilityRuntime.isPaused(context) || composeView?.isAttachedToWindow != true) {
+            removeGestureWindow()
+            return
+        }
         val geo = geometry
         if (geo == null || drawRect == null || !alwaysGestures || (stage != IslandStage.Hidden && !gestureTouching) || textInput || interactionsDisabled) {
             removeGestureWindow()
@@ -284,7 +316,11 @@ class IslandWindowHost(
 
     @SuppressLint("ClickableViewAccessibility")
     private fun layoutTouchWindow() {
-        if (CompatibilityRuntime.isPaused(context)) { removeTouchWindow(); removeGestureWindow(); return }
+        if (CompatibilityRuntime.isPaused(context) || composeView?.isAttachedToWindow != true) {
+            removeTouchWindow()
+            removeGestureWindow()
+            return
+        }
         layoutGestureWindow()
         val draw = drawRect
         val bounds = targetBounds
@@ -321,7 +357,7 @@ class IslandWindowHost(
             onOutsideTouch?.invoke()
             return false
         }
-        val target = composeView ?: return false
+        val target = composeView?.takeIf { it.isAttachedToWindow } ?: return false
         val draw = drawRect ?: return false
         val touch = touchParams ?: return false
         val copy = MotionEvent.obtain(event)

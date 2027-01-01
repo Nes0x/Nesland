@@ -43,3 +43,5 @@ SOFTWARE.
 The app carries no Sentry or BetterStack integration. The stable update flow uses Android DownloadManager and the platform installer.
 
 - Google Sans Flex is licensed under the SIL Open Font License 1.1; see [full notice](app/src/main/assets/licenses/GOOGLE-SANS-FLEX-OFL.txt) and [upstream source](https://github.com/googlefonts/googlesans-flex). The unused legacy Growth, Inflate and Rotation fonts and their obsolete clock preview assets are excluded from the release tree. Historical revisions are not approved for public distribution.
+
+- RE2/J 1.9 by Google, derived from Go RE2, BSD-style license. Used for bounded, linear-time user-authored text extraction. Preserve the [license packaged in the app](app/src/main/assets/licenses/RE2J-LICENSE.txt).

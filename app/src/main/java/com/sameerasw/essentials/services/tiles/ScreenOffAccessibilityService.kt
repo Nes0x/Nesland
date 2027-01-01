@@ -54,12 +54,17 @@ import com.sameerasw.essentials.utils.BubbleWindowDetector
 import com.sameerasw.essentials.utils.CameraSession
 import com.sameerasw.essentials.utils.PowerButtonGestures
 import com.sameerasw.essentials.utils.StatusBarLayoutUtil
+import com.sameerasw.essentials.utils.StatusBarInsetsUtils
+import com.sameerasw.essentials.utils.StatusBarManager
+import com.sameerasw.essentials.utils.StatusBarWakeTicket
+import com.sameerasw.essentials.viewmodels.StatusBarIconViewModel
 import com.sameerasw.essentials.utils.VolumePanelDetector
 import com.sameerasw.essentials.utils.performHapticFeedback
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import pl.nes0x.nesland.compatibility.WindowScanQueue
 import rikka.shizuku.Shizuku
 
@@ -213,7 +218,7 @@ class ScreenOffAccessibilityService :
                 key == SettingsRepository.KEY_ISLAND_HIDE_LIVE_UPDATES -> LiveUpdateSnoozer.onSettingChanged()
                 key == SettingsRepository.KEY_STATUS_BAR_ICON_CONTROL_ENABLED || key == null -> refreshOptionalHandlers()
                 key == "smart_wifi_enabled" || key == "smart_data_enabled" ||
-                    key == "battery_percent_mode" || key?.startsWith("icon_") == true ->
+                    key == "battery_percent_mode" || key == StatusBarIconViewModel.PREF_SELECTED_NETWORK_TYPES || key?.startsWith("icon_") == true ->
                     statusBarIconHandler?.updateAll()
                 key == "button_remap_enabled" || key == "button_remap_use_shizuku" ||
                     key == SettingsRepository.KEY_BUTTON_REMAP_POWER_HOLD_CHOICE_OFF ||
@@ -270,10 +275,12 @@ class ScreenOffAccessibilityService :
                             islandOverlayHandler.updateState()
                             updateInputEventListener()
                             updateProximitySensorRegistration()
+                            scheduleStatusBarRefresh()
                         }
 
                         Intent.ACTION_SCREEN_OFF -> {
                             isScreenOn = false
+                            cancelStatusBarRefresh()
                             invalidateWindows()
                             updateNotificationEdgeEventDelay()
                             volumeStepsHandler.stop()
@@ -291,6 +298,7 @@ class ScreenOffAccessibilityService :
                             uiHandler.removeCallbacks(shadeRecheckRunnable)
                             uiHandler.postDelayed(shadeRecheckRunnable, UNLOCK_SHADE_GRACE_MS + 100)
                             islandOverlayHandler.updateState()
+                            scheduleStatusBarRefresh()
                         }
 
                         "CONSCIOUS_GATE_CONFIRMED" -> {
@@ -356,6 +364,7 @@ class ScreenOffAccessibilityService :
         if (isA11yConnected) return
         bindingIdentity = Any()
         isA11yConnected = true
+        connected.value = true
         appliedPause = null
         eventPolicy = null
         CompatibilitySettings.onOwnAccessibilityConnected(this)
@@ -482,6 +491,7 @@ class ScreenOffAccessibilityService :
         if (appliedPause == paused) return
         appliedPause = paused
         if (paused || !isA11yConnected) {
+            cancelStatusBarRefresh()
             statusBarSectionsDebugHandler.destroy()
             islandOverlayHandler.setCompatibilityPaused(true)
             appFlowHandler.pauseCompatibility()
@@ -494,6 +504,7 @@ class ScreenOffAccessibilityService :
             updateInputEventListener()
             islandOverlayHandler.updateState()
             requestWindowScan()
+            scheduleStatusBarRefresh()
         }
         updateNotificationEdgeEventDelay()
     }
@@ -508,6 +519,43 @@ class ScreenOffAccessibilityService :
     private val windowHandler = Handler(windowThread.looper)
     private val uiHandler = Handler(Looper.getMainLooper())
     private val shadeRecheckRunnable = Runnable { requestWindowScan() }
+
+    private fun canRefreshStatusBar(): Boolean =
+        isA11yConnected && isScreenOn && !CompatibilityRuntime.isPaused
+
+    @Volatile private var statusBarRefreshGeneration = 0L
+
+    private val statusBarRefresh = Runnable {
+        if (canRefreshStatusBar()) {
+            val ticket = StatusBarWakeTicket(statusBarRefreshGeneration, CompatibilityRuntime.epoch)
+            val stillEligible = {
+                ticket.isCurrent(statusBarRefreshGeneration, CompatibilityRuntime.epoch, canRefreshStatusBar())
+            }
+            statusBarIconHandler?.updateAll(stillEligible)
+            windowHandler.post {
+                if (!stillEligible()) return@post
+                // Read only known SystemUI icon bounds, once per wake. Never guess a missing node.
+                val visible = if (!keyguardManager.isKeyguardLocked && StatusBarManager.hasIconHidingRequests(this)) {
+                    runCatching { StatusBarLayoutUtil.visibleIconFlags(this) }.getOrDefault(emptySet())
+                } else emptySet()
+                if (stillEligible()) StatusBarManager.reassertFlags(this, visible, stillEligible)
+            }
+            serviceScope.launch(Dispatchers.IO) {
+                StatusBarInsetsUtils.reassertHidden(this@ScreenOffAccessibilityService, stillEligible)
+            }
+        }
+    }
+
+    private fun cancelStatusBarRefresh() {
+        statusBarRefreshGeneration++
+        uiHandler.removeCallbacks(statusBarRefresh)
+    }
+
+    private fun scheduleStatusBarRefresh() {
+        cancelStatusBarRefresh()
+        // The keyguard dismissal and Island visibility update complete before the one-shot refresh.
+        if (canRefreshStatusBar()) uiHandler.postDelayed(statusBarRefresh, STATUS_BAR_REFRESH_DELAY_MS)
+    }
 
     @Volatile
     private var lastUnlockAt = 0L
@@ -770,8 +818,10 @@ class ScreenOffAccessibilityService :
         if (!isA11yConnected) return
         bindingIdentity = null
         isA11yConnected = false
+        if (instance === this) connected.value = false
         Shizuku.removeBinderReceivedListener(shizukuBinderListener)
         uiHandler.removeCallbacks(shadeRecheckRunnable)
+        cancelStatusBarRefresh()
         CompatibilityRuntime.disconnect(this)
         pl.nes0x.nesland.compatibility.CompatibilityRecoveryService.disconnected()
         invalidateWindows()
@@ -834,6 +884,7 @@ class ScreenOffAccessibilityService :
             AccessibilityEvent.WINDOWS_CHANGE_PARENT or AccessibilityEvent.WINDOWS_CHANGE_CHILDREN
         private val SHADE_WINDOW_TITLES = listOf("NotificationShade", "Notification shade", "Quick settings", "QuickSettings")
         private const val UNLOCK_SHADE_GRACE_MS = 1500L
+        private const val STATUS_BAR_REFRESH_DELAY_MS = 400L
         private const val FAST_STATUS_BAR_EVENT_DELAY_MS = 16L
         private val KEY_FILTER_SETTINGS = setOf(
             "button_remap_enabled", SettingsRepository.KEY_VOLUME_STEPS_ENABLED,
@@ -846,6 +897,8 @@ class ScreenOffAccessibilityService :
             SettingsRepository.KEY_ISLAND_DISABLE_INTERACTIONS_IN_FULLSCREEN,
         )
 
+        private val connected = kotlinx.coroutines.flow.MutableStateFlow(false)
+        internal val connectionState: kotlinx.coroutines.flow.StateFlow<Boolean> = connected
         @Volatile var instance: ScreenOffAccessibilityService? = null
 
         fun duoCameraCenterX(): Float? = null

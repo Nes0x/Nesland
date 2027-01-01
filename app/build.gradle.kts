@@ -52,8 +52,8 @@ android {
         applicationId = "pl.nes0x.nesland"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.1.0"
+        versionCode = 6
+        versionName = "1.2.0"
 
 
         buildConfigField("int", "REQUIRED_WEAR_VERSION_CODE", "10")
@@ -182,6 +182,7 @@ dependencies {
 
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.gson)
+    implementation(libs.re2j)
     implementation("pl.nes0x.islandkit:island-sdk:1.0.0")
     implementation("pl.nes0x.islandkit:island-cards-core:1.0.0")
     implementation("pl.nes0x.islandkit:island-cards-ui:1.0.0")

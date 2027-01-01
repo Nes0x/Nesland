@@ -1,0 +1,8 @@
+<resources>
+    <string name="island_brief_category_header_desc">Clock, date, battery, network and next alarm</string>
+    <string name="island_brief_category_sections_desc">Section order, devices, calendar and live activities</string>
+    <string name="island_brief_category_section_order_title">Section order and visibility</string>
+    <string name="island_brief_category_lists_desc">Notifications and hidden elements below the overview</string>
+    <string name="island_brief_category_visuals_desc">Element transparency, header layout and clock font</string>
+    <string name="island_brief_category_behavior_desc">Keep the overview open and search for apps</string>
+</resources>

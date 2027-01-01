@@ -22,6 +22,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import pl.nes0x.nesland.playground.IslandPlayground
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -68,6 +70,8 @@ fun IslandDevicesBatteryBottomSheet(
                 devices = true,
             )
 
+            // The management link and per-device choices use real paired devices.
+            if (IslandPlayground.active.collectAsState().value) return@Column
             Row(
                 modifier =
                     Modifier

@@ -6,6 +6,10 @@ A customizable Island for Android. See notifications, music, device status and y
 
 [Download](https://github.com/Nes0x/Nesland/releases) · [Changelog](CHANGELOG.md)
 
+Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FORK.md#in-place-island-playground-mode). Apply all or selected changes before leaving the Island tab or switching apps. Any remaining test changes are discarded.
+
+Customize the Island through focused settings pages and panels in Position and size, Visuals, Daily overview, Visibility, Timing, Touch and gestures, and Vibrations. Preview controls and master switches stay on the parent screen when applicable.
+
 ## Screenshots
 
 <p align="center">
@@ -37,20 +41,24 @@ A customizable Island for Android. See notifications, music, device status and y
 ## What can you do?
 
 - Read, reply to and group notifications straight from the Island.
-- In Island → Elements, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
+- In Island → Sources, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
+- Check **Island → Errors and warnings** for actual problems, recovery actions, diagnostic tools, crash reports and issue reporting.
+- Open **Island → Sources → Notification tracking** to create a rule from a notification. Preview matching text, choose an icon and decide whether a tap opens the notification.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.
-- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation styles panel. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.
+- Customize what appears, when it appears and how it looks, including five animation families and nine motion profiles, with independent choices for expansion, collapse, appearance and disappearance in one animation settings page. Configure sources even when their Island switches are off. Sources for disabled tools stay hidden until those tools are enabled.
 - See which settings changed after an update, or switch off the highlights in Settings.
 - See a daily overview, media controls, timers and device information, with smooth clock and timer digits.
 - Use timer controls from your clock notification and follow downloads and installations when apps share their progress with Android.
 - Create Island elements without writing code. Choose image sizes independently for expanded views and overview cards, and test them in a preview that runs independently of live playback.
 - Automate the Island and app settings with Tasker, MacroDroid, Automate or the [external API](docs/EXTERNAL_CONTROL.md).
-- Choose icon colors from content, your Android wallpaper palette or a fixed color.
+- Choose icon colors from content, your home wallpaper and system palette roles, or a fixed color. App icon theming is optional.
 - Choose Celsius, Fahrenheit or the system temperature unit in Settings.
 - Choose the clock app opened by the Island time and daily overview in the clock source options.
 - Choose from 41 languages. In translation mode, hold a control to edit its label on your device. Submit changes through [one pull request](https://github.com/Nes0x/nesland-island-kit/tree/main/translations/contributions).
 - Import compatible settings from Essentials.
+- If Android misses your alarm, try **Island → Errors and warnings → Check next alarm**. With authorized Shizuku or Porter access, Nesland can recover verified alarms from your profile.
+- On compatible devices, observe flashlight state through authorized Shizuku when direct camera observation is unavailable. Choose a flashlight tap action, including direct turn-off when safe, an explicitly confirmed experimental Shizuku off action, or opening Quick Settings.
 - Use arrival alarms and the travel compass with Android location providers, including on phones without Google Play services.
 
 ## Get started

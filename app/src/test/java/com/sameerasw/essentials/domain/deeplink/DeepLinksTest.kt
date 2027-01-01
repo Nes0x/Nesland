@@ -174,6 +174,38 @@ class DeepLinksTest {
     }
 
     @Test
+    fun legacyCreatorDiagnosticsLinkOpensIslandHealth() {
+        val target = DeepLinkTarget.Shell(NeslandTab.BUILDER, "builder_diagnostics")
+        val health = pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
+        assertEquals(
+            com.sameerasw.essentials.ui.navigation.AppRoute.FeatureSettings(health),
+            com.sameerasw.essentials.ui.navigation.Destinations.route(target),
+        )
+        assertEquals(
+            DeepLinkTarget.Feature(health),
+            com.sameerasw.essentials.ui.navigation.Destinations.linkTarget(com.sameerasw.essentials.ui.navigation.AppRoute.BuilderDiagnostics),
+        )
+    }
+
+    @Test
+    fun movedReportLinksAndSearchEntriesResolveOnlyToIslandHealth() {
+        val health = pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
+        val registry = FeatureRegistry.ALL_FEATURES.single { it.id == health }
+        for (key in listOf(AppSettingsRegistry.BUG_REPORT, AppSettingsRegistry.CRASH_REPORTS)) {
+            assertNull(AppSettingsRegistry.find(key))
+            assertEquals(1, registry.searchableSettings.count { it.targetSettingHighlightKey == key })
+            assertEquals(
+                com.sameerasw.essentials.ui.navigation.AppRoute.FeatureSettings(health, key),
+                com.sameerasw.essentials.ui.navigation.Destinations.route(DeepLinkTarget.Settings(key)),
+            )
+            assertEquals(
+                com.sameerasw.essentials.ui.navigation.AppRoute.FeatureSettings(health, key),
+                com.sameerasw.essentials.ui.navigation.Destinations.featureRoute(AppSettingsRegistry.FEATURE_KEY, key),
+            )
+        }
+    }
+
+    @Test
     fun appSettingsRoundTrip() {
         val keys = AppSettingsRegistry.ALL.map { it.key }
         assertEquals("Duplicate app setting keys", keys.size, keys.toSet().size)

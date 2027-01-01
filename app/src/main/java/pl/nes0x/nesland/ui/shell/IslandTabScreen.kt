@@ -2,6 +2,10 @@ package pl.nes0x.nesland.ui.shell
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +38,10 @@ import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.ui.design.NeslandRootContent
+import pl.nes0x.nesland.playground.IslandPlayground
+import pl.nes0x.nesland.playground.PlaygroundReview
+import pl.nes0x.nesland.playground.PlaygroundReviewSheet
+import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import pl.nes0x.nesland.haptics.rememberIslandHapticCapabilities
 import pl.nes0x.nesland.haptics.islandHapticUnavailableReason
 import pl.nes0x.nesland.haptics.islandHapticRecoveryAction
@@ -48,12 +56,30 @@ fun IslandTabScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val hasNotificationAccess = viewModel.isNotificationListenerEnabled.value
-    val missingIslandPermissions =
-        listOfNotNull(
-            "ACCESSIBILITY".takeUnless { viewModel.isAccessibilityEnabled.value },
-            "NOTIFICATION_LISTENER".takeUnless { hasNotificationAccess },
+    val playground by IslandPlayground.active.collectAsState()
+    val hasDraft by IslandPlayground.hasDraft.collectAsState()
+    // Freeze the exact review until the user applies it. Sliders and sample reveals
+    // must not copy all preferences or run capability checks during composition.
+    var review by remember(playground) { mutableStateOf<PlaygroundReview?>(null) }
+    var exiting by remember(playground) { mutableStateOf(false) }
+    fun openReview(finish: Boolean) {
+        exiting = finish
+        val current = IslandPlayground.review(context) ?: return
+        if (finish && !current.hasEdits) IslandPlayground.stop() else review = current
+    }
+    review?.let { shown ->
+        PlaygroundReviewSheet(shown, exiting = exiting,
+            onDismiss = { review = null },
+            onApply = { selected ->
+                val saved = IslandPlayground.applyChanges(context, shown, selected)
+                if (saved && exiting) IslandPlayground.stop()
+                review = if (saved) null else IslandPlayground.review(context)
+                saved
+            },
+            onDiscard = { review = null; IslandPlayground.stop() },
         )
+    }
+    val connected by ScreenOffAccessibilityService.connectionState.collectAsState()
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
 
     if (requestingPermissionsFor != null) {
@@ -78,6 +104,7 @@ fun IslandTabScreen(
                 titleRes = R.string.island_enable_title,
                 modifier = Modifier.highlight("island_enabled"),
                 isChecked = viewModel.isIslandEnabled.value,
+                enabled = !playground,
                 onCheckedChange = { checked ->
                     HapticUtil.performVirtualKeyHaptic(view)
                     if (checked) {
@@ -92,24 +119,41 @@ fun IslandTabScreen(
                     }
                 },
             )
-            if (viewModel.isIslandEnabled.value && missingIslandPermissions.isNotEmpty()) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_open_in_new_24,
-                    title = stringResource(R.string.island_status_permissions_title),
-                    titleRes = R.string.island_status_permissions_title,
-                    infoText =
-                        stringResource(
-                            if (!viewModel.isAccessibilityEnabled.value) {
-                                R.string.island_status_accessibility_missing
-                            } else {
-                                R.string.island_status_notification_access_missing
-                            },
-                        ),
-                    infoWarning = true,
-                    showToggle = false,
-                    onClick = { requestingPermissionsFor = R.string.island_title to missingIslandPermissions },
-                )
+        }
+
+        RoundedCardContainer(spacing = 2.dp, cornerRadius = NeslandTokens.CardCorner) {
+            val playgroundDescription = when {
+                playground -> R.string.playground_mode_active
+                !viewModel.isIslandEnabled.value -> R.string.playground_mode_disabled
+                !connected && viewModel.isAccessibilityEnabled.value -> R.string.health_service_disconnected
+                !connected -> R.string.island_status_accessibility_missing
+                else -> R.string.playground_mode_desc
             }
+            IconToggleItem(
+                iconRes = R.drawable.rounded_science_24,
+                pastelIcon = true,
+                title = stringResource(R.string.playground_mode_title),
+                titleRes = R.string.playground_mode_title,
+                description = stringResource(playgroundDescription),
+                descriptionRes = playgroundDescription,
+                isChecked = playground,
+                enabled = playground || (viewModel.isIslandEnabled.value && connected),
+                onCheckedChange = { enabled ->
+                    if (enabled) IslandPlayground.start()
+                    else openReview(finish = true)
+                },
+                modifier = Modifier.whatsNewSetting(IslandPlayground.SETTING, "Island")
+                    .highlight(IslandPlayground.SETTING),
+            )
+            if (playground && hasDraft) {
+                Button(onClick = { openReview(finish = false) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.playground_review_title))
+                }
+            }
+        }
+
+        pl.nes0x.nesland.diagnostics.IslandHealthRootCard(viewModel) {
+            onOpenFeature(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID)
         }
 
         // Personalization: look, size and placement of the island.

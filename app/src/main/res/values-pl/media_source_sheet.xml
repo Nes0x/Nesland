@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_source_sheet_note">Ustawienia odtwarzania multimediów</string>
+    <string name="media_source_sheet_body">W ustawieniach multimediów zobaczysz podgląd każdego stylu. Przesuń panel w dół, aby go zamknąć.</string>
+</resources>

@@ -24,6 +24,8 @@ import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.FeatureRegistry
 import com.sameerasw.essentials.utils.BiometricSecurityHelper
 import pl.nes0x.nesland.ui.shell.NeslandTab
+import pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID
+import pl.nes0x.nesland.ui.shell.BUILDER_DIAGNOSTICS_LINK
 import com.sameerasw.essentials.data.repository.SettingsRepository
 import com.sameerasw.essentials.island.model.IslandHardwareSupport
 import com.sameerasw.essentials.ui.features.display.hardwareBlockReasonRes
@@ -49,7 +51,7 @@ object Destinations {
             return context.getString(R.string.feature_device_unsupported_desc)
         }
         val source = when (highlightKey) {
-            SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT -> "flashlight"
+            SettingsRepository.KEY_ISLAND_SHOW_FLASHLIGHT, com.sameerasw.essentials.domain.model.FlashlightTap.KEY -> "flashlight"
             SettingsRepository.KEY_ISLAND_SHOW_NFC, com.sameerasw.essentials.domain.model.NfcTap.KEY -> "nfc"
             SettingsRepository.KEY_ISLAND_SHOW_DEVICES -> "devices"
             else -> sourceOptionsForHighlight(highlightKey)?.takeIf { it == "devices" }
@@ -63,6 +65,9 @@ object Destinations {
         highlightKey: String? = null,
     ): AppRoute {
         if (featureId == AppSettingsRegistry.FEATURE_KEY) {
+            if (highlightKey in setOf(AppSettingsRegistry.BUG_REPORT, AppSettingsRegistry.CRASH_REPORTS)) {
+                return featureRoute(ISLAND_ISSUES_FEATURE_ID, highlightKey)
+            }
             return AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = AppSettingsRegistry.canonicalBackupKey(highlightKey))
         }
         val feature = feature(featureId)
@@ -83,16 +88,20 @@ object Destinations {
         when (target) {
             is DeepLinkTarget.Feature -> featureRoute(target.featureId, target.settingKey)
             is DeepLinkTarget.Tab -> AppRoute.HomeTab(target.tab)
-            is DeepLinkTarget.Settings -> AppRoute.HomeTab(DIYTabs.SETTINGS, highlightSetting = AppSettingsRegistry.canonicalBackupKey(target.key))
-            is DeepLinkTarget.Shell -> AppRoute.HomeTab(DIYTabs.ESSENTIALS, highlightSetting = target.settingKey, shellTab = target.tab)
+            is DeepLinkTarget.Settings -> featureRoute(AppSettingsRegistry.FEATURE_KEY, target.key)
+            is DeepLinkTarget.Shell -> if (target.tab == NeslandTab.BUILDER && target.settingKey == BUILDER_DIAGNOSTICS_LINK)
+                featureRoute(ISLAND_ISSUES_FEATURE_ID)
+            else AppRoute.HomeTab(DIYTabs.ESSENTIALS, highlightSetting = target.settingKey, shellTab = target.tab)
         }
 
     fun linkTarget(route: AppRoute): DeepLinkTarget? =
         when (route) {
-            is AppRoute.FeatureSettings -> DeepLinkTarget.Feature(route.featureId)
+            is AppRoute.FeatureSettings -> DeepLinkTarget.Feature(
+                route.featureId, islandSettingsCategoryPage(route.featureId, route.highlightSetting)?.key,
+            )
             is AppRoute.TabPage -> DeepLinkTarget.Tab(route.tab)
             is AppRoute.HomeTab -> route.shellTab?.let { DeepLinkTarget.Shell(it, route.highlightSetting) } ?: DeepLinkTarget.Tab(route.tab)
-            AppRoute.BuilderDiagnostics -> DeepLinkTarget.Shell(NeslandTab.BUILDER, pl.nes0x.nesland.ui.shell.BUILDER_DIAGNOSTICS_LINK)
+            AppRoute.BuilderDiagnostics -> DeepLinkTarget.Feature(ISLAND_ISSUES_FEATURE_ID)
             AppRoute.Home, is AppRoute.IslandRulePage -> null
         }
 

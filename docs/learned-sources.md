@@ -1,0 +1,18 @@
+# Notification tracking
+
+Open **Island > Sources > Notification tracking** or start from the settings for Google Sports, navigation, timers or live updates. Search also recognizes the previous name, **Learned sources and tracking**.
+
+1. Choose **New rule** to track a notification, or select a built-in source to help the Island recognize it. Suggested active notifications appear first, with other readable notifications below. Search by app or text.
+2. Select a notification. Its app, channel and category define the match. Add an optional case-insensitive text filter or require an ongoing activity. A notification from an incompatible package or a message/call in a specialized source is instead tracked as a custom notification.
+3. Choose displayed text, an optional rule name and advanced extraction. Preview actual matching content. RE2 expressions support {0} for the first full match and {1}, {2}, etc. for captures. For example, `([0-9]+) s` and `Remaining {1} s`. A preset applies both the expression and the template. An unmatched expression produces no item.
+4. Save, edit, pause or delete each rule in the same list. Existing rules can be edited without an active example. The preview prefers a matching example. Once you explicitly select a notification, saving requires that exact notification to remain available and match the rule.
+
+Only readable active notifications in the current Android profile are eligible; secret notifications, synthetic group headers and Nesland's own notifications are excluded. Explicit custom rules may track transient messages, calls and other alerts; no sample text, notification keys, actions or intents are persisted. Only selected metadata and user-entered names, filters and transforms are saved locally, outside portable backup and automation.
+
+Only notifications from apps covered by enabled rules trigger a runtime refresh. The editor listens to all apps while it is open and resumed. A save checks the original rule and any replacement target against the versions shown in the editor. Reopen the rule if another edit changed either target.
+
+Custom tracking displays the latest matching notification per rule independently. Distinct text filters can track different notifications from the same channel; the most specific filter wins for an overlapping notification. It uses actual text, not fabricated measurements or controls. Built-in source fallbacks still require the corresponding source to be enabled; native recognized views take precedence. Existing learned rules retain their original scope until explicitly edited. Existing display rules, privacy, compatibility mode, lock state and source restrictions remain enforced.
+
+Custom notification rules can choose an icon from the local icon catalog and explicitly opt in to opening the notification on a compact tap. The default continues to expand the Island. A tap on another item or on empty space cannot launch a tracked notification. Display rules use the parent channel for conversations while saved tracking patterns retain their exact channel. The live notification, current profile, enabled rule and compatibility state are checked at tap time; a missing or expired click action falls back to expansion. Native learned sources retain their original icon and behavior. No pending intent or notification content is stored.
+
+The Island clears obsolete text and tap actions when the selection filters change. Tracking reuses the current observation while its inputs are unchanged. Driving-sensitive navigation rules also recheck Android Auto state. Custom rules use separate, bounded measurement slots so two notifications can have different pill widths without recording notification keys in the shared width cache.

@@ -114,6 +114,8 @@ class InteractionOverrides(
     val hapticTarget: IslandHapticTarget = IslandHapticTarget.PILL,
     // Opt in only when tapping should open the source before the ordinary expansion path.
     val openOnTap: Boolean = false,
+    // Side-effecting actions may require the actual tapped source, not a fallback expansion target.
+    val directTapOnly: Boolean = false,
 ) {
     companion object {
         val Default = InteractionOverrides()

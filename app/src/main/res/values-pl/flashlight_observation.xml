@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_flashlight_read_only">Nesland odczytuje stan przez Shizuku lub Porter. Nie możesz tu zmienić jasności. Próba wyłączenia latarki wymaga osobnej zgody.</string>
+    <string name="island_flashlight_read_only_short">Tylko odczyt</string>
+    <string name="island_flashlight_read_only_unavailable">Nie udało się sprawdzić stanu latarki przez Shizuku lub Porter.</string>
+    <string name="island_flashlight_tap">Dotknięcie ikony latarki</string>
+    <string name="island_flashlight_tap_expand">Rozwiń wyspę</string>
+    <string name="island_flashlight_tap_off">Wyłącz latarkę</string>
+    <string name="island_flashlight_tap_quick_settings">Otwórz szybkie ustawienia</string>
+    <string name="island_flashlight_tap_unavailable">Aby chronić aparat, Nesland nie steruje latarką bezpośrednio na tym urządzeniu. Użyj szybkich ustawień.</string>
+    <string name="island_flashlight_tap_help">Wybierz działanie po dotknięciu ikony latarki.</string>
+    <string name="island_flashlight_tap_failed">Nie udało się wyłączyć latarki.</string>
+    <string name="island_flashlight_tap_note">Skróty latarki</string>
+    <string name="island_flashlight_tap_body">Wybierz, czy dotknięcie ikony latarki ma rozwinąć wyspę, otworzyć szybkie ustawienia czy wyłączyć latarkę na obsługiwanym urządzeniu.</string>
+    <string name="island_flashlight_quick_settings_failed">Nie udało się otworzyć szybkich ustawień.</string>
+    <string name="island_flashlight_tap_privileged_off">Wyłącz z pomocą Shizuku lub Porter</string>
+    <string name="island_flashlight_privileged_off_help">Jeśli zwykłe sterowanie jest niedostępne, Nesland może spróbować wyłączyć latarkę przez Shizuku lub Porter.</string>
+    <string name="island_flashlight_privileged_off_access">Najpierw zezwól aplikacji Nesland na dostęp przez Shizuku lub Porter.</string>
+    <string name="island_flashlight_privileged_off_warning_title">Eksperymentalne sterowanie latarką</string>
+    <string name="island_flashlight_privileged_off_warning">Niektóre urządzenia ograniczają sterowanie latarką, aby chronić aparat. Gdy bezpośrednie sterowanie jest niedostępne, każde dotknięcie ikony pozwala na jedną próbę wyłączenia latarki przez Shizuku lub Porter. Próba może się nie udać lub zakłócić działanie aparatu albo latarki. Ta opcja nie włącza latarki ani nie zmienia jej jasności. W każdej chwili możesz zmienić działanie po dotknięciu.</string>
+    <string name="island_flashlight_privileged_off_confirm">Zezwól na próbę wyłączenia</string>
+    <string name="island_flashlight_privileged_off_failed">Nie udało się potwierdzić, że latarka jest wyłączona. Sprawdź szybkie ustawienia.</string>
+</resources>

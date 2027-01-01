@@ -1,4 +1,4 @@
 <resources>
-    <string name="island_source_permission_required">Zezwól na wymagane uprawnienia, aby korzystać z tego elementu.</string>
-    <string name="island_source_no_bluetooth">Telefon nie obsługuje Bluetooth.</string>
+    <string name="island_source_permission_required">Aby używać tego elementu, nadaj wymagane uprawnienia.</string>
+    <string name="island_source_no_bluetooth">To urządzenie nie obsługuje Bluetooth.</string>
 </resources>

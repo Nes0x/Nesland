@@ -6,6 +6,7 @@ import com.sameerasw.essentials.domain.model.SportsOptions
 import com.sameerasw.essentials.domain.model.SportsTap
 import com.google.gson.JsonElement
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import com.sameerasw.essentials.island.model.IslandWallpaperTone
 import com.sameerasw.essentials.utils.TemperatureUnit
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.Bool
 import com.sameerasw.essentials.domain.configshare.SharedSettingSpec.Choice
@@ -170,6 +171,7 @@ object SharedSettingSchema {
                 "battery_idle_color" to HexColor(),
                 "icon_color_mode" to choice("dynamic", "custom"),
                 "icon_color_custom" to HexColor(),
+                "wallpaper_tone" to Choice(IslandWallpaperTone.entries.map { it.wire }.toSet()),
                 "show_when" to choice("unlocked", "screen_on", "always"),
                 "dismiss_direction" to choice("horizontal", "down"),
                 "time_format" to choice("system", "12h", "24h"),
