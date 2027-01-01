@@ -94,7 +94,8 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
     private val cameraManager by lazy { context.getSystemService(Context.CAMERA_SERVICE) as CameraManager }
     private var cameraId: String? = null
-    private var observingTorch = false
+    private var callback: CameraManager.TorchCallback? = null
+    private val observingTorch get() = callback != null
     private var torchOn = false
     private var nativeStatusKnown = false
     private var readOnlyObservation = false
@@ -109,10 +110,10 @@ class FlashlightPlugin : BaseIslandPlugin() {
     private var startJob: Job? = null
     private var levelJob: Job? = null
 
-    private val callback = object : CameraManager.TorchCallback() {
+    private fun newCallback() = object : CameraManager.TorchCallback() {
         override fun onTorchModeChanged(id: String, enabled: Boolean) {
             val owner = ctx ?: return
-            if (id != cameraId) return
+            if (this !== callback || id != cameraId) return
             levelJob?.cancel()
             stopFallback()
             nativeStatusKnown = true
@@ -134,7 +135,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
         }
 
         override fun onTorchModeUnavailable(id: String) {
-            if (ctx == null || id != cameraId) return
+            if (this !== callback || ctx == null || id != cameraId) return
             levelJob?.cancel()
             fadeJob?.cancel()
             nativeStatusKnown = false
@@ -146,7 +147,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
 
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         override fun onTorchStrengthLevelChanged(id: String, level: Int) {
-            if (ctx == null || id != cameraId || !nativeStatusKnown || !torchOn || readOnlyObservation) return
+            if (this !== callback || ctx == null || id != cameraId || !nativeStatusKnown || !torchOn || readOnlyObservation) return
             levelJob?.cancel()
             percent = toPercent(level)
             render()
@@ -167,8 +168,9 @@ class FlashlightPlugin : BaseIslandPlugin() {
         startJob = null
         levelJob?.cancel()
         fadeJob?.cancel()
-        if (observingTorch) runCatching { cameraManager.unregisterTorchCallback(callback) }
-        observingTorch = false
+        val old = callback
+        callback = null
+        if (old != null) runCatching { cameraManager.unregisterTorchCallback(old) }
         nativeStatusKnown = false
         cameraId = null
         torchOn = false
@@ -205,15 +207,15 @@ class FlashlightPlugin : BaseIslandPlugin() {
             stopFallback()
             return
         }
-        if (fallbackJob?.isActive == true) {
-            fallbackRequests.trySend(Unit)
-            return
-        }
+        // Layout, focus and unrelated preference refreshes must not bypass the OEM backoff.
+        if (fallbackJob?.isActive == true) return
         stopFallback()
         // AOSP SystemUI writes these keys from torch callbacks. They are only
         // invalidation signals; the values may be stale or missing on vendor OSes.
         val observer = object : ContentObserver(owner.mainHandler) {
-            override fun onChange(selfChange: Boolean) { fallbackRequests.trySend(Unit) }
+            override fun onChange(selfChange: Boolean) {
+                if (fallbackObserver === this) fallbackRequests.trySend(Unit)
+            }
         }
         fallbackObserver = observer
         for (key in listOf("flashlight_enabled", "flashlight_available")) {
@@ -225,8 +227,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 while (isActive && ctx === owner && settings.isIslandShowFlashlightRequested() && !nativeStatusKnown) {
                     if (!controlsVisible()) {
                         clearFallbackState(IslandFlashlightStatus.Idle)
-                        fallbackRequests.receive()
-                        continue
+                        break
                     }
                     val snapshot = PrivilegedTorchReader.snapshot(context)
                     if (ctx !== owner || nativeStatusKnown || !isActive) break
@@ -293,9 +294,9 @@ class FlashlightPlugin : BaseIslandPlugin() {
             }
             if (ctx !== owner || !settings.isIslandShowFlashlightRequested() || DeviceUtils.isTorchRestrictedDevice()) return@launch
             cameraId = id
-            observingTorch = id != null && runCatching {
-                cameraManager.registerTorchCallback(callback, owner.mainHandler)
-            }.isSuccess
+            callback = if (id == null) null else runCatching {
+                newCallback().also { cameraManager.registerTorchCallback(it, owner.mainHandler) }
+            }.getOrNull()
             if (observingTorch) {
                 // Some vendors register the callback but never report the initial state.
                 delay(INITIAL_STATE_TIMEOUT_MS)
@@ -386,13 +387,17 @@ class FlashlightPlugin : BaseIslandPlugin() {
             return
         }
         publishedReadOnlyTap = null
-        publish(flashlightIslandItem(percent, maxLevel() > 1, tapInteractions(canControl = true), ::setFraction) {
-            turnOff()
+        val registration = callback ?: return
+        publish(flashlightIslandItem(percent, maxLevel() > 1, tapInteractions(canControl = true), { level ->
+            if (callback === registration) setFraction(level)
+        }) {
+            if (callback === registration) turnOff()
         })
     }
 
     private fun tapInteractions(canControl: Boolean): InteractionOverrides {
         val owner = ctx ?: return InteractionOverrides()
+        val registration = callback
         val tap = settings.flashlightTap().effective(canControl, canPrivilegedOff())
         val expectedCamera = fallbackCameraId.takeIf { tap == FlashlightTap.PRIVILEGED_TURN_OFF }
         val onTap: (() -> Boolean)? = if (tap == FlashlightTap.EXPAND) null else {
@@ -401,7 +406,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
                 // changing its preference, suppression, or switching to read-only observation.
                 val controlsAvailable = nativeStatusKnown && !readOnlyObservation && cameraId != null &&
                     !DeviceUtils.isTorchRestrictedDevice()
-                if (ctx !== owner || !torchOn || !settings.isIslandShowFlashlightEnabled() ||
+                if (ctx !== owner || callback !== registration || !torchOn || !settings.isIslandShowFlashlightEnabled() ||
                     !controlsUnlocked() || settings.flashlightTap().effective(controlsAvailable, canPrivilegedOff()) != tap
                 ) false
                 else when (tap) {
@@ -428,7 +433,7 @@ class FlashlightPlugin : BaseIslandPlugin() {
         return InteractionOverrides(
             onTap = onTap,
             onLineTap = onTap,
-            onLongPress = if (canControl) ({ if (ctx === owner) turnOff() }) else null,
+            onLongPress = if (canControl) ({ if (ctx === owner && callback === registration) turnOff() }) else null,
             directTapOnly = true,
         )
     }

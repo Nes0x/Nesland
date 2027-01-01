@@ -225,7 +225,7 @@ private fun VisualColorSettings(
             selectedValue = stringResource(colorMode.titleRes),
             iconRes = R.drawable.rounded_palette_24,
             modifier = Modifier.whatsNewSetting("island_icon_color_mode", ISLAND_VISUALS_FEATURE_ID)
-                .highlight("island_icon_color_mode", highlightSetting, aliases = setOf("island_icon_material_you_title")),
+                .highlight("island_icon_color_mode", highlightSetting),
             onOpenPicker = { paletteOpen = true },
         ) {}
         if (paletteOpen) NeslandChoiceSheet(

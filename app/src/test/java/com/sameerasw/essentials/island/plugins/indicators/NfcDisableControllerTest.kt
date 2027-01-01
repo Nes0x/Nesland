@@ -96,6 +96,21 @@ class NfcDisableControllerTest {
         assertEquals(0, calls)
     }
 
+    @Test fun lossOfAccessDuringLastUnknownReadIsCancellation() = runBlocking {
+        var authorized = true
+        var elapsed = 0L
+        val result = NfcDisableController.disable(
+            state = {
+                if (elapsed >= 6_000L) authorized = false
+                if (authorized) NfcAdapter.STATE_ON else null
+            },
+            mayContinue = { authorized },
+            requests = listOf({ NfcDisableRequest.Accepted }),
+            pause = { elapsed += it },
+        )
+        assertEquals(NfcDisableResult.Cancelled, result)
+    }
+
     @Test fun alreadyOffDoesNotSendAnyRequest() = runBlocking {
         var calls = 0
         assertEquals(

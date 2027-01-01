@@ -127,8 +127,7 @@ class NotificationListener : NotificationListenerService() {
         // The plugin reads a new snapshot only while enabled. No notification text is cached here.
         private val scoreChanges = MutableStateFlow(0L)
         internal val googleScoreChanges = scoreChanges.asStateFlow()
-        private val learnedChanges = MutableStateFlow(0L)
-        internal val learnedNotificationChanges = learnedChanges.asStateFlow()
+        internal val learnedChanges = pl.nes0x.nesland.learning.LearnedNotificationChanges()
 
         private val progressListeners = mutableListOf<ProgressNotificationListener>()
         private val alertListeners = mutableListOf<NotificationAlertListener>()
@@ -306,7 +305,7 @@ class NotificationListener : NotificationListenerService() {
 
     private val compatibilityListener: (Boolean) -> Unit = { paused ->
         scoreChanges.update { it + 1 }
-        learnedChanges.update { it + 1 }
+        learnedChanges.invalidate()
         alertDeliveries.clear()
         dismissedGroupSummaries.clear()
         alertHandler.removeCallbacks(dndRerankRunnable)
@@ -493,7 +492,7 @@ class NotificationListener : NotificationListenerService() {
         instance = this
         connected.value = true
         scoreChanges.update { it + 1 }
-        learnedChanges.update { it + 1 }
+        learnedChanges.invalidate()
         CompatibilityRuntime.removeListener(compatibilityListener)
         CompatibilityRuntime.addListener(compatibilityListener)
         alertDeliveries.clear()
@@ -662,7 +661,7 @@ class NotificationListener : NotificationListenerService() {
         instance = null
         connected.value = false
         scoreChanges.update { it + 1 }
-        learnedChanges.update { it + 1 }
+        learnedChanges.invalidate()
         NotificationRepostFilter.clear()
         latestArtBitmap = null
         latestArtHash = -1L
@@ -1880,7 +1879,7 @@ class NotificationListener : NotificationListenerService() {
 
     private fun invalidateNotificationSources(sbn: StatusBarNotification) {
         if (sbn.packageName == GoogleSports.PACKAGE) scoreChanges.update { it + 1 }
-        if (learnedChanges.subscriptionCount.value > 0) learnedChanges.update { it + 1 }
+        learnedChanges.invalidate(sbn.packageName)
     }
 
     /** Local learning reads active notifications, and never saves their content. */

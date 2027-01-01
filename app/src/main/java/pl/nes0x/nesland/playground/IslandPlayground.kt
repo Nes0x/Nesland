@@ -16,6 +16,8 @@ internal object IslandPlayground {
     private val lock = Any()
     private val _active = MutableStateFlow(false)
     val active = _active.asStateFlow()
+    private val _hasDraft = MutableStateFlow(false)
+    val hasDraft = _hasDraft.asStateFlow()
     private val _revision = MutableStateFlow(0)
     val revision = _revision.asStateFlow()
     const val SETTING = "island_playground_mode"
@@ -50,6 +52,7 @@ internal object IslandPlayground {
             sessionView?.let { it.close(); views.remove(it) }
             sessionView = null
             overrides.clear()
+            _hasDraft.value = false
             baseline.clear()
             requestedSource = null
             generation++
@@ -87,6 +90,7 @@ internal object IslandPlayground {
             if (values.keys.any { it.startsWith("island_haptics_") }) {
                 pl.nes0x.nesland.haptics.IslandHapticSettingsStore.invalidate()
             }
+            _hasDraft.value = overrides.isNotEmpty()
             editor.apply()
             // Disk listeners already publish the changed keys; do not send a second notification.
             _revision.value++
@@ -131,6 +135,7 @@ internal object IslandPlayground {
             views.forEach(View::close)
             views.clear()
             overrides.clear()
+            _hasDraft.value = false
             baseline.clear()
             uiView = null
             sessionView = null
@@ -280,6 +285,10 @@ internal object IslandPlayground {
                     val editor = real.edit()
                     if (clear) editor.clear()
                     values.forEach { (key, value) -> editor.putValue(key, value) }
+                    // SharedPreferences editors are reusable. Consume this batch before
+                    // apply/commit dispatches synchronous listeners that may edit again.
+                    values.clear()
+                    clear = false
                     return if (sync) editor.commit() else { editor.apply(); true }
                 }
                 val disk = if (clear) real.all else values.mapValues { (key, value) -> diskValue(key, value) }
@@ -300,7 +309,12 @@ internal object IslandPlayground {
                         overrides[key] = copy(value)
                     }
                 }
-                if (modified.isNotEmpty()) _revision.value++
+                values.clear()
+                clear = false
+                if (modified.isNotEmpty()) {
+                    _hasDraft.value = overrides.isNotEmpty()
+                    _revision.value++
+                }
                 modified.keys.toList()
             }
             notifyDraft(token, changed)

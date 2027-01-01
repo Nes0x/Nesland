@@ -90478,6 +90478,7 @@ pl|learn_app_label
 pl|learn_body
 pl|learn_both
 pl|learn_category_label
+pl|learn_changed
 pl|learn_channel_label
 pl|learn_choose
 pl|learn_choose_desc
@@ -90971,6 +90972,7 @@ pl|playground_mode_desc
 pl|playground_mode_disabled
 pl|playground_mode_note
 pl|playground_mode_title
+pl|playground_no_changes
 pl|playground_off
 pl|playground_on
 pl|playground_outline_color
@@ -91120,6 +91122,7 @@ pl|release_120_learn_body
 pl|release_120_learn_title
 pl|release_120_playground_body
 pl|release_120_playground_title
+pl|release_120_refresh_body
 pl|release_120_reliability_body
 pl|release_120_reliability_title
 pl|release_120_settings_body

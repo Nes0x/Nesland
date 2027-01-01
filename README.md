@@ -6,7 +6,7 @@ A customizable Island for Android. See notifications, music, device status and y
 
 [Download](https://github.com/Nes0x/Nesland/releases) · [Changelog](CHANGELOG.md)
 
-Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FORK.md#in-place-island-playground-mode). Keep selected changes explicitly, or discard them when exiting.
+Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FORK.md#in-place-island-playground-mode). Apply all or selected changes before leaving the Island tab or switching apps. Any remaining test changes are discarded.
 
 Customize the Island through focused settings pages and panels in Position and size, Visuals, Daily overview, Visibility, Timing, Touch and gestures, and Vibrations. Preview controls and master switches stay on the parent screen when applicable.
 

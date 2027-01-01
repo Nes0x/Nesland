@@ -35,6 +35,7 @@ internal object PrivilegedTorchReader {
         val lines = dump.lineSequence().map(String::trim).toList()
         if (lines.count { it == HEADER } != 1) return null
         val body = lines.dropWhile { it != HEADER }.drop(1)
+            .takeWhile { !it.endsWith(':') }
         fun field(name: String): String? =
             body.filter { it.startsWith("$name=") }.singleOrNull()?.substringAfter('=')
         val cameraId = field("mCameraId") ?: return null

@@ -15,7 +15,7 @@
     <string name="learn_body">Message</string>
     <string name="learn_both">Title and message</string>
     <string name="learn_scope">Rules match the app, channel and category. The sample notification isn’t saved.</string>
-    <string name="learn_replaces">This will replace the rule for “%1$s”.</string>
+    <string name="learn_replaces">This will replace the rule “%1$s”.</string>
     <string name="learn_source_disabled">Turn on this source to see matching notifications.</string>
     <string name="learn_sample_gone">This notification is no longer available. Choose another.</string>
     <string name="learn_limit">Shorten this rule or delete another one to make room. You can save up to 32 rules.</string>
@@ -89,4 +89,5 @@
         <item>Tracking rules</item>
         <item>New tracking rule</item>
     </string-array>
+    <string name="learn_changed">This rule changed elsewhere. Reopen it to review the latest settings.</string>
 </resources>

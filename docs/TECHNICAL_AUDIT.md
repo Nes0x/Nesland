@@ -1,6 +1,22 @@
 # Technical audit
 
-## PR #14 cumulative review
+## 1.2.0 pre-release review
+
+The comparison covers 36 commits from the v1.1.0 tag (`0eb9ef0`, code 5) to PR #14 (`f995df8`, code 6). The following corrections apply on top of that revision.
+
+| Area | Regression covered | Remaining device check |
+|---|---|---|
+| Playground | A reused editor could replay an old clear or write. The review now opens on demand, checks legacy visibility changes and preserves unselected drafts. | Change a setting through automation during a session, apply a subset, then exit and reopen. |
+| Teach the Island | A stale editor could replace a changed rule. Package filtering before conflation preserves removals during unrelated bursts. | Test notification replacement, projection changes and locking with private content. |
+| Device sources | Duplicate alarm times, unrelated torch dump fields and loss of NFC authorization during verification must fail safely. | Check profiles, clock changes, binder death, camera ownership and vendor fallbacks. |
+| Overlay and network | Width reads stop when hidden. Old Wi-Fi results cannot overwrite a new connection. Only sources that use stillness refresh on that transition. | Verify wake, rotation, Wi-Fi changes, frame times and power use on hardware. |
+| Update | Revision 102 replaces the stability topic in the seven-topic summary and highlights affected controls again after 101. | Check the upgrade, clear highlights and reopen settings in both primary languages. |
+
+The Java 21 build with Island Kit `e6279b8` passed 1,098 application tests across 186 suites with no skips, including eight new regressions. All 53 tooling tests passed. The locale check covered 41 languages. English and Polish have matching primary keys. Community languages use the English fallback for missing text.
+
+Both debug APKs passed signature, ZIP and 16 KB alignment checks. Their merged manifests retain the Tasker and Locale actions with distinct provider authorities and custom permissions. No emulator or physical device was available. Frame times, battery use, in-place upgrades and interaction with installed automation hosts still require device verification.
+
+## PR #14 earlier review
 
 The review covers all 23 commits from `0eb9ef0` on `main` through `d20ba25` on `feat/learn-island-sources` and the fixes that follow. Earlier build results below apply to earlier work.
 

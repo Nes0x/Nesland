@@ -78,7 +78,7 @@ class StarlinkPlugin : BaseIslandPlugin() {
 
     private enum class Demand { Off, Idle, Live }
 
-    private class RenderSignature(
+    private data class RenderSignature(
         val compact: Boolean,
         val chip: Boolean,
         val warn: Boolean,
@@ -88,13 +88,7 @@ class StarlinkPlugin : BaseIslandPlugin() {
         val hideArrow: Boolean,
         val line: String?,
         val details: StarlinkStatus?,
-    ) {
-        override fun equals(other: Any?) = other is RenderSignature && compact == other.compact && chip == other.chip &&
-            warn == other.warn && offline == other.offline && speed == other.speed && hideUnit == other.hideUnit && hideArrow == other.hideArrow &&
-            line == other.line && details == other.details
-
-        override fun hashCode() = 0
-    }
+    )
 
     private var status: StarlinkStatus? = null
     private var misses = 0
@@ -106,14 +100,8 @@ class StarlinkPlugin : BaseIslandPlugin() {
     private var presenceJob: Job? = null
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
-    @Volatile
     private var wifi: Network? = null
     private var wifiCallback: ConnectivityManager.NetworkCallback? = null
-
-    override fun onStart() {
-        registerWifi()
-        presenceJob = ctx?.scope?.launch { IslandItemsState.presence.collect { wake.trySend(Unit) } }
-    }
 
     override fun onStop() {
         pollJob?.cancel()
@@ -125,6 +113,16 @@ class StarlinkPlugin : BaseIslandPlugin() {
         misses = 0
         failures = 0
         lastSignature = null
+        force = false
+        lastFetchAt = 0L
+    }
+
+    override fun onSuppressionChanged(suppressed: Boolean) {
+        if (pollJob != null) wake.trySend(Unit)
+    }
+
+    override fun onFocusChanged(stage: IslandStage, focusedKey: String?) {
+        if (pollJob != null) wake.trySend(Unit)
     }
 
     override fun refresh() {
@@ -139,22 +137,30 @@ class StarlinkPlugin : BaseIslandPlugin() {
     }
 
     private fun registerWifi() {
+        val owner = ctx ?: return
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
+                if (wifiCallback !== this || wifi == network) return
                 wifi = network
+                status = null
+                render()
+                misses = 0
                 failures = 0
                 force = true
                 wake.trySend(Unit)
             }
 
             override fun onLost(network: Network) {
-                if (wifi == network) wifi = null
+                if (wifiCallback !== this || wifi != network) return
+                wifi = null
+                status = null
+                render()
                 wake.trySend(Unit)
             }
         }
         try {
-            cm.registerNetworkCallback(NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), callback)
+            cm.registerNetworkCallback(NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), callback, owner.mainHandler)
             wifiCallback = callback
         } catch (_: Exception) {
         }
@@ -173,14 +179,12 @@ class StarlinkPlugin : BaseIslandPlugin() {
     private fun syncPolling() {
         val c = ctx ?: return
         if (!settings.isIslandShowStarlinkEnabled()) {
-            pollJob?.cancel()
-            pollJob = null
-            status = null
-            misses = 0
-            failures = 0
+            onStop()
             return
         }
+        if (wifiCallback == null) registerWifi()
         if (pollJob?.isActive == true) return
+        presenceJob = c.scope.launch { IslandItemsState.presence.collect { wake.trySend(Unit) } }
         pollJob = c.scope.launch { poll() }
     }
 
@@ -241,8 +245,10 @@ class StarlinkPlugin : BaseIslandPlugin() {
             }
             force = false
             val fetched = withContext(Dispatchers.IO) { StarlinkClient.fetchStatus(connect = { network.openConnection(it) }) }
-            lastFetchAt = SystemClock.elapsedRealtime()
             if (ctx == null) return
+            // A Wi-Fi handover or suppression can occur while the IO request is in flight.
+            if (network != wifi || demand() == Demand.Off) continue
+            lastFetchAt = SystemClock.elapsedRealtime()
             if (fetched != null) {
                 misses = 0
                 failures = 0

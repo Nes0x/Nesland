@@ -168,10 +168,10 @@ internal object NfcDisableController {
             if (attempt > 0) pause(CONFIRM_INTERVAL_MS)
             currentCoroutineContext().ensureActive()
             if (!mayContinue()) return NfcDisableResult.Cancelled
-            if (state() == NfcAdapter.STATE_OFF) {
-                currentCoroutineContext().ensureActive()
-                return if (mayContinue()) NfcDisableResult.Disabled else NfcDisableResult.Cancelled
-            }
+            val observed = state()
+            currentCoroutineContext().ensureActive()
+            if (!mayContinue()) return NfcDisableResult.Cancelled
+            if (observed == NfcAdapter.STATE_OFF) return NfcDisableResult.Disabled
         }
         return NfcDisableResult.Failed
     }

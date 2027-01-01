@@ -2753,6 +2753,7 @@ learn_app_label|app/src/main/res/values/learned_sources.xml
 learn_body|app/src/main/res/values/learned_sources.xml
 learn_both|app/src/main/res/values/learned_sources.xml
 learn_category_label|app/src/main/res/values/learned_sources.xml
+learn_changed|app/src/main/res/values/learned_sources.xml
 learn_channel_label|app/src/main/res/values/learned_sources.xml
 learn_choose|app/src/main/res/values/learned_sources.xml
 learn_choose_desc|app/src/main/res/values/learned_sources.xml
@@ -3246,6 +3247,7 @@ playground_mode_desc|app/src/main/res/values/playground_mode.xml
 playground_mode_disabled|app/src/main/res/values/playground_mode.xml
 playground_mode_note|app/src/main/res/values/playground_mode.xml
 playground_mode_title|app/src/main/res/values/playground_mode.xml
+playground_no_changes|app/src/main/res/values/playground_mode.xml
 playground_off|app/src/main/res/values/playground_mode.xml
 playground_on|app/src/main/res/values/playground_mode.xml
 playground_outline_color|app/src/main/res/values/playground_mode.xml
@@ -3395,6 +3397,7 @@ release_120_learn_body|app/src/main/res/values/strings.xml
 release_120_learn_title|app/src/main/res/values/strings.xml
 release_120_playground_body|app/src/main/res/values/strings.xml
 release_120_playground_title|app/src/main/res/values/strings.xml
+release_120_refresh_body|app/src/main/res/values/strings.xml
 release_120_reliability_body|app/src/main/res/values/strings.xml
 release_120_reliability_title|app/src/main/res/values/strings.xml
 release_120_settings_body|app/src/main/res/values/strings.xml

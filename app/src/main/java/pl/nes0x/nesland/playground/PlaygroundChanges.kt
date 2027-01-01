@@ -22,7 +22,7 @@ internal data class PlaygroundReview(
     val unavailableCount: Int,
     val conflictCount: Int,
 ) {
-    val ids: Set<String> get() = changes.mapTo(linkedSetOf()) { it.id }
+    val ids: Set<String> = changes.mapTo(linkedSetOf()) { it.id }
     val hasEdits get() = changes.isNotEmpty() || unavailableCount > 0 || conflictCount > 0
 }
 
@@ -43,6 +43,7 @@ internal object PlaygroundChanges {
     private val gson = Gson()
     internal val iconModeKeys = setOf(Keys.KEY_ISLAND_ICON_COLOR_MODE, Keys.KEY_ISLAND_ICON_MATERIAL_YOU, Keys.KEY_ISLAND_ICON_COLOR_FALLBACK)
     internal val animationStyleKeys = setOf(Keys.KEY_ISLAND_ANIMATION_STYLE, Keys.KEY_ISLAND_ANIMATION_SMOOTH_VARIANT)
+    private val visibilityKeys = setOf(Keys.KEY_ISLAND_SHOW_WHEN, Keys.KEY_ISLAND_HIDE_WHEN_SCREEN_OFF)
     private val hapticKeys = setOf(IslandHapticCodec.ENABLED, IslandHapticCodec.BASE_TYPE, IslandHapticCodec.BASE_INTENSITY) +
         IslandHapticTarget.entries.map(IslandHapticCodec::targetKey)
     private val sourceGroups = islandSourceLabels.values.mapTo(hashSetOf()) { it.title }
@@ -123,6 +124,7 @@ internal object PlaygroundChanges {
     internal fun coupledKeys(key: String): Set<String> = when (key) {
         in iconModeKeys -> iconModeKeys
         in animationStyleKeys -> animationStyleKeys
+        in visibilityKeys -> visibilityKeys
         else -> setOf(key)
     }
 
@@ -196,7 +198,7 @@ internal object PlaygroundChanges {
             val setting = entry(base)
             val values = entries.associate { it.key to it.value }
             val label = if (values.keys.all(::supported)) title(context, base, setting) else 0
-            // Coupled palette storage is one user-facing selection. If any part conflicts, keep all
+            // Coupled keys represent one user-facing selection. If any part conflicts, keep all
             // of it untouched, including a sibling that was written externally during the session.
             if (coupledKeys(id).any { it in baseline && current[it] != baseline[it] }) {
                 conflicts++
@@ -210,7 +212,11 @@ internal object PlaygroundChanges {
                 PlaygroundChange(id, label, category(base, setting), values, before,
                     (setting?.type as? AppAutomationValue.Choice)?.options.orEmpty(),
                     setting?.groupRes?.takeIf { it in sourceGroups && it != label },
-                    if (id == Keys.KEY_ISLAND_ICON_COLOR_MODE) paletteMode(current) else before[displayKey],
+                    when (id) {
+                        Keys.KEY_ISLAND_ICON_COLOR_MODE -> paletteMode(current)
+                        Keys.KEY_ISLAND_SHOW_WHEN -> Keys(context).getIslandShowWhen()
+                        else -> before[displayKey]
+                    },
                     if (id == Keys.KEY_ISLAND_ICON_COLOR_MODE) paletteMode(current + values) else values[displayKey],
                 )
             }

@@ -15,7 +15,7 @@
     <string name="learn_body">Treść</string>
     <string name="learn_both">Tytuł i treść</string>
     <string name="learn_scope">Reguła uwzględnia aplikację, kanał i kategorię. Nesland nie zapisuje przykładowego powiadomienia.</string>
-    <string name="learn_replaces">Zastąpisz regułę źródła „%1$s”.</string>
+    <string name="learn_replaces">Zastąpisz regułę „%1$s”.</string>
     <string name="learn_source_disabled">Włącz to źródło, aby zobaczyć pasujące powiadomienia.</string>
     <string name="learn_sample_gone">To powiadomienie zniknęło. Wybierz inne.</string>
     <string name="learn_limit">Brakuje miejsca. Skróć regułę lub usuń inną. Limit to 32 reguły.</string>
@@ -89,4 +89,5 @@
         <item>Reguły śledzenia</item>
         <item>Nowa reguła śledzenia</item>
     </string-array>
+    <string name="learn_changed">Reguła zmieniła się w innym miejscu. Otwórz ją ponownie, aby sprawdzić aktualne ustawienia.</string>
 </resources>

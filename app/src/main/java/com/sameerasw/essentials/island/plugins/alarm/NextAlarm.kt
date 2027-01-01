@@ -153,17 +153,18 @@ object NextAlarm {
 
     /** An explicit check bypasses the cache. Notify both views without invalidating the result just read. */
     internal suspend fun check(context: Context) {
-        read(context, manualRequest = true)
-        if (manualActive) revisionState.update { it + 1 }
+        val reading = read(context, manualRequest = true)
+        if (manualActive || reading.alarm != null) revisionState.update { it + 1 }
     }
 
     internal suspend fun read(context: Context, manualRequest: Boolean = false): AlarmReading {
+        val revision = invalidation.get()
         val result = readAlarmSafely {
             withContext(Dispatchers.IO) {
-                val revision = invalidation.get()
                 val initial = systemAlarm(context)
                 if (!shouldRecover(initial, manualRequest)) return@withContext publicReading(initial)
                 fallbackMutex.withLock {
+                    if (revision != invalidation.get()) return@withLock Recovery(null, AlarmReadStatus.NOT_CHECKED)
                     val current = systemAlarm(context)
                     if (!shouldRecover(current, manualRequest)) return@withLock publicReading(current)
                     val recovered = verifiedRecovery(context, current?.triggerTime, revision, manualRequest)
@@ -174,6 +175,9 @@ object NextAlarm {
                 }
             }
         } ?: Recovery(null, AlarmReadStatus.READ_FAILED)
+        // A broadcast, a changed clock app or lost binder can supersede an IO
+        // result before it returns to the main thread. Never publish the old status.
+        if (revision != invalidation.get()) return AlarmReading(null, retryDelay(AlarmReadStatus.NOT_CHECKED))
         diagnosticState.value = result.status
         val retry = if (result.status == AlarmReadStatus.NO_ALARM || result.alarm?.recovered == false) null
             else retryDelay(result.status)

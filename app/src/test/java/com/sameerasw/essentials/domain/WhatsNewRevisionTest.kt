@@ -117,8 +117,21 @@ class WhatsNewRevisionTest {
         assertFalse(notes.any { it.title == pl.nes0x.nesland.R.string.island_creator_image_size_update_title })
         assertTrue(WhatsNewRegistry.releaseSummaryForUpdate(WhatsNewRegistry.latestRevision).isEmpty())
         // The summary-only revision must not mark any individual fields as new.
-        assertFalse(WhatsNewRegistry.highlightsAfter(100).hasChanges)
+        assertFalse(WhatsNewRegistry.highlightsAfter(100, WhatsNewRegistry.batches.filter { it.revision <= 101 }).hasChanges)
         assertTrue(WhatsNewRegistry.highlightsAfter(73).hasChanges)
+    }
+
+    @Test fun laterCorrectionsUpdateOneTopicWithoutReplayingTheWholeRelease() {
+        val revised = WhatsNewRegistry.releaseSummaryForUpdate(101)
+        assertEquals(listOf(pl.nes0x.nesland.R.string.release_120_refresh_body), revised.map { it.description })
+        assertEquals(revised.single(), WhatsNewRegistry.latestSummary.last())
+        val changes = WhatsNewRegistry.highlightsAfter(101)
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_playground_mode"))
+        assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "learned_sources"))
+        for (key in listOf("island_entry_nfc", "island_nfc_options_tap", "island_show_when", "island_icon_material_you_title")) {
+            assertTrue(key, WhatsNewRegistry.matchesSetting(changes, "Island", key))
+        }
+        assertFalse(WhatsNewRegistry.highlightsAfter(WhatsNewRegistry.latestRevision).hasChanges)
     }
 
     @Test fun currentBatchesHaveIncreasingUniqueRevisionsAndNoDuplicateEntries() {

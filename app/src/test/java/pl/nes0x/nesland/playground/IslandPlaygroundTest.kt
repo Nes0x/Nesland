@@ -21,6 +21,34 @@ class IslandPlaygroundTest {
 
     @After fun reset() { IslandPlayground.stop() }
 
+    @Test fun reusedEditorNeverReplaysAppliedKeysOrClearAcrossIndependentEdits() {
+        val app = RuntimeEnvironment.getApplication()
+        val editor = IslandPlayground.editor(app)
+        val live = SettingsRepository(app)
+        val first = SettingsRepository.KEY_ISLAND_SHOW_GLOW
+        val second = SettingsRepository.KEY_ISLAND_BALANCE_COMPACT
+        val batch = editor.edit()
+        batch.clear().putBoolean(first, true).apply()
+        live.putBoolean(first, false)
+        batch.putBoolean(second, true).apply()
+        assertTrue(live.contains(first))
+        assertFalse(live.getBoolean(first, true))
+
+        IslandPlayground.start()
+        val draft = editor.edit()
+        draft.putBoolean(first, true).apply()
+        assertTrue(IslandPlayground.hasDraft.value)
+        val review = requireNotNull(IslandPlayground.review(app))
+        assertTrue(IslandPlayground.applyChanges(app, review, setOf(first)))
+        assertFalse(IslandPlayground.hasDraft.value)
+        live.putBoolean(first, false)
+        draft.putBoolean(second, false).apply()
+        assertFalse(editor.getBoolean(first, true))
+        IslandPlayground.stop()
+        assertFalse(IslandPlayground.hasDraft.value)
+        assertTrue(live.getBoolean(second, false))
+    }
+
     @Test fun applyOnlySelectedReviewKeepsOtherDraftValuesAndNeverTransfersSystemFlags() {
         val app = RuntimeEnvironment.getApplication()
         val live = SettingsRepository(app)
@@ -42,6 +70,25 @@ class IslandPlaygroundTest {
         assertFalse(live.isIslandSuppressSystemHeadsUpEnabled())
         IslandPlayground.stop()
         assertEquals("smooth", live.getIslandAnimationStyle())
+    }
+
+    @Test fun visibilityDraftRespectsLegacyPreferenceAndRejectsAnExternalRestore() {
+        val app = RuntimeEnvironment.getApplication()
+        val live = SettingsRepository(app)
+        val legacy = SettingsRepository.KEY_ISLAND_HIDE_WHEN_SCREEN_OFF
+        live.putBoolean(legacy, false)
+        IslandPlayground.start()
+        val editor = SettingsRepository.islandEditor(app)
+        editor.setIslandShowWhen(SettingsRepository.ISLAND_SHOW_WHEN_SCREEN_ON)
+        val review = requireNotNull(IslandPlayground.review(app))
+        assertEquals(SettingsRepository.ISLAND_SHOW_WHEN_ALWAYS, review.changes.single().displayBefore)
+
+        live.putBoolean(legacy, true)
+        assertFalse(IslandPlayground.applyChanges(app, review, review.ids))
+        assertEquals(1, requireNotNull(IslandPlayground.review(app)).conflictCount)
+        assertFalse(live.contains(SettingsRepository.KEY_ISLAND_SHOW_WHEN))
+        assertEquals(SettingsRepository.ISLAND_SHOW_WHEN_UNLOCKED, live.getIslandShowWhen())
+        assertEquals(SettingsRepository.ISLAND_SHOW_WHEN_SCREEN_ON, editor.getIslandShowWhen())
     }
 
     @Test fun staleReviewAndIndependentEditsCannotOverwriteLiveSettings() {

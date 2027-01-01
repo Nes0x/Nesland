@@ -276,7 +276,8 @@ def validate_file(file_path, base_strings, auto_fix=False):
     return issues_found, file_modified
 
 def check_or_update_locales_config(res_dir, auto_fix=False):
-    config_file = os.path.abspath(os.path.join(res_dir, "../../../../../nesland-island-kit/island-cards-core/src/main/res/xml/island_kit_locales_config.xml"))
+    kit = os.environ.get("ISLAND_KIT_DIR", os.path.join(res_dir, "../../../../../nesland-island-kit"))
+    config_file = os.path.abspath(os.path.join(kit, "island-cards-core/src/main/res/xml/island_kit_locales_config.xml"))
     if not os.path.exists(config_file):
         return
 

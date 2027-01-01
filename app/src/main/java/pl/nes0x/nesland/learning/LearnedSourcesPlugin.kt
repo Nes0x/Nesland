@@ -36,11 +36,40 @@ import com.sameerasw.essentials.island.ui.components.islandAccent
 import com.sameerasw.essentials.services.NotificationListener
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import com.sameerasw.essentials.utils.AppUtil
+import com.sameerasw.essentials.utils.CarConnectionMonitor
+import java.util.concurrent.CopyOnWriteArraySet
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/** The editor observes every app. Runtime rules only need events from their own packages.
+ * Filter before conflation so a burst from another app cannot mask a removal. */
+internal class LearnedNotificationChanges {
+    private val observers = CopyOnWriteArraySet<(String?) -> Unit>()
+
+    fun invalidate(packageName: String? = null) {
+        observers.forEach { it(packageName) }
+    }
+
+    fun observe(packages: Set<String>? = null, driving: Boolean = false) = callbackFlow<Unit> {
+        val changed: (String?) -> Unit = { name ->
+            if (name == null || packages == null || name in packages) trySend(Unit)
+        }
+        val carChanged: (Boolean) -> Unit = { trySend(Unit) }
+        observers.add(changed)
+        if (driving) CarConnectionMonitor.addListener(carChanged)
+        trySend(Unit)
+        awaitClose {
+            observers.remove(changed)
+            if (driving) CarConnectionMonitor.removeListener(carChanged)
+        }
+    }.conflate()
+}
 
 /** Source presets share a read-only text fallback. The coordinator gives native items precedence. */
 internal class LearnedSourcesPlugin : BaseIslandPlugin() {
@@ -107,14 +136,11 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             return
         }
         val request = selection(raw)
-        // Driving state can change independently of the notification stream.
-        if (request == observed && !request.hideWhileDriving) return
+        if (request == observed) return
         observer?.cancel()
-        if (request != observed) {
-            // Withdraw obsolete text and actions before decoding replacement filters.
-            observed = request
-            update(emptyList(), emptyList(), raw)
-        }
+        // Withdraw obsolete text and actions before decoding replacement filters.
+        observed = request
+        update(emptyList(), emptyList(), raw)
         observer = owner.scope.launch {
             val rules = withContext(Dispatchers.Default) {
                 val timerApps = request.selectedTimerApps?.let {
@@ -129,7 +155,8 @@ internal class LearnedSourcesPlugin : BaseIslandPlugin() {
             val patterns = rules.mapTo(hashSetOf()) { it.pattern }
             val hideWhileDriving = request.hideWhileDriving && rules.any { it.source == LearnedSource.NAVIGATION }
             val drivingRules = if (hideWhileDriving) rules.filterNot { it.source == LearnedSource.NAVIGATION } else rules
-            NotificationListener.learnedNotificationChanges.collectLatest {
+            val packages = patterns.mapTo(hashSetOf()) { it.packageName }
+            NotificationListener.learnedChanges.observe(packages, hideWhileDriving).collectLatest {
                 val listener = NotificationListener.instance
                 val matches = if (listener == null || !allowed()) emptyList() else withContext(Dispatchers.IO) {
                     val active = if (hideWhileDriving && AppUtil.isAndroidAutoRunning(owner.service)) drivingRules else rules

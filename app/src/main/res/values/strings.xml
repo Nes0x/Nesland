@@ -2372,4 +2372,5 @@
     <string name="release_120_sources_body">Better alarm and timer refresh, Google Sports recognition, NFC and flashlight controls on supported devices.</string>
     <string name="release_120_reliability_title">Stability and performance</string>
     <string name="release_120_reliability_body">Improved Island recovery and status bar hiding after unlock; fewer unnecessary refreshes.</string>
+    <string name="release_120_refresh_body">The Island recovers after unlock, refreshes fewer sources in the background and protects your changes when you edit a rule or apply settings.</string>
 </resources>

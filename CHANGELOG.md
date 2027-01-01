@@ -2,69 +2,16 @@
 
 ## Unreleased
 
-- Present a concise seven-topic 1.2.0 release summary, separate from individual feature highlights and previous releases.
+### 1.2.0 candidate
 
-- Organize display timing into shared preview, expanded view and icon panels, with a separate page for app-specific durations. Preserve existing settings, copied links and search behavior.
-
-- Unify contextual help across settings and sources. Keep concise summaries visible, details in one contextual dialog, and real warnings prioritized.
-
-- Review Playground setting changes by category and apply all or a selected subset. Keep unselected drafts isolated, reject stale reviews and unsupported settings, and never save sample activities.
-- Default Island icon colors to the primary wallpaper theme accent while retaining explicit palette choices.
-
-- Show the Daily overview and Vibrations master switches only on their parent settings pages. Unavailable child links lead back to the parent without repeating the master control. Distinguish bottom panels from pages using upward and rightward chevrons.
-
-- Open complex settings categories as real detail pages and keep simpler groups as swipe-dismissable panels. Show animation controls directly on their page, so pickers no longer stack over category sheets. Preserve camera settings, master gates, search and Back navigation.
-
-- Organize Daily overview, Visibility, Touch and gestures, and Vibrations into the shared categorized settings panels. Keep master switches, permission recovery, controls and older links intact.
-
-- Organize Position and size into five category sheets and share the category panel component with Visuals. Keep preview controls and camera auto-alignment at page scope, and retain settings and deep links.
-
-- Organize Island appearance into swipe-dismissable layout, colors, background, outline/light effects and animation panels. Preserve preview controls, setting keys, search and deep links.
-
-- Simplify English and Polish text for Island settings, notification rules, permissions, diagnostics, backups and compatibility mode. Search still recognizes the previous names for Playground and Notification tracking.
-
-- Keep manual compatibility pause responsive after reconnecting to the current settings store.
-- Recover registered overlay layers after wake or a configuration change. Recheck touch and gesture windows independently and keep retries bounded by the current visibility and compatibility rules.
-- Try Island settings and sample activities in Playground mode. Search opens the switch. Sample controls use local data, and leaving restores the latest live items and existing automation hides without saving the draft.
-- Align countdowns with clock boundaries and keep unchanged timer items stable. Stop refreshing inactive samples and use alarm changes, expiry and recovery deadlines for the daily overview.
-- Ignore unrelated number ranges in Google Sports, clear outdated learned matches on filter changes and recheck access for NFC and flashlight controls.
-- Choose an automatic wallpaper color, primary, secondary, accent or neutral system palette role for Island icons and themed surfaces. Previews, shared presets and the in-place Playground use the same palette roles. Find this option alongside icon colors in Tasker. Older Android versions use available wallpaper and default palette colors.
-
-- Reconcile selected status bar icon masks and static hiding after screen wake or unlock without clearing unrelated requests or repeating the density workaround. On an unlocked SystemUI that still visibly shows a requested hidden icon, replay that icon flag once. Respect the locked-only setting.
-- Stop Wi-Fi, VPN and signal listeners when their features are off. Playground network samples use the selected filters without requesting phone access or reading live connections.
-- Coalesce status bar preference and connectivity events, avoid unchanged smart icon blacklist and battery percentage writes, and run fallback network checks only when a smart rule is enabled. Explicit wake recovery still reads live state.
-- Observe home wallpaper colors while the Island or a preview is visible. Apply the fixed palette consistently to glyphs, themed notification bubbles, colored capsules and their previews without recoloring photos or original app icons.
-
-- Apply extraction presets in one edit, preview the matching notification and require a direct tap to open it. Respect parent channel visibility rules.
-- Share alarm reads and refresh timing across the Island and daily overview. Stop showing expired alarms even during a slow lookup and reject contradictory alarm records.
-- Centralize source status and alarm diagnostics in Errors and warnings. Reflect actual service connections and recheck access when confirming NFC and flashlight changes.
-
-- Offer an explicitly confirmed experimental OFF-only Shizuku/Porter flashlight tap action for camera-restricted or read-only devices. Verify the current physical camera and torch state, send at most one compatible privileged request, and verify OFF; retain the camera and brightness safety blocks and report actual failed attempts in Island health.
-
-- Present the complete multimedia source settings in the same swipe-dismissable panel as other sources. Keep the original media style carousel, existing options, preview action, and compatible deep links.
-
-- Add a local flashlight capsule/line tap preference: expand, turn off on devices with safe native control, or open Quick Settings. Restrict destructive actions to actual source taps, and retain read-only hardware safeguards.
-- Remove the redundant health-page introduction and use matching source icons in the detailed source status list.
-
-- Add an optional authorized, read-only SystemUI flashlight state fallback for camera-restricted or unavailable native observation. Reject unknown states, retain hardware safety blocks on camera controls, and report unavailable privileged observation in Island health.
-
-- Organize Errors and warnings around actual issues, diagnostic tools, and reports. Move crash reports and issue reporting out of Settings; redirect legacy links and contextual help shortcuts. Link missing permissions to their existing settings, and avoid duplicated capability and permission checklists.
-- Keep an unchanged, verified alarm visible during refresh; publish only when its presentation or actual action changes. Clear invalid or expired alarms and respect a lost privileged connection.
-
-- Centralize Island diagnostics in Errors and warnings, removing duplicate clock and custom-element tools and moving detailed blur checks to the health page. Legacy Creator diagnostic links open the health page.
-
-- Invalidate the verified alarm cache after clock changes and clock-app exit; keep an explicitly enabled recovery session active through alarm replacement, cancellation and transient read failures. Refresh the Island and daily overview consistently.
-
-- Choose an icon and opt in to opening the current notification by tapping a custom tracking pill; native learned sources remain unchanged.
-
-- Recover genuine clock alarms on multi-profile devices only after verifying both pending-intent creators against the local clock app UID. Keep ambiguous and foreign-profile alarms hidden.
-
-- Add an Island health panel with read-only capability and source checks, categorized errors, warnings and intentional restrictions, direct recovery actions, local crash reports, clock/element/frame diagnostics and a copyable summary without notification content.
-- Use the verified next-alarm recovery path in both the standalone alarm indicator and daily overview, and allow a deliberate read-only Shizuku check when the standard API reports no alarm.
-- Request NFC disable through the authorized Shizuku/Porter NFC service, fall back only when the interface is unavailable, and verify actual OFF rather than treating a transition as success.
-- Add a dedicated three-step notification tracking rule editor, recommended and other notifications, optional matching text and ongoing-only filters, and per-rule previews. Existing learned source rules retain their behavior.
-- Teach the Island a notification type from Google Sports, navigation, timers or live updates, preview the actual text and optionally extract a fragment using a safe regular expression and a custom template. Manage, pause, edit or forget learned types locally. Native recognized views take precedence.
-- Evaluate alternative sports-score candidates instead of discarding the notification after the first unrelated number pair.
+- Teach the Island to recognize notifications from timers, navigation, live updates and Google Sports. Create custom rules with text filters, ongoing-only matching, RE2 extraction, previews, icons and an optional direct tap to open the current notification. Check for conflicting edits before replacing a rule.
+- Try Island settings with simulated activities in Playground. Review changes by category and keep all or selected settings. Preserve independent edits, live automation state and device-only permissions.
+- Find source availability, permission recovery, local diagnostics, crash reports and issue reporting under Island > Errors and warnings. Older links still work.
+- Group placement, appearance, daily overview, visibility, timing, gestures and vibration settings by task. Use dedicated pages for complex options, a sheet for media settings and shared contextual help in English and Polish.
+- Choose a wallpaper palette role for Island icons and previews, including through Tasker. The primary theme accent is the default. Preserve existing color modes, app logos and photos.
+- Share verified next-alarm readings between the Island and daily overview. Refresh after clock changes, reject ambiguous profiles and offer a manual read-only recovery check. Improve timer countdowns and Google Sports score recognition.
+- Verify NFC and flashlight switch-off requests on supported devices. Keep privileged controls local and optional, including explicit confirmation for the experimental flashlight fallback.
+- Recover detached overlays and selected status bar settings after unlock. Reduce unnecessary source refreshes, background network listeners and screen-off work.
 
 ## 1.1.0
 

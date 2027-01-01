@@ -166,10 +166,12 @@ private fun BitmapContent(bmp: Bitmap?, fallbackRes: Int?, tint: Color?) {
                 bitmap = remember(bmp) { bmp.asImageBitmap() },
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                colorFilter = if (tint != null) ColorFilter.tint(tint, BlendMode.SrcIn) else when (themedMode) {
-                    AppIconUtil.ThemedMode.MONO -> ColorFilter.tint(iconColor, BlendMode.SrcIn)
-                    AppIconUtil.ThemedMode.DUO -> duotoneFilter(iconColor)
-                    null -> null
+                colorFilter = remember(tint, themedMode, iconColor) {
+                    if (tint != null) ColorFilter.tint(tint, BlendMode.SrcIn) else when (themedMode) {
+                        AppIconUtil.ThemedMode.MONO -> ColorFilter.tint(iconColor, BlendMode.SrcIn)
+                        AppIconUtil.ThemedMode.DUO -> duotoneFilter(iconColor)
+                        null -> null
+                    }
                 },
                 modifier = Modifier.fillMaxSize(),
             )

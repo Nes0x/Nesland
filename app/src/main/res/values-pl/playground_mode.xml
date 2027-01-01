@@ -63,4 +63,5 @@
     <string name="playground_apply_note_body">Zastosuj wszystkie lub wybrane ustawienia bez zapisywania przykładowych aktywności.</string>
     <string name="playground_color_note">Główny akcent domyślnie</string>
     <string name="playground_color_note_body">Wyspa domyślnie używa głównego akcentu motywu. Zapisane wybory kolorów pozostają bez zmian.</string>
+    <string name="playground_no_changes">Te ustawienia są już zgodne z zapisaną konfiguracją.</string>
 </resources>

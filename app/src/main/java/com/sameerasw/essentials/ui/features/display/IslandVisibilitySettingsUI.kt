@@ -8,10 +8,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -22,6 +19,7 @@ import com.sameerasw.essentials.translation.translatedStringResource as stringRe
 import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.pickers.SegmentedPicker
+import com.sameerasw.essentials.ui.features.display.sheets.rememberIslandShowWhen
 import com.sameerasw.essentials.ui.modifiers.CopyLinkHost
 import com.sameerasw.essentials.ui.modifiers.highlight
 import com.sameerasw.essentials.ui.modifiers.linkKey
@@ -36,8 +34,6 @@ import pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels
 internal fun IslandVisibilityDefaults(viewModel: MainViewModel, highlightSetting: String?) {
     val context = LocalContext.current
     val view = LocalView.current
-    val previewSettings = remember { SettingsRepository.islandEditor(context) }
-    var showWhen by remember(previewSettings) { mutableStateOf(previewSettings.getIslandShowWhen()) }
 
     NeslandSettingsCategoryPanels(
         categories = IslandVisibilityCategory.entries,
@@ -47,6 +43,8 @@ internal fun IslandVisibilityDefaults(viewModel: MainViewModel, highlightSetting
         RoundedCardContainer {
             when (category) {
                 IslandVisibilityCategory.Screen -> {
+                    val settings = remember(context) { SettingsRepository.islandEditor(context) }
+                    val showWhen = rememberIslandShowWhen(settings)
                     CopyLinkHost(modifier = Modifier.fillMaxWidth().highlight("island_show_when", sheetHighlight, aliases = setOf("island_hide_when_screen_off", "island_show_when_always_picker")).background(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.shapes.extraSmall).padding(top = 12.dp)) {
                         Column() {
                             TranslatableText(
@@ -68,10 +66,7 @@ internal fun IslandVisibilityDefaults(viewModel: MainViewModel, highlightSetting
                             SegmentedPicker(
                                 items = showWhenOptions,
                                 selectedItem = showWhen,
-                                onItemSelected = {
-                                    showWhen = it
-                                    previewSettings.setIslandShowWhen(it)
-                                },
+                                onItemSelected = settings::setIslandShowWhen,
                                 labelProvider = { showWhenLabels[it].orEmpty() },
                                 title = R.string.island_show_when_title,
                                 modifier = Modifier.fillMaxWidth().linkKey("island_show_when_always_picker"),

@@ -85,7 +85,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
     }
     // Drop live text and unsubscribe on pause. Keep only the rule draft and selected key.
     val snapshot = if (editing && resumed) produceState(emptyList<LearnedSample>(), refresh) {
-        NotificationListener.learnedNotificationChanges.collectLatest {
+        NotificationListener.learnedChanges.observe().collectLatest {
             value = withContext(Dispatchers.IO) { NotificationListener.instance?.learnedSamples().orEmpty() }
         }
     }.value else emptyList()
@@ -125,6 +125,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
         return true
     }
     fun reset() {
+        rules = LearnedSources.rules(settings)
         source = null; original = null; draft = null; selectedKey = null
         step = RuleEditorSection.CONTENT; query = ""; error = null
     }
@@ -173,8 +174,13 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
             if (needsLive && (live == null || !current.accepts(live) || current.render(live) == null)) {
                 error = R.string.learn_sample_gone
             } else {
-                val next = LearnedSources.upsert(LearnedSources.rules(settings).filterNot { it.identity == original?.identity }, current)
-                if (write(next)) reset()
+                val latest = LearnedSources.rules(settings)
+                if (!LearnedSources.targetsUnchanged(rules, latest, original, current)) {
+                    error = R.string.learn_changed
+                } else {
+                    val next = LearnedSources.upsert(latest.filterNot { it == original }, current)
+                    if (write(next)) reset()
+                }
             }
             saving = false
         }
@@ -229,7 +235,12 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                 LearnedRuleCard(saved, label(saved),
                     onEdit = { start(saved.source, saved) },
                     onToggle = { enabled ->
-                        write(LearnedSources.rules(settings).map { if (it.identity == saved.identity) it.copy(enabled = enabled) else it })
+                        val latest = LearnedSources.rules(settings)
+                        if (saved in latest) write(latest.map { if (it == saved) it.copy(enabled = enabled) else it })
+                        else {
+                            rules = latest
+                            error = R.string.learn_changed
+                        }
                     })
             }
             if (initialSource == null) {
@@ -344,7 +355,7 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
                                 it.filter.isNotBlank() || it.fields != com.sameerasw.essentials.domain.model.ScoreField.entries.toSet()
                             }) Text(stringResource(R.string.learn_sports_restriction), style = MaterialTheme.typography.bodySmall)
                         rules.firstOrNull { it.identity == rule.identity && it.identity != original?.identity }?.let {
-                            Text(stringResource(R.string.learn_replaces, stringResource(it.source.label)), color = MaterialTheme.colorScheme.error)
+                            Text(stringResource(R.string.learn_replaces, it.name.ifBlank { stringResource(it.source.label) }), color = MaterialTheme.colorScheme.error)
                         }
                         if (original != null) TextButton(enabled = !saving, onClick = { confirmDelete = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
                             Icon(painterResource(R.drawable.rounded_delete_24), null)
@@ -369,7 +380,9 @@ private fun LearnedSourcesSheet(initialSource: LearnedSource?, dismiss: () -> Un
         title = { Text(stringResource(R.string.island_rule_delete_confirm)) },
         confirmButton = { NeslandDialogPrimaryButton(onClick = {
             confirmDelete = false
-            if (write(LearnedSources.rules(settings).filterNot { it.identity == original?.identity })) reset()
+            val latest = LearnedSources.rules(settings)
+            if (latest.none { it == original }) error = R.string.learn_changed
+            else if (write(latest.filterNot { it == original })) reset()
         }, destructive = true) { Text(stringResource(R.string.action_delete)) } },
         dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
     )

@@ -2220,4 +2220,5 @@
     <string name="release_120_sources_body">Lepsze odświeżanie alarmów i minutników, rozpoznawanie Google Sports oraz sterowanie NFC i latarką na obsługiwanych urządzeniach.</string>
     <string name="release_120_reliability_title">Stabilność i wydajność</string>
     <string name="release_120_reliability_body">Lepsze przywracanie wyspy i ukrywanie paska stanu po odblokowaniu. Mniej zbędnych odświeżeń.</string>
+    <string name="release_120_refresh_body">Wyspa wraca po odblokowaniu i rzadziej odświeża źródła w tle. Przy edycji reguł i zapisie ustawień sprawdza, czy nie zmieniły się w innym miejscu.</string>
 </resources>

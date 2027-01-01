@@ -63,4 +63,5 @@
     <string name="playground_apply_note_body">Apply all or selected changes without saving sample activities.</string>
     <string name="playground_color_note">Primary accent by default</string>
     <string name="playground_color_note_body">The Island uses the primary wallpaper theme accent by default. Existing explicit colors remain unchanged.</string>
+    <string name="playground_no_changes">These settings already match your saved configuration.</string>
 </resources>

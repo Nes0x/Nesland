@@ -326,7 +326,7 @@ class IslandCoordinator(
     private val spec = MutableStateFlow(IslandLayoutSpec())
     private val showRing = MutableStateFlow(false)
 
-    private var isScreenOff = false
+    private var isScreenOff = service.getSystemService(PowerManager::class.java)?.isInteractive == false
     private var isLandscape = false
     private var colorRevision by mutableIntStateOf(0)
     private var isFullscreenApp = false
@@ -337,7 +337,7 @@ class IslandCoordinator(
     private fun readPolicy() = IslandDisplayPolicy(DisplayRule.read(settings.getString(SettingsRepository.KEY_ISLAND_DISPLAY_RULES_V1)))
     private var policy = readPolicy()
 
-    private var defaults = settings.islandHiding()
+    private var defaults = persistentSettings.islandHiding()
     private var heldNotificationSource: String? = null
 
     private fun ActiveNotificationAlert.ruleContent(): NotificationContent {
@@ -706,13 +706,18 @@ class IslandCoordinator(
             closeUnavailablePanel()
             val shouldRun = settings.isIslandEnabled() && (!isWindowSuppressed || IslandShade.isOpen ||
                 edgeEnabled(if (running) IslandShade.gestures else NotificationGestures.load(settings)))
-            if (shouldRun) start() else stop(animate = true)
-            if (running) {
-                applyConfig()
-                applySuppression()
-                if (shouldRun && !hiding) windowHost.revalidate()
-                plugins.forEach { it.refresh() }
+            if (!shouldRun) {
+                stop(animate = true)
+                return@Runnable
             }
+            val wasRunning = running
+            start()
+            if (!running) return@Runnable
+            // start() installs the layout and BaseIslandPlugin.start already refreshes each source.
+            if (wasRunning) applyConfig()
+            applySuppression()
+            if (!hiding) windowHost.revalidate()
+            if (wasRunning) plugins.forEach { it.refresh() }
         }
     }
 
@@ -911,8 +916,14 @@ class IslandCoordinator(
 
     private fun setStill(still: Boolean) {
         if (IslandStillness.set(still) && running) {
-            // Notification icons do not depend on stillness. Avoid another Android snapshot.
-            plugins.forEach { if (it !== notifications) it.refresh() }
+            // Only these sources read isStill while building their items or scheduling ticks.
+            // Composables observing the stillness flow already update independently.
+            plugins.forEach { plugin ->
+                when (plugin) {
+                    is TimeBatteryPlugin, is TimerPlugin, is CallPlugin, is CaffeinatePlugin,
+                    is MediaPlugin, is StarlinkPlugin -> plugin.refresh()
+                }
+            }
         }
     }
 
@@ -1104,7 +1115,7 @@ class IslandCoordinator(
     fun onConfigurationChanged() {
         notificationEdge.invalidateDisplayGeometry()
         colorRevision++
-        defaults = settings.islandHiding()
+        defaults = persistentSettings.islandHiding()
         val landscape = service.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         if (landscape != isLandscape) {
             notifications.endReading()
@@ -1141,7 +1152,6 @@ class IslandCoordinator(
             notificationEdge.remove()
             windowHost.detach()
             stop()
-            latestItems.clear()
             controller.collapseImmediately()
         } else {
             // Recreate from each plugin's current state, not queued requests or a prior popup.
@@ -1267,6 +1277,9 @@ class IslandCoordinator(
         // Fails until the accessibility service is connected; onServiceConnected calls updateState() again.
         if (!attached) {
             running = false
+            mainHandler.removeCallbacks(lockPoll)
+            clearWidthTracking()
+            IslandShade.onOpenChanged = null
             notificationEdge.remove()
             revealing = false
             runCatching { service.contentResolver.unregisterContentObserver(animationScaleObserver) }
@@ -1367,6 +1380,9 @@ class IslandCoordinator(
         applyPreviewStage()
     }
 
+    // A renderer notification may represent a draft, an applied selection or an
+    // external edit hidden by that draft. Reconcile only the affected live owners on exit.
+    private val deferredRenderKeys = mutableSetOf<String>()
     private var renderedSession: Long? = null
     private val playgroundItemsActive get() = renderedSession != null
     private var playgroundSnapshot: PlaygroundItems.Snapshot? = null
@@ -1424,11 +1440,19 @@ class IslandCoordinator(
             if (token == null) {
                 // Restore configuration first. Publish the current live set once, with
                 // lifecycle delivery still muted until the baseline is complete.
+                defaults = persistentSettings.islandHiding()
                 applyConfig()
                 applyVisibilityRules()
+                applyUpdateOnly()
                 controller.setPlayground(null)
+                if (!settings.isIslandDismissibleEnabled()) controller.restoreIsland()
                 renderedSession = null
                 applySuppression()
+                if (SettingsRepository.KEY_ISLAND_EXPANDED_TIMEOUT_MS in deferredRenderKeys) notifications.onTimingChanged()
+                plugins.forEach { plugin ->
+                    if (plugin.settingKeys.any(deferredRenderKeys::contains)) plugin.refresh()
+                }
+                deferredRenderKeys.clear()
                 // Seed the real stage and unchanged owners silently. Otherwise the first
                 // real expansion or activity stop would be consumed as the initial value.
                 lifecycleTracker.reset()
@@ -1640,13 +1664,14 @@ class IslandCoordinator(
     private val endReveal = Runnable {
         revealing = false
         applySuppression()
-        if (!isContentSuppressed && !hiding) {
+        if (!isContentSuppressed && !hiding && !playgroundActive && !playgroundItemsActive) {
             notifications.onSuppressionChanged(false)
         }
     }
 
     private fun stop(animate: Boolean = false) {
         if (playgroundActive) IslandPlayground.stop()
+        deferredRenderKeys.clear()
         if (playgroundItemsActive) {
             closePlaygroundSamples()
             controller.setSuppressed(true)
@@ -1691,13 +1716,9 @@ class IslandCoordinator(
         }
         scope?.cancel()
         scope = null
-        mainHandler.removeCallbacks(widthRelayout)
-        mainHandler.removeCallbacks(holdTick)
+        latestItems.clear()
         controller.setUserHold(false)
-        CompactCellWidths.onChange = null
-        controller.compactCellWidth = { 1f }
-        controller.compactBubbleWidth = { cells, _ -> cells.toFloat() }
-        CompactSideLimits.set(Int.MAX_VALUE, Int.MAX_VALUE)
+        clearWidthTracking()
         windowHost.detach()
         IslandShade.onOpenChanged = null
         shadeWindow.dismiss()
@@ -1856,7 +1877,27 @@ class IslandCoordinator(
 
     private var statusBarPollJob: Job? = null
 
-    private fun startStatusBarPoll() {
+    private fun clearWidthTracking() {
+        mainHandler.removeCallbacks(widthRelayout)
+        CompactCellWidths.onChange = null
+        controller.compactCellWidth = { 1f }
+        controller.compactBubbleWidth = { cells, _ -> cells.toFloat() }
+        CompactSideLimits.set(Int.MAX_VALUE, Int.MAX_VALUE)
+        statusBarPollJob?.cancel()
+        statusBarPollJob = null
+        pendingStatusBarEdges = null
+        statusBarEdges = null
+    }
+
+    private fun syncStatusBarPoll(suppressed: Boolean) {
+        if (!running || isScreenOff || hiding || suppressed || !settings.isIslandStatusBarAwareWidthEnabled()) {
+            statusBarPollJob?.cancel()
+            statusBarPollJob = null
+            pendingStatusBarEdges = null
+            return
+        }
+        if (statusBarPollJob?.isActive == true) return
+        StatusBarLayoutUtil.ensureFlags(service)
         statusBarPollJob = scope?.launch {
             while (isActive) {
                 pollStatusBar()
@@ -1882,7 +1923,7 @@ class IslandCoordinator(
     }
 
     private fun applyStatusBarAwareWidth() {
-        statusBarPollJob?.cancel()
+        syncStatusBarPoll(isContentSuppressed)
         controller.compactFits = ::fitsCompactWidth
         controller.compactCellWidth = ::compactCellUnits
         controller.compactBubbleWidth = { cells, split ->
@@ -1895,13 +1936,8 @@ class IslandCoordinator(
         }
         if (!settings.isIslandStatusBarAwareWidthEnabled()) {
             statusBarEdges = null
-            pendingStatusBarEdges = null
-            publishSideLimits()
-            return
         }
         publishSideLimits()
-        StatusBarLayoutUtil.ensureFlags(service)
-        startStatusBarPoll()
     }
 
     private var compactMaxWidthPx = Int.MAX_VALUE
@@ -1967,6 +2003,7 @@ class IslandCoordinator(
     private fun applySuppression() {
         closeUnavailablePanel()
         val contentSuppressed = isContentSuppressed
+        syncStatusBarPoll(contentSuppressed)
         if (playgroundItemsActive) {
             if (contentSuppressed || isScreenOff) playgroundTicker?.cancel()
             else if (playgroundTicker?.isActive != true) updatePlaygroundSamples()
@@ -2027,6 +2064,7 @@ class IslandCoordinator(
         }
         val baseKey = key.substringBefore('@')
         if (IslandRenderSettings.accepts(key) && (playgroundActive || playgroundItemsActive)) {
+            if (running) deferredRenderKeys.add(baseKey)
             if (playgroundActive && running) {
                 when (baseKey) {
                     SettingsRepository.KEY_ISLAND_PREVIEW_STAGE -> applyPreviewStage()
@@ -2048,7 +2086,7 @@ class IslandCoordinator(
         if (baseKey == SettingsRepository.KEY_ISLAND_BUBBLE_PREFIX + "notifications" ||
             baseKey == SettingsRepository.KEY_ISLAND_SECONDARY_BUBBLE
         ) {
-            defaults = settings.islandHiding()
+            defaults = persistentSettings.islandHiding()
             refreshRules()
             updateState()
         }
@@ -2064,7 +2102,7 @@ class IslandCoordinator(
             SettingsRepository.KEY_ISLAND_KEEP_ON_LANDSCAPE, SettingsRepository.KEY_ISLAND_KEEP_IN_FULLSCREEN,
             SettingsRepository.KEY_ISLAND_HIDE_IN_OWNER_APP, SettingsRepository.KEY_ISLAND_HIDE_MEDIA_IN_OWNER_APP,
             SettingsRepository.KEY_ISLAND_NAVIGATION_HIDE_IN_APP -> {
-                defaults = settings.islandHiding()
+                defaults = persistentSettings.islandHiding()
                 refreshRules()
                 updateState()
             }

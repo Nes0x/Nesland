@@ -54,6 +54,7 @@ internal fun PlaygroundReviewSheet(
                 style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(if (exiting) R.string.playground_review_exit_body else R.string.playground_review_body),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (!review.hasEdits) Text(stringResource(R.string.playground_no_changes))
             if (review.unavailableCount > 0) Text(stringResource(R.string.playground_unavailable_changes, review.unavailableCount),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
             if (review.conflictCount > 0) Text(stringResource(R.string.playground_conflicting_changes, review.conflictCount),
@@ -74,8 +75,9 @@ internal fun PlaygroundReviewSheet(
                         Text(stringResource(if (selected == review.ids) R.string.playground_deselect_all else R.string.playground_select_all))
                     }
                 }
-                review.changes.groupBy { it.category }.forEach { (category, rows) ->
-                    val ids = rows.mapTo(linkedSetOf()) { it.id }
+                val categories = remember(review) { review.changes.groupBy { it.category } }
+                categories.forEach { (category, rows) ->
+                    val ids = remember(rows) { rows.mapTo(linkedSetOf()) { it.id } }
                     val selectedCount = ids.count { it in selected }
                     val open = category in expanded
                     Surface(shape = RoundedCornerShape(NeslandTokens.CardCorner), color = MaterialTheme.colorScheme.surfaceContainer) {

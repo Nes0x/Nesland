@@ -18,6 +18,9 @@ Use the same signed APK, device, refresh rate, brightness, battery saver, temper
 11. Alternate two transfers and update one faster than four times per second. Repost it as a silent install, then as a normal alert. Check that the spinner disappears, the second transfer stays usable and stale buttons cannot fire.
 12. Compare a running countdown with its clock notification across 1:00, 0:01 and overtime. Pause every timer and check for idle wakeups. Rotate during a large Creator image load, replace its page and check for stale images and retained bitmaps.
 
+13. During a Playground slider drag, verify that opening the review is the first operation to validate the entire draft. Apply a bubble setting, leave the session and check the corresponding live source. Repeat with an independent Tasker edit.
+14. With status bar width detection enabled, check that screen off and suppression suspend accessibility tree reads. Repeated layout changes should leave one polling job. Confirm that disabling Starlink unregisters Wi-Fi observation and changing networks discards the previous response.
+
 ## Quick panel reference frames
 
 These Compose captures use synthetic notifications on an API 34 Robolectric window. During an upward swipe, the panel and its contents should shrink together. Reversing the gesture before release should restore the first frame. The figures show geometry and opacity only.

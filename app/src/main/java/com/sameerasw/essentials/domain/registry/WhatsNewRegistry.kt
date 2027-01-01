@@ -690,6 +690,27 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_refresh_24, R.string.release_120_reliability_title, R.string.release_120_reliability_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 102,
+            items = listOf(
+                WhatsNewItem(ISLAND, pl.nes0x.nesland.playground.IslandPlayground.SETTING),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    pl.nes0x.nesland.learning.LEARN_SETTINGS_LINK),
+                WhatsNewItem(ISLAND, "island_entry_alarm"),
+                WhatsNewItem(ISLAND, "island_brief_show_alarm"),
+                WhatsNewItem(ISLAND, "island_entry_flashlight"),
+                WhatsNewItem(ISLAND, FlashlightTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_nfc"),
+                WhatsNewItem(ISLAND, NfcTap.KEY),
+                WhatsNewItem(ISLAND, "island_entry_starlink"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_BEHAVIOR_FEATURE_ID, "island_show_when"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_icon_material_you_title"),
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_refresh_24, R.string.release_120_reliability_title, R.string.release_120_refresh_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0
@@ -714,11 +735,16 @@ object WhatsNewRegistry {
     // or individual highlight registrations into the current-version sheet.
     private const val CURRENT_RELEASE_SUMMARY_REVISION = 101
 
-    val latestSummary: List<WhatsNewNote> get() =
-        summaryForUpdate(CURRENT_RELEASE_SUMMARY_REVISION - 1)
+    // Keep the curated topic order when a later batch updates an existing topic.
+    val latestSummary: List<WhatsNewNote> by lazy {
+        val topics = linkedMapOf<Int, WhatsNewNote>()
+        batches.filter { it.revision >= CURRENT_RELEASE_SUMMARY_REVISION }
+            .forEach { batch -> batch.notes.forEach { topics[it.title] = it } }
+        topics.values.toList()
+    }
 
     internal fun releaseSummaryForUpdate(readThrough: Int): List<WhatsNewNote> =
-        if (readThrough >= latestRevision) emptyList() else latestSummary
+        if (readThrough >= CURRENT_RELEASE_SUMMARY_REVISION) summaryForUpdate(readThrough) else latestSummary
 
     internal fun latestNotes(batches: List<WhatsNewBatch>): List<WhatsNewNote> =
         batches.filter { it.notes.isNotEmpty() }.maxByOrNull { it.revision }?.notes.orEmpty()

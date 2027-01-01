@@ -114,6 +114,12 @@ class PendingClockAlarmTest {
         assertEquals(tomorrow, PendingClockAlarm.earliest(data, setOf(clock), now, zone))
     }
 
+    @Test fun contradictoryTriggerTimesNeverConfirmAnAlarm() {
+        val data = dump(record(1, clock, time(23, 10, 0)))
+        val malformed = data.replace("   operation=", "    triggerTime=2026-12-23 11:00:00.000\n   operation=")
+        assertNull(PendingClockAlarm.scan(malformed, setOf(clock), now, zone))
+    }
+
     @Test fun ambiguousOrForeignOperationsNeverConfirmAnAlarm() {
         val data = dump(record(1, clock, time(23, 10, 0)))
         val operation = data.lines().single { it.contains("operation=") }

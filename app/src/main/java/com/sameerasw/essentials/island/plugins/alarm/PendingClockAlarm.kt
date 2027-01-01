@@ -67,7 +67,8 @@ internal object PendingClockAlarm {
             val block = lines.subList(header + 1, headers.getOrElse(index + 1) { end }).map(String::trim)
             val marker = block.indexOf("Alarm clock:")
             if (marker < 0) return@mapIndexedNotNull null
-            if (block.count { it == "Alarm clock:" } != 1) return null
+            if (block.count { it == "Alarm clock:" } != 1 ||
+                block.count { it.startsWith("triggerTime=") } != 1) return null
             val triggerLine = block.getOrNull(marker + 1) ?: return null
             val showIntent = block.getOrNull(marker + 2) ?: return null
             val localTime = runCatching { Instant.ofEpochMilli(time).atZone(zone) }

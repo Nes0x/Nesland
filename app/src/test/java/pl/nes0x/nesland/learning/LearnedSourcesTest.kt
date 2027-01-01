@@ -6,6 +6,9 @@ import android.os.Process
 import android.os.UserHandle
 import android.service.notification.StatusBarNotification
 import com.sameerasw.essentials.data.repository.SettingsRepository
+import kotlinx.coroutines.flow.produceIn
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +32,44 @@ class LearnedSourcesTest {
         val n = Notification.Builder(RuntimeEnvironment.getApplication(), pattern.channel)
             .setContentTitle("Paris").setContentText("2-1").setOngoing(ongoing).apply(setup).build()
         return StatusBarNotification(pkg, pkg, 1, null, 1000, 0, 0, n, user, 1)
+    }
+
+    @Test fun editingRejectsStaleSourcesAndUnseenReplacementTargetsButPreservesIndependentChanges() {
+        val existing = LearnedRule(LearnedSource.CUSTOM, pattern, matchingText = "Paris")
+        val edited = existing.copy(matchingText = "London")
+        val unrelated = existing.copy(matchingText = "Berlin")
+        val shown = listOf(existing)
+        assertTrue(LearnedSources.targetsUnchanged(shown, shown + unrelated, existing, edited))
+        assertFalse(LearnedSources.targetsUnchanged(shown, emptyList(), existing, edited))
+        assertFalse(LearnedSources.targetsUnchanged(shown, listOf(existing.copy(enabled = false)), existing, edited))
+        assertFalse(LearnedSources.targetsUnchanged(shown, shown + edited, existing, edited))
+        assertFalse(LearnedSources.targetsUnchanged(shown, shown + edited, null, edited))
+        assertTrue(LearnedSources.targetsUnchanged(shown + edited, shown + edited, existing, edited))
+    }
+
+    @Test fun runtimeInvalidationsFilterBeforeConflationAndLifecycleChangesReachEveryone() = runBlocking {
+        val changes = LearnedNotificationChanges()
+        withTimeout(5_000) {
+            val runtime = changes.observe(setOf("clock")).produceIn(this)
+            val editor = changes.observe().produceIn(this)
+            try {
+                runtime.receive()
+                editor.receive()
+                changes.invalidate("mail")
+                editor.receive()
+                assertFalse(runtime.tryReceive().isSuccess)
+                changes.invalidate("clock")
+                changes.invalidate("mail")
+                runtime.receive()
+                editor.receive()
+                changes.invalidate()
+                runtime.receive()
+                editor.receive()
+            } finally {
+                runtime.cancel()
+                editor.cancel()
+            }
+        }
     }
 
     @Test fun exactMetadataOnlyNoBroadeningOrContentPersistence() {

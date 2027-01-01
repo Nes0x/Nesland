@@ -28,6 +28,11 @@ class PrivilegedTorchReaderTest {
         assertNull(PrivilegedTorchReader.parse(snapshot("true").substringBefore("mTorchAvailable")))
     }
 
+    @Test fun unrelatedDumpSectionCannotSupplyMissingConfirmation() {
+        val partial = snapshot("true").substringBefore("mTorchAvailable")
+        assertNull(PrivilegedTorchReader.parseSnapshot(partial + "Another controller:\n  mTorchAvailable=true"))
+    }
+
     @Test fun ambiguousOrDuplicatedSnapshotIsRejected() {
         assertNull(PrivilegedTorchReader.parse(snapshot("true") + "\n" + snapshot("false")))
         assertNull(PrivilegedTorchReader.parse(snapshot("true") + "\nmFlashlightEnabled=false"))

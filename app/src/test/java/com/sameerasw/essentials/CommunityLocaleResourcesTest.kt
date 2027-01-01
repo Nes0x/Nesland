@@ -21,7 +21,8 @@ class CommunityLocaleResourcesTest {
 
     @Test
     fun `declared locales exactly match selectable languages and each has resources`() {
-        val configured = entries(File(res, "../../../../../nesland-island-kit/island-cards-core/src/main/res/xml/island_kit_locales_config.xml")).map {
+        val kit = System.getenv("ISLAND_KIT_DIR")?.let(::File) ?: File(res, "../../../../../nesland-island-kit")
+        val configured = entries(File(kit, "island-cards-core/src/main/res/xml/island_kit_locales_config.xml")).map {
             it.getAttributeNS("http://schemas.android.com/apk/res/android", "name")
         }
         assertEquals(LanguageUtils.languages.map { it.code }, configured)

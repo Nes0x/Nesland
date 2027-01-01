@@ -175,6 +175,15 @@ internal object LearnedSources {
         return true
     }
 
+    /** Only replace the same rules that the editor actually presented to the user. */
+    fun targetsUnchanged(
+        shown: List<LearnedRule>, current: List<LearnedRule>, original: LearnedRule?, replacement: LearnedRule,
+    ): Boolean {
+        if (original != null && original !in current) return false
+        return shown.firstOrNull { it.identity == replacement.identity } ==
+            current.firstOrNull { it.identity == replacement.identity }
+    }
+
     fun upsert(rules: List<LearnedRule>, rule: LearnedRule): List<LearnedRule>? {
         if (!rule.valid()) return null
         // One native fallback per type and one custom rule per type + filter.
