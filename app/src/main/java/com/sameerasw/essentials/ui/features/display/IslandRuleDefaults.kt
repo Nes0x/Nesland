@@ -15,6 +15,7 @@ import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import com.sameerasw.essentials.ui.modifiers.LocalWhatsNewScope
 import com.sameerasw.essentials.ui.modifiers.LocalCopyLinkPage
 import com.sameerasw.essentials.ui.navigation.islandDefaultsCategoryForHighlight
+import com.sameerasw.essentials.ui.navigation.islandSettingsCategoryPage
 import com.sameerasw.essentials.viewmodels.MainViewModel
 
 enum class IslandDefaultsCategory(val title: Int, val description: Int, val icon: Int) {
