@@ -63,6 +63,8 @@ import com.sameerasw.essentials.ui.core.pickers.NetworkType
 import com.sameerasw.essentials.island.plugins.soundmode.SoundStatus
 import com.sameerasw.essentials.island.plugins.sports.sportsIslandItem
 import com.sameerasw.essentials.island.plugins.starlink.*
+import com.sameerasw.essentials.island.model.BatteryDisplayMode
+import com.sameerasw.essentials.island.model.BatteryAlert
 import com.sameerasw.essentials.island.plugins.timebattery.BatteryStatus
 import com.sameerasw.essentials.island.plugins.timebattery.batteryStateColor
 import com.sameerasw.essentials.island.plugins.timebattery.batteryIdleColor
@@ -166,7 +168,9 @@ internal object PlaygroundItems {
                     settings.getIslandBatteryStyle(), settings.getIslandDevicesBatteryStyle(),
                     settings.isIslandSecondaryBubbleEnabled(), settings.getDuoBatteryLowLevel(),
                     settings.isIslandBatteryPercentageEnabled(), settings.isIslandBatteryPercentageConditional(),
-                    settings.isIslandBatteryStatusIconEnabled(), settings.isIslandBatteryOnlyLowEnabled(),
+                    settings.isIslandBatteryStatusIconEnabled(), settings.getIslandBatteryDisplayMode(),
+                    settings.getIslandBatteryDisplayMode(devices = true), settings.getIslandBatteryAlertMode(),
+                    settings.getIslandBatteryVisibilityLevel(), settings.getIslandBatteryVisibilityLevel(devices = true),
                     settings.isIslandBatteryIconConditional(), settings.getIslandBatteryIdleColor(),
                     settings.isIslandBatteryIdleColorEnabled(), settings.getIslandMediaPlayerStyle(),
                     settings.isIslandMediaKeepWhenPausedEnabled(), settings.isIslandMediaUseArtColorEnabled(),
@@ -573,33 +577,56 @@ internal object PlaygroundItems {
                 }
             }), priorityGroup = "time", chip = settings.getBoolean(Keys.KEY_ISLAND_TIME_CHIP, false))
 
-        private fun battery(): IslandItem {
-            val level = if (settings.isIslandBatteryOnlyLowEnabled()) settings.getDuoBatteryLowLevel().coerceIn(1, 25) else 72
-            val state = BatteryStatus(level, true, false, false)
+        private fun battery(): IslandItem? {
+            val mode = settings.getIslandBatteryDisplayMode()
+            val alerts = settings.getIslandBatteryAlertMode()
+            val alert = if (mode == BatteryDisplayMode.AlertsOnly) {
+                BatteryAlert.entries.firstOrNull(alerts::includes) ?: return null
+            } else null
+            val low = mode == BatteryDisplayMode.Low || alert == BatteryAlert.Low || alert == BatteryAlert.Critical
+            val charging = mode == BatteryDisplayMode.Charging || mode == BatteryDisplayMode.ChargingOrLow ||
+                mode == BatteryDisplayMode.Always || alert == BatteryAlert.Charging
+            val saving = mode == BatteryDisplayMode.PowerSaving || alert == BatteryAlert.Saver
+            val level = if (low) settings.getIslandBatteryVisibilityLevel().coerceIn(1, 25) else 72
+            val state = BatteryStatus(level, charging, false, saving)
             val stateColor = batteryStateColor(settings, state)
             val color = stateColor ?: batteryIdleColor(settings)
             val showLevel = settings.isIslandBatteryPercentageEnabled() &&
                 (!settings.isIslandBatteryPercentageConditional() || stateColor != null)
             val iconStyle = settings.getIslandBatteryStyle() == Keys.ISLAND_BATTERY_STYLE_ICON
+            val statusIcon = settings.isIslandBatteryStatusIconEnabled()
             val icon: @Composable () -> Unit = {
-                if (iconStyle) BatteryGlyph(level, color ?: islandAccent(), showLevel = showLevel, charging = settings.isIslandBatteryStatusIconEnabled())
-                else BatteryRing(level, color ?: islandAccent(), showLevel = showLevel, charging = settings.isIslandBatteryStatusIconEnabled())
+                if (iconStyle) BatteryGlyph(level, color ?: islandAccent(), showLevel = showLevel,
+                    charging = charging && statusIcon, powerSave = saving && statusIcon)
+                else BatteryRing(level, color ?: islandAccent(), showLevel = showLevel,
+                    charging = charging && statusIcon, powerSave = saving && statusIcon)
+            }
+            val label = when {
+                charging -> R.string.island_battery_charging
+                low -> R.string.island_battery_state_low
+                saving -> R.string.island_battery_state_saver
+                else -> null
             }
             return IslandItem("battery", IslandPriority.BATTERY, CompactPlacement.Pinned,
-                listOf(CompactCell("battery") { icon() }), line = LineContent(icon, "$level%", text(R.string.playground_sample_charging)),
+                listOf(CompactCell("battery") { icon() }),
+                line = label?.let { LineContent(icon, "$level%", text(it)) },
                 outlineAccent = color, inlinePeek = true, priorityGroup = "battery")
         }
 
         private fun device(): IslandItem {
+            val mode = settings.getIslandBatteryDisplayMode(devices = true)
+            val level = if (mode == BatteryDisplayMode.Low) settings.getIslandBatteryVisibilityLevel(devices = true).coerceIn(1, 25) else 82
             val iconStyle = settings.getIslandDevicesBatteryStyle() == Keys.ISLAND_BATTERY_STYLE_ICON
             val color = batteryIdleColor(settings)
             val showLevel = settings.isIslandBatteryPercentageEnabled() && !settings.isIslandBatteryPercentageConditional()
+            val alertsOnly = mode == BatteryDisplayMode.AlertsOnly
             return IslandItem("devices.battery", IslandPriority.DEVICES, CompactPlacement.Dynamic,
-                listOf(CompactCell("devices.battery.level") { DeviceBattery(82, iconStyle, showLevel, color) },
+                listOf(CompactCell("devices.battery.level") { DeviceBattery(level, iconStyle, showLevel, color) },
                     CompactCell("devices.battery.icon") { IslandIcon(R.drawable.rounded_headphones_24, size = 18.dp, tint = islandAccent()) }),
                 line = LineContent(icon = { IslandIcon(R.drawable.rounded_headphones_24, tint = islandAccent()) },
-                    start = "Studio Buds", end = "82%"), outlineAccent = color, inlinePeek = true,
-                chipLabel = "82%".takeIf { showLevel }, chipProgress = .82f, priorityGroup = "devices")
+                    start = "Studio Buds", end = if (alertsOnly) text(R.string.island_devices_connected) else "$level%"),
+                compactVisible = !alertsOnly, outlineAccent = color, inlinePeek = true,
+                chipLabel = "$level%".takeIf { showLevel }, chipProgress = level / 100f, priorityGroup = "devices")
         }
 
         private fun overview(items: List<IslandItem>, signal: SignalStatus?) =

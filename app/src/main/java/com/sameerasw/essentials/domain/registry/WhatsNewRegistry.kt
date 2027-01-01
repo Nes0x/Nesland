@@ -711,6 +711,39 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_refresh_24, R.string.release_120_reliability_title, R.string.release_120_refresh_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 103,
+            items = com.sameerasw.essentials.ui.features.display.IslandPlacementCategory.entries.flatMap { category ->
+                category.settings.filterNot { it.targetSettingHighlightKey in setOf("island_camera_position", "island_use_auto_detect", "island_camera_gap_enabled",
+                    "island_bond_edge", "island_always_bond", "island_bond_keep_gap") }.map {
+                    WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID, it.targetSettingHighlightKey)
+                } + WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_PLACEMENT_FEATURE_ID, category.key)
+            } + listOf(
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_VISUALS_FEATURE_ID, "island_font_scale"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, "island_entry_battery"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, "island_entry_devices"),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, com.sameerasw.essentials.ui.features.display.sheets.PHONE_BATTERY_VISIBILITY_LINK),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, com.sameerasw.essentials.ui.features.display.sheets.PHONE_BATTERY_ALERT_LINK),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, com.sameerasw.essentials.ui.features.display.sheets.PHONE_BATTERY_LEVEL_LINK),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, com.sameerasw.essentials.ui.features.display.sheets.DEVICE_BATTERY_VISIBILITY_LINK),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, com.sameerasw.essentials.ui.features.display.sheets.DEVICE_BATTERY_LEVEL_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_center_focus_strong_24, R.string.alignment_precision_note, R.string.alignment_precision_note_body),
+                WhatsNewNote(R.drawable.rounded_battery_alert_24, R.string.battery_visibility_note, R.string.battery_visibility_note_body),
+            ),
+        ),
+        WhatsNewBatch(
+            revision = 104,
+            items = listOf(
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    com.sameerasw.essentials.ui.features.display.ISLAND_PROVIDERS_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_warning_24, R.string.health_provider_note_title, R.string.health_provider_note_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

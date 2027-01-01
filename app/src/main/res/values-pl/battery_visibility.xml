@@ -1,0 +1,24 @@
+<resources>
+    <string name="battery_display_when">Wyświetlaj baterię</string>
+    <string name="battery_display_charging">Podczas ładowania</string>
+    <string name="battery_charging_or_low">Ładowanie lub niski poziom</string>
+    <string name="battery_display_alerts_only">Tylko przy alertach</string>
+    <string name="battery_alert_when">Krótkie alerty</string>
+    <string name="battery_alert_off">Wyłączone</string>
+    <string name="battery_alert_all">Wszystkie zdarzenia baterii</string>
+    <string name="battery_alert_charging">Podłączenie ładowarki</string>
+    <string name="battery_alert_low">Niski lub krytyczny poziom</string>
+    <string name="battery_alert_charging_or_low">Ładowarka lub niski poziom</string>
+    <string name="battery_alert_saver">Włączenie oszczędzania baterii</string>
+    <string name="phone_battery_display_help">Wybierz, kiedy ikona baterii ma pozostawać na wyspie. Opcja Tylko przy alertach ukrywa zwykłą ikonę i pokazuje krótkie alerty wybrane niżej. Pozostałe reguły widoczności nadal obowiązują.</string>
+    <string name="device_battery_display_help">Wybierz, kiedy bateria podłączonych urządzeń ma pozostawać na wyspie. Opcja Tylko przy alertach pokazuje połączenia i rozłączenia urządzeń z włączonymi alertami.</string>
+    <string name="phone_battery_alert_help">Wybierz, kiedy bateria ma pojawiać się na chwilę, nawet gdy zwykła ikona jest ukryta. Czas wynika z ustawień wyświetlania wyspy. Włącz co najmniej jedno zdarzenie, jeśli bateria ma pojawiać się tylko przy alertach.</string>
+    <string name="battery_visibility_level_title">Niski poziom baterii</string>
+    <string name="battery_visibility_level_help">Pokaż baterię telefonu przy tym poziomie lub niższym i użyj go do alertów o niskim poziomie. Nie zmienia kolorów baterii ani progów innych urządzeń.</string>
+    <string name="battery_visibility_note">Widoczność baterii</string>
+    <string name="battery_visibility_note_body">Wyświetlaj baterię w wybranych stanach lub tylko przy krótkich alertach o ładowaniu, niskim poziomie i oszczędzaniu energii. Urządzenia też mogą pojawiać się tylko przy alertach.</string>
+    <string name="device_battery_visibility_level_help">Pokaż baterie podłączonych urządzeń przy tym poziomie lub niższym. Nie zmienia alertów baterii telefonu ani kolorów baterii.</string>
+    <string name="alignment_precision_note">Precyzyjne dopasowanie wyspy</string>
+    <string name="alignment_precision_note_body">Dotknij wartości, aby ją wpisać, użyj małych kroków lub przytrzymaj przyciski, aby szybciej ją zmienić.</string>
+    <string name="battery_alert_required">Wybierz alert, aby bateria pojawiała się na wyspie.</string>
+</resources>

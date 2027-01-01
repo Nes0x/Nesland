@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-### 1.2.0 candidate
+- Identify unavailable or unverified add-on connections in Errors and warnings, forget individual saved authorizations locally and exclude retired plugin connections from the warning.
+
+- Fine adjustments for Island position and size, tap-to-enter values and accelerated hold steps ([#16](https://github.com/Nes0x/Nesland/issues/16)).
+- Choose continuous phone battery visibility by charging, low charge or power saver state, or show selected short alerts only. Connected-device batteries support low and alert-only modes. Preserve old settings and source display rules.
+
+## 1.2.0
 
 - Teach the Island to recognize notifications from timers, navigation, live updates and Google Sports. Create custom rules with text filters, ongoing-only matching, RE2 extraction, previews, icons and an optional direct tap to open the current notification. Check for conflicting edits before replacing a rule.
 - Try Island settings with simulated activities in Playground. Review changes by category and keep all or selected settings. Preserve independent edits, live automation state and device-only permissions.

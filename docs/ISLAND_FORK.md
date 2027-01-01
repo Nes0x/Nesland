@@ -152,3 +152,10 @@ Daily overview groups header, sections, lists, visuals and behavior. Visibility 
 Master controls appear only on the parent category index. A hosted child page reached through a saved link while its feature is disabled provides a shortcut to the parent rather than repeating the master switch. System vibration availability continues to gate all haptic controls and recovery is available on the parent.
 
 Category rows use an upward chevron for swipe-dismissable bottom sheets and a right chevron for separate hosted pages, with matching localized accessibility labels.
+
+
+### Precision and battery source visibility
+
+Position and size sliders support tenth-unit steps (0.1 dp or percentage points; factors use equivalent 0.001 units). Tap the displayed number to enter it in its displayed unit, or hold the step buttons for larger steps. Per-screen and orientation profiles retain their values.
+
+In Island > Sources, the Battery and Devices gears own visibility by source state. The phone battery can stay visible always, when charging, when low, when charging or low, or when battery saver is enabled. Alert-only mode removes the persistent icon; brief charging, low/critical or saver alerts are chosen separately and use the shared peek duration. The connected-device battery has always, low and connection alert-only modes. Independent visibility thresholds default to the previous low battery threshold; old boolean choices remain effective until a new explicit mode is saved. Source enablement, lock, owner, presentation, and other existing display rules still apply. The normal Android notifications and Daily overview's independent battery information are not changed. The runtime uses existing battery broadcasts and device callbacks, without new polling.

@@ -32,8 +32,8 @@
     <string name="health_heads_up_access">Nie udało się potwierdzić dostępu do ustawień banerów.</string>
     <string name="health_heads_up_resolution">Sprawdź dostęp rozszerzony i ustawienia banerów. Niektóre urządzenia ignorują tę opcję.</string>
     <string name="health_providers">Dodatki wyspy</string>
-    <string name="health_providers_problem">Jeden z dodatków jest niedostępny lub nie można potwierdzić jego tożsamości.</string>
-    <string name="health_providers_resolution">Sprawdź, czy dodatek obsługuje Nesland. Połącz go ponownie tylko wtedy, gdy mu ufasz.</string>
+    <string name="health_providers_problem">Niektóre zapisane połączenia z dodatkami są niedostępne lub nie można ich zweryfikować.</string>
+    <string name="health_providers_resolution">Zapomnij nieużywane połączenie lub sprawdź aplikację i połącz ją ponownie tylko wtedy, gdy jej ufasz.</string>
     <string name="health_cards_problem">Niektóre z Twoich elementów są zablokowane.</string>
     <string name="health_cards_resolution">W diagnostyce elementów sprawdź, które reguły lub ustawienia je blokują.</string>
     <string name="health_conflict_title">Działają dwie usługi wyspy</string>
@@ -97,4 +97,12 @@
     <string name="health_reliability_body">Wyspa i podsumowanie pokazują ten sam alarm. Diagnostyka wskazuje rozłączone usługi i niedostępne źródła. Utrata dostępu przerywa próbę wyłączenia NFC lub latarki.</string>
     <string name="health_alarm_checking">Sprawdzanie najbliższego alarmu…</string>
     <string name="health_open_elements">Otwórz diagnostykę elementów</string>
+    <string name="health_provider_unavailable">Nesland nie wykrywa zgodnej usługi tego dodatku.</string>
+    <string name="health_provider_identity">Tożsamość aplikacji nie zgadza się z zapisaną zgodą lub nie można jej potwierdzić.</string>
+    <string name="health_provider_forget">Zapomnij połączenie</string>
+    <string name="health_provider_forget_confirm">Usunąć zapisaną zgodę dla %1$s w Nesland? Możesz połączyć dodatek ponownie. Nie spowoduje to odinstalowania aplikacji.</string>
+    <string name="health_provider_forgotten">Zapomniano połączenie</string>
+    <string name="health_provider_changed">Stan połączenia się zmienił. Sprawdź je ponownie przed usunięciem.</string>
+    <string name="health_provider_note_title">Czytelniejsze ostrzeżenia o dodatkach</string>
+    <string name="health_provider_note_body">Sprawdź, który połączony dodatek jest niedostępny lub niezweryfikowany, i zapomnij jego połączenie w sekcji Błędy i ostrzeżenia.</string>
 </resources>

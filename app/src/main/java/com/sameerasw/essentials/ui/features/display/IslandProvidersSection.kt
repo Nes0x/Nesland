@@ -1,6 +1,8 @@
 package com.sameerasw.essentials.ui.features.display
 
 import com.sameerasw.essentials.ui.modifiers.whatsNewSetting
+import com.sameerasw.essentials.ui.modifiers.highlight
+import com.sameerasw.essentials.ui.modifiers.LocalHighlightSetting
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
 import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +45,8 @@ import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.features.display.sheets.IslandProviderPairingSheet
 import com.sameerasw.essentials.utils.HapticUtil
 
+internal const val ISLAND_PROVIDERS_LINK = "island_apps_section"
+
 @Composable
 fun IslandProvidersSection(onChanged: () -> Unit = {}) {
     val context = LocalContext.current
@@ -61,7 +65,8 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
 
     val settings = remember { SettingsRepository.islandEditor(context) }
-    var expanded by remember { mutableStateOf(settings.getBoolean(SettingsRepository.KEY_ISLAND_APPS_EXPANDED, true)) }
+    val targeted = LocalHighlightSetting.current == ISLAND_PROVIDERS_LINK
+    var expanded by remember(targeted) { mutableStateOf(targeted || settings.getBoolean(SettingsRepository.KEY_ISLAND_APPS_EXPANDED, true)) }
     val installed = providers.map { it.packageName }.toSet()
     var seen by remember {
         mutableStateOf(settings.getString(SettingsRepository.KEY_ISLAND_APPS_SEEN, null)?.split(",")?.toSet())
@@ -81,7 +86,7 @@ fun IslandProvidersSection(onChanged: () -> Unit = {}) {
             title = stringResource(R.string.island_providers_title),
             titleRes = R.string.island_providers_title,
             showToggle = false,
-            modifier = Modifier.whatsNewSetting("island_apps_section", "Island"),
+            modifier = Modifier.highlight(ISLAND_PROVIDERS_LINK).whatsNewSetting(ISLAND_PROVIDERS_LINK, "Island"),
             onClick = {
                 HapticUtil.performVirtualKeyHaptic(view)
                 expanded = !expanded

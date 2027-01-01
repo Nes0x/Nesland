@@ -177,8 +177,6 @@ fun IslandTimeOptionsBottomSheet(
 @Composable
 fun IslandBatteryOptions(
     viewModel: MainViewModel,
-    onlyLow: Boolean,
-    onOnlyLowChange: (Boolean) -> Unit,
     devices: Boolean = false,
 ) {
     val view = LocalView.current
@@ -193,17 +191,6 @@ fun IslandBatteryOptions(
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         RoundedCardContainer {
-            IconToggleItem(
-                iconRes = R.drawable.rounded_battery_android_frame_alert_24,
-                title = stringResource(R.string.island_battery_only_low_title),
-                titleRes = R.string.island_battery_only_low_title,
-                isChecked = onlyLow,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    onOnlyLowChange(checked)
-                },
-                modifier = Modifier.highlight(batteryOptionsPrefix + "island_battery_only_low_title"),
-            )
             ConfigPickerItem(
                 title = stringResource(R.string.island_battery_style_title),
                 titleRes = R.string.island_battery_style_title,

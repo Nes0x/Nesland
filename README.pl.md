@@ -8,6 +8,8 @@ Wyspa na Androidzie, którą dopasujesz do siebie. Zobacz powiadomienia, muzykę
 
 Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma wariantami, w sekcji Wyspa → Wygląd → Animacje. Na tym samym ekranie ustaw osobne animacje rozwijania, zwijania, pojawiania i znikania. Źródła możesz konfigurować także wtedy, gdy są wyłączone na wyspie. Źródła wyłączonych narzędzi pojawią się dopiero po ich włączeniu. Podświetlanie zmian po aktualizacji możesz wyłączyć w sekcji Ustawienia → Aktualizacje.
 
+Dotknij wartości położenia lub wymiaru, aby wpisać ją dokładnie, albo przytrzymaj przycisk zmiany wartości. W sekcji Wyspa → Źródła → Bateria lub Urządzenia wybierz, kiedy ikona baterii ma być widoczna i kiedy pojawiają się alerty.
+
 W sekcji **Wyspa → Źródła → Śledzenie powiadomień** możesz nauczyć wyspę brakującego źródła lub śledzić własne powiadomienia. Kreator reguł pozwala dopasować tekst, obejrzeć podgląd i wydzielić fragment wyrażeniem regularnym. We własnych regułach możesz też wybrać ikonę i otwieranie powiadomienia po dotknięciu.
 
 W [**Wyspa → Plac zabaw**](docs/ISLAND_FORK.md#in-place-island-playground-mode) przetestujesz ustawienia na przykładowych aktywnościach. Zapisz wszystkie lub wybrane zmiany przed opuszczeniem zakładki Wyspa lub przejściem do innej aplikacji. Pozostałe zmiany zostaną odrzucone.
@@ -45,7 +47,7 @@ W sekcjach Położenie i rozmiar, Wygląd, Podsumowanie dnia, Widoczność, Czas
 ## Co możesz zrobić?
 
 - Czytaj powiadomienia, odpowiadaj na nie i grupuj je bezpośrednio na wyspie.
-- W sekcji **Wyspa → Błędy i ostrzeżenia** sprawdź problemy i ich rozwiązania, diagnostykę, raporty awarii i zgłaszanie błędów.
+- W sekcji **Wyspa → Błędy i ostrzeżenia** sprawdź problemy i ich rozwiązania, diagnostykę, raporty awarii i zgłaszanie błędów. Tam też możesz zapomnieć niedostępne połączenie z dodatkiem.
 - W sekcji Wyspa → Źródła użyj zębatki obok NFC, aby wybrać otwieranie ustawień lub wyłączanie NFC po uzyskaniu dostępu. Przy Google Sports wybierz drużyny, informacje o meczu i czas wyświetlania wyników końcowych. Osobna ikona oznacza aplikacje dostępne tylko w innym profilu.
 - Gdy wyspa zacznie się zwijać, możesz przejąć kontrolę nad animacją, przeciągając ją palcem.
 - Przesuń palcem w górę, aby zamknąć panel podręczny. Jeśli zmienisz zdanie, cofnij palec bez odrywania go od ekranu.

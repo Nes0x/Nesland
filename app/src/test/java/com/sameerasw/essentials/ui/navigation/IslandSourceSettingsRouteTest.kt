@@ -62,6 +62,11 @@ class IslandSourceSettingsRouteTest {
             "island_alarm_options_island_alarm_show_remaining_title" to "alarm",
             "island_visibility_devices_alerts_new" to "devices",
             "battery_color_options_legacy" to "battery",
+            "island_battery_options_island_battery_only_low_title" to "battery",
+            "island_battery_options_island_battery_peek_alerts_title" to "battery",
+            "island_battery_options_visibility_level" to "battery",
+            "island_devices_battery_options_island_battery_only_low_title" to "devices",
+            "island_devices_battery_options_visibility_level" to "devices",
             "island_device_state_options_keep_until_dismiss" to "device_state",
             "island_live_updates_options_count" to "live_updates",
             com.sameerasw.essentials.domain.model.NfcTap.KEY to "nfc",
@@ -229,5 +234,11 @@ class IslandSourceSettingsRouteTest {
         assertEquals(AppRoute.IslandRuleDefaults("island_navigation_hide_in_app"),
             islandDisplaySettingsRoute(ISLAND_BEHAVIOR_FEATURE_ID, key))
         assertEquals(AppRoute.FeatureSettings(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, "island_navigation_options_island_navigation_expand_title"), islandDisplaySettingsRoute("Island", "island_navigation_options_island_navigation_expand_title"))
+    }
+    @Test fun addOnWarningLinkOpensSourcesElementsWithoutOpeningAnUnrelatedSheet() {
+        val key = com.sameerasw.essentials.ui.features.display.ISLAND_PROVIDERS_LINK
+        assertEquals(AppRoute.IslandRuleSources(showElements = true, highlightSetting = key),
+            islandDisplaySettingsRoute(ISLAND_ELEMENTS_FEATURE_ID, key))
+        assertNull(sourceOptionsForHighlight(key))
     }
 }

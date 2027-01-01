@@ -44,6 +44,8 @@ class DevicesPlugin : BaseIslandPlugin() {
         SettingsRepository.KEY_ISLAND_BATTERY_PERCENTAGE,
         SettingsRepository.KEY_ISLAND_BATTERY_PERCENTAGE_CONDITIONAL,
         SettingsRepository.KEY_ISLAND_DEVICES_BATTERY_ONLY_LOW,
+        SettingsRepository.KEY_ISLAND_DEVICES_BATTERY_DISPLAY_MODE,
+        SettingsRepository.KEY_ISLAND_DEVICES_BATTERY_VISIBILITY_LEVEL,
         SettingsRepository.KEY_DUO_BATTERY_LOW_COLOR_ENABLED,
         SettingsRepository.KEY_ISLAND_BATTERY_IDLE_COLOR_ENABLED,
         SettingsRepository.KEY_ISLAND_BATTERY_IDLE_COLOR,
@@ -183,11 +185,11 @@ class DevicesPlugin : BaseIslandPlugin() {
                 null
             }.orEmpty().associateBy { it.address }
             val order = BluetoothDeviceOrder.visibleAddresses(context, bonded.keys.toList())
-            val onlyLow = settings.isIslandDevicesBatteryOnlyLowEnabled()
+            val mode = settings.getIslandBatteryDisplayMode(devices = true)
             order.firstNotNullOfOrNull { address ->
                 val device = bonded[address] ?: return@firstNotNullOfOrNull null
                 val level = batteryOf(device).takeIf { it >= 0 } ?: return@firstNotNullOfOrNull null
-                if (onlyLow && level > settings.getDuoBatteryLowLevel()) return@firstNotNullOfOrNull null
+                if (!mode.shows(level, settings.getIslandBatteryVisibilityLevel(devices = true))) return@firstNotNullOfOrNull null
                 val name = nameOf(device)
                 BatteryDevice(name, iconFor(device, name), level)
             }

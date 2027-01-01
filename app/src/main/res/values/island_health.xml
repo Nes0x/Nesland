@@ -32,8 +32,8 @@
     <string name="health_heads_up_access">Nesland can’t verify access to the banner setting.</string>
     <string name="health_heads_up_resolution">Check privileged access and the banner setting. Some devices ignore this setting.</string>
     <string name="health_providers">Island add-ons</string>
-    <string name="health_providers_problem">A paired add-on is unavailable or can’t be verified.</string>
-    <string name="health_providers_resolution">Check that the add-on supports Nesland. Pair it again only if you trust it.</string>
+    <string name="health_providers_problem">Some saved add-on connections are unavailable or could not be verified.</string>
+    <string name="health_providers_resolution">Forget a connection you no longer use, or check the app and pair it again only if you trust it.</string>
     <string name="health_cards_problem">Some of your custom elements are blocked.</string>
     <string name="health_cards_resolution">Open element diagnostics to see which rules or settings are blocking them.</string>
     <string name="health_conflict_title">Two Island services are active</string>
@@ -97,4 +97,12 @@
     <string name="health_reliability_body">The Island and daily overview now show the same alarm. Diagnostics flag disconnected services and unavailable sources. NFC and flashlight controls stop if access is lost.</string>
     <string name="health_alarm_checking">Checking the next alarm…</string>
     <string name="health_open_elements">Open element diagnostics</string>
+    <string name="health_provider_unavailable">Nesland cannot find a compatible service for this add-on.</string>
+    <string name="health_provider_identity">The current app identity does not match the saved approval or cannot be verified.</string>
+    <string name="health_provider_forget">Forget connection</string>
+    <string name="health_provider_forget_confirm">Remove the saved authorization for %1$s from Nesland? You can pair it again later. This does not uninstall the app.</string>
+    <string name="health_provider_forgotten">Connection forgotten</string>
+    <string name="health_provider_changed">The connection status changed. Check again before forgetting it.</string>
+    <string name="health_provider_note_title">Clearer add-on warnings</string>
+    <string name="health_provider_note_body">See which connected add-on is unavailable or unverified, and forget its saved connection from Errors and warnings.</string>
 </resources>

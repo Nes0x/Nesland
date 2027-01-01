@@ -13,7 +13,7 @@ import pl.nes0x.nesland.R
 
 internal const val ISLAND_ISSUES_FEATURE_ID = "Island issues"
 
-internal enum class HealthAction { NONE, PERMISSIONS, ACCESSIBILITY_SETTINGS, NOTIFICATION_SETTINGS, ALARM, PRIVILEGED_MODE, SOURCES, TIMER, NAVIGATION, NFC, VISUALS, SOUND, COMPATIBILITY, NOTIFICATIONS, CARDS }
+internal enum class HealthAction { NONE, PERMISSIONS, ACCESSIBILITY_SETTINGS, NOTIFICATION_SETTINGS, ALARM, PRIVILEGED_MODE, SOURCES, PROVIDERS, TIMER, NAVIGATION, NFC, VISUALS, SOUND, COMPATIBILITY, NOTIFICATIONS, CARDS }
 
 internal data class IslandIssue(
     val id: String,
@@ -199,7 +199,7 @@ internal object IslandHealthEvaluator {
             else -> Unit
         }
         if (f.unverifiedProviders > 0) issue("providers", warning, R.string.health_providers, R.string.health_providers_problem,
-            R.string.health_providers_resolution, HealthAction.SOURCES)
+            R.string.health_providers_resolution, HealthAction.PROVIDERS)
         if (f.blockedCards > 0 && f.accessibilityConnected == true) issue("cards", warning, R.string.card_diag_title,
             R.string.health_cards_problem, R.string.health_cards_resolution, HealthAction.CARDS)
         if (f.competingAccessibility) issue("competing", warning, R.string.health_conflict_title,

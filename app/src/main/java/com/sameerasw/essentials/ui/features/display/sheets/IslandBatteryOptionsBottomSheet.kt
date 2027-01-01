@@ -7,16 +7,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import com.sameerasw.essentials.translation.translatedStringResource as stringResource
 import androidx.compose.ui.unit.dp
 import pl.nes0x.nesland.R
 import com.sameerasw.essentials.data.repository.SettingsRepository
-import com.sameerasw.essentials.ui.core.cards.IconToggleItem
 import com.sameerasw.essentials.ui.core.containers.RoundedCardContainer
 import com.sameerasw.essentials.ui.core.sheets.EssentialsBottomSheet
-import com.sameerasw.essentials.ui.modifiers.highlight
-import com.sameerasw.essentials.utils.HapticUtil
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import androidx.compose.foundation.rememberScrollState
 
@@ -26,7 +22,6 @@ fun IslandBatteryOptionsBottomSheet(
     viewModel: MainViewModel,
     onDismissRequest: () -> Unit,
 ) {
-    val view = LocalView.current
 
     EssentialsBottomSheet(onDismissRequest = onDismissRequest, scrollState = rememberScrollState()) {
         Column(
@@ -36,18 +31,8 @@ fun IslandBatteryOptionsBottomSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            BatteryVisibilityOptions()
             RoundedCardContainer(spacing = 2.dp, cornerRadius = 24.dp) {
-                IconToggleItem(
-                    iconRes = R.drawable.rounded_battery_alert_24,
-                    title = stringResource(R.string.island_battery_peek_alerts_title),
-                    titleRes = R.string.island_battery_peek_alerts_title,
-                    isChecked = viewModel.isIslandBatteryPeekAlerts.value,
-                    onCheckedChange = { checked ->
-                        HapticUtil.performVirtualKeyHaptic(view)
-                        viewModel.setIslandBatteryPeekAlerts(checked)
-                    },
-                    modifier = Modifier.highlight("island_battery_options_island_battery_peek_alerts_title"),
-                )
                 IslandPrefToggle(
                     settingKey = SettingsRepository.KEY_ISLAND_BATTERY_CHARGING_ANIM,
                     iconRes = R.drawable.rounded_battery_charging_60_24,
@@ -64,8 +49,6 @@ fun IslandBatteryOptionsBottomSheet(
 
             IslandBatteryOptions(
                 viewModel = viewModel,
-                onlyLow = viewModel.isIslandBatteryOnlyLow.value,
-                onOnlyLowChange = viewModel::setIslandBatteryOnlyLow,
             )
         }
     }

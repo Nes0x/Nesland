@@ -10,6 +10,8 @@ Try settings and sample activities in [**Island → Playground**](docs/ISLAND_FO
 
 Customize the Island through focused settings pages and panels in Position and size, Visuals, Daily overview, Visibility, Timing, Touch and gestures, and Vibrations. Preview controls and master switches stay on the parent screen when applicable.
 
+Tap a geometry value to enter it precisely, or hold the step buttons for larger adjustments. Under Island → Sources → Battery or Devices, choose when the battery stays visible and when alerts appear.
+
 ## Screenshots
 
 <p align="center">
@@ -42,7 +44,7 @@ Customize the Island through focused settings pages and panels in Position and s
 
 - Read, reply to and group notifications straight from the Island.
 - In Island → Sources, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
-- Check **Island → Errors and warnings** for actual problems, recovery actions, diagnostic tools, crash reports and issue reporting.
+- Check **Island → Errors and warnings** for actual problems, recovery actions, diagnostic tools, crash reports and issue reporting. See and forget unavailable add-on connections there.
 - Open **Island → Sources → Notification tracking** to create a rule from a notification. Preview matching text, choose an icon and decide whether a tap opens the notification.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.

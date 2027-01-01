@@ -22,14 +22,22 @@ class ProviderTrustStore(private val settings: SettingsRepository) {
         return fingerprint(context, packageName) == pinned
     }
 
-    fun enable(context: Context, packageName: String, expected: String): Boolean {
-        val fingerprint = fingerprint(context, packageName) ?: return false
-        if (fingerprint != expected) return false
+    fun enable(context: Context, packageName: String, expected: String): Boolean = synchronized(trustLock) {
+        val fingerprint = fingerprint(context, packageName) ?: return@synchronized false
+        if (fingerprint != expected) return@synchronized false
         save(trusted() + (packageName to fingerprint))
-        return true
+        true
     }
 
-    fun disable(packageName: String) = save(trusted() - packageName)
+    fun disable(packageName: String) = synchronized(trustLock) { save(trusted() - packageName) }
+
+    /** Do not remove a replacement approval made after a diagnostic snapshot. */
+    internal fun disableIfMatches(packageName: String, expected: String): Boolean = synchronized(trustLock) {
+        val current = trusted()
+        if (current[packageName] != expected) return@synchronized false
+        save(current - packageName)
+        true
+    }
 
     fun hiddenFromIsland(): Set<String> = packages(SettingsRepository.KEY_ISLAND_PROVIDERS_HIDDEN)
 
@@ -77,4 +85,8 @@ class ProviderTrustStore(private val settings: SettingsRepository) {
         settings.putString(SettingsRepository.KEY_ISLAND_PROVIDERS, map.takeIf { it.isNotEmpty() }?.let(gson::toJson))
 
     private fun fingerprint(context: Context, packageName: String): String? = IslandIdentity.fingerprint(context, packageName)
+
+    private companion object {
+        val trustLock = Any()
+    }
 }
