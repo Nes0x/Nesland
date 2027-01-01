@@ -4640,13 +4640,14 @@ class SettingsRepository private constructor(
     fun setIslandHideOnShadeEnabled(enabled: Boolean) = putBoolean(KEY_ISLAND_HIDE_ON_SHADE, enabled)
 
     fun getIslandWallpaperTone(): IslandWallpaperTone =
-        IslandWallpaperTone.fromStored(getString(KEY_ISLAND_WALLPAPER_TONE))
+        IslandWallpaperTone.fromStored(getString(KEY_ISLAND_WALLPAPER_TONE) ?: IslandWallpaperTone.Primary.wire)
 
     fun setIslandWallpaperTone(value: String) =
         putString(KEY_ISLAND_WALLPAPER_TONE, IslandWallpaperTone.fromStored(value).wire)
 
     fun getIslandIconColorSelection(): String =
-        IslandIconColorMode.fromStored(
+        if (!contains(KEY_ISLAND_ICON_COLOR_MODE) && !contains(KEY_ISLAND_ICON_MATERIAL_YOU)) IslandIconColorMode.Wallpaper.wire
+        else IslandIconColorMode.fromStored(
             getString(KEY_ISLAND_ICON_COLOR_MODE), getBoolean(KEY_ISLAND_ICON_MATERIAL_YOU, true),
         ).wire
 

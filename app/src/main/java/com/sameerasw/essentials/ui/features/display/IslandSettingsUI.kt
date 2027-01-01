@@ -246,12 +246,6 @@ fun IslandSettingsUI(
                         else -> null
                     }
                     val blocked = if (playground) null else hardware.block(entryId)?.let { hardwareBlockMessage(it) }
-                    val help = when (entryId) {
-                        "nfc" -> R.string.island_nfc_desc
-                        "other_profile" -> R.string.island_other_profile_desc
-                        "google_sports" -> R.string.island_google_sports_desc
-                        else -> null
-                    }
                     val message = if (blocked == null && required != null && showIssue(entryId, requested, toggle.key)) {
                         val reason = when (entryId) {
                             "calls", "devices" -> R.string.island_source_permission_required
@@ -277,8 +271,8 @@ fun IslandSettingsUI(
                         iconRes = label.icon,
                         title = stringResource(label.title),
                         enabled = blocked == null,
-                        helpText = help?.let { stringResource(it) },
-                        helpTextRes = help,
+                        titleRes = label.title,
+                        helpTextRes = label.help,
                         isChecked = (if (playground) requested else hardware.effectiveEnabled(entryId, requested)) && required == null,
                         statusMessage = message,
                         unavailableReason = blocked?.text,
@@ -305,8 +299,8 @@ fun IslandSettingsUI(
                         dragHandle = handle,
                         iconRes = label.icon,
                         title = stringResource(label.title),
-                        helpText = stringResource(R.string.island_source_custom_items_desc),
-                        helpTextRes = R.string.island_source_custom_items_desc,
+                        titleRes = label.title,
+                        helpTextRes = label.help,
                         showToggle = false,
                     )
                 } else if (IslandPriorityEntries.isProvider(entryId)) {

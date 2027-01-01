@@ -1038,9 +1038,9 @@
     <string name="disable_interactions_in_full_screen_title">Wyłącz interakcje w trybie pełnoekranowym</string>
     <string name="island_keep_on_landscape_title">Pokazuj w orientacji poziomej</string>
     <string name="island_landscape_top_spacing_title">Górny odstęp w orientacji poziomej</string>
-    <string name="island_bond_edge_title">Łącz z wycięciem aparatu w stanie bezczynności</string>
+    <string name="island_bond_edge_title">Łącz z krawędzią ekranu</string>
     <string name="island_bond_scale_title">Skala po połączeniu</string>
-    <string name="island_always_bond_title">Zawsze łącz z wycięciem aparatu</string>
+    <string name="island_always_bond_title">Zawsze łącz z krawędzią ekranu</string>
     <string name="island_bond_keep_gap_title">Zachowaj odstęp od aparatu</string>
     <string name="island_section_statusbar">Pasek stanu</string>
     <string name="island_hide_in_fullscreen_title">Ukrywaj w trybie pełnoekranowym</string>

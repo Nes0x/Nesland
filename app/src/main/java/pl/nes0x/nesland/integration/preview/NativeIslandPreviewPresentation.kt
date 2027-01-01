@@ -54,7 +54,7 @@ internal data class PreviewPreferences(
 )
 
 private fun SettingsRepository.previewPreferences(): PreviewPreferences {
-    val customMode = getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, null) == SettingsRepository.ISLAND_ICON_COLOR_CUSTOM
+    val customMode = getIslandIconColorSelection() != com.sameerasw.essentials.island.model.IslandIconColorMode.Dynamic.wire
     val materialYou = getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)
     return PreviewPreferences(
         capsule = getIslandChipOverride(CARD_PLUGIN_ID) == true,

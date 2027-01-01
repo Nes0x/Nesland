@@ -2,6 +2,10 @@ package pl.nes0x.nesland.ui.shell
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +40,7 @@ import com.sameerasw.essentials.utils.PermissionUIHelper
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.ui.design.NeslandRootContent
 import pl.nes0x.nesland.playground.IslandPlayground
+import pl.nes0x.nesland.playground.PlaygroundReviewSheet
 import com.sameerasw.essentials.services.tiles.ScreenOffAccessibilityService
 import pl.nes0x.nesland.haptics.rememberIslandHapticCapabilities
 import pl.nes0x.nesland.haptics.islandHapticUnavailableReason
@@ -52,6 +57,26 @@ fun IslandTabScreen(
     val context = LocalContext.current
     val view = LocalView.current
     val playground by IslandPlayground.active.collectAsState()
+    val revision by IslandPlayground.revision.collectAsState()
+    var refreshReview by remember { mutableStateOf(0) }
+    val review = remember(playground, revision, refreshReview) { if (playground) IslandPlayground.review(context) else null }
+    // null = no sheet; false = apply while continuing the session; true = finish the session.
+    var reviewExit by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(playground) { if (!playground) reviewExit = null }
+    if (playground && review != null && reviewExit != null) {
+        PlaygroundReviewSheet(review, exiting = reviewExit == true,
+            onDismiss = { reviewExit = null },
+            onApply = { selected ->
+                val saved = IslandPlayground.applyChanges(context, review, selected)
+                if (saved) {
+                    if (reviewExit == true) IslandPlayground.stop()
+                    reviewExit = null
+                } else refreshReview++
+                saved
+            },
+            onDiscard = { reviewExit = null; IslandPlayground.stop() },
+        )
+    }
     val connected by ScreenOffAccessibilityService.connectionState.collectAsState()
     var requestingPermissionsFor by remember { mutableStateOf<Pair<Int, List<String>>?>(null) }
 
@@ -112,11 +137,20 @@ fun IslandTabScreen(
                 isChecked = playground,
                 enabled = playground || (viewModel.isIslandEnabled.value && connected),
                 onCheckedChange = { enabled ->
-                    if (enabled) IslandPlayground.start() else IslandPlayground.stop()
+                    if (enabled) IslandPlayground.start()
+                    else if (IslandPlayground.review(context)?.hasEdits == true) {
+                        refreshReview++
+                        reviewExit = true
+                    } else IslandPlayground.stop()
                 },
                 modifier = Modifier.whatsNewSetting(IslandPlayground.SETTING, "Island")
                     .highlight(IslandPlayground.SETTING),
             )
+            if (playground && review?.hasEdits == true) {
+                Button(onClick = { refreshReview++; reviewExit = false }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (review.changes.isEmpty()) stringResource(R.string.playground_review_title) else stringResource(R.string.playground_apply_count, review.changes.size))
+                }
+            }
         }
 
         pl.nes0x.nesland.diagnostics.IslandHealthRootCard(viewModel) {

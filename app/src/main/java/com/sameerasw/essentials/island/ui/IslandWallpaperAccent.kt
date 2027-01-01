@@ -126,7 +126,7 @@ internal fun rememberIslandWallpaperPalette(): IslandWallpaperPalette {
 @Composable
 internal fun rememberIslandWallpaperAccent(
     enabled: Boolean,
-    tone: IslandWallpaperTone = IslandWallpaperTone.Automatic,
+    tone: IslandWallpaperTone = IslandWallpaperTone.Primary,
 ): Color = if (enabled) rememberIslandWallpaperPalette().color(tone) else Color.White
 
 /** Fixed palettes take precedence over content colors; dynamic mode still has its saved fallback. */

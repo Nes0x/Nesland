@@ -12,18 +12,8 @@ package com.sameerasw.essentials.ui.core.sheets
 import com.sameerasw.essentials.ui.core.cards.MessageDialog
 import android.content.Intent
 import android.widget.Toast
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -124,8 +114,6 @@ internal fun FeatureHelpBottomSheet(
     val customHelp = feature?.id?.let { FeatureCustomHelp.forFeature(it) }
     var showCustomHelp by remember { mutableStateOf(false) }
     var showResetInfo by remember { mutableStateOf(false) }
-    var isDescriptionExpanded by remember { mutableStateOf(false) }
-    var isDescriptionOverflowing by remember { mutableStateOf(false) }
     HelpSheetTracker.TrackOpen()
 
     if (showResetInfo) {
@@ -234,67 +222,11 @@ internal fun FeatureHelpBottomSheet(
             RoundedCardContainer(
                 containerColor = MaterialTheme.colorScheme.surfaceBright,
             ) {
-                val chevronRotation by animateFloatAsState(
-                    targetValue = if (isDescriptionExpanded) 180f else 0f,
-                    label = "HelpDescriptionChevron",
+                TranslatableText(
+                    stringResId = page.descriptionRes,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
                 )
-                val isCollapsed = isDescriptionOverflowing && !isDescriptionExpanded
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = isDescriptionOverflowing) {
-                                HapticUtil.performUIHaptic(view)
-                                isDescriptionExpanded = !isDescriptionExpanded
-                            }.animateContentSize()
-                            .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    val descRes = page.descriptionRes
-
-                    TranslatableText(
-                        stringResId = descRes,
-                        style = MaterialTheme.typography.bodyLarge,
-                        maxLines = if (isDescriptionExpanded) Int.MAX_VALUE else COLLAPSED_DESCRIPTION_LINES,
-                        overflow = TextOverflow.Ellipsis,
-                        onTextLayout = { result ->
-                            if (!isDescriptionExpanded) isDescriptionOverflowing = result.hasVisualOverflow
-                        },
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
-                                .drawWithContent {
-                                    drawContent()
-                                    if (isCollapsed) {
-                                        drawRect(
-                                            brush =
-                                                Brush.verticalGradient(
-                                                    0.6f to Color.Black,
-                                                    1f to Color.Transparent,
-                                                ),
-                                            blendMode = BlendMode.DstIn,
-                                        )
-                                    }
-                                },
-                    )
-
-                    if (isDescriptionOverflowing) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.rounded_keyboard_arrow_down_24),
-                            contentDescription =
-                                stringResource(
-                                    if (isDescriptionExpanded) R.string.action_show_less else R.string.action_show_more,
-                                ),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier =
-                                Modifier
-                                    .padding(top = 4.dp)
-                                    .size(24.dp)
-                                    .graphicsLayer { rotationZ = chevronRotation },
-                        )
-                    }
-                }
             }
 
             feature?.howToUse?.let { howRes ->
@@ -507,4 +439,3 @@ private fun HelpPermissionChips(permissions: List<PermissionItem>) {
         }
     }
 }
-private const val COLLAPSED_DESCRIPTION_LINES = 10

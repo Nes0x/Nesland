@@ -25,6 +25,7 @@ internal object IslandPlayground {
     private var sessionView: View? = null
     private var requestedSource: String? = null
     private val overrides = linkedMapOf<String, Any?>()
+    private val baseline = linkedMapOf<String, Any?>()
     private val views = mutableListOf<View>()
     private var backing: SharedPreferences? = null
     private var uiView: View? = null
@@ -33,6 +34,7 @@ internal object IslandPlayground {
     fun start() = synchronized(lock) {
         if (!_active.value) {
             overrides.clear()
+            baseline.clear()
             requestedSource = null
             generation++
             _active.value = true
@@ -48,6 +50,7 @@ internal object IslandPlayground {
             sessionView?.let { it.close(); views.remove(it) }
             sessionView = null
             overrides.clear()
+            baseline.clear()
             requestedSource = null
             generation++
             _active.value = false
@@ -55,6 +58,40 @@ internal object IslandPlayground {
             generation to keys
         }
         notifyDraft(token, changed)
+    }
+
+    fun review(context: Context): PlaygroundReview? = synchronized(lock) {
+        if (!_active.value) return null
+        initialize(context)
+        reviewLocked(context)
+    }
+
+    private fun reviewLocked(context: Context) = PlaygroundChanges.review(
+        context, generation, _revision.value, overrides, baseline, requireNotNull(backing).all,
+    )
+
+    /** Persist only an explicitly reviewed selection. The review must still match current state. */
+    fun applyChanges(context: Context, review: PlaygroundReview, selected: Set<String>): Boolean {
+        synchronized(lock) {
+            if (!_active.value || selected.isEmpty() || !review.ids.containsAll(selected) ||
+                generation != review.session || reviewLocked(context) != review) return false
+            val values = review.changes.filter { it.id in selected }.flatMap { it.values.entries }
+                .associate { it.key to it.value }
+            val editor = requireNotNull(backing).edit()
+            values.forEach { (key, value) -> editor.putValue(key, value) }
+            // Remove selected overrides before disk notifications. Other draft edits stay isolated.
+            values.keys.forEach { key -> overrides.remove(key) }
+            values.keys.flatMap(PlaygroundChanges::coupledKeys).toSet().forEach { key ->
+                if (PlaygroundChanges.coupledKeys(key).none { it in overrides }) baseline.remove(key)
+            }
+            if (values.keys.any { it.startsWith("island_haptics_") }) {
+                pl.nes0x.nesland.haptics.IslandHapticSettingsStore.invalidate()
+            }
+            editor.apply()
+            // Disk listeners already publish the changed keys; do not send a second notification.
+            _revision.value++
+        }
+        return true
     }
 
     fun reveal(source: String) = synchronized(lock) {
@@ -94,6 +131,7 @@ internal object IslandPlayground {
             views.forEach(View::close)
             views.clear()
             overrides.clear()
+            baseline.clear()
             uiView = null
             sessionView = null
             rendererView = null
@@ -101,6 +139,21 @@ internal object IslandPlayground {
             _active.value = false
         }
         backing = prefs
+    }
+
+    private fun SharedPreferences.Editor.putValue(key: String, value: Any?) {
+        when (value) {
+            null -> remove(key)
+            is String -> putString(key, value)
+            is Boolean -> putBoolean(key, value)
+            is Float -> putFloat(key, value)
+            is Int -> putInt(key, value)
+            is Long -> putLong(key, value)
+            is Set<*> -> {
+                @Suppress("UNCHECKED_CAST")
+                putStringSet(key, (value as Set<String>).toMutableSet())
+            }
+        }
     }
 
     private fun copy(value: Any?): Any? = if (value is Set<*>) value.toSet() else value
@@ -226,27 +279,26 @@ internal object IslandPlayground {
                 if (!testing) {
                     val editor = real.edit()
                     if (clear) editor.clear()
-                    values.forEach { (key, value) ->
-                        when (value) {
-                            null -> editor.remove(key)
-                            is String -> editor.putString(key, value)
-                            is Boolean -> editor.putBoolean(key, value)
-                            is Float -> editor.putFloat(key, value)
-                            is Int -> editor.putInt(key, value)
-                            is Long -> editor.putLong(key, value)
-                            is Set<*> -> {
-                                @Suppress("UNCHECKED_CAST")
-                                editor.putStringSet(key, (value as Set<String>).toMutableSet())
-                            }
-                        }
-                    }
+                    values.forEach { (key, value) -> editor.putValue(key, value) }
                     return if (sync) editor.commit() else { editor.apply(); true }
                 }
                 val disk = if (clear) real.all else values.mapValues { (key, value) -> diskValue(key, value) }
                 val proposed = if (clear) ((disk.keys + overrides.keys).associateWith { null as Any? } + values) else values
                 val modified = proposed.filter { (k, v) -> (if (k in overrides) overrides[k] else disk[k]) != v }
                 modified.forEach { (key, value) ->
-                    if (disk[key] == value) overrides.remove(key) else overrides[key] = copy(value)
+                    if (disk[key] == value) {
+                        overrides.remove(key)
+                        if (PlaygroundChanges.coupledKeys(key).none { it in overrides }) {
+                            PlaygroundChanges.coupledKeys(key).forEach(baseline::remove)
+                        }
+                    } else {
+                        PlaygroundChanges.coupledKeys(key).forEach { sibling ->
+                            if (!baseline.containsKey(sibling)) baseline[sibling] = copy(
+                                if (sibling in disk) disk[sibling] else diskValue(sibling, null),
+                            )
+                        }
+                        overrides[key] = copy(value)
+                    }
                 }
                 if (modified.isNotEmpty()) _revision.value++
                 modified.keys.toList()

@@ -127,7 +127,11 @@ Enable the Island and connect its accessibility service. Open **Island > Playgro
 
 The regular editors use a temporary preference view. Only presentation settings reach the renderer. The controller applies visibility and lock rules to sample items and keeps live source updates separate. Backups and automation continue to use persistent settings. Test gestures cannot send Island events. The explicit vibration test in settings remains a device test.
 
-Turn off the switch, leave the Island settings or put the app in the background to discard the draft. A configuration change that recreates the activity keeps the session. Stopping the overlay also ends it. The controller returns to current live items, preserving a dismissal or an automation hide for unchanged content and any independent edits made during the session. Delayed actions from the old session cannot write into the next one.
+Use Apply changes on the Island tab to review grouped eligible preference differences. Select entire categories or individual changes; applying retains the remaining draft. Turning off the switch offers apply all available changes, choose changes, or discard. Unavailable settings and conflicting edits made outside the session are not saved. Leaving Island settings or backgrounding the app still discards uncommitted changes. Only explicitly selected settings are persisted; simulated activity state, system privileges and trust settings are never transferred. A configuration change that recreates the activity keeps the session. Stopping the overlay also ends it. The controller returns to current live items, preserving a dismissal or an automation hide for unchanged content and any independent edits made during the session. Delayed actions from the old session cannot write into the next one.
+
+## Contextual settings help
+
+Ordinary settings share a concise inline summary and one contextual help or warning entry. Additional explanations and real status messages appear together, with the highest severity first. Source help is centralized in the source label catalog. Specialized actions remain available. Full section help is scrollable and never truncated.
 
 ## Appearance categories
 

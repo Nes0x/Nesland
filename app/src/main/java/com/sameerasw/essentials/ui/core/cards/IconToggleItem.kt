@@ -105,35 +105,41 @@ fun IconToggleItem(
     val view = LocalView.current
     val finalIconRes = icon ?: iconRes
     val available = enabled && unavailableReason == null
-    val blockedFeedback = rememberUnavailableFeatureFeedback(unavailableReason, onUnavailableOpenSettings)
     val contentAlpha = if (unavailableReason != null) UnavailableFeatureContentAlpha else 1f
-    val explanation = remember(subtitle, description, infoText, statusMessage, helpText) {
-        settingsExplanation(featureSupportingText(subtitle ?: description, infoText, statusMessage), helpText)
-    }
-    val finalDescription = explanation.summary
-    val hasMessage = unavailableReason != null || statusMessage != null || infoText != null || onInfoClick != null || explanation.details != null
-    // A full-row touch overlay would cover the message button. Keep the row actionable
-    // when it opens a permission prompt, but leave the switch itself disabled.
     val finalIsChecked = unavailableReason == null && (checked ?: isChecked)
     val finalInfoSeverity = infoSeverity ?: if (infoWarning) MessageSeverity.Warning else MessageSeverity.Information
-
-    val linked = rememberLinkableModifier(modifier, title)
+    val linked = rememberLinkableModifier(modifier, titleRes ?: title)
     val copyLinkAction = rememberCopyLinkAction(linked)
-    val translationTargets = rowTranslationTargets(linked, titleRes ?: title, descriptionRes ?: description)
-    val detailRes = helpTextRes ?: descriptionRes ?: translationTargets.firstOrNull { it.description }?.id
+    val descriptionCandidate = settingSummary(subtitle ?: description, descriptionRes, titleRes)
+    val translationTargets = rowTranslationTargets(linked, titleRes ?: title, descriptionCandidate?.resourceId ?: descriptionCandidate?.text)
+    val descriptionPart = descriptionCandidate?.let {
+        it.copy(resourceId = it.resourceId ?: translationTargets.firstOrNull { target -> target.description }?.id)
+    }
+    val help = settingDetails(helpText, helpTextRes, titleRes)
+    val information = settingDetails(infoText, infoTextRes)
+    val blockedFeedback = rememberUnavailableFeatureFeedback(
+        unavailableReason, onUnavailableOpenSettings, title, listOfNotNull(descriptionPart, help),
+    )
+    val rowHelp = remember(descriptionPart, information, statusMessage, help, finalInfoSeverity, onInfoClick) {
+        settingsRowHelp(
+            description = descriptionPart,
+            details = help,
+            // A specialized information action must remain separately reachable.
+            information = information.takeIf { onInfoClick == null },
+            informationSeverity = finalInfoSeverity,
+            status = statusMessage,
+        )
+    }
+    val finalDescription = rowHelp.summary
+    val hasMessage = unavailableReason != null || onInfoClick != null || rowHelp.message != null
     val renderMessage: @Composable () -> Unit = {
         if (unavailableReason != null) {
             MessageIcon(unavailableReason, severity = MessageSeverity.Warning, onClick = blockedFeedback)
         } else {
-            val status = statusMessage
-            if (status != null) {
-                MessageIcon(message = status.text, severity = status.severity)
-            } else if (infoText != null || onInfoClick != null) {
-                MessageIcon(message = infoText, severity = finalInfoSeverity, onClick = onInfoClick, messageRes = infoTextRes)
+            if (onInfoClick != null) {
+                MessageIcon(message = information?.text, severity = finalInfoSeverity, onClick = onInfoClick, subject = title)
             }
-            explanation.details?.takeUnless { it == status?.text || it == infoText }?.let {
-                MessageIcon(message = it, messageRes = detailRes)
-            }
+            SettingsHelpIcon(title, rowHelp.message)
         }
     }
 

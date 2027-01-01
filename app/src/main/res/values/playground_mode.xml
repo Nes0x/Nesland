@@ -2,13 +2,13 @@
 <resources>
     <string name="playground_mode_title">Playground</string>
     <string name="playground_mode_desc">Try Island settings without saving changes.</string>
-    <string name="playground_mode_active">When you leave Island settings or turn off Playground, your changes are discarded.</string>
+    <string name="playground_mode_active">Test your settings. Apply changes to keep them, or leave to discard.</string>
     <string name="playground_isolation_title">Try Island controls</string>
     <string name="playground_isolation_body">Playground buttons only affect the examples. Exit to see your current activities again.</string>
     <string name="island_countdown_note">More accurate timers</string>
     <string name="island_countdown_body">Timers stay accurate after you pause and resume them.</string>
     <string name="playground_demo_caller">Anna Kowalska</string>
-    <string name="playground_mode_note">Open Playground in the Island tab to try settings. Changes last only until you exit.</string>
+    <string name="playground_mode_note">Try settings in Playground and explicitly apply the changes you want to keep.</string>
     <string name="playground_sample_clock">Clock</string>
     <string name="playground_sample_pause">Pause</string>
     <string name="playground_sample_resume">Resume</string>
@@ -33,4 +33,34 @@
         <item>Test mode</item>
         <item>Sample activities</item>
     </string-array>
+    <string name="playground_finish_title">Finish Playground</string>
+    <string name="playground_review_title">Apply changes</string>
+    <string name="playground_review_body">Choose which settings to keep. Unselected changes remain in the test session.</string>
+    <string name="playground_review_exit_body">Keep selected settings or return to your original configuration. Examples are never saved.</string>
+    <string name="playground_unavailable_changes">Changes that cannot be saved on this device or from Playground: %1$d.</string>
+    <string name="playground_conflicting_changes">Settings changed elsewhere during testing: %1$d. They will be left unchanged.</string>
+    <string name="playground_review_stale">Settings changed. Review the current selection again.</string>
+    <string name="playground_apply_all">Apply all available changes</string>
+    <string name="playground_choose_changes">Choose changes</string>
+    <string name="playground_selected_count">Selected: %1$d of %2$d</string>
+    <string name="playground_deselect_all">Deselect all</string>
+    <string name="playground_select_all">Select all</string>
+    <string name="playground_category_count">%1$s (%2$d)</string>
+    <string name="playground_apply_count">Apply changes (%1$d)</string>
+    <string name="playground_discard_changes">Discard changes</string>
+    <string name="playground_continue_testing">Continue testing</string>
+    <string name="playground_portrait">Portrait</string>
+    <string name="playground_landscape">Landscape</string>
+    <string name="playground_default_value">Default</string>
+    <string name="playground_on">On</string>
+    <string name="playground_off">Off</string>
+    <string name="playground_changed_value">Custom value</string>
+    <string name="playground_outline_color">Outline color</string>
+    <string name="playground_glow_color">Glow color</string>
+    <string name="playground_glow_dynamic">Dynamic glow color</string>
+    <string name="playground_statusbar_width">Fit to status bar icons</string>
+    <string name="playground_apply_note">Keep Playground changes</string>
+    <string name="playground_apply_note_body">Apply all or selected changes without saving sample activities.</string>
+    <string name="playground_color_note">Primary accent by default</string>
+    <string name="playground_color_note_body">The Island uses the primary wallpaper theme accent by default. Existing explicit colors remain unchanged.</string>
 </resources>

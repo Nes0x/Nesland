@@ -10,7 +10,7 @@ Wybierz jeden z pięciu stylów animacji wyspy, w tym Płynną z pięcioma waria
 
 W sekcji **Wyspa → Źródła → Śledzenie powiadomień** możesz nauczyć wyspę brakującego źródła lub śledzić własne powiadomienia. Kreator reguł pozwala dopasować tekst, obejrzeć podgląd i wydzielić fragment wyrażeniem regularnym. We własnych regułach możesz też wybrać ikonę i otwieranie powiadomienia po dotknięciu.
 
-W [**Wyspa → Plac zabaw**](docs/ISLAND_FORK.md#in-place-island-playground-mode) sprawdzisz ustawienia i przykładowe aktywności bezpośrednio na wyspie, bez zapisywania testowanych zmian.
+W [**Wyspa → Plac zabaw**](docs/ISLAND_FORK.md#in-place-island-playground-mode) sprawdzisz ustawienia i przykładowe aktywności bezpośrednio na wyspie, z możliwością zachowania wybranych ustawień lub odrzucenia zmian.
 
 W sekcjach Położenie i rozmiar, Wygląd, Podsumowanie dnia, Widoczność, Dotyk i gesty oraz Wibracje ustawienia znajdziesz w osobnych ekranach i panelach. Podgląd i główne przełączniki pozostają na głównym ekranie, jeśli są dostępne.
 

@@ -34,7 +34,7 @@ internal fun SettingsRepository.islandLayoutSpec(environment: IslandLayoutEnviro
     val lineWidth = minOf(settings.getIslandMaxWidth(), available)
     val peekWidth = settings.getIslandPeekWidth().takeIf { it > 0f }?.let { minOf(it, lineWidth) } ?: lineWidth
     val expandedWidth = minOf(settings.getIslandExpandedWidth(), available / scale)
-    val iconCustomMode = settings.getString(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE, null) == SettingsRepository.ISLAND_ICON_COLOR_CUSTOM
+    val iconCustomMode = settings.getIslandIconColorSelection() != com.sameerasw.essentials.island.model.IslandIconColorMode.Dynamic.wire
     val iconMaterialYou = settings.getBoolean(SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU, true)
     return IslandLayoutSpec(
         cameraDiameter = (geo.diameter / density).dp,

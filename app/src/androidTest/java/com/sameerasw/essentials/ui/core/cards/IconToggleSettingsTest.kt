@@ -173,4 +173,31 @@ class IconToggleSettingsTest {
         compose.onNodeWithText("System setting is disabled").assertIsDisplayed()
         compose.runOnIdle { assertEquals(0, opened) }
     }
+
+    @Test
+    fun contextualInformationAndWarningShareOneButtonWithoutToggling() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        var toggled = 0
+        val title = "Live details"
+        val help = "Shows the next turn from a supported navigation notification."
+        val warning = "Notification access required"
+        compose.setContent {
+            MaterialTheme {
+                IconToggleItem(
+                    title = title,
+                    description = "Shows directions.",
+                    helpText = help,
+                    statusMessage = FeatureMessage(warning, MessageSeverity.Warning),
+                    onCheckedChange = { toggled++ },
+                )
+            }
+        }
+        compose.onAllNodesWithContentDescription(app.getString(R.string.message_show_information) + ": " + title).assertCountEquals(0)
+        val warningLabel = app.getString(R.string.message_show_warning) + ": " + title
+        compose.onAllNodesWithContentDescription(warningLabel).assertCountEquals(1)
+        compose.onNodeWithContentDescription(warningLabel).performClick()
+        compose.onNodeWithText(warning).assertIsDisplayed()
+        compose.onNodeWithText(help).assertIsDisplayed()
+        compose.runOnIdle { assertEquals(0, toggled) }
+    }
 }

@@ -24,6 +24,9 @@ class AppAutomationSetting(
 
     fun read(context: Context): String = reader(context)
 
+    /** Validate a proposed value without writing settings or invoking the automation API. */
+    internal fun permits(context: Context, canonical: String): Boolean = canWrite && available(context, canonical)
+
     fun write(context: Context, raw: String): String {
         val canonical = try {
             normalize(raw)

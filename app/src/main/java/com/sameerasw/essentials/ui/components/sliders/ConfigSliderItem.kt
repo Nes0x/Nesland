@@ -59,6 +59,10 @@ import com.sameerasw.essentials.ui.modifiers.rememberLinkableModifier
 import com.sameerasw.essentials.ui.modifiers.rowTranslationTargets
 import com.sameerasw.essentials.ui.modifiers.TranslationRowMenuItems
 import com.sameerasw.essentials.utils.HapticUtil
+import com.sameerasw.essentials.ui.core.cards.settingSummary
+import com.sameerasw.essentials.ui.core.cards.settingDetails
+import com.sameerasw.essentials.ui.core.cards.settingsRowHelp
+import com.sameerasw.essentials.ui.core.cards.SettingsHelpIcon
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -84,23 +88,26 @@ fun ConfigSliderItem(
     pastelIcon: Boolean = false,
     titleRes: Int? = null,
     descriptionRes: Int? = null,
+    helpText: String? = null,
+    helpTextRes: Int? = null,
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val view = LocalView.current
     val context = LocalContext.current
     val finalIconRes = icon ?: iconRes
     val label = title ?: stringResource(requireNotNull(titleRes))
-    val summary = description ?: descriptionRes?.let { stringResource(it) }
-    val explanation = remember(subtitle, summary) {
-        com.sameerasw.essentials.ui.core.cards.settingsExplanation(subtitle ?: summary)
-    }
-    val finalDescription = explanation.summary
-
+    val descriptionCandidate = settingSummary(subtitle ?: description, descriptionRes, titleRes)
+    val help = settingDetails(helpText, helpTextRes, titleRes)
     var showMenu by remember { mutableStateOf(false) }
     var showValueEntry by remember { mutableStateOf(false) }
     val linked = rememberLinkableModifier(modifier, titleRes ?: label)
     val copyLinkAction = rememberCopyLinkAction(linked)
-    val translationTargets = rowTranslationTargets(linked, titleRes ?: label, descriptionRes ?: finalDescription)
+    val translationTargets = rowTranslationTargets(linked, titleRes ?: label, descriptionCandidate?.resourceId ?: descriptionCandidate?.text)
+    val descriptionPart = descriptionCandidate?.let {
+        it.copy(resourceId = it.resourceId ?: translationTargets.firstOrNull { target -> target.description }?.id)
+    }
+    val rowHelp = remember(descriptionPart, help) { settingsRowHelp(descriptionPart, help) }
+    val finalDescription = rowHelp.summary
 
     val decimals = allowDecimals
 
@@ -152,14 +159,12 @@ fun ConfigSliderItem(
                     if (finalDescription != null) {
                         Text(
                             text = finalDescription,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
-                explanation.details?.let {
-                    com.sameerasw.essentials.ui.core.cards.MessageIcon(message = it, messageRes = descriptionRes ?: translationTargets.firstOrNull { target -> target.description }?.id)
-                }
+                SettingsHelpIcon(label, rowHelp.message)
                 trailingContent?.invoke()
             }
 

@@ -21,6 +21,67 @@ class IslandPlaygroundTest {
 
     @After fun reset() { IslandPlayground.stop() }
 
+    @Test fun applyOnlySelectedReviewKeepsOtherDraftValuesAndNeverTransfersSystemFlags() {
+        val app = RuntimeEnvironment.getApplication()
+        val live = SettingsRepository(app)
+        live.setIslandShowGlowEnabled(true)
+        live.setIslandAnimationStyle("smooth")
+        live.putBoolean(SettingsRepository.KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP, false)
+        IslandPlayground.start()
+        val editor = SettingsRepository.islandEditor(app)
+        editor.setIslandShowGlowEnabled(false)
+        editor.setIslandAnimationStyle("bloom")
+        editor.putBoolean(SettingsRepository.KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP, true)
+        val review = requireNotNull(IslandPlayground.review(app))
+        assertEquals(setOf(SettingsRepository.KEY_ISLAND_SHOW_GLOW, SettingsRepository.KEY_ISLAND_ANIMATION_STYLE), review.ids)
+        assertEquals(1, review.unavailableCount)
+        assertTrue(IslandPlayground.applyChanges(app, review, setOf(SettingsRepository.KEY_ISLAND_SHOW_GLOW)))
+        assertFalse(live.isIslandShowGlowEnabled())
+        assertEquals("smooth", live.getIslandAnimationStyle())
+        assertEquals("bloom", editor.getIslandAnimationStyle())
+        assertFalse(live.isIslandSuppressSystemHeadsUpEnabled())
+        IslandPlayground.stop()
+        assertEquals("smooth", live.getIslandAnimationStyle())
+    }
+
+    @Test fun staleReviewAndIndependentEditsCannotOverwriteLiveSettings() {
+        val app = RuntimeEnvironment.getApplication()
+        val live = SettingsRepository(app)
+        live.setIslandAnimationStyle("smooth")
+        IslandPlayground.start()
+        val editor = SettingsRepository.islandEditor(app)
+        editor.setIslandAnimationStyle("bloom")
+        val review = requireNotNull(IslandPlayground.review(app))
+        live.setIslandAnimationStyle("quick")
+        assertFalse(IslandPlayground.applyChanges(app, review, review.ids))
+        val next = requireNotNull(IslandPlayground.review(app))
+        assertEquals(1, next.conflictCount)
+        assertTrue(next.changes.isEmpty())
+        assertEquals("quick", live.getIslandAnimationStyle())
+        IslandPlayground.stop()
+        IslandPlayground.start()
+        assertFalse(IslandPlayground.applyChanges(app, review, review.ids))
+    }
+
+    @Test fun selectedDisplayProfileAndPaletteValuesUseTheirExactStorageKeys() {
+        val app = RuntimeEnvironment.getApplication()
+        val disk = app.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE)
+        val repo = SettingsRepository(app)
+        val scoped = SettingsRepository.KEY_ISLAND_CAMERA_OFFSET_X + "@1080x2400@portrait"
+        disk.edit().putFloat(scoped, 50f).apply()
+        repo.setIslandIconColorSelection("dynamic")
+        IslandPlayground.start()
+        val editor = IslandPlayground.editor(app)
+        editor.edit().putFloat(scoped, 42f).apply()
+        SettingsRepository.islandEditor(app).setIslandIconColorSelection("custom")
+        val review = requireNotNull(IslandPlayground.review(app))
+        assertTrue(scoped in review.ids)
+        assertTrue(SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE in review.ids)
+        assertTrue(IslandPlayground.applyChanges(app, review, review.ids))
+        assertEquals(42f, disk.getFloat(scoped, 0f), 0f)
+        assertEquals("custom", repo.getIslandIconColorSelection())
+    }
+
     @Test fun ordinaryScreensAndRendererSeeDraftWithoutPersistingOrOverridingSystemFlags() {
         val app = RuntimeEnvironment.getApplication()
         val live = SettingsRepository(app)

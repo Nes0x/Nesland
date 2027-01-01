@@ -117,7 +117,6 @@ fun FeatureCard(
         label = "feature_card_selected",
     )
     val blocked = unavailableReason ?: if (isUnsupported) stringResource(R.string.feature_device_unsupported_desc) else null
-    val blockedFeedback = rememberUnavailableFeatureFeedback(blocked, onUnavailableOpenSettings)
     val canToggle = isToggleEnabled && blocked == null
     val contentAlpha = if (blocked != null) UnavailableFeatureContentAlpha else 1f
     val view = LocalView.current
@@ -139,7 +138,11 @@ fun FeatureCard(
             is String -> desc
             else -> null
         }
-    val explanation = remember(resolvedDescription) { settingsExplanation(resolvedDescription) }
+    val descriptionPart = resolvedDescription?.let { MessageParagraph(it, (descriptionOverride ?: description) as? Int ?: translationTargets.firstOrNull { target -> target.description }?.id) }
+    val rowHelp = remember(descriptionPart) { settingsRowHelp(descriptionPart) }
+    val blockedFeedback = rememberUnavailableFeatureFeedback(
+        blocked, onUnavailableOpenSettings, resolvedTitle, listOfNotNull(descriptionPart),
+    )
     // Use the stable resource ID (or explicit colorKey) so icon colors stay consistent across locales.
     val resolvedColorKey = colorKey ?: if (title is Int) title else resolvedTitle
     val appIconBrush =
@@ -259,10 +262,10 @@ fun FeatureCard(
                 null
             },
         supportingContent =
-            if (explanation.summary != null) {
+            if (rowHelp.summary != null) {
                 {
                     Text(
-                        text = explanation.summary,
+                        text = rowHelp.summary,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
                     )
@@ -277,8 +280,11 @@ fun FeatureCard(
             ) {
                 if (blocked != null) {
                     MessageIcon(blocked, severity = MessageSeverity.Warning, onClick = blockedFeedback)
-                } else explanation.details?.let {
-                    MessageIcon(message = it, messageRes = (description as? Int) ?: translationTargets.firstOrNull { target -> target.description }?.id)
+                } else if (onHelpClick != null) {
+                    // The existing feature-level help is no longer hidden behind long-press.
+                    MessageIcon(message = null, subject = resolvedTitle, onClick = onHelpClick)
+                } else {
+                    SettingsHelpIcon(resolvedTitle, rowHelp.message)
                 }
                 if (showToggle && hasMoreSettings) {
                     VerticalDivider(
@@ -347,7 +353,7 @@ fun FeatureCard(
                     text = resolvedTitle,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
                     modifier = Modifier.weight(1f, fill = false),
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (blocked == null && isBeta) {

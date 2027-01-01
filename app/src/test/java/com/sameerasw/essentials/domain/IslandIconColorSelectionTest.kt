@@ -23,7 +23,7 @@ class IslandIconColorSelectionTest {
         app.getSharedPreferences(SettingsRepository.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
         val repo = SettingsRepository(app)
         val key = SettingsRepository.KEY_ISLAND_WALLPAPER_TONE
-        assertEquals(IslandWallpaperTone.Automatic, repo.getIslandWallpaperTone())
+        assertEquals(IslandWallpaperTone.Primary, repo.getIslandWallpaperTone())
         val setting = requireNotNull(AppAutomationCatalog.find(key))
         assertEquals("secondary", setting.write(app, "secondary"))
         repo.setIslandIconColorSelection("wallpaper")
@@ -68,7 +68,11 @@ class IslandIconColorSelectionTest {
         val repo = SettingsRepository(app)
         val mode = SettingsRepository.KEY_ISLAND_ICON_COLOR_MODE
         val material = SettingsRepository.KEY_ISLAND_ICON_MATERIAL_YOU
+        assertEquals(IslandIconColorMode.Wallpaper.wire, repo.getIslandIconColorSelection())
+        repo.putBoolean(material, true)
         assertEquals(IslandIconColorMode.Dynamic.wire, repo.getIslandIconColorSelection())
+        repo.setIslandWallpaperTone("automatic")
+        assertEquals(IslandWallpaperTone.Automatic, repo.getIslandWallpaperTone())
         repo.putString(mode, "custom")
         repo.putBoolean(material, true)
         assertEquals("wallpaper", repo.getIslandIconColorSelection())

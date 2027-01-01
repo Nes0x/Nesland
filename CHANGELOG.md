@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Unify contextual help across settings and sources. Keep concise summaries visible, details in one contextual dialog, and real warnings prioritized.
+
+- Review Playground setting changes by category and apply all or a selected subset. Keep unselected drafts isolated, reject stale reviews and unsupported settings, and never save sample activities.
+- Default Island icon colors to the primary wallpaper theme accent while retaining explicit palette choices.
+
 - Show the Daily overview and Vibrations master switches only on their parent settings pages. Unavailable child links lead back to the parent without repeating the master control. Distinguish bottom panels from pages using upward and rightward chevrons.
 
 - Open complex settings categories as real detail pages and keep simpler groups as swipe-dismissable panels. Show animation controls directly on their page, so pickers no longer stack over category sheets. Preserve camera settings, master gates, search and Back navigation.

@@ -2,13 +2,13 @@
 <resources>
     <string name="playground_mode_title">Plac zabaw</string>
     <string name="playground_mode_desc">Wypróbuj ustawienia wyspy bez zapisywania zmian.</string>
-    <string name="playground_mode_active">Zmiany znikną po wyłączeniu trybu lub wyjściu z ustawień wyspy.</string>
+    <string name="playground_mode_active">Testuj ustawienia. Zastosuj zmiany, aby je zachować, lub wyjdź bez zapisywania.</string>
     <string name="playground_isolation_title">Testowanie przycisków wyspy</string>
     <string name="playground_isolation_body">Na placu zabaw przyciski sterują tylko przykładami. Po wyjściu znów zobaczysz bieżące aktywności.</string>
     <string name="island_countdown_note">Dokładniejsze minutniki</string>
     <string name="island_countdown_body">Minutniki dokładnie odliczają czas także po wstrzymaniu i wznowieniu.</string>
     <string name="playground_demo_caller">Anna Kowalska</string>
-    <string name="playground_mode_note">Włącz plac zabaw na karcie Wyspa i wypróbuj ustawienia. Zmiany znikną po wyjściu.</string>
+    <string name="playground_mode_note">Wypróbuj ustawienia na placu zabaw i zapisz tylko te zmiany, które chcesz zachować.</string>
     <string name="playground_sample_clock">Zegar</string>
     <string name="playground_sample_pause">Wstrzymaj</string>
     <string name="playground_sample_resume">Wznów</string>
@@ -33,4 +33,34 @@
         <item>Tryb testowy</item>
         <item>Przykładowe aktywności</item>
     </string-array>
+    <string name="playground_finish_title">Zakończyć plac zabaw?</string>
+    <string name="playground_review_title">Zastosuj zmiany</string>
+    <string name="playground_review_body">Wybierz ustawienia do zachowania. Pozostałe zmiany nadal będą testowe.</string>
+    <string name="playground_review_exit_body">Zachowaj wybrane ustawienia lub wróć do poprzedniej konfiguracji. Przykładowe aktywności nie są zapisywane.</string>
+    <string name="playground_unavailable_changes">Zmiany, których nie można zapisać z placu zabaw lub na tym urządzeniu: %1$d.</string>
+    <string name="playground_conflicting_changes">Ustawienia zmienione w innym miejscu podczas testowania: %1$d. Nie zostaną nadpisane.</string>
+    <string name="playground_review_stale">Ustawienia się zmieniły. Sprawdź ponownie wybrane opcje.</string>
+    <string name="playground_apply_all">Zastosuj wszystkie dostępne zmiany</string>
+    <string name="playground_choose_changes">Wybierz zmiany</string>
+    <string name="playground_selected_count">Wybrano: %1$d z %2$d</string>
+    <string name="playground_deselect_all">Odznacz wszystko</string>
+    <string name="playground_select_all">Zaznacz wszystko</string>
+    <string name="playground_category_count">%1$s (%2$d)</string>
+    <string name="playground_apply_count">Zastosuj zmiany (%1$d)</string>
+    <string name="playground_discard_changes">Odrzuć zmiany</string>
+    <string name="playground_continue_testing">Testuj dalej</string>
+    <string name="playground_portrait">Pionowo</string>
+    <string name="playground_landscape">Poziomo</string>
+    <string name="playground_default_value">Domyślnie</string>
+    <string name="playground_on">Wł.</string>
+    <string name="playground_off">Wył.</string>
+    <string name="playground_changed_value">Własna wartość</string>
+    <string name="playground_outline_color">Kolor obramowania</string>
+    <string name="playground_glow_color">Kolor poświaty</string>
+    <string name="playground_glow_dynamic">Dynamiczny kolor poświaty</string>
+    <string name="playground_statusbar_width">Dopasuj do ikon paska stanu</string>
+    <string name="playground_apply_note">Zapisuj zmiany z placu zabaw</string>
+    <string name="playground_apply_note_body">Zastosuj wszystkie lub wybrane ustawienia bez zapisywania przykładowych aktywności.</string>
+    <string name="playground_color_note">Główny akcent domyślnie</string>
+    <string name="playground_color_note_body">Wyspa domyślnie używa głównego akcentu motywu. Zapisane wybory kolorów pozostają bez zmian.</string>
 </resources>
