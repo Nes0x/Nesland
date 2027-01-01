@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Organize display timing into shared preview, expanded view and icon panels, with a separate page for app-specific durations. Preserve existing settings, copied links and search behavior.
+
 - Unify contextual help across settings and sources. Keep concise summaries visible, details in one contextual dialog, and real warnings prioritized.
 
 - Review Playground setting changes by category and apply all or a selected subset. Keep unselected drafts isolated, reject stale reviews and unsupported settings, and never save sample activities.

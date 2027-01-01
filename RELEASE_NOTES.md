@@ -1,28 +1,23 @@
-# Nesland 1.1.0
+# Nesland 1.2.0
 
-## Personalize the Island
+## Learn from notifications
 
-- Choose from five animation families and nine profiles. Set different styles for opening, closing, appearing and disappearing.
-- Match Island icons to your wallpaper on Android 12 or later. Themed app icons have a separate switch on Android 13 or later.
-- Choose the clock app to open and the temperature unit to display.
-- Customize images in Creator expanded views and brief cards independently, with three sizes and the existing size as the default.
-- Configure and reorder inactive sources before enabling them. Sources for disabled tools stay hidden without losing their Island settings.
-- Explore the welcome guide on first launch and replay release notes in Settings. You can turn off change highlights independently.
+- Teach the Island to recognize notifications from supported sources such as Google Sports, navigation, timers and live updates. Preview the actual notification, choose the text to show or extract a fragment with a regular expression. Existing native views still take priority.
+- Create your own notification tracking rules, choose matching text or ongoing notifications, and select the icon and tap behavior. Manage and pause learned sources locally.
+- Find actual Island issues, source availability, permission recovery links, alarm and frame diagnostics, and crash reports together in Errors and warnings.
 
-## Three optional Island elements
+## Personalize and try your settings
 
-- **NFC** shows an icon while NFC is on. Tap the icon to open Android settings. Use its gear to opt into turning NFC off with an authorized Shizuku or Porter connection on a supported phone.
-- **App from another profile** shows a briefcase for an app available only in another active profile. Android cannot distinguish two copies of the same app from a package name alone.
-- **Google Sports** shows scores from Google app notifications. Use its gear to filter teams, choose visible details, set a time limit for final results and choose a tap action. Removing a notification removes its score. Scores drawn only in a system overlay or image are unavailable.
+- Turn on Playground mode to explore realistic sample activities using the actual Island settings. Review and apply all or only selected changes, or leave without saving. Test samples never act on your real notifications or devices.
+- Choose the primary, secondary, tertiary, neutral or automatic wallpaper color for themed Island elements. The primary theme accent is the default; explicit existing choices are preserved.
+- Find settings in clearer categories for appearance, position and size, visibility, overview, gestures, vibration and display timing. Simple groups open in swipe-dismissable panels, while complex settings have their own screens. App-specific notification durations have a separate page.
+- Read concise descriptions and open contextual explanations when you need more detail. Warnings remain visible.
 
-Turn these on separately in Island → Elements. Google Sports needs notification access and sports notifications from Google.
+## Reliability and compatibility
 
-## Everyday fixes
+- Refresh genuine clock alarms consistently and preserve an unchanged alarm during refresh. Optional authorized Shizuku or Porter recovery is available on supported devices.
+- Verify NFC turn-off requests and offer optional read-only flashlight state detection on camera-restricted devices through an authorized connection. Experimental flashlight OFF control requires explicit confirmation and retains hardware safety restrictions.
+- Improve alarm and countdown refresh, Google Sports recognition, status bar icon hiding after unlock and recovery when the Island overlay becomes detached.
+- Avoid redundant network, timer and wallpaper refresh work. Keep ordinary app and system icons in their original colors unless you select a themed option.
 
-- Timer buttons use the latest controls from the clock notification. Expired actions show a message.
-- Rapid progress updates no longer postpone the Island refresh indefinitely. Downloads and installations can appear without a percentage when Android supplies an ongoing progress notification.
-- Navigation previews wait for the Island to close. Changing motion styles keeps the same notification hold duration.
-- Changes from automation appear in the animation panel. Switching palettes preserves your content color fallback.
-- Cancel a pending add-on connection and copy compatibility details if pairing fails.
-
-External add-ons still need to support Nesland. Downloads or installations that provide no accessible progress notification cannot be shown. Existing settings and local translations are preserved. Requires Android 8 or later.
+Existing settings and local translations are preserved. External add-ons still need to support Nesland. Compatibility and privileged controls depend on Android and the device. Requires Android 8 or later.

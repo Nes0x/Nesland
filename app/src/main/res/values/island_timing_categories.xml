@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_timing_category_preview_desc">Duration, scrolling text and touch pause</string>
+    <string name="island_timing_category_expanded_desc">Duration and keeping notifications open</string>
+    <string name="island_timing_category_icons_desc">Keep icons visible or prioritize the newest icon</string>
+    <string name="island_timing_category_update_note">Organized display timing</string>
+    <string name="island_timing_category_update_body">Preview, expanded view and icon timing open in separate panels. App-specific durations have their own settings page.</string>
+</resources>

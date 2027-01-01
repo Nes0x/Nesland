@@ -666,6 +666,16 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_help_24, R.string.settings_help_update_note, R.string.settings_help_update_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 100,
+            items = listOf(WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID)) +
+                com.sameerasw.essentials.ui.features.display.IslandTimingCategory.entries.map {
+                    WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_DURATION_FEATURE_ID, it.key)
+                },
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_timer_24, R.string.island_timing_category_update_note, R.string.island_timing_category_update_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

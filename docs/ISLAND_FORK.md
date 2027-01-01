@@ -141,6 +141,10 @@ Island → Visuals keeps preview controls on the parent screen. Layout and text 
 
 Five panels cover position (automatic camera alignment, foldable profiles and offsets), size and spacing (width, camera size and gap), expanded view (scale, carousel, width and offset), expanded shape (roundness and padding), and landscape and edges. Visuals and Position and size use the shared `NeslandSettingsCategoryPanels` index. Keep previews and page-level automatic alignment outside the sheets, and keep shorter settings surfaces inline. The shared category metadata owns search and deep-link routing, including legacy keys.
 
+## Display timing categories
+
+Short preview, expanded view and icon timing use the shared bottom panels; app-specific durations open a hosted detail page so the app picker does not stack on a category sheet. Icon timing follows the existing notification-hub mode and availability. Existing timing preference keys, search and copied links route to their owning categories.
+
 ## Overview, visibility, gesture and vibration categories
 
 Daily overview groups header, sections, lists, visuals and behavior. Visibility groups screen and lock, screen modes, and elements and apps; status bar settings keep their direct shortcut. Touch and gestures groups tap/hold, dismissal, horizontal gestures and availability. Vibrations keeps the master switch and system recovery on the parent page, with default, element, control and gesture profiles in their own panels. All use the shared settings category index and existing settings. Larger groups such as header/section customization, tap and hold, horizontal gestures and multi-element vibration profiles use hosted detail pages; simple groups remain swipe-dismissable panels. Source and rule pages retain their original routes and scope.

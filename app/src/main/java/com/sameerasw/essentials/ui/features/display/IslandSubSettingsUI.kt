@@ -154,135 +154,144 @@ fun IslandDurationSettingsUI(
     val context = LocalContext.current
     val view = LocalView.current
 
+    val settings = remember(context) { SettingsRepository.islandEditor(context) }
+    val notificationsEnabled = viewModel.isIslandShowNotifications.value
+    val hubEnabled = viewModel.isIslandNotifHub.value
+    val dynamicHub = hubEnabled && viewModel.islandNotifHubOrder.value == SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC
+    val categories = IslandTimingCategory.entries.filter { category ->
+        category != IslandTimingCategory.Icons || !hubEnabled || dynamicHub ||
+            category == IslandTimingCategory.forSetting(highlightSetting)
+    }
+
     IslandSettingsPage(modifier = modifier, contentPadding = contentPadding) {
-        IslandSettingsSection(R.string.island_settings_preview_stage) {
-            ConfigSliderItem(
-                titleRes = R.string.island_timeout_title,
-                descriptionRes = R.string.island_settings_preview_duration_desc,
-                value = (viewModel.islandTimeoutMs.longValue / 1000f),
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandTimeoutMs((it * 1000).toLong())
-                },
-                valueRange = 2f..60f,
-                increment = 0.5f,
-                iconRes = R.drawable.rounded_timer_24,
-                valueFormatter = { "%.1f s".format(it) },
-                modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_TIMEOUT_MS, ISLAND_DURATION_FEATURE_ID)
-                    .highlight(SettingsRepository.KEY_ISLAND_TIMEOUT_MS, highlightSetting),
-            )
+        pl.nes0x.nesland.ui.design.NeslandSettingsCategoryPanels(
+            categories = categories,
+            featureId = ISLAND_DURATION_FEATURE_ID,
+            highlightSetting = highlightSetting,
+        ) { category, sheetHighlight ->
+            RoundedCardContainer {
+                when (category) {
+                    IslandTimingCategory.Preview -> {
+                        ConfigSliderItem(
+                            titleRes = R.string.island_timeout_title,
+                            descriptionRes = R.string.island_settings_preview_duration_desc,
+                            value = (viewModel.islandTimeoutMs.longValue / 1000f),
+                            onValueChange = {
+                                HapticUtil.performUIHaptic(view)
+                                viewModel.setIslandTimeoutMs((it * 1000).toLong())
+                            },
+                            valueRange = 2f..60f,
+                            increment = 0.5f,
+                            iconRes = R.drawable.rounded_timer_24,
+                            valueFormatter = { "%.1f s".format(it) },
+                            modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_TIMEOUT_MS, ISLAND_DURATION_FEATURE_ID)
+                                .highlight(SettingsRepository.KEY_ISLAND_TIMEOUT_MS, sheetHighlight),
+                        )
 
-            IconToggleItem(
-                title = stringResource(R.string.island_timeout_after_marquee_title),
-                titleRes = R.string.island_timeout_after_marquee_title,
-                isChecked = viewModel.isIslandTimeoutAfterMarquee.value,
-                onCheckedChange = { checked ->
-                    HapticUtil.performVirtualKeyHaptic(view)
-                    viewModel.setIslandTimeoutAfterMarquee(checked)
-                },
-                modifier = Modifier.highlight("island_timeout_after_marquee", highlightSetting),
-            )
-            IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_NOTIF_TOUCH_PAUSE,
-                iconRes = R.drawable.rounded_touch_app_24,
-                title = stringResource(R.string.island_touch_pause),
-                description = stringResource(R.string.island_touch_pause_desc),
-                defaultValue = ForkNotificationSettings.DEFAULT_TOUCH_PAUSE,
-                modifier = Modifier.highlight("island_notif_touch_pause", highlightSetting),
-            )
-        }
-
-        IslandSettingsSection(R.string.island_settings_card_stage) {
-            val infinityText = stringResource(R.string.island_timeout_infinity)
-            ConfigSliderItem(
-                titleRes = R.string.island_expanded_timeout_title,
-                descriptionRes = R.string.island_expanded_timeout_desc,
-                value = (viewModel.islandExpandedTimeoutMs.longValue / 1000f),
-                onValueChange = {
-                    HapticUtil.performUIHaptic(view)
-                    viewModel.setIslandExpandedTimeoutMs((it * 1000).toLong())
-                },
-                valueRange = 0f..30f,
-                increment = 1f,
-                iconRes = R.drawable.rounded_schedule_24,
-                valueFormatter = { if (it <= 0f) infinityText else context.getString(R.string.island_duration_seconds, it.toInt()) },
-                modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_EXPANDED_TIMEOUT_MS, ISLAND_DURATION_FEATURE_ID)
-                    .highlight(SettingsRepository.KEY_ISLAND_EXPANDED_TIMEOUT_MS, highlightSetting),
-            )
-            IslandPrefToggle(
-                settingKey = SettingsRepository.KEY_ISLAND_NOTIF_KEEP_READING,
-                iconRes = R.drawable.rounded_notifications_unread_24,
-                title = stringResource(R.string.island_notif_keep_reading_title),
-                description = stringResource(R.string.island_notif_keep_reading_desc),
-                defaultValue = ForkNotificationSettings.DEFAULT_KEEP_READING,
-                modifier = Modifier.highlight("island_notif_keep_reading", highlightSetting),
-            )
-        }
-
-        val notificationsEnabled = viewModel.isIslandShowNotifications.value
-        val hubEnabled = viewModel.isIslandNotifHub.value
-        val dynamicHub = hubEnabled && viewModel.islandNotifHubOrder.value == SettingsRepository.ISLAND_NOTIF_HUB_ORDER_DYNAMIC
-        val showCatchUp = !hubEnabled || highlightSetting == "island_catch_up"
-        if (showCatchUp || dynamicHub || highlightSetting == "island_catch_up_timeout") {
-            IslandSettingsSection(R.string.island_settings_icon_stage) {
-                if (showCatchUp || (!dynamicHub && highlightSetting == "island_catch_up_timeout")) {
-                    IconToggleItem(
-                        iconRes = R.drawable.rounded_notifications_unread_24,
-                        title = stringResource(R.string.island_catch_up_title),
-                        titleRes = R.string.island_catch_up_title,
-                        description = stringResource(R.string.island_catch_up_desc),
-                        descriptionRes = R.string.island_catch_up_desc,
-                        infoText = when {
-                            !notificationsEnabled -> stringResource(R.string.island_notifications_required)
-                            hubEnabled -> stringResource(R.string.island_settings_hub_keeps_icons)
-                            else -> null
-                        },
-                        infoWarning = !notificationsEnabled || hubEnabled,
-                        isChecked = notificationsEnabled && (hubEnabled || viewModel.isIslandCatchUpEnabled.value),
-                        onCheckedChange = { checked ->
-                            HapticUtil.performVirtualKeyHaptic(view)
-                            viewModel.setIslandCatchUpEnabled(checked)
-                        },
-                        enabled = notificationsEnabled && !hubEnabled,
-                        modifier = Modifier.highlight("island_catch_up", highlightSetting),
-                    )
-                }
-
-                AnimatedVisibility(
-                    visible = notificationsEnabled && (dynamicHub || (!hubEnabled && viewModel.isIslandCatchUpEnabled.value)),
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
-                ) {
-                    val infinityText = stringResource(R.string.island_timeout_infinity)
-                    ConfigSliderItem(
-                        titleRes = if (dynamicHub) R.string.island_settings_dynamic_pin_duration else R.string.island_catch_up_timeout_title,
-                        descriptionRes = if (dynamicHub) R.string.island_settings_dynamic_pin_desc else R.string.island_settings_icon_duration_desc,
-                        value = catchUpStepIndex(viewModel.islandCatchUpTimeoutMs.longValue).toFloat(),
-                        onValueChange = {
-                            HapticUtil.performUIHaptic(view)
-                            viewModel.setIslandCatchUpTimeoutMs(
-                                CATCH_UP_STEPS_MS[it.toInt().coerceIn(CATCH_UP_STEPS_MS.indices)]
+                        IconToggleItem(
+                            title = stringResource(R.string.island_timeout_after_marquee_title),
+                            titleRes = R.string.island_timeout_after_marquee_title,
+                            isChecked = viewModel.isIslandTimeoutAfterMarquee.value,
+                            onCheckedChange = { checked ->
+                                HapticUtil.performVirtualKeyHaptic(view)
+                                viewModel.setIslandTimeoutAfterMarquee(checked)
+                            },
+                            modifier = Modifier.highlight("island_timeout_after_marquee", sheetHighlight),
+                        )
+                        IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_NOTIF_TOUCH_PAUSE,
+                            iconRes = R.drawable.rounded_touch_app_24,
+                            title = stringResource(R.string.island_touch_pause),
+                            description = stringResource(R.string.island_touch_pause_desc),
+                            defaultValue = ForkNotificationSettings.DEFAULT_TOUCH_PAUSE,
+                            modifier = Modifier.highlight("island_notif_touch_pause", sheetHighlight),
+                        )
+                    }
+                    IslandTimingCategory.Expanded -> {
+                        val infinityText = stringResource(R.string.island_timeout_infinity)
+                        ConfigSliderItem(
+                            titleRes = R.string.island_expanded_timeout_title,
+                            descriptionRes = R.string.island_expanded_timeout_desc,
+                            value = (viewModel.islandExpandedTimeoutMs.longValue / 1000f),
+                            onValueChange = {
+                                HapticUtil.performUIHaptic(view)
+                                viewModel.setIslandExpandedTimeoutMs((it * 1000).toLong())
+                            },
+                            valueRange = 0f..30f,
+                            increment = 1f,
+                            iconRes = R.drawable.rounded_schedule_24,
+                            valueFormatter = { if (it <= 0f) infinityText else context.getString(R.string.island_duration_seconds, it.toInt()) },
+                            modifier = Modifier.whatsNewSetting(SettingsRepository.KEY_ISLAND_EXPANDED_TIMEOUT_MS, ISLAND_DURATION_FEATURE_ID)
+                                .highlight(SettingsRepository.KEY_ISLAND_EXPANDED_TIMEOUT_MS, sheetHighlight),
+                        )
+                        IslandPrefToggle(
+                            settingKey = SettingsRepository.KEY_ISLAND_NOTIF_KEEP_READING,
+                            iconRes = R.drawable.rounded_notifications_unread_24,
+                            title = stringResource(R.string.island_notif_keep_reading_title),
+                            description = stringResource(R.string.island_notif_keep_reading_desc),
+                            defaultValue = ForkNotificationSettings.DEFAULT_KEEP_READING,
+                            modifier = Modifier.highlight("island_notif_keep_reading", sheetHighlight),
+                        )
+                    }
+                    IslandTimingCategory.Icons -> {
+                        val showCatchUp = !notificationsEnabled || !hubEnabled || sheetHighlight == "island_catch_up" ||
+                            (!dynamicHub && IslandTimingCategory.forSetting(sheetHighlight) == IslandTimingCategory.Icons)
+                        if (showCatchUp) {
+                            IconToggleItem(
+                                iconRes = R.drawable.rounded_notifications_unread_24,
+                                title = stringResource(R.string.island_catch_up_title),
+                                titleRes = R.string.island_catch_up_title,
+                                description = stringResource(R.string.island_catch_up_desc),
+                                descriptionRes = R.string.island_catch_up_desc,
+                                infoText = when {
+                                    !notificationsEnabled -> stringResource(R.string.island_notifications_required)
+                                    hubEnabled -> stringResource(R.string.island_settings_hub_keeps_icons)
+                                    else -> null
+                                },
+                                infoWarning = !notificationsEnabled || hubEnabled,
+                                isChecked = notificationsEnabled && (hubEnabled || viewModel.isIslandCatchUpEnabled.value),
+                                onCheckedChange = { checked ->
+                                    HapticUtil.performVirtualKeyHaptic(view)
+                                    viewModel.setIslandCatchUpEnabled(checked)
+                                },
+                                enabled = notificationsEnabled && !hubEnabled,
+                                modifier = Modifier.highlight("island_catch_up", sheetHighlight),
                             )
-                        },
-                        valueRange = 0f..CATCH_UP_STEPS_MS.lastIndex.toFloat(),
-                        increment = 1f,
-                        iconRes = R.drawable.rounded_timer_24,
-                        valueFormatter = {
-                            formatCatchUp(
-                                context,
-                                CATCH_UP_STEPS_MS[it.toInt().coerceIn(CATCH_UP_STEPS_MS.indices)],
-                                infinityText,
+                        }
+
+                        AnimatedVisibility(
+                            visible = notificationsEnabled && (dynamicHub || (!hubEnabled && viewModel.isIslandCatchUpEnabled.value)),
+                            enter = fadeIn() + expandVertically(),
+                            exit = fadeOut() + shrinkVertically(),
+                        ) {
+                            val infinityText = stringResource(R.string.island_timeout_infinity)
+                            ConfigSliderItem(
+                                titleRes = if (dynamicHub) R.string.island_settings_dynamic_pin_duration else R.string.island_catch_up_timeout_title,
+                                descriptionRes = if (dynamicHub) R.string.island_settings_dynamic_pin_desc else R.string.island_settings_icon_duration_desc,
+                                value = catchUpStepIndex(viewModel.islandCatchUpTimeoutMs.longValue).toFloat(),
+                                onValueChange = {
+                                    HapticUtil.performUIHaptic(view)
+                                    viewModel.setIslandCatchUpTimeoutMs(
+                                        CATCH_UP_STEPS_MS[it.toInt().coerceIn(CATCH_UP_STEPS_MS.indices)]
+                                    )
+                                },
+                                valueRange = 0f..CATCH_UP_STEPS_MS.lastIndex.toFloat(),
+                                increment = 1f,
+                                iconRes = R.drawable.rounded_timer_24,
+                                valueFormatter = {
+                                    formatCatchUp(
+                                        context,
+                                        CATCH_UP_STEPS_MS[it.toInt().coerceIn(CATCH_UP_STEPS_MS.indices)],
+                                        infinityText,
+                                    )
+                                },
+                                modifier = Modifier.highlight("island_catch_up_timeout", sheetHighlight),
                             )
-                        },
-                        modifier = Modifier.highlight("island_catch_up_timeout", highlightSetting),
-                    )
+                        }
+                    }
+                    IslandTimingCategory.Apps -> NotificationTimingSettings(settings)
                 }
             }
-        }
-
-        val settings = remember(context) { SettingsRepository.islandEditor(context) }
-        IslandSettingsSection(R.string.island_settings_app_timing) {
-            NotificationTimingSettings(settings)
         }
     }
 }

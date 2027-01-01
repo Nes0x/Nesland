@@ -90319,6 +90319,11 @@ pl|island_timers_source_desc
 pl|island_timers_stack_info
 pl|island_timers_stack_title
 pl|island_timers_waiting
+pl|island_timing_category_expanded_desc
+pl|island_timing_category_icons_desc
+pl|island_timing_category_preview_desc
+pl|island_timing_category_update_body
+pl|island_timing_category_update_note
 pl|island_title
 pl|island_touch_pause
 pl|island_touch_pause_desc

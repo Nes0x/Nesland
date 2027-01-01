@@ -2594,6 +2594,11 @@ island_timers_source_desc|app/src/main/res/values/strings.xml
 island_timers_stack_info|app/src/main/res/values/strings.xml
 island_timers_stack_title|app/src/main/res/values/strings.xml
 island_timers_waiting|app/src/main/res/values/strings.xml
+island_timing_category_expanded_desc|app/src/main/res/values/island_timing_categories.xml
+island_timing_category_icons_desc|app/src/main/res/values/island_timing_categories.xml
+island_timing_category_preview_desc|app/src/main/res/values/island_timing_categories.xml
+island_timing_category_update_body|app/src/main/res/values/island_timing_categories.xml
+island_timing_category_update_note|app/src/main/res/values/island_timing_categories.xml
 island_title|app/src/main/res/values/strings.xml
 island_touch_pause|app/src/main/res/values/strings.xml
 island_touch_pause_desc|app/src/main/res/values/strings.xml

@@ -60,10 +60,18 @@ internal fun IslandRuleDefaultsScreen(
 
 @Composable
 internal fun IslandRuleTimingScreen(viewModel: MainViewModel, onBack: () -> Unit, highlightSetting: String?) {
-    RulePage(R.string.island_section_duration, onBack) {
+    val categoryPage = islandSettingsCategoryPage(ISLAND_DURATION_FEATURE_ID, highlightSetting)
+    RulePage(
+        R.string.island_section_duration,
+        onBack,
+        displayTitleRes = categoryPage?.titleRes,
+        pageLink = categoryPage?.let { com.sameerasw.essentials.domain.deeplink.DeepLinkTarget.Feature(ISLAND_DURATION_FEATURE_ID, it.key) }
+            ?: rulePageLink(R.string.island_section_duration),
+    ) {
         CompositionLocalProvider(
             LocalHighlightSetting provides highlightSetting,
             LocalWhatsNewScope provides ISLAND_DURATION_FEATURE_ID,
+            LocalCopyLinkPage provides rulePageLink(R.string.island_section_duration),
         ) {
             IslandDurationSettingsUI(
                 viewModel = viewModel,

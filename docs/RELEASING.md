@@ -5,7 +5,7 @@
 | Project | Version | Artifact | Signing |
 | --- | --- | --- | --- |
 | nesland-island-kit | 1.0.0 | Five Android libraries and matching source | Composite source checkout |
-| Nesland | 1.1.0 (5) | Nesland-1.1.0.apk | Existing Nesland production key |
+| Nesland | 1.2.0 (6) | Nesland-1.2.0.apk | Existing Nesland production key |
 | TaskerIslandIntegration | 1.7.1 (13) | TaskerIslandIntegration-1.7.1.apk | Existing companion key |
 
 The numbers advance the local development builds. Compare the companion code and certificate against the last distributed APK before signing. An overridden VERSION_CODE must remain higher than every previous distribution. Keep the existing pl.nes0x.taskerislandintergration spelling. Debug and Performance share each respective application ID and use the debug key. Keep them private and back up data before any change of signing identity.
@@ -38,15 +38,15 @@ Keep the keystore and recovery copy outside all repositories. Store passwords in
 
 ```sh
 zipalign -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$PRIVATE_DIR/aligned.apk"
-apksigner sign --ks "$NESLAND_KEYSTORE" --ks-key-alias "$NESLAND_ALIAS" --out "$PRIVATE_DIR/Nesland-1.1.0.apk" "$PRIVATE_DIR/aligned.apk"
-apksigner verify --verbose --print-certs "$PRIVATE_DIR/Nesland-1.1.0.apk"
-aapt2 dump badging "$PRIVATE_DIR/Nesland-1.1.0.apk"
-sha256sum "$PRIVATE_DIR/Nesland-1.1.0.apk"
+apksigner sign --ks "$NESLAND_KEYSTORE" --ks-key-alias "$NESLAND_ALIAS" --out "$PRIVATE_DIR/Nesland-1.2.0.apk" "$PRIVATE_DIR/aligned.apk"
+apksigner verify --verbose --print-certs "$PRIVATE_DIR/Nesland-1.2.0.apk"
+aapt2 dump badging "$PRIVATE_DIR/Nesland-1.2.0.apk"
+sha256sum "$PRIVATE_DIR/Nesland-1.2.0.apk"
 ```
 
-Check package pl.nes0x.nesland, name 1.1.0, code 5, absence of the debuggable flag and the expected certificate fingerprint. Test the exact signed file and a signed upgrade on a separate device before approval. Retain the R8 mapping privately for crash analysis. Keep published APKs immutable.
+Check package pl.nes0x.nesland, name 1.2.0, code 6, absence of the debuggable flag and the expected certificate fingerprint. Test the exact signed file and a signed upgrade on a separate device before approval. Retain the R8 mapping privately for crash analysis. Keep published APKs immutable.
 
-Use GitHub Releases only after explicit approval. Use stable tags v1.1.0 and v1.7.1 in their respective projects, exact filenames above, checksums, [English release notes](../RELEASE_NOTES.md) and the complete corresponding sources. Validate a fresh install and the stable update check against the actual release. If a candidate fails, hold publication and issue a new version with a higher code after correction.
+Use GitHub Releases only after explicit approval. Use stable tags v1.2.0 and v1.7.1 in their respective projects, exact filenames above, checksums, [English release notes](../RELEASE_NOTES.md) and the complete corresponding sources. Validate a fresh install and the stable update check against the actual release. If a candidate fails, hold publication and issue a new version with a higher code after correction.
 
 
 ## Manual GitHub CI and release

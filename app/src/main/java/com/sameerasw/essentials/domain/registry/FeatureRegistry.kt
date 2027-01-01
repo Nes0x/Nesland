@@ -493,16 +493,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings = listOf(
-                    SearchSetting(R.string.island_timeout_title, R.string.island_settings_preview_duration_desc, "island_timeout_ms"),
-                    SearchSetting(R.string.island_timeout_after_marquee_title, R.string.island_settings_preview_duration_desc, "island_timeout_after_marquee"),
-                    SearchSetting(R.string.island_expanded_timeout_title, R.string.island_expanded_timeout_desc, "island_expanded_timeout_ms"),
-                    SearchSetting(R.string.island_notif_keep_reading_title, R.string.island_notif_keep_reading_desc, "island_notif_keep_reading"),
-                    SearchSetting(R.string.island_touch_pause, R.string.island_touch_pause_desc, "island_notif_touch_pause"),
-                    SearchSetting(R.string.island_app_durations, R.string.island_app_durations_desc, "island_notif_durations"),
-                    SearchSetting(R.string.island_catch_up_title, R.string.island_catch_up_desc, "island_catch_up"),
-                    SearchSetting(R.string.island_catch_up_timeout_title, R.string.island_settings_icon_duration_desc, "island_catch_up_timeout"),
-                ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandTimingCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
