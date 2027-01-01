@@ -44,7 +44,7 @@ Tap a geometry value to enter it precisely, or hold the step buttons for larger 
 
 - Read, reply to and group notifications straight from the Island.
 - In Island → Sources, use the gear next to NFC to choose between opening settings and switching NFC off with authorized access. Filter Google Sports notifications by team, choose match details and set how long final results stay visible. A separate indicator identifies apps exclusive to another active profile.
-- Check **Island → Errors and warnings** for actual problems, recovery actions, diagnostic tools, crash reports and issue reporting.
+- Check **Island → Errors and warnings** for actual problems, recovery actions, diagnostic tools, crash reports and issue reporting. See and forget unavailable add-on connections there.
 - Open **Island → Sources → Notification tracking** to create a rule from a notification. Preview matching text, choose an icon and decide whether a tap opens the notification.
 - Take over an automatic collapse by dragging the Island before it closes.
 - Swipe up to close the quick panel. Slide back down before lifting your finger to keep it open.

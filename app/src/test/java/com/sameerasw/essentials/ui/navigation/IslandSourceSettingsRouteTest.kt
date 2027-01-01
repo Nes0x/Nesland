@@ -235,4 +235,10 @@ class IslandSourceSettingsRouteTest {
             islandDisplaySettingsRoute(ISLAND_BEHAVIOR_FEATURE_ID, key))
         assertEquals(AppRoute.FeatureSettings(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID, "island_navigation_options_island_navigation_expand_title"), islandDisplaySettingsRoute("Island", "island_navigation_options_island_navigation_expand_title"))
     }
+    @Test fun addOnWarningLinkOpensSourcesElementsWithoutOpeningAnUnrelatedSheet() {
+        val key = com.sameerasw.essentials.ui.features.display.ISLAND_PROVIDERS_LINK
+        assertEquals(AppRoute.IslandRuleSources(showElements = true, highlightSetting = key),
+            islandDisplaySettingsRoute(ISLAND_ELEMENTS_FEATURE_ID, key))
+        assertNull(sourceOptionsForHighlight(key))
+    }
 }

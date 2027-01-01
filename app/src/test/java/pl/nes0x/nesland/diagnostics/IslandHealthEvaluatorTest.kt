@@ -124,4 +124,11 @@ class IslandHealthEvaluatorTest {
         assertTrue(IslandHealthEvaluator.available(facts.copy(paused = true), all).isEmpty())
         assertEquals(all, IslandHealthEvaluator.available(ready.copy(flashlight = IslandFlashlightStatus.ReadOnlyOff), all))
     }
+    @Test fun problematicProvidersHaveOneWarningAndOpenTheAddOnSection() {
+        val issue = report(ready.copy(unverifiedProviders = 2)).issues.single()
+        assertEquals("providers", issue.id)
+        assertEquals(MessageSeverity.Warning, issue.severity)
+        assertEquals(HealthAction.PROVIDERS, issue.action)
+        assertTrue(report(ready.copy(unverifiedProviders = 0)).issues.isEmpty())
+    }
 }

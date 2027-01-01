@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Identify unavailable or unverified add-on connections in Errors and warnings, forget individual saved authorizations locally and exclude retired plugin connections from the warning.
+
 - Fine adjustments for Island position and size, tap-to-enter values and accelerated hold steps ([#16](https://github.com/Nes0x/Nesland/issues/16)).
 - Choose continuous phone battery visibility by charging, low charge or power saver state, or show selected short alerts only. Connected-device batteries support low and alert-only modes. Preserve old settings and source display rules.
 

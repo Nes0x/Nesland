@@ -110,6 +110,7 @@ class WhatsNewRevisionTest {
                 pl.nes0x.nesland.R.string.release_120_reliability_title,
                 pl.nes0x.nesland.R.string.alignment_precision_note,
                 pl.nes0x.nesland.R.string.battery_visibility_note,
+                pl.nes0x.nesland.R.string.health_provider_note_title,
             ),
             notes.map { it.title },
         )
@@ -126,11 +127,12 @@ class WhatsNewRevisionTest {
     @Test fun laterCorrectionsUpdateOneTopicWithoutReplayingTheWholeRelease() {
         val revised = WhatsNewRegistry.releaseSummaryForUpdate(101)
         assertEquals(listOf(
+            pl.nes0x.nesland.R.string.health_provider_note_body,
             pl.nes0x.nesland.R.string.alignment_precision_note_body,
             pl.nes0x.nesland.R.string.battery_visibility_note_body,
             pl.nes0x.nesland.R.string.release_120_refresh_body,
         ), revised.map { it.description })
-        assertEquals(revised[1], WhatsNewRegistry.latestSummary.last())
+        assertEquals(revised.first(), WhatsNewRegistry.latestSummary.last())
         val changes = WhatsNewRegistry.highlightsAfter(101)
         assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "island_playground_mode"))
         assertTrue(WhatsNewRegistry.matchesSetting(changes, "Island", "learned_sources"))

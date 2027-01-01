@@ -88794,6 +88794,14 @@ pl|health_open_solution
 pl|health_paused
 pl|health_paused_short
 pl|health_privilege_resolution
+pl|health_provider_changed
+pl|health_provider_forget
+pl|health_provider_forget_confirm
+pl|health_provider_forgotten
+pl|health_provider_identity
+pl|health_provider_note_body
+pl|health_provider_note_title
+pl|health_provider_unavailable
 pl|health_providers
 pl|health_providers_problem
 pl|health_providers_resolution

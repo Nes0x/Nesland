@@ -1069,6 +1069,14 @@ health_open_solution|app/src/main/res/values/island_health.xml
 health_paused|app/src/main/res/values/island_health.xml
 health_paused_short|app/src/main/res/values/island_health.xml
 health_privilege_resolution|app/src/main/res/values/island_health.xml
+health_provider_changed|app/src/main/res/values/island_health.xml
+health_provider_forget|app/src/main/res/values/island_health.xml
+health_provider_forget_confirm|app/src/main/res/values/island_health.xml
+health_provider_forgotten|app/src/main/res/values/island_health.xml
+health_provider_identity|app/src/main/res/values/island_health.xml
+health_provider_note_body|app/src/main/res/values/island_health.xml
+health_provider_note_title|app/src/main/res/values/island_health.xml
+health_provider_unavailable|app/src/main/res/values/island_health.xml
 health_providers|app/src/main/res/values/island_health.xml
 health_providers_problem|app/src/main/res/values/island_health.xml
 health_providers_resolution|app/src/main/res/values/island_health.xml

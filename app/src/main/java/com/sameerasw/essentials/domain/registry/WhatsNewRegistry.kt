@@ -733,6 +733,17 @@ object WhatsNewRegistry {
                 WhatsNewNote(R.drawable.rounded_battery_alert_24, R.string.battery_visibility_note, R.string.battery_visibility_note_body),
             ),
         ),
+        WhatsNewBatch(
+            revision = 104,
+            items = listOf(
+                WhatsNewItem(pl.nes0x.nesland.diagnostics.ISLAND_ISSUES_FEATURE_ID),
+                WhatsNewItem(com.sameerasw.essentials.ui.features.display.ISLAND_ELEMENTS_FEATURE_ID,
+                    com.sameerasw.essentials.ui.features.display.ISLAND_PROVIDERS_LINK),
+            ),
+            notes = listOf(
+                WhatsNewNote(R.drawable.rounded_warning_24, R.string.health_provider_note_title, R.string.health_provider_note_body),
+            ),
+        ),
     )
 
     val latestRevision: Int get() = batches.maxOfOrNull { it.revision } ?: 0

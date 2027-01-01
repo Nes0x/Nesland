@@ -15,7 +15,6 @@ import com.sameerasw.essentials.island.plugins.indicators.NfcDisableController
 import com.sameerasw.essentials.island.plugins.indicators.NfcPlugin
 import com.sameerasw.essentials.island.plugins.navigation.NavigationPlugin
 import com.sameerasw.essentials.island.plugins.timer.TimerPlugin
-import com.sameerasw.essentials.island.remote.ProviderDiscovery
 import com.sameerasw.essentials.island.remote.ProviderTrustStore
 import com.sameerasw.essentials.island.ui.IslandBackdropBlurSupport
 import com.sameerasw.essentials.services.NotificationListener
@@ -43,6 +42,7 @@ internal data class IslandHealthSnapshot(
     val eligibleSources: Set<String>,
     val crashReports: Int,
     val blurStatus: IslandBackdropBlurSupport.Status,
+    val providerProblems: List<ProviderProblem> = emptyList(),
 ) {
     val report by lazy { IslandHealthEvaluator.evaluate(facts) }
     val activeSources by lazy { IslandHealthEvaluator.available(facts, eligibleSources) }
@@ -70,9 +70,7 @@ internal object IslandHealthProbe {
         ).filter { (source, key) -> source in configured && settings.contains(key) && !prerequisites.permits(source) }.keys
         val compatibility = CompatibilitySettings.read(context)
         val trust = ProviderTrustStore(settings)
-        val paired = trust.trusted().keys.filterNot(trust::isHiddenFromIsland)
-        val discovered = if (paired.isEmpty()) emptySet() else runCatching { ProviderDiscovery.query(context).mapTo(hashSetOf()) { it.packageName } }.getOrNull()
-        val unverified = paired.count { (discovered != null && it !in discovered) || !trust.isVerified(context, it) }
+        val providerProblems = ProviderHealth.read(context, trust)
         // Only aggregate counts leave the existing card diagnostics engine.
         val cardReport = runCatching { CardDiagnosticsProbe.report(context) }.getOrNull()
         val blurStatus = IslandBackdropBlurSupport.status(context)
@@ -106,12 +104,12 @@ internal object IslandHealthProbe {
             secureSettings = PermissionUtils.canWriteSecureSettings(context),
             learnedRules = LearnedSources.rules(settings).count { it.enabled && it.source.enabled(settings) },
             alarmRelevant = settings.isIslandShowAlarmEnabled() || (settings.isIslandBriefEnabled() && settings.isIslandBriefShowAlarmEnabled()),
-            unverifiedProviders = unverified,
+            unverifiedProviders = providerProblems.size,
             blockedCards = cardReport?.summary?.blocked ?: 0,
             competingAccessibility = cardReport?.state?.essentialsAccessibilityEnabled == true,
         )
         return IslandHealthSnapshot(facts, IslandSourceAvailability.active(configured, prerequisites),
-            runCatching { LogManager.getAllCrashReports(context).size }.getOrDefault(0), blurStatus)
+            runCatching { LogManager.getAllCrashReports(context).size }.getOrDefault(0), blurStatus, providerProblems)
     }
 }
 

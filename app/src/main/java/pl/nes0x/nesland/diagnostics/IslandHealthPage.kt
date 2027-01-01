@@ -23,6 +23,8 @@ import com.sameerasw.essentials.island.plugins.alarm.AlarmReadStatus
 import com.sameerasw.essentials.island.plugins.alarm.NextAlarm
 import com.sameerasw.essentials.island.plugins.flashlight.IslandFlashlightStatus
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.sameerasw.essentials.domain.deeplink.DeepLinkTarget
 import com.sameerasw.essentials.domain.registry.AppSettingsRegistry
 import com.sameerasw.essentials.domain.registry.islandSourceLabels
@@ -40,6 +42,8 @@ import com.sameerasw.essentials.ui.modifiers.linkTarget
 import com.sameerasw.essentials.ui.modifiers.highlight
 import pl.nes0x.nesland.ui.design.NeslandDisclosure
 import pl.nes0x.nesland.ui.design.NeslandDisclosureChevron
+import pl.nes0x.nesland.ui.design.NeslandDialog
+import pl.nes0x.nesland.ui.design.NeslandDialogPrimaryButton
 import com.sameerasw.essentials.ui.navigation.Destinations
 import com.sameerasw.essentials.viewmodels.MainViewModel
 import pl.nes0x.nesland.BuildConfig
@@ -99,6 +103,8 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
     var checkingAlarm by remember { mutableStateOf(false) }
     var showPerformance by remember { mutableStateOf(false) }
     var showInformation by remember { mutableStateOf(false) }
+    var providerToForget by remember { mutableStateOf<ProviderProblem?>(null) }
+    var forgettingProvider by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snapshot = rememberIslandHealth(viewModel, refresh)
     fun reload() { viewModel.check(context); refresh++ }
@@ -109,6 +115,7 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             HealthAction.ACCESSIBILITY_SETTINGS -> com.sameerasw.essentials.utils.PermissionUtils.openAccessibilitySettings(context)
             HealthAction.NOTIFICATION_SETTINGS -> runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
             HealthAction.SOURCES -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID)
+            HealthAction.PROVIDERS -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, ISLAND_PROVIDERS_LINK)
             HealthAction.ALARM -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, "island_alarm_options_island_alarm_window_title")
             HealthAction.PRIVILEGED_MODE -> Destinations.openFeature(context, AppSettingsRegistry.FEATURE_KEY, AppSettingsRegistry.PRIVILEGED_MODE)
             HealthAction.TIMER -> Destinations.openFeature(context, ISLAND_ELEMENTS_FEATURE_ID, "island_timer_options_action_select_apps")
@@ -123,6 +130,31 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
             HealthAction.NOTIFICATIONS -> Destinations.openFeature(context, ISLAND_NOTIFICATIONS_FEATURE_ID, SettingsRepository.KEY_ISLAND_SUPPRESS_SYSTEM_HEADS_UP)
             HealthAction.CARDS -> context.startActivity(Intent(context, CardDiagnosticsActivity::class.java))
         }
+    }
+    providerToForget?.let { problem ->
+        NeslandDialog(
+            onDismissRequest = { if (!forgettingProvider) providerToForget = null },
+            title = { Text(stringResource(R.string.health_provider_forget)) },
+            text = { Text(stringResource(R.string.health_provider_forget_confirm, problem.label)) },
+            confirmButton = {
+                NeslandDialogPrimaryButton(enabled = !forgettingProvider, destructive = true, onClick = {
+                    forgettingProvider = true
+                    scope.launch {
+                        try {
+                            val removed = withContext(Dispatchers.IO) { runCatching { ProviderHealth.forget(context, problem) }.getOrDefault(false) }
+                            Toast.makeText(context, if (removed) R.string.health_provider_forgotten else R.string.health_provider_changed, Toast.LENGTH_SHORT).show()
+                            if (!removed) refresh++
+                        } finally {
+                            forgettingProvider = false
+                            providerToForget = null
+                        }
+                    }
+                }) { Text(stringResource(R.string.health_provider_forget)) }
+            },
+            dismissButton = {
+                TextButton(enabled = !forgettingProvider, onClick = { providerToForget = null }) { Text(stringResource(R.string.action_cancel)) }
+            },
+        )
     }
     if (crashes) CrashReportsBottomSheet { crashes = false; reload() }
     if (showBlurDetails && snapshot != null) {
@@ -160,7 +192,13 @@ internal fun IslandHealthPage(viewModel: MainViewModel) {
         ).forEach { (severity, heading) ->
             val group = mainIssues.filter { it.severity == severity }
             if (group.isNotEmpty()) IslandSettingsSection(heading) {
-                group.forEach { issue -> IssueCard(issue) { openAction(issue) } }
+                group.forEach { issue ->
+                    if (issue.action == HealthAction.PROVIDERS) {
+                        IssueCard(issue, details = {
+                            ProviderProblemRows(snapshot.providerProblems, onForget = { providerToForget = it })
+                        }) { openAction(issue) }
+                    } else IssueCard(issue) { openAction(issue) }
+                }
             }
         }
         if (information.isNotEmpty()) {
@@ -242,7 +280,7 @@ private fun SummaryCard(count: Int, label: Int, severity: MessageSeverity, modif
 }
 
 @Composable
-private fun IssueCard(issue: IslandIssue, onOpen: () -> Unit) {
+private fun IssueCard(issue: IslandIssue, details: (@Composable () -> Unit)? = null, onOpen: () -> Unit) {
     val tint = issueTint(issue.severity)
     Surface(Modifier.fillMaxWidth(),
         color = if (issue.severity == MessageSeverity.Information) MaterialTheme.colorScheme.surfaceContainerHigh
@@ -259,8 +297,29 @@ private fun IssueCard(issue: IslandIssue, onOpen: () -> Unit) {
             }
             Text(stringResource(R.string.health_solution), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
             Text(stringResource(issue.resolution), style = MaterialTheme.typography.bodyMedium)
+            details?.invoke()
             if (issue.action != HealthAction.NONE) OutlinedButton(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(if (issue.action == HealthAction.CARDS) R.string.health_open_elements else R.string.health_open_solution))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProviderProblemRows(problems: List<ProviderProblem>, onForget: (ProviderProblem) -> Unit) {
+    problems.forEach { problem ->
+        key(problem.packageName) {
+            HorizontalDivider()
+            Text(problem.label, style = MaterialTheme.typography.titleSmall)
+            if (problem.label != problem.packageName) {
+                Text(problem.packageName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(stringResource(when (problem.reason) {
+                ProviderProblemReason.Unavailable -> R.string.health_provider_unavailable
+                ProviderProblemReason.IdentityUnverified -> R.string.health_provider_identity
+            }), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = { onForget(problem) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.health_provider_forget))
             }
         }
     }
