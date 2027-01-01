@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="island_visual_layout_title">Układ i tekst</string>
+    <string name="island_visual_layout_desc">Kapsułki, kolejność elementów i rozmiar tekstu</string>
+    <string name="island_visual_colors_title">Kolory</string>
+    <string name="island_visual_colors_desc">Kolor ikon, motyw i tekst</string>
+    <string name="island_visual_background_title">Tło i rozmycie</string>
+    <string name="island_visual_background_desc">Przezroczystość, rozmycie i efekty rozwijania</string>
+    <string name="island_visual_effects_title">Obrys i efekty świetlne</string>
+    <string name="island_visual_effects_desc">Obrys, poświata, cień i puls powiadomień</string>
+    <string name="island_visual_motion_desc">Style animacji, szybkość i zachowanie w spoczynku</string>
+    <string name="island_visual_categories_note">Uporządkowany wygląd wyspy</string>
+    <string name="island_visual_categories_body">Ustawienia wyglądu podzielono na pięć paneli, które można zamknąć przeciągnięciem w dół.</string>
+</resources>

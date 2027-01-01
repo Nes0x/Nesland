@@ -2571,6 +2571,17 @@ island_transparency_intensity_title|app/src/main/res/values/strings.xml
 island_transparency_title|app/src/main/res/values/strings.xml
 island_travel_pause|app/src/main/res/values/strings.xml
 island_travel_resume|app/src/main/res/values/strings.xml
+island_visual_background_desc|app/src/main/res/values/island_visual_categories.xml
+island_visual_background_title|app/src/main/res/values/island_visual_categories.xml
+island_visual_categories_body|app/src/main/res/values/island_visual_categories.xml
+island_visual_categories_note|app/src/main/res/values/island_visual_categories.xml
+island_visual_colors_desc|app/src/main/res/values/island_visual_categories.xml
+island_visual_colors_title|app/src/main/res/values/island_visual_categories.xml
+island_visual_effects_desc|app/src/main/res/values/island_visual_categories.xml
+island_visual_effects_title|app/src/main/res/values/island_visual_categories.xml
+island_visual_layout_desc|app/src/main/res/values/island_visual_categories.xml
+island_visual_layout_title|app/src/main/res/values/island_visual_categories.xml
+island_visual_motion_desc|app/src/main/res/values/island_visual_categories.xml
 island_wallpaper_tone_auto|app/src/main/res/values/island_wallpaper_tones.xml
 island_wallpaper_tone_desc|app/src/main/res/values/island_wallpaper_tones.xml
 island_wallpaper_tone_neutral|app/src/main/res/values/island_wallpaper_tones.xml

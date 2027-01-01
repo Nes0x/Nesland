@@ -90296,6 +90296,17 @@ pl|island_transparency_intensity_title
 pl|island_transparency_title
 pl|island_travel_pause
 pl|island_travel_resume
+pl|island_visual_background_desc
+pl|island_visual_background_title
+pl|island_visual_categories_body
+pl|island_visual_categories_note
+pl|island_visual_colors_desc
+pl|island_visual_colors_title
+pl|island_visual_effects_desc
+pl|island_visual_effects_title
+pl|island_visual_layout_desc
+pl|island_visual_layout_title
+pl|island_visual_motion_desc
 pl|island_wallpaper_tone_auto
 pl|island_wallpaper_tone_desc
 pl|island_wallpaper_tone_neutral

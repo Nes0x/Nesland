@@ -128,3 +128,7 @@ Enable the Island and connect its accessibility service. Open **Island > Playgro
 The regular editors use a temporary preference view. Only presentation settings reach the renderer. The controller applies visibility and lock rules to sample items and keeps live source updates separate. Backups and automation continue to use persistent settings. Test gestures cannot send Island events. The explicit vibration test in settings remains a device test.
 
 Turn off the switch, leave the Island settings or put the app in the background to discard the draft. A configuration change that recreates the activity keeps the session. Stopping the overlay also ends it. The controller returns to current live items, preserving a dismissal or an automation hide for unchanged content and any independent edits made during the session. Delayed actions from the old session cannot write into the next one.
+
+## Appearance categories
+
+Island → Visuals keeps preview controls on the parent screen. Layout and text, colors, background and blur, outline and light effects, and animations each open the shared swipe-dismissable settings sheet. Existing advanced sheets and configuration keys are unchanged. Search and copied setting links open the owning category and reveal the exact control, including legacy options sheets. No configuration is copied or migrated.

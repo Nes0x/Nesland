@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Organize Island appearance into swipe-dismissable layout, colors, background, outline/light effects and animation panels. Preserve preview controls, setting keys, search and deep links.
+
 - Simplify English and Polish text for Island settings, notification rules, permissions, diagnostics, backups and compatibility mode. Search still recognizes the previous names for Playground and Notification tracking.
 
 - Keep manual compatibility pause responsive after reconnecting to the current settings store.

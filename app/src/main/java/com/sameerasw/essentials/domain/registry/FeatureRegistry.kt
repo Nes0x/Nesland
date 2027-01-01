@@ -501,38 +501,7 @@ object FeatureRegistry {
                 showToggle = false,
                 parentFeatureId = "Island",
                 isVisibleInMain = false,
-                searchableSettings =
-                    listOf(
-                        SearchSetting(
-                            R.string.island_balance_compact_title,
-                            R.string.island_section_visuals,
-                            "island_balance_compact",
-                        ),
-                        SearchSetting(
-                            R.string.island_persistent_order_title,
-                            R.string.island_section_visuals,
-                            "island_persistent_order",
-                        ),
-                        SearchSetting(
-                            R.string.island_other_pulse_title,
-                            R.string.island_other_pulse_description,
-                            "island_pulse_shadow_on_notification",
-                        ),
-                        SearchSetting(R.string.island_section_icon_color, R.string.island_icon_colors_from_wallpaper_desc, "island_icon_color_mode"),
-                        SearchSetting(R.string.island_wallpaper_tone_title, R.string.island_wallpaper_tone_desc, "island_wallpaper_tone"),
-                        SearchSetting(R.string.island_themed_app_icons_title, R.string.island_icon_colors_themed_apps_desc, "island_themed_app_icons_title"),
-                        SearchSetting(R.string.island_animation_styles_title, R.string.island_animation_style_help, "island_animation_styles"),
-                        SearchSetting(R.string.island_animation_default_title, R.string.island_animation_style_help, "island_animation_style"),
-                        SearchSetting(R.string.island_animation_variant_title, R.string.island_animation_variant_help, "island_animation_smooth_variant"),
-                        SearchSetting(R.string.island_animation_expand_title, R.string.island_animation_phase_help, "island_animation_expand"),
-                        SearchSetting(R.string.island_animation_collapse_title, R.string.island_animation_phase_help, "island_animation_collapse"),
-                        SearchSetting(R.string.island_animation_appear_title, R.string.island_animation_phase_help, "island_animation_appear"),
-                        SearchSetting(R.string.island_animation_disappear_title, R.string.island_animation_phase_help, "island_animation_disappear"),
-                        SearchSetting(R.string.island_progressive_blur_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur"),
-                        SearchSetting(R.string.island_progressive_blur_exact_title, R.string.island_progressive_blur_exact_desc, "island_progressive_blur_exact"),
-                        SearchSetting(R.string.island_progressive_blur_strength_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur_strength"),
-                        SearchSetting(R.string.island_progressive_blur_reach_title, R.string.island_progressive_blur_light_desc, "island_progressive_blur_reach"),
-                    ),
+                searchableSettings = com.sameerasw.essentials.ui.features.display.IslandVisualCategory.searchableSettings,
             ) {
                 override fun isEnabled(viewModel: MainViewModel) = true
 
